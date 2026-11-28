@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, CheckCircle2, ShieldCheck } from "@/components/site/icons";
 import { Backdrop } from "@/components/site/system";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -29,7 +29,7 @@ const DESCRIPTION =
   "FedRAMP ConMon tools for the cloud-configuration part: NIST 800-53 Rev 5 and FedRAMP Moderate/High evidence each scan, and what Onam does not do.";
 
 const DIRECT_ANSWER =
-  "FedRAMP continuous monitoring (ConMon) is the work a cloud service provider does after authorization to show its controls still hold. Each month it uploads an updated POA&M and inventory and scans its inventory for vulnerabilities. An independent assessor performs an annual assessment, and significant changes go to the agency Authorizing Official for approval.";
+  "FedRAMP continuous monitoring (ConMon) is the work a cloud service provider does after authorization to show its controls still hold. Under the Rev5 process most teams still run, each month it uploads an updated POA&M and inventory and scans for vulnerabilities, with an annual 3PAO assessment. FedRAMP's Consolidated Rules for 2026, mandatory from 1 January 2027, replace this with quarterly Ongoing Certification Reports and at least monthly vulnerability reporting.";
 
 type DeliverableRow = { deliverable: string; fedramp: string; onam: string; notOnam: string };
 
@@ -97,7 +97,11 @@ const EXTRA_FAQS: IndustryFaq[] = [
   },
   {
     q: "What are the monthly FedRAMP ConMon deliverables?",
-    a: "Each month the cloud service provider uploads an updated POA&M and an updated inventory, and scans all inventory components (operating systems, web interfaces, databases and containers). Raw scan files go up when an agency agreement asks for them. Deviation requests and significant change requests are raised as needed. The annual assessment is done by a 3PAO.",
+    a: "Under the Rev5 process in FedRAMP's legacy documentation (kept for reference during the move to the Consolidated Rules for 2026), each month the cloud service provider uploads an updated POA&M and an updated inventory, and scans all inventory components (operating systems, web interfaces, databases and containers). Raw scan files go up when an agency agreement asks for them. Deviation requests and significant change requests are raised as needed. The annual assessment is done by a 3PAO.",
+  },
+  {
+    q: "What changes for FedRAMP ConMon in 2026?",
+    a: "On 24 June 2026 FedRAMP moved its older ConMon guidance to a legacy site, for reference during the transition to its Consolidated Rules for 2026. The new rules take mandatory effect on 1 January 2027. They replace the monthly package with an Ongoing Certification Report every 3 months, a Quarterly Review, human-readable vulnerability reporting at least monthly, and set deadlines for significant changes and incidents. Our guide to FedRAMP continuous monitoring in 2026 quotes each rule from fedramp.gov.",
   },
   {
     q: "Which cloud security tool generates FedRAMP continuous monitoring evidence?",
@@ -205,6 +209,15 @@ function DeliverablesTable() {
           <p className="mt-4 text-[#475569] leading-relaxed">
             Onam is one tool in a ConMon stack, not the whole stack. This is where it helps, deliverable by
             deliverable, and where your team, your scanners and your 3PAO still do the work.
+          </p>
+          <p className="mt-3 text-[#475569] leading-relaxed">
+            The rows follow the Rev5 process in FedRAMP&rsquo;s legacy documentation, which FedRAMP keeps for
+            reference while its Consolidated Rules for 2026 take effect (mandatory from 1 January 2027). What
+            changes is in our guide to{" "}
+            <Link to="/resources/blog/$slug" params={{ slug: "fedramp-continuous-monitoring-2026" }} className="font-semibold text-[#0B1220] underline">
+              FedRAMP continuous monitoring in 2026
+            </Link>
+            .
           </p>
         </div>
         <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E5E9F0] bg-white">

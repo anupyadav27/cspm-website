@@ -7,6 +7,30 @@
     <language>en</language>
     <atom:link href="https://www.onamsecurity.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?</title>
+      <link>https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle</guid>
+      <description>Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.</description>
+      <category>Buyer's Guide</category>
+      <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules</title>
+      <link>https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026</guid>
+      <description>FedRAMP ConMon in 2026: the Consolidated Rules replace the old monthly routine, mandatory from 1 January 2027. Deliverables, deadlines, scanning and what a tool must produce.</description>
+      <category>Compliance</category>
+      <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Cyera vs Prisma Cloud (now Cortex Cloud) for DSPM: a 2026 comparison</title>
+      <link>https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm</guid>
+      <description>Cyera vs Prisma Cloud for data security in 2026: Prisma Cloud is now Cortex Cloud. Coverage, classification, deployment and pricing, each quoted from the vendor's own pages.</description>
+      <category>Buyer's Guide</category>
+      <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
       <title>I already have AWS Security Hub. What would Onam add?</title>
       <link>https://www.onamsecurity.com/resources/blog/aws-security-hub-what-would-onam-add</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/aws-security-hub-what-would-onam-add</guid>
@@ -98,7 +122,7 @@
       <title>Wiz.io alternatives &amp; competitors 2026: 8 compared, with public pricing</title>
       <link>https://www.onamsecurity.com/resources/blog/wiz-alternatives</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/wiz-alternatives</guid>
-      <description>Wiz.io alternatives and competitors for 2026, quoted from their own sites with dates: Orca, Cortex Cloud, Defender, CrowdStrike, Sysdig. Public pricing noted.</description>
+      <description>Wiz alternatives and competitors in 2026: Orca, Cortex Cloud, Defender for Cloud, CrowdStrike, Tenable, SentinelOne, Sysdig, FortiCNAPP. Own-site quotes, prices.</description>
       <category>Buyer's Guide</category>
       <pubDate>Mon, 14 Sep 2026 18:30:00 GMT</pubDate>
     </item>
@@ -106,7 +130,7 @@
       <title>Best CSPM tools 2026: 9 compared in vendors' own words, with public pricing</title>
       <link>https://www.onamsecurity.com/resources/blog/best-cspm-tools</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/best-cspm-tools</guid>
-      <description>Best CSPM tools 2026: Wiz, Orca, Defender for Cloud, Cortex Cloud, CrowdStrike, Tenable, Sysdig and more, quoted from their own pages, with public pricing.</description>
+      <description>The best CSPM tools of 2026 side by side: Wiz, Orca, Defender for Cloud, Cortex Cloud, CrowdStrike, Tenable, SentinelOne, Sysdig. How to choose, and who publishes prices.</description>
       <category>Buyer's Guide</category>
       <pubDate>Mon, 14 Sep 2026 18:30:00 GMT</pubDate>
     </item>

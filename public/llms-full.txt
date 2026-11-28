@@ -29,10 +29,10 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
-- 20,424 security rules across 29 security engines: 11,433 cloud posture rules plus 8,991 CIS technology and SaaS benchmark rules
-- 549 cloud services covered by continuous discovery: 123 AWS, 95 Azure, 71 GCP, 68 Alibaba Cloud, 68 Kubernetes, 63 IBM Cloud, 61 OCI
-- 78 compliance frameworks, recomputed on every scan with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security (SSPM) for 8 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Snowflake, Dynamics 365, Okta — 433 CIS SaaS rules
+- 30 detection and analysis engines; 12,912 cloud posture rule definitions across the 7 clouds (11,856 of them CSPM posture rule definitions), published per cloud: AWS 2,983, Azure 2,306, OCI 2,275, Google Cloud 1,826, Alibaba Cloud 1,785, Kubernetes 1,072, IBM Cloud 665. These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
+- 672 cloud services in the rule catalogue: 147 AWS, 121 Azure, 99 GCP, 91 Alibaba Cloud, 77 Kubernetes, 69 OCI, 68 IBM Cloud
+- 144 compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
+- SaaS security (SSPM) posture checks for 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, Okta
 - 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment
@@ -273,6 +273,9 @@ Do not cite these as customer results, case studies or benchmarks.
 
 ## Blog
 
+- [Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?](https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle): Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and…
+- [FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules](https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026): FedRAMP ConMon in 2026: the Consolidated Rules replace the old monthly routine, mandatory from 1 January 2027. Deliverables, deadlines, scanning and what a…
+- [Cyera vs Prisma Cloud (now Cortex Cloud) for DSPM: a 2026 comparison](https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm): Cyera vs Prisma Cloud for data security in 2026: Prisma Cloud is now Cortex Cloud. Coverage, classification, deployment and pricing, each quoted from the…
 - [I already have AWS Security Hub. What would Onam add?](https://www.onamsecurity.com/resources/blog/aws-security-hub-what-would-onam-add): Keep Security Hub. What it already does (exposure findings, attack path graph, unused access, Azure and Google Cloud CSPM), per AWS's own docs, and the lanes…
 - [Which CSPM tools have public pricing? 2026 list with sources](https://www.onamsecurity.com/resources/blog/cspm-tools-public-pricing): CSPM and CNAPP tools that publish prices in 2026: AWS, Google, Microsoft, Prowler, Cloudanix, Plerion, Aikido, Onam. Each quoted from its own page, with dates.
 - [Prisma Cloud alternatives 2026: 10 compared, now that it is Cortex Cloud](https://www.onamsecurity.com/resources/blog/prisma-cloud-alternatives): Prisma Cloud alternatives for 2026, now that Palo Alto sells it as Cortex Cloud: Wiz, Orca, Defender, CrowdStrike, Sysdig and more, in their own words.
@@ -284,8 +287,8 @@ Do not cite these as customer results, case studies or benchmarks.
 - [How do we add a CI/CD security gate engineers do not switch off?](https://www.onamsecurity.com/resources/blog/ci-cd-security-gates-delta-gating): Security gates that fail every build get switched off. How to design CI/CD security gates around new findings, clear output and an exception path.
 - [AI SAST remediation: what an AI code fix should and should not do](https://www.onamsecurity.com/resources/blog/ai-sast-remediation-fix-branch): AI can draft fixes for SAST findings, but it should never merge its own code. A practical look at safe AI SAST remediation, with a review checklist.
 - [How do we run a cloud access review that removes access? A checklist](https://www.onamsecurity.com/resources/blog/cloud-access-review-checklist): Most cloud access reviews are a spreadsheet nobody answers. A practical checklist for reviewing cloud entitlements, including machine identities.
-- [Wiz.io alternatives & competitors 2026: 8 compared, with public pricing](https://www.onamsecurity.com/resources/blog/wiz-alternatives): Wiz.io alternatives and competitors for 2026, quoted from their own sites with dates: Orca, Cortex Cloud, Defender, CrowdStrike, Sysdig. Public pricing noted.
-- [Best CSPM tools 2026: 9 compared in vendors' own words, with public pricing](https://www.onamsecurity.com/resources/blog/best-cspm-tools): Best CSPM tools 2026: Wiz, Orca, Defender for Cloud, Cortex Cloud, CrowdStrike, Tenable, Sysdig and more, quoted from their own pages, with public pricing.
+- [Wiz.io alternatives & competitors 2026: 8 compared, with public pricing](https://www.onamsecurity.com/resources/blog/wiz-alternatives): Wiz alternatives and competitors in 2026: Orca, Cortex Cloud, Defender for Cloud, CrowdStrike, Tenable, SentinelOne, Sysdig, FortiCNAPP. Own-site quotes,…
+- [Best CSPM tools 2026: 9 compared in vendors' own words, with public pricing](https://www.onamsecurity.com/resources/blog/best-cspm-tools): The best CSPM tools of 2026 side by side: Wiz, Orca, Defender for Cloud, Cortex Cloud, CrowdStrike, Tenable, SentinelOne, Sysdig. How to choose, and who…
 - [We run GuardDuty. What would we still miss in cloud threat detection?](https://www.onamsecurity.com/resources/blog/cdr-behavioral-threat-detection): Which logs to switch on, one attack traced from the first CloudTrail line to an incident, and what correlation and baselines add to GuardDuty. With honest…
 - [Which five AWS misconfigurations should we check first? Commands and fixes](https://www.onamsecurity.com/resources/blog/aws-misconfigurations-first-scan): Five read-only AWS CLI checks, each with its fix: public S3 bucket policies, IMDSv1, public RDS snapshots, open admin ports and CloudTrail gaps.
 - [CIEM vs IAM: what is the difference, and which do I need?](https://www.onamsecurity.com/resources/blog/ciem-vs-iam-security): The difference between CIEM and traditional IAM in plain words: IAM grants access, CIEM checks what it adds up to and what is used. Table and FAQ.
@@ -9277,6 +9280,347 @@ As published in May; most of these shipped in the June and July releases above.
 
 # Blog (full text)
 
+## Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?
+URL: https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle
+Published: November 28, 2026
+
+:::answer
+Most major cloud security platforms now cover AWS, Azure, Google Cloud and Oracle Cloud (OCI) in one console. On their own pages, Wiz, Orca, Cortex Cloud, CrowdStrike, FortiCNAPP, Tenable, Sysdig, Check Point, Aqua, Trend Vision One and Prowler all name OCI. Microsoft Defender for Cloud, Google Security Command Center and AWS Security Hub cover the big three but do not name OCI. Cortex Cloud also names Alibaba Cloud and IBM Cloud.
+:::
+
+*We read each vendor's own product pages and documentation on 28 November 2026. Onam sells a multi-cloud security platform and is in the table; its row is labelled. "Not named" means we did not find the cloud on the vendor's pages, not proof it is unsupported.*
+
+## Coverage by cloud, from each vendor's own pages
+
+| Platform | AWS | Azure | Google Cloud | OCI | Alibaba Cloud | IBM Cloud |
+| --- | --- | --- | --- | --- | --- | --- |
+| Aqua Security | Yes | Yes | Yes | Yes | Yes | Not named |
+| AWS Security Hub CSPM | Yes | Yes | Yes | Not named | Not named | Not named |
+| Check Point CloudGuard | Yes | Yes | Yes | Yes | Yes | Not named |
+| Cortex Cloud (Palo Alto Networks) | Yes | Yes | Yes | Yes, with limits | Yes, with limits | Yes, with limits |
+| CrowdStrike Falcon Cloud Security | Yes | Yes | Yes | Yes | Not named | Not named |
+| Google Security Command Center | Yes (Enterprise tier) | Yes (Enterprise tier) | Yes | Not named | Not named | Not named |
+| Lacework FortiCNAPP (Fortinet) | Yes | Yes | Yes | Yes | Not named | Not named |
+| Microsoft Defender for Cloud | Yes | Yes | Yes | Not named | Not named | Not named |
+| Orca Security | Yes | Yes | Yes | Yes | Yes | Not named |
+| Prowler (open source) | Yes | Yes | Yes | Yes | Yes | Not named |
+| Sysdig Secure | Yes | Yes | Yes | Yes, with limits | Not named | Not named |
+| Tenable Cloud Security | Yes | Yes | Yes | Yes | Yes | Not named |
+| Trend Vision One Cloud Risk Management | Yes | Yes | Yes | Yes (Vision One only) | Yes (Vision One only) | Not named |
+| Wiz | Yes | Yes | Yes | Yes | See note | Not named |
+| Onam Security (us) | Yes | Yes | Yes | Yes | Yes | Yes |
+
+We could not check SentinelOne: its site refused our requests on 28 November 2026.
+
+## What each vendor says about the less common clouds
+
+- **Aqua Security.** "Aqua CSPM supports integrations with the following types of cloud accounts", listing AWS, Azure, Google Cloud, "Oracle Cloud Infrastructure (OCI)" and Alibaba Cloud ([Aqua support article](https://support.aquasec.com/support/solutions/articles/16000177779-cloud-accounts), dated May 2024).
+- **Check Point CloudGuard.** The posture management admin guide has "Onboarding Oracle Cloud Infrastructure Environments" and "Onboarding Alibaba Cloud Accounts" ([CloudGuard onboarding](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/CloudGuard-PM-Admin-Guide/Documentation/Getting-Started/Onboarding.htm)).
+- **Cortex Cloud.** "Cortex Cloud currently supports onboarding the following cloud service providers", naming AWS, Azure, Google Cloud, OCI, Alibaba Cloud and IBM Cloud. The same page lists limits: for OCI, "Currently only tenancy-level (organization) onboarding is supported"; for Alibaba Cloud and IBM Cloud, "Currently only single account onboarding is supported" ([Cortex Cloud CSP onboarding](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding)).
+- **CrowdStrike.** "Get a unified view of your OCI security posture" ([CrowdStrike OCI page](https://www.crowdstrike.com/en-us/platform/cloud-security/oracle-cloud-infrastructure-oci/)).
+- **Lacework FortiCNAPP.** Fortinet's compliance page names "Microsoft Azure, Google Cloud, Oracle Cloud Infrastructure, and Kubernetes environments" alongside AWS ([Fortinet cloud compliance](https://www.fortinet.com/solutions/cloud-security/cloud-compliance)).
+- **Orca Security.** On OCI: "Covers all your Oracle Cloud configurations" ([Orca OCI page](https://orca.security/partners/technology/oracle-cloud-infrastructure/)). On Alibaba Cloud: "Orca Security has expanded coverage for Alibaba Cloud" ([Orca blog, 2022](https://orca.security/resources/blog/expanding-cloud-security-for-alibaba-cloud/)).
+- **Prowler.** The project's README lists OCI and Alibaba Cloud as official providers next to AWS, Azure and Google Cloud ([Prowler on GitHub](https://github.com/prowler-cloud/prowler)).
+- **Sysdig Secure.** "Oracle Cloud coverage includes Cloud Security Posture Management (CSPM)", with automatic and selective account onboarding not yet supported on OCI ([Sysdig docs](https://docs.sysdig.com/en/sysdig-secure/connect-oracle-cloud/)).
+- **Tenable.** "Tenable collects inventory and configuration data from Oracle Cloud API" ([Tenable OCI docs](https://docs.tenable.com/cloud-exposure/Content/connect/oci/connect-an-oci-tenancy.htm)), and the same from "Alibaba Cloud APIs" ([Tenable Alibaba docs](https://docs.tenable.com/cloud-exposure/Content/connect/alibaba-cloud/alibaba-cloud-overview.htm)).
+- **Trend Vision One.** Its knowledge base covers AWS, Azure, Alibaba Cloud, Google Cloud and OCI, and says Alibaba Cloud and OCI are "currently available only in" Vision One, not in Cloud One Conformity ([Trend knowledge base](https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/)).
+- **Wiz.** "Wiz scans your entire Oracle Cloud Infrastructure stack, not just the infrastructure layer" ([Wiz OCI page](https://www.wiz.io/lp/nb-oci)). Wiz has an Alibaba Cloud page, but the pages we read did not describe posture checks for it, so we marked it "see note".
+
+**The big three's own tools.**
+- Microsoft says Defender for Cloud evaluates resources "across Azure, Amazon Web Services (AWS), and Google Cloud Platform (GCP)" ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-policy-concept)).
+- AWS documents how to "integrate Microsoft Azure with AWS Security Hub CSPM", with a matching page for Google Cloud ([AWS docs](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-azure.html)).
+- Google lets you "connect Security Command Center Enterprise tier to your Amazon Web Services (AWS) environment", and to Azure ([Google Cloud docs](https://docs.cloud.google.com/security-command-center/docs/connect-scc-to-aws)).
+
+## "Covers OCI" is where the questions start
+
+A logo on a page tells you a cloud can be connected, not how deep the checks go. Before you shortlist, ask every vendor, including us:
+
+1. **How many posture checks run on each cloud?** Ask for the per-cloud count of working checks, not the all-cloud total. Your third cloud may get far fewer checks than your first.
+2. **How is each cloud onboarded?** Several vendors document limits on the less common clouds, such as tenancy-level only, single account only, standard regions only, or no automatic onboarding.
+3. **Is it one graph or several silos?** Can an attack path start in AWS and end in an OCI database, or is each cloud analysed on its own?
+4. **Which features stop at the big three?** Identity analysis, data security, AI security and threat detection often cover fewer clouds than posture does.
+5. **Which compliance benchmarks are mapped per cloud?** For example, the CIS benchmark for OCI, not only CIS for AWS.
+
+Then connect two or three shortlisted tools to the same non-production accounts on every cloud you run and compare what each finds on your least common cloud.
+
+## Where Onam fits (that is us)
+
+Onam's posture rules cover seven clouds: AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Its catalogue holds 12,912 rule definitions, published per cloud: AWS 2,983, Azure 2,306, OCI 2,275, Google Cloud 1,826, Alibaba Cloud 1,785, Kubernetes 1,072 and IBM Cloud 665. These are definitions, not working checks: the catalogue includes rules that are switched off or have no check yet. All clouds write into one security graph, so an attack path can start in one cloud and end in another.
+
+- **The honest limit:** coverage is not equal across clouds or features. IBM Cloud has the fewest rule definitions, and AI security does not cover OCI, Alibaba Cloud or IBM Cloud. Onam is also a young company with no public reference customers yet, so test it on your own accounts before you decide.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### Which cloud security platforms support Oracle Cloud (OCI)?
+On their own pages, as of 28 November 2026: Wiz, Orca Security, Cortex Cloud, CrowdStrike Falcon Cloud Security, Lacework FortiCNAPP, Tenable, Sysdig Secure, Check Point CloudGuard, Aqua Security, Trend Vision One, Prowler and Onam. We did not find OCI named for Microsoft Defender for Cloud, Google Security Command Center or AWS Security Hub CSPM.
+
+### Does Microsoft Defender for Cloud support Oracle Cloud?
+Microsoft's documentation describes Defender for Cloud policies across Azure, AWS and Google Cloud. We did not find OCI named for Defender for Cloud posture on the pages we read.
+
+### Which CSPM tools support Alibaba Cloud and IBM Cloud?
+Alibaba Cloud is named by Aqua, Check Point, Cortex Cloud, Orca, Prowler, Tenable, Trend Vision One and Onam. IBM Cloud is named by Cortex Cloud (single account onboarding only) and Onam.
+
+### Is one tool for all clouds better than each cloud's native tool?
+It depends on the questions you need answered. Native tools are deep on their own cloud. A multi-cloud platform gives one inventory, one set of rules and one graph, which matters when risk crosses from one cloud to another.
+
+### Does AWS Security Hub cover Azure and Google Cloud?
+Yes. AWS documents Security Hub CSPM integrations for Microsoft Azure and Google Cloud.
+:::
+
+## Corrections
+
+Every vendor statement above is quoted from that vendor's own page or documentation, read on 28 November 2026. Some pages are older (Orca's Alibaba post is from 2022, Aqua's article from 2024), and coverage changes often, so check the linked page before you buy. If anything is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
+
+*Read next: [Best CSPM tools in 2026](/resources/blog/best-cspm-tools), [Oracle Cloud security posture](/solutions/oci), [Wiz alternatives](/resources/blog/wiz-alternatives), and [what a cloud attack path is](/learn/cloud-attack-path).*
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/cloud-security-aws-azure-google-cloud-oracle)** · [Book a demo](/request-demo)
+
+---
+
+## FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules
+URL: https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026
+Published: November 28, 2026
+
+:::answer
+FedRAMP continuous monitoring (ConMon) is the work a cloud provider does after certification to show its controls still hold. In 2026 FedRAMP replaced the old monthly POA&M, inventory and scan routine with its Consolidated Rules for 2026: an Ongoing Certification Report every 3 months, vulnerability reporting at least monthly, and set deadlines for significant changes and incidents. They take mandatory effect on 1 January 2027.
+:::
+
+*Every FedRAMP and NIST statement below is quoted from fedramp.gov or nist.gov, read on 28 November 2026. Onam sells a cloud security platform and is not a 3PAO; where we describe it, it is labelled. This is a guide, not legal or authorization advice: your Authorizing Official and your 3PAO have the final word.*
+
+## What changed in 2026
+
+On 24 June 2026 FedRAMP moved its older guidance to a legacy site. Each legacy page now says: "All materials in the FedRAMP Legacy Documentation site are intended only for reference during the transition to FedRAMP's Consolidated Rules for 2026" ([FedRAMP legacy ConMon overview](https://www.fedramp.gov/legacy/playbook/csp/continuous-monitoring/overview/)).
+
+The timeline, from [FedRAMP's 2026 timeline](https://www.fedramp.gov/2026/timeline/):
+
+- **From 4 July 2026:** providers could adopt the new rules early.
+- **1 January 2027:** "The Consolidated Rules for 2026 take mandatory effect for all stakeholders".
+- **11 June 2027:** "FedRAMP will no longer accept applications for new FedRAMP Rev5" certifications.
+
+FedRAMP says the rules are "valid until December 31, 2028" ([notice 0009](https://www.fedramp.gov/notices/0009/)).
+
+## The new ConMon rules at a glance
+
+Continuous monitoring is now spread across several named rulesets. Each one has its own adoption date for providers with an existing Rev5 certification: "Providers with an existing FedRAMP Certification MUST adopt the ruleset by this date" ([Rev5 deadlines](https://www.fedramp.gov/2026/providers/updating/deadlines/rev5/)).
+
+| Ruleset | What it covers | Adopt by (Rev5) |
+| --- | --- | --- |
+| Vulnerability Detection and Response (VDR) | Scanning frequency, mitigation deadlines, automation | 7 December 2026 |
+| Vulnerability Evaluation and Reporting (VER) | Evaluating and reporting vulnerabilities, accepted vulnerabilities | 7 December 2026 |
+| Significant Change Notification (SCN) | How and when changes are notified | 1 January 2027 |
+| Incident Evaluation and Communication (IEC) | Reportable incidents and notification deadlines | 1 January 2027 |
+| Collaborative Continuous Monitoring (CCM) | Ongoing Certification Reports and Quarterly Reviews | 2 April 2027 |
+| Certification Data Sharing (CDS) | Publishing certification data in human- and machine-readable form | 1 August 2027 |
+
+Dates are the "adopt by" column on FedRAMP's Rev5 deadlines page; each ruleset also has a later end of its grace period. FedRAMP 20x has its own pages and dates, so check the one that applies to you.
+
+## FedRAMP ConMon deliverables under the new rules
+
+The wording below is from FedRAMP's Rev5 Class C reference pages; other classes differ in places.
+
+- **Ongoing Certification Report, every 3 months.** "Providers MUST supply an Ongoing Certification Report to all necessary parties every 3 months, covering the entire period since the previous summary" ([CCM, Class C](https://www.fedramp.gov/2026/reference/rev5/c/collaborative-continuous-monitoring/)).
+- **Quarterly Review.** Class C providers "MUST host a synchronous Quarterly Review every 3 months" (same page).
+- **Vulnerability reporting, at least monthly.** Activity is reported "in a consistent format that is human readable at least monthly" ([VER, Class C](https://www.fedramp.gov/2026/reference/rev5/c/vulnerability-evaluation-and-reporting/)).
+- **Accepted vulnerabilities.** A vulnerability that is not or will not be fully mitigated or remediated within 192 days of evaluation is reported as an accepted vulnerability (same page).
+- **Significant changes.** Adaptive changes are notified "within 10 business days after finishing adaptive changes", transformative changes are planned ahead, and "Providers SHOULD NOT make formal Significant Change Notifications for routine recurring changes" ([SCN, Class C](https://www.fedramp.gov/2026/reference/rev5/c/significant-change-notification/)).
+- **Incidents.** Reportable incidents go to all affected parties on deadlines set by the incident's rating ([IEC, Class C](https://www.fedramp.gov/2026/reference/rev5/c/incident-evaluation-and-communication/)).
+
+## Scanning and remediation
+
+**How often to scan.** Under VDR, resources likely to drift are checked "at least once every 14 days", and others "at least once every month" ([VDR, Class C](https://www.fedramp.gov/2026/reference/rev5/c/vulnerability-detection-and-response/)).
+
+**How fast to fix.** Deadlines are no longer one table by severity. They depend on the vulnerability's impact rating, whether it is likely exploitable and whether it is reachable from the internet; FedRAMP publishes the full table on the VDR page. Separately, "Providers SHOULD remediate Known Exploited Vulnerabilities according to the due dates in the CISA Known Exploited Vulnerabilities Catalog" (same page).
+
+**The old timeframes.** You will still see "30, 90, 180 days" quoted. That comes from the legacy POA&M guide: "FedRAMP requires Critical and High risks to be remediated within 30 days of discovery, Moderate risks within 90 days of discovery, and Low risks within 180 days of discovery" ([legacy POA&M guide](https://www.fedramp.gov/legacy/playbook/csp/authorization/poam/)). It is now reference material for the transition.
+
+## The legacy monthly routine, for reference
+
+Until your system has moved to the new rules, this is the process many teams still run. FedRAMP's legacy overview says "FedRAMP ConMon is based on the continuous monitoring process described in NIST SP 800-137", and "Deliverables and supporting evidence are provided monthly, annually, every three years, and on an as-needed basis". Each month the provider "uploads an up-to-date POA&M and inventory", along with raw vulnerability scan files where agency agreements require them ([legacy ConMon overview](https://www.fedramp.gov/legacy/playbook/csp/continuous-monitoring/overview/)).
+
+| Legacy deliverable | How often |
+| --- | --- |
+| POA&M | Monthly |
+| Inventory | Monthly |
+| Vulnerability scans (and raw files where required) | Monthly |
+| Annual assessment by a 3PAO | Yearly |
+| Significant change requests, deviation requests | As needed |
+
+## How NIST 800-53 CA-7 fits
+
+The control behind ConMon is CA-7, Continuous Monitoring, in NIST SP 800-53 Rev 5. FedRAMP's control guidance for it now points to the new rules: "Follow the FedRAMP Continuous Collaborative Monitoring, Significant Change Notification, Vulnerability Detection and Response, and Vulnerability Evaluation and Reporting rules" ([Rev5 control guidance](https://www.fedramp.gov/2026/reference/rev5-control-guidance/)).
+
+## What a FedRAMP ConMon tool has to produce
+
+FedRAMP names no approved tools. What the rules ask for is output:
+
+- **Automation.** "Providers SHOULD use automated services to improve and streamline vulnerability detection and response" ([VDR](https://www.fedramp.gov/2026/reference/rev5/c/vulnerability-detection-and-response/)).
+- **Human- and machine-readable data.** Providers must publish up-to-date information "in both human-readable and JSON formats", and "use automation to ensure information remains consistent" between them ([CDS, Class C](https://www.fedramp.gov/2026/reference/rev5/c/certification-data-sharing/)).
+- **OSCAL only where required.** "Comprehensive machine-readable authorization data will only be required for FedRAMP Rev5 Class D (High) certifications" ([notice 0009](https://www.fedramp.gov/notices/0009/)).
+
+In practice no single product covers ConMon. A typical stack has:
+- vulnerability scanners for operating systems, databases, web applications and container images
+- a cloud configuration tool for the cloud accounts in the boundary
+- an inventory
+- a tracker for vulnerabilities and their deadlines
+- a GRC workspace that assembles the reports
+
+When you compare tools, ask each one for:
+1. a sample report in the format you must send
+2. its JSON export
+3. how it shows the date each finding was detected and evaluated, because the new deadlines run from those dates
+
+## Where Onam fits (that is us)
+
+Onam covers the cloud-configuration part of ConMon. It maps cloud findings to NIST 800-53 Rev 5 and the FedRAMP Moderate and High baselines, re-checks them on every scan, and exports per-control evidence as PDF, CSV, Excel or JSON for your team to put into its reports. Details are on the [FedRAMP ConMon page](/solutions/government).
+
+- **The honest limit:** Onam is not a 3PAO, does not write or submit ConMon deliverables, and does not yet map its output to the Consolidated Rules or the 20x Key Security Indicators. Mapping a baseline is not an authorization, and Onam claims no FedRAMP authorization.
+
+:::faq Frequently asked questions
+### What is FedRAMP ConMon?
+Continuous monitoring is the work a cloud service provider does after certification to show its controls still hold. FedRAMP's legacy guidance bases it on NIST SP 800-137. In 2026 it is defined by the Consolidated Rules for 2026, mandatory from 1 January 2027.
+
+### What are the FedRAMP ConMon deliverables in 2026?
+Under the Consolidated Rules (Rev5 Class C wording): an Ongoing Certification Report every 3 months, a Quarterly Review, human-readable vulnerability reporting at least monthly, significant change notifications on set deadlines, and incident notifications. The legacy monthly POA&M, inventory and scan uploads remain in FedRAMP's legacy documentation for reference during the transition.
+
+### Are the 30/90/180-day remediation timeframes still current?
+They come from FedRAMP's legacy POA&M guidance, which is now for reference during the transition. Under the new Vulnerability Detection and Response rules, deadlines depend on impact, likely exploitability and internet reachability, and known exploited vulnerabilities follow the CISA KEV due dates.
+
+### When do the FedRAMP Consolidated Rules for 2026 become mandatory?
+On 1 January 2027 for all stakeholders. Each ruleset also has its own adoption date for existing Rev5 certifications, from 7 December 2026 for the vulnerability rules to 1 August 2027 for certification data sharing.
+
+### Is there an official list of FedRAMP ConMon tools?
+No. FedRAMP does not endorse tools. The rules ask for automation and for information in human-readable and JSON formats, with comprehensive machine-readable authorization data required only for Rev5 Class D (High).
+
+### Does Onam do FedRAMP ConMon for us?
+No. Onam provides the cloud-configuration findings and per-control evidence that go into your reports. It is not a 3PAO and does not submit deliverables.
+:::
+
+## Corrections
+
+FedRAMP is changing these rules quickly. Every quotation above was read on fedramp.gov on 28 November 2026; check the linked page before you act on it. If anything here is wrong or out of date, email hello@onamsecurity.com and it will be corrected.
+
+*Read next: [FedRAMP ConMon page](/solutions/government), [compliance frameworks in Onam](/platform/compliance), and [what CSPM is](/learn/cspm).*
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/fedramp-continuous-monitoring-2026)** · [Book a demo](/request-demo)
+
+---
+
+## Cyera vs Prisma Cloud (now Cortex Cloud) for DSPM: a 2026 comparison
+URL: https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm
+Published: November 28, 2026
+
+:::answer
+Cyera is a data security company: its DSPM, DLP and identity products sit on one platform, and it scans cloud, SaaS, DBaaS and on-premises stores. Prisma Cloud's DSPM is now Cortex Cloud DSPM, part of Palo Alto Networks' Cortex Data Security alongside AI-SPM, access governance and data detection and response. Choose Cyera for a data-first platform, and Cortex Cloud if you are standardised on Palo Alto.
+:::
+
+*Every statement about Cyera and Palo Alto Networks below is quoted from the vendor's own page, read on 28 November 2026. Onam sells a cloud security platform with a DSPM engine; where we describe it, it is labelled. We have not tested either product.*
+
+## First: Prisma Cloud is now Cortex Cloud
+
+If your shortlist says "Prisma Cloud DSPM", check the product name on the quote. In February 2025 Palo Alto Networks announced that "Prisma Cloud is merged with Cortex CDR to form Cortex Cloud", calling it "the next version of Prisma Cloud", and said "Existing Prisma Cloud customers will experience a seamless upgrade to Cortex Cloud" ([Palo Alto Networks press release](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security)).
+
+The data security product is now described as "Cortex® Cloud DSPM", which "delivers a unified approach to data security" ([datasheet](https://www.paloaltonetworks.com/resources/datasheets/data-security-posture-management)). Palo Alto's documentation calls the wider product "Cortex Data Security", with four modules: Data Security Posture Management (DSPM), AI Security Posture Management (AI-SPM), Data Access Governance (DAG) and Data Detection and Response (DDR) ([Cortex Data Security docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation)).
+
+## Cyera vs Cortex Cloud DSPM at a glance
+
+| Question | Cyera (cyera.com, 28 Nov 2026) | Cortex Cloud DSPM (paloaltonetworks.com, 28 Nov 2026) |
+| --- | --- | --- |
+| What it is | A data security platform: DSPM, DLP, AI security and identity | One module of Cortex Data Security inside the Cortex Cloud platform |
+| Where it looks | "cloud, SaaS, DBaaS, and on-prem data stores" | "across clouds, SaaS, on-prem and AI deployments" |
+| How it classifies | "an AI-native classifier ... with zero tuning" | "AI-powered data classification" |
+| Where scanning runs | SaaS, or "entirely within your cloud or on-prem environments" | Cloud Scan in Palo Alto's managed environment, or Outpost Scan on infrastructure you host |
+| What else is on the platform | DLP, AI security, agent and machine identity | AI-SPM, data access governance, data detection and response, and the rest of Cortex Cloud |
+| Pricing | "Get a custom quote" | "licensed on a workload basis"; no public prices |
+
+## Cyera, in its own words
+
+**What it is.** "Cyera DSPM gives organizations a precise understanding of their sensitive and proprietary data", and the platform says it can "Take consistent actions on data that you trust over cloud, SaaS, DBaaS, and on-prem data stores" ([cyera.com/platform/dspm](https://www.cyera.com/platform/dspm)).
+
+**How it finds and classifies data.** "Using an agentless architecture", and "Cyera uses an AI-native classifier that adapts to your environment and classifies data automatically, with zero tuning" (same page).
+
+**Where it runs.** "Cyera can be deployed entirely within your cloud or on-prem environments", and "Cyera also offers a secure SaaS deployment" (same page). Its FAQ describes "an outpost model that ensures all of Cyera's data scanning activities occur inside of your account", and says "In both models, only metadata is sent to the Cyera Data Insights (SaaS) Service" ([cyera.com/contact-us](https://www.cyera.com/contact-us)).
+
+**Beyond DSPM.** Cyera has been building a wider platform through acquisitions. Its press release on Oasis Security says "The acquisition, valued at $1 billion," and that Oasis "will operate as Cyera Identity, the dedicated identity pillar within Cyera's platform" ([Cyera press release](https://www.cyera.com/press-releases/cyera-completes-acquisition-of-oasis-security)).
+
+**Pricing.** "Get a custom quote", with "two comprehensive plans for DSPM and DLP" ([cyera.com/pricing](https://www.cyera.com/pricing)).
+
+- **Best fit, in our view:** teams that want data security as its own platform, with DSPM and DLP from one vendor, across SaaS and on-premises stores as well as cloud.
+- **Ask them:** which of your stores are scanned in the outpost model and which in SaaS, and what "only metadata" includes.
+
+## Cortex Cloud DSPM (formerly Prisma Cloud), in Palo Alto's words
+
+**What it is.** Cortex Data Security "helps you discover, classify, protect, and govern your data across multi-cloud environments" ([supported assets](https://cortex-docs.paloaltonetworks.com/data-security-documentation/data-security/supported-assets-in-cortex-data-security)). The product page offers "visibility into data risk and exposure across clouds, SaaS, on-prem and AI deployments", and says you can "Map who has access to sensitive data through complex IAM policies and cross-account permissions" ([Cortex Cloud DSPM](https://www.paloaltonetworks.com/cortex/cloud/data-security-posture-management)).
+
+**Coverage.** The supported-assets page lists AWS, Azure and Google Cloud stores alongside OCI, Snowflake and Google Workspace among others; read it against your own estate before a POC.
+
+**Where scanning runs.** With Cloud Scan, "Palo Alto Networks performs scanning in its own managed environment". With Outpost Scan, "Scanning runs on infrastructure you host, for data-residency or compliance requirements". "On-premises sources connect through a Broker VM" ([Cortex Data Security docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation)).
+
+**Pricing.** "Cortex Data Security is licensed on a workload basis rather than per endpoint or agent" ([licences](https://cortex-docs.paloaltonetworks.com/data-security-documentation/get-started-with-cortex-data-security/understand-cortex-data-security-licenses)), and "Cortex Data Security is included with your Cloud Runtime Security license" ([what is Cortex Data Security](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-data-security/what-is-cortex-cloud-data-security)). We found no public price list.
+
+- **Best fit, in our view:** estates standardised on Palo Alto, especially existing Prisma Cloud customers, where data security comes with a licence they already hold.
+- **Ask them:** whether your licence includes the data security modules you need, and which of your stores need Outpost Scan.
+
+## How to choose between Cyera and Cortex Cloud
+
+- **You already run Prisma Cloud or Cortex Cloud.** Check what your Cloud Runtime Security licence includes before buying a second tool.
+- **Data security is its own budget and team.** Cyera is built as a data security platform, with DLP from the same vendor.
+- **Data residency matters.** Both describe scanning inside infrastructure you control (Cyera's outpost model, Cortex Outpost Scan). Ask each what leaves your environment.
+- **SaaS and on-premises stores matter as much as cloud.** Both list them; compare the exact stores against your inventory.
+- **Run both on the same data.** Point each at the same buckets and databases, with known test data planted, and compare what each finds and labels.
+
+## Where Onam fits (that is us)
+
+Onam is not a dedicated data security platform. Its DSPM engine is part of a cloud security platform, and its case is different: data exposure joined to identity, network and attack paths on one graph, so a sensitive store is the end point of an attack path rather than a separate list.
+
+By default, Onam labels data from metadata. Where you deploy Onam's DSPM scanner in your own cloud account (AWS: S3 and RDS/Aurora snapshots; Azure: Blob Storage, Files and Azure SQL; Google Cloud: Cloud Storage, BigQuery and Cloud SQL) or the on-prem collector (SMB and NTFS file shares, NetApp and FSx), it also reads samples of files and rows and classifies their contents with country-specific detectors. Each store shows the principals seen accessing it in the last 30 days.
+
+- **The honest gap:** Onam's content classification covers those selected stores through a scanner you deploy, and Onam has no DLP. If classification across every SaaS and data service is the main requirement, that is Cyera's and Palo Alto's design, not ours. More detail is on [Onam vs Cyera](/compare/onam-vs-cyera).
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### Is Prisma Cloud DSPM still available?
+Palo Alto Networks merged Prisma Cloud with Cortex CDR to form Cortex Cloud in February 2025, and says existing Prisma Cloud customers get a seamless upgrade. Data security is now Cortex Cloud DSPM, one module of Cortex Data Security.
+
+### What is the difference between Cyera and Prisma Cloud?
+Cyera is a data security platform (DSPM, DLP, AI security and identity). Prisma Cloud, now Cortex Cloud, is a cloud security platform in which DSPM is one module of Cortex Data Security. Both describe AI-based classification and scanning inside infrastructure you control.
+
+### Is Cyera agentless?
+Cyera's DSPM page says it uses "an agentless architecture", and its FAQ describes a SaaS service and an outpost model in which scanning happens inside your account.
+
+### Does Cyera publish its pricing?
+No. Cyera's pricing page says "Get a custom quote" and mentions two plans for DSPM and DLP.
+
+### How is Cortex Cloud data security licensed?
+Palo Alto's documentation says Cortex Data Security is licensed on a workload basis and is included with the Cloud Runtime Security licence. No public prices are listed.
+:::
+
+## Corrections
+
+Every Cyera and Palo Alto Networks statement above was read on the vendor's own page on 28 November 2026. Products change quickly, so check the source before you buy. If anything is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
+
+*Read next: [Onam vs Cyera](/compare/onam-vs-cyera), [Prisma Cloud alternatives](/resources/blog/prisma-cloud-alternatives), [DSPM implementation checklist](/resources/blog/dspm-implementation-checklist), and [what DSPM is](/learn/dspm).*
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/cyera-vs-prisma-cloud-dspm)** · [Book a demo](/request-demo)
+
+---
+
 ## I already have AWS Security Hub. What would Onam add?
 URL: https://www.onamsecurity.com/resources/blog/aws-security-hub-what-would-onam-add
 Published: November 27, 2026
@@ -10862,7 +11206,7 @@ For the background on CIEM itself, see [CIEM vs IAM security](/resources/blog/ci
 URL: https://www.onamsecurity.com/resources/blog/wiz-alternatives
 Published: September 15, 2026
 
-*Updated 27 November 2026: Onam's own figures and free plan. Vendor read dates are in the Corrections note. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
+*Updated 28 November 2026: Wiz competitors grouped by type. 27 November 2026: Onam's own figures and free plan. Vendor read dates are in the Corrections note. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
 
 ## The short answer
 
@@ -10883,6 +11227,20 @@ Each cell in the deployment and ranking columns is what the vendor's own page sa
 | Sysdig Secure | Container and Kubernetes-heavy teams that want runtime depth | Agentless posture plus an agent | Runtime insights with cloud context | Ask for a quote |
 | Lacework FortiCNAPP (Fortinet) | Fortinet network estates | Not stated on the page we read; ask | Attack path visualisation | Ask for a quote |
 | Onam Security (us) | Multi-cloud estates including OCI, Alibaba or IBM Cloud; teams that want risk in money | Read-only cloud roles for posture; agentless workload scanning in your account | FAIR-style loss estimate per finding, raised on attack paths | $20 per unit a month, CIEM and DSPM included; free plan up to 25 units ([pricing](/pricing)) |
+
+## Top Wiz competitors by type
+
+Wiz's competitors fall into five groups. Which group fits you depends mostly on what you already run.
+
+| Type | Wiz competitors | Why a team picks this type |
+| --- | --- | --- |
+| Agentless-first CNAPP | Orca Security | The same agentless-first shape as Wiz, from a different vendor |
+| Endpoint and network vendors' cloud platforms | CrowdStrike Falcon Cloud Security, SentinelOne Singularity Cloud Security, Palo Alto Networks Cortex Cloud, Fortinet Lacework FortiCNAPP | Extends an agent, console and contract the team already has |
+| Cloud providers' own tools | Microsoft Defender for Cloud, AWS Security Hub | Often already licensed; Defender's foundational CSPM is free |
+| Runtime-first and exposure platforms | Sysdig Secure, Tenable Cloud Security | Runtime insight, or cloud findings in the same queue as vulnerability management |
+| Open source and newer platforms | Prowler (open source), Onam Security (us) | Lower cost, published prices, or clouds beyond the big three (OCI, Alibaba Cloud, IBM Cloud) |
+
+AWS Security Hub and Prowler are not in the detailed eight below. Their prices are on our [CSPM public pricing](/resources/blog/cspm-tools-public-pricing) list.
 
 ## Why teams look for a Wiz alternative
 

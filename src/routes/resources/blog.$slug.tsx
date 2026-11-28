@@ -69,7 +69,7 @@ export const Route = createFileRoute("/resources/blog/$slug")({
     const p = loaderData.post;
     const answer = p.body ? splitAnswer(p.body).answer : undefined;
     return seo({
-      title: `${p.title} — Onam Security`,
+      title: p.seoTitle ?? `${p.title} — Onam Security`,
       description: answer ? plainAnswer(answer) : p.excerpt,
       path: `/resources/blog/${p.slug}`,
       ogType: "article",

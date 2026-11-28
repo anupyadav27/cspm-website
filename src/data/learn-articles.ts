@@ -1796,6 +1796,31 @@ A **multi-cloud asset inventory** reads each provider's APIs and normalises the 
 
 An **organization cloud asset inventory** has to start at the top of the hierarchy, not at the accounts someone remembered. On AWS that is the AWS Organizations organization, on Azure the tenant or root management group, on Google Cloud the organization node. Starting there means a new account, subscription or project is inside the inventory from the day it is created, instead of the day someone adds it.
 
+## Cloud asset inventory vs cloud resource inventory
+
+The terms overlap and are often used interchangeably. A **cloud resource inventory** usually means the objects a provider bills or manages: instances, buckets, databases, subnets, roles. A **cloud asset inventory** is often used more broadly, adding the things those resources hold or grant, such as data stores, identities and their permissions, and secrets. **Cloud infrastructure inventory** usually means the compute, network and storage layer only. Whichever name you use, write down which of these the inventory covers, because a security review and a cost review need different scopes.
+
+## Cloud asset inventory APIs
+
+Each provider exposes its inventory through an API, which is what any tool, script or multi-cloud product calls underneath:
+
+| Provider | Inventory API | Good for |
+| --- | --- | --- |
+| AWS | AWS Config API (with aggregators) and the Resource Explorer API | Configuration history and relationships; fast search by name, tag or ID |
+| Azure | Azure Resource Graph REST API | KQL queries across subscriptions and management groups |
+| Google Cloud | Cloud Asset API (Cloud Asset Inventory) | Listing, searching, exporting and change feeds for an organization |
+
+For a quick one-cloud answer, the native API is enough. Once you have two or more providers, the work moves from calling APIs to reconciling their different schemas, which is the job of a multi-cloud inventory.
+
+## What to look for in a multi-cloud asset inventory tool
+
+- **Coverage per cloud, not a logo wall.** Ask how many resource types are discovered on each provider you run, including any beyond AWS, Azure and Google Cloud.
+- **One model.** The same fields and identity for a resource on every cloud, so one query answers one question.
+- **Relationships.** A graph of what connects to what, not only a list.
+- **Freshness you can see.** A last-seen time on every resource and a record of every discovery run, including failed ones.
+- **Scoping from the top.** Connection at organization, tenant or root level, so new accounts appear without anyone adding them.
+- **Least-privilege access.** Read-only credentials for discovery, with the exact permissions published.
+
 ## Cloud asset inventory vs CMDB
 
 A configuration management database (CMDB) is the system of record for IT services and their configuration items, usually maintained through change processes and reconciliation. A cloud asset inventory is the **discovered** truth of what the provider says exists right now.
@@ -1815,7 +1840,7 @@ A flat list answers "how many databases do we have?". It does not answer "what b
 
 ## How Onam Security does this
 
-[Asset inventory in Onam Security](/platform/inventory) lists every resource discovery has found across AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes, and models the relationships between them as a graph. Discovery is read-only: nothing is installed and nothing is modified. Every security engine, from posture to attack paths, reads from that one inventory.
+[Asset inventory in Onam Security](/platform/inventory) lists every resource discovery has found across AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes, and models the relationships between them as a graph. Discovery connects through read-only cloud roles and does not change your resources. Every security engine, from posture to attack paths, reads from that one inventory.
 
 ## Next steps
 
@@ -1843,6 +1868,14 @@ A flat list answers "how many databases do we have?". It does not answer "what b
       {
         q: "How do you build a cloud asset inventory?",
         a: "Connect a read-only credential to each account, enumerate resources in every region, normalise them into one schema, record relationships, re-run on a schedule or on change events, and keep a history of each run so a failed run does not pass for a complete inventory.",
+      },
+      {
+        q: "What is a cloud resource inventory?",
+        a: "A list of the resources a cloud provider runs for you, such as instances, buckets, databases, networks and roles, with where each one lives and who owns it. It is often used interchangeably with cloud asset inventory, which some teams use more broadly to include data, identities and their permissions.",
+      },
+      {
+        q: "Is there an API for cloud asset inventory?",
+        a: "Yes, one per provider: the AWS Config and Resource Explorer APIs on AWS, the Azure Resource Graph REST API on Azure, and the Cloud Asset API on Google Cloud. A multi-cloud inventory calls each of them and reconciles the results into one model.",
       },
       {
         q: "What is the difference between a cloud asset inventory and a CMDB?",

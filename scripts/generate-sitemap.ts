@@ -324,10 +324,10 @@ Full site content (docs + blog, one file): ${SITE_URL}/llms-full.txt
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
-- 20,424 security rules across 29 security engines: 11,433 cloud posture rules plus 8,991 CIS technology and SaaS benchmark rules
-- 549 cloud services covered by continuous discovery: 123 AWS, 95 Azure, 71 GCP, 68 Alibaba Cloud, 68 Kubernetes, 63 IBM Cloud, 61 OCI
-- 78 compliance frameworks, recomputed on every scan with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security (SSPM) for 8 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Snowflake, Dynamics 365, Okta — 433 CIS SaaS rules
+- 30 detection and analysis engines; 12,912 cloud posture rule definitions across the 7 clouds (11,856 of them CSPM posture rule definitions), published per cloud: AWS 2,983, Azure 2,306, OCI 2,275, Google Cloud 1,826, Alibaba Cloud 1,785, Kubernetes 1,072, IBM Cloud 665. These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
+- 672 cloud services in the rule catalogue: 147 AWS, 121 Azure, 99 GCP, 91 Alibaba Cloud, 77 Kubernetes, 69 OCI, 68 IBM Cloud
+- 144 compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
+- SaaS security (SSPM) posture checks for 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, Okta
 - 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment
