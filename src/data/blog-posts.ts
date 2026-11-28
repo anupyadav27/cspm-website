@@ -1987,6 +1987,143 @@ Every Cyera and Palo Alto Networks statement above was read on the vendor's own 
 `,
   },
   {
+    slug: "cyera-competitors-dspm",
+    title: "Cyera competitors and alternatives for DSPM in 2026, in their own words",
+    seoTitle: "Cyera Competitors and Alternatives for DSPM (2026)",
+    category: "Buyer's Guide",
+    tags: ["dspm","data-security","vendor-list"],
+    excerpt: "Cyera competitors for data security posture management in 2026: Cortex Cloud, Varonis, Sentra, Wiz, Purview and more, each quoted from its own site.",
+    author: "anup-yadav",
+    date: "November 28, 2026",
+    readTime: "10 min",
+    body: `
+:::answer
+The main Cyera competitors in DSPM are data security platforms (Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems, Proofpoint DSPM, BigID) and cloud or productivity platforms with a DSPM module (Palo Alto's Cortex Cloud, Wiz, Microsoft Purview). They differ most on where scanning runs, which stores they cover, and how they price.
+:::
+
+*Every statement about a vendor below is quoted from that vendor's own website, read on 28 November 2026, with the page linked. We have not tested these products. Onam sells a cloud security platform with a DSPM engine; where we describe it, it is labelled.*
+
+## Cyera competitors at a glance
+
+| Vendor | What it is, in its words | Where it looks | Where scanning runs | Pricing |
+| --- | --- | --- | --- | --- |
+| Cyera | "DSPM gives organizations a precise understanding of their sensitive and proprietary data" | "cloud, SaaS, DBaaS, and on-prem data stores" | SaaS, or "entirely within your cloud or on-prem environments" | "Get a custom quote" |
+| Cortex Cloud DSPM (Palo Alto, formerly Prisma Cloud) | one module of Cortex Data Security | "across clouds, SaaS, on-prem and AI deployments" | Cloud Scan in Palo Alto's environment, or Outpost Scan you host | "licensed on a workload basis" |
+| Varonis | DSPM inside the Varonis Data Security Platform | "across the cloud and behind your firewall" | "No agents or infrastructure to roll out" | no pricing page found |
+| Sentra | "the agentic data security platform" | "cloud, SaaS, on-prem and AI services" | "Inside your own cloud account" | "based on the volume of data stored" |
+| Securiti (now part of Veeam) | DSPM on the "DataAI Command Platform" | "hybrid multicloud to SaaS" | not stated on the pages we read | "Get a Personalized Quote" |
+| Microsoft Purview DSPM | "discover, protect, and investigate sensitive data risks" | Microsoft 365, Azure, Fabric; others through partners | in the Microsoft Purview portal | per-user licence plus pay-as-you-go |
+| Wiz DSPM | DSPM on the Wiz cloud security platform | "code, IaaS, PaaS, DBaaS, and AI" | "agentless" | custom quote |
+| Concentric AI | Semantic Intelligence | "cloud, on-premises, SaaS applications, databases, file systems" | "100% SaaS-based", on-prem "using a virtual proxy" | "priced by the amount of data scanned" |
+| Symmetry Systems (Zscaler to acquire) | "One DSPM and DDR platform" | "cloud, SaaS, and on-premises" | "five deployment models" | no pricing page found |
+| Proofpoint DSPM (formerly Normalyze) | DSPM in Proofpoint's data and AI security system | "SaaS, cloud, and on-premises environments" | in place, per the 2024 acquisition release | no pricing page found |
+
+## How to choose a Cyera alternative
+
+- **Data residency.** Ask each vendor where classification runs and what leaves your environment. Sentra, Symmetry Systems and Cyera all describe scanning inside your own account; Concentric AI describes a SaaS service.
+- **Which stores you need.** Compare each vendor's list against your own inventory: cloud object storage and databases, SaaS apps, file shares, data warehouses and AI services.
+- **Data security platform or one module.** Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems and Proofpoint sell data security as the product. Cortex Cloud, Wiz and Purview add DSPM to a wider platform you may already license.
+- **What happens after a finding.** Some vendors list DLP, access governance, remediation or data detection and response on the same platform. Decide which of those you want from one vendor.
+- **How the price is counted.** Data volume (Sentra, Concentric AI), workloads (Cortex), users (Purview's per-user model) or a quote. The unit changes what a large data estate costs.
+- **Run a proof of concept on the same data.** Plant known test records in a few stores and compare what each tool finds and labels.
+
+## Cyera, in its own words
+
+"Cyera DSPM gives organizations a precise understanding of their sensitive and proprietary data", across "cloud, SaaS, DBaaS, and on-prem data stores", using "an AI-native classifier that adapts to your environment and classifies data automatically, with zero tuning" ([cyera.com/platform/dspm](https://www.cyera.com/platform/dspm)). "Cyera can be deployed entirely within your cloud or on-prem environments", and "Cyera also offers a secure SaaS deployment" (same page). Pricing: "Get a custom quote" ([cyera.com/pricing](https://www.cyera.com/pricing)). For a side-by-side with Palo Alto, see [Cyera vs Prisma Cloud](/resources/blog/cyera-vs-prisma-cloud-dspm).
+
+## Cortex Cloud DSPM (formerly Prisma Cloud DSPM)
+
+Palo Alto Networks says Cortex Data Security "helps you discover, classify, protect, and govern your data across multi-cloud environments" ([Cortex docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation/data-security/supported-assets-in-cortex-data-security)). With Cloud Scan, "Palo Alto Networks performs scanning in its own managed environment"; with Outpost Scan, "Scanning runs on infrastructure you host" ([Cortex Data Security docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation)). "Cortex Data Security is licensed on a workload basis rather than per endpoint or agent" ([licences](https://cortex-docs.paloaltonetworks.com/data-security-documentation/get-started-with-cortex-data-security/understand-cortex-data-security-licenses)).
+
+- **Consider it if:** you already run Prisma Cloud or Cortex Cloud and want data security under the same licence.
+
+## Varonis
+
+Varonis does not have a separate DSPM product page; DSPM sits in its Data Security Platform, under the heading "Go beyond DSPM". "Varonis finds and prioritizes posture risks, compliance gaps, and toxic combinations by severity", and the platform "covers core data security functionality (find, fix, alert). This includes data discovery & classification, data access governance, event monitoring, threat detection & response, and automated remediation" ([varonis.com](https://www.varonis.com/platform/data-security-platform)). It says it protects data "across the cloud and behind your firewall" ([coverage](https://www.varonis.com/platform/coverage)), with "No agents or infrastructure to roll out" (platform page).
+
+- **Consider it if:** on-premises file shares and access governance matter as much as cloud stores.
+
+## Sentra
+
+"Sentra is the agentic data security platform", used to "find, classify and govern sensitive data across cloud storage, SaaS, databases, data warehouses, on-prem systems and AI environments" ([sentra.io/product](https://sentra.io/product)). On deployment: "Inside your own cloud account. Sentra launches short-lived, read-only scanners in the same region as your data. Classification runs on the scanner, in memory. Only metadata returns to the Sentra platform" (same page). On price: "Generally, Sentra licenses are based on the volume of data stored (data at-rest)" ([sentra.io/pricing](https://sentra.io/pricing)).
+
+- **Consider it if:** you want classification to run in your own account and a price tied to data volume.
+
+## Securiti (now part of Veeam)
+
+Securiti's DSPM page says it helps "Secure sensitive data everywhere from hybrid multicloud to SaaS" and to "Automatically discover cloud-native, shadow, and dark data assets across multiple clouds" ([securiti.ai/dspm](https://securiti.ai/dspm/)). The same page notes the ownership change: "Following Veeam’s acquisition of Securiti". Its pricing page says "Our platform lets you procure modules based on use cases that fit your unique needs" and "Get a Personalized Quote" ([securiti.ai/pricing](https://securiti.ai/pricing/)).
+
+- **Consider it if:** privacy, governance and compliance teams will share the tool with security.
+
+## Microsoft Purview DSPM
+
+"Microsoft Purview Data Security Posture Management (DSPM) helps organizations discover, protect, and investigate sensitive data risks across their digital estate", across "Microsoft 365, Azure, Fabric, and integrated third-party SaaS platforms" ([Microsoft Learn](https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about)). The same page says "Microsoft locations currently include Microsoft 365 only. Non-Microsoft locations are made possible by integration with partner solutions", and names Cyera among those partners. Billing is a "Per-user license for Microsoft 365 and Windows/macOS endpoint sources" and a "Pay-as-you-go model for non-Microsoft 365 data sources" ([billing models](https://learn.microsoft.com/en-us/purview/purview-billing-models)).
+
+- **Consider it if:** most of your sensitive data is in Microsoft 365 and you already hold E5-level licences.
+
+## Wiz DSPM
+
+Wiz says its DSPM will "Continuously discover and classify sensitive data, detect data risks and attack paths with context", with "Continuous agentless discovery of your sensitive data in code, IaaS, PaaS, DBaaS, and AI against built-in and custom classifiers" ([wiz.io/solutions/dspm](https://www.wiz.io/solutions/dspm)). Its pricing page asks you to request a custom quote ([wiz.io/pricing](https://www.wiz.io/pricing)).
+
+- **Consider it if:** you already use Wiz for cloud security and want data findings in the same graph.
+
+## Concentric AI
+
+Concentric AI says it can "Discover structured and unstructured data across cloud, on-premises, SaaS applications, databases, file systems, and AI environments", and that it "scans the full dataset rather than relying on sampling" ([concentric.ai DSPM](https://concentric.ai/platform/data-security-posture-management/)). "Semantic Intelligence is 100% SaaS-based", connecting to cloud repositories "via API" and to on-prem repositories "using a virtual proxy". "Semantic Intelligence is priced by the amount of data scanned" ([concentric.ai/platform](https://concentric.ai/platform/)).
+
+- **Consider it if:** you want a SaaS service with remediation in the same product.
+
+## Symmetry Systems (Zscaler to acquire)
+
+Symmetry's homepage carries the heading "Zscaler to acquire Symmetry Systems" ([symmetry-systems.com](https://www.symmetry-systems.com/)). Symmetry DataGuard is "One DSPM and DDR platform", and the company offers "five deployment models — from fully managed SaaS to fully air-gapped", including a "Symmetry-managed control plane with classification compute running inside your VPC" ([product](https://www.symmetry-systems.com/product/)).
+
+- **Consider it if:** you need a strict deployment boundary, up to air-gapped. Ask how the Zscaler deal changes the roadmap.
+
+## Proofpoint DSPM (formerly Normalyze)
+
+Normalyze's site now redirects to a Proofpoint page titled "Normalyze is Now Proofpoint" ([proofpoint.com](https://www.proofpoint.com/us/normalyze-is-now-proofpoint)). "Proofpoint DSPM identifies sensitive data across SaaS, cloud, and on-premises environments using AI classification", and "shares data classification, risk context, and agentic remediation operations with Proofpoint DLP, Insider Threat Management, and AI Security" ([Proofpoint DSPM](https://www.proofpoint.com/us/products/data-security-posture-management)).
+
+- **Consider it if:** you already use Proofpoint for email security, DLP or insider risk.
+
+## Also on many shortlists
+
+**BigID** and **Rubrik DSPM** (formerly Laminar) are frequent Cyera alternatives too. We could not open their pages to quote them on 28 November 2026, so they are not described here; read [bigid.com](https://bigid.com/data-security-posture-management/) and [rubrik.com](https://www.rubrik.com/products/dspm) directly.
+
+## Where Onam fits (that is us)
+
+Onam is not a dedicated data security platform. Its DSPM engine is part of a cloud security platform: data exposure sits on one graph with identity, network and attack paths, so a sensitive store is the end of an attack path rather than a separate list.
+
+By default, Onam labels data from metadata. Where you deploy Onam's DSPM scanner in your own cloud account (AWS: S3 and RDS/Aurora snapshots; Azure: Blob Storage, Files and Azure SQL; Google Cloud: Cloud Storage, BigQuery and Cloud SQL) or the on-prem collector (SMB and NTFS file shares, NetApp and FSx), it also reads samples of files and rows and classifies their contents. Each store shows the principals seen accessing it in the last 30 days.
+
+- **The honest gap:** Onam follows the data copies the cloud records (replication, backup, ETL and export hops), but copies made by scripts are not visible today. If you need DLP or classification across every SaaS app, a dedicated data security platform above is the better fit. More detail is on [Onam vs Cyera](/compare/onam-vs-cyera).
+
+${ONAM_PRICES}
+
+:::faq Frequently asked questions
+### Who are Cyera's main competitors?
+Data security platforms such as Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems, Proofpoint DSPM and BigID, and cloud or productivity platforms with a DSPM module: Palo Alto's Cortex Cloud, Wiz and Microsoft Purview.
+
+### Which Cyera alternatives scan inside my own cloud account?
+On their own pages, Cyera describes deployment "entirely within your cloud or on-prem environments", Sentra launches "read-only scanners" inside your account, Symmetry offers classification "running inside your VPC", and Palo Alto offers Outpost Scan on infrastructure you host.
+
+### Do Cyera competitors publish prices?
+Mostly no. Cyera, Securiti and Wiz ask for a quote. Sentra prices on data volume and Concentric AI on data scanned, without published figures. Microsoft publishes its Purview billing models.
+
+### Is Prisma Cloud DSPM still a Cyera competitor?
+Yes, under a new name: Prisma Cloud is now part of Cortex Cloud, and its data security module is Cortex Cloud DSPM.
+
+### Which DSPM vendors have changed owners recently?
+On their own sites: Securiti refers to "Veeam’s acquisition of Securiti", Symmetry Systems shows "Zscaler to acquire Symmetry Systems", and Normalyze is now Proofpoint DSPM.
+:::
+
+## Corrections
+
+Every vendor statement above was read on the vendor's own page on 28 November 2026. Products and owners change quickly, so check the source before you buy. If anything is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
+
+*Read next: [Cyera vs Prisma Cloud](/resources/blog/cyera-vs-prisma-cloud-dspm), [Onam vs Cyera](/compare/onam-vs-cyera), [DSPM implementation checklist](/resources/blog/dspm-implementation-checklist), and [what DSPM is](/learn/dspm).*
+`,
+  },
+  {
     slug: "aws-security-hub-what-would-onam-add",
     title: "I already have AWS Security Hub. What would Onam add?",
     category: "CSPM",
