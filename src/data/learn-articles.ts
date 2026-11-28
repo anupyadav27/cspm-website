@@ -606,6 +606,8 @@ Copies nobody tracks are often called **shadow data**: snapshots kept after a mi
 5. **Prioritise and remediate** by sensitivity multiplied by exposure, not by the severity of the configuration rule alone.
 6. **Monitor continuously**, because new datasets and new permissions appear every day.
 
+For the order to roll this out in, see the [DSPM implementation checklist](/resources/blog/dspm-implementation-checklist); for the habits that keep it working afterwards, see [DSPM best practices](/resources/blog/dspm-best-practices).
+
 ## Metadata vs content classification
 
 DSPM tools split into two approaches, and the difference matters for procurement and privacy review.
