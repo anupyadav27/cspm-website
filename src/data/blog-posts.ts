@@ -4171,9 +4171,10 @@ The check commands only read configuration. The fix commands change resources, s
   {
     slug: "ciem-vs-iam-security",
     title: "CIEM vs IAM: what is the difference, and which do I need?",
+    seoTitle: "CIEM vs IAM: What's the Difference? (Side-by-Side Table)",
     category: "Identity",
     tags: ["identity","ciem","aws"],
-    excerpt: "The difference between CIEM and traditional IAM in plain words: IAM grants access, CIEM checks what it adds up to and what is used. Table and FAQ.",
+    excerpt: "CIEM vs traditional IAM: IAM grants cloud access; CIEM shows what those grants add up to, which are unused and what to remove. Side-by-side table and FAQ.",
     author: "poonam-yadav",
     date: "July 3, 2026",
     updated: "November 27, 2026",

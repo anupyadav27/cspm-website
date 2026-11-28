@@ -1174,9 +1174,9 @@ Quantification produces a defensible estimate. It is not a prophecy. Its value i
     video: "chokePoint",
     author: "anup-yadav",
     question: "What is a choke point in cloud security?",
-    title: "What is a Choke Point? Attack Path Choke Points Explained",
+    title: "Attack Path Choke Points: What They Are, Why Fix Them First",
     excerpt:
-      "A choke point is one resource on many attack paths, so fixing it severs the most routes at once. How choke points are found and how they shrink a backlog.",
+      "Choke points are the few resources that many attack paths pass through. Fix them first: one change cuts dozens of routes at once. How to find and rank them.",
     term: "Attack path choke point",
     answer:
       "A choke point is a single resource, often an over-privileged identity or a shared network node, that appears on a large number of distinct attack paths. Because so many routes pass through it, remediating one choke point removes more risk than fixing many isolated findings, which makes it the highest-leverage fix in a cloud environment.",
@@ -1197,9 +1197,9 @@ A choke point is not defined by its own severity. A role that looks unremarkable
 
 A critical finding on a resource that reaches nothing is not a choke point. A medium finding that every path depends on is.
 
-## Why fixing a choke point removes the most risk
+## Why fix choke points in an attack path first?
 
-Fixing findings one at a time treats symptoms. Fixing a choke point cuts the routes themselves. Remediating a single over-privileged role can invalidate dozens of paths at once. That removes more risk in one change than in a hundred isolated closures. This is the difference between working *down* a backlog and working *through* it: the same remediation budget, spent where it severs the most exposure.
+Because one fix removes many routes at once. Fixing findings one at a time treats symptoms. Fixing a choke point cuts the routes themselves. Remediating a single over-privileged role can invalidate dozens of paths at once. That removes more risk in one change than in a hundred isolated closures. This is the difference between working *down* a backlog and working *through* it: the same remediation budget, spent where it severs the most exposure.
 
 ## How choke points are ranked
 
