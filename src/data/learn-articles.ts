@@ -1895,6 +1895,202 @@ A flat list answers "how many databases do we have?". It does not answer "what b
       { label: "What is CSPM?", href: "/learn/cspm" },
       { label: "What is a cloud attack path?", href: "/learn/cloud-attack-path" },
     ],
+  },  {
+    slug: "rto-vs-rpo",
+    author: "poonam-yadav",
+    question: "What is the difference between RTO and RPO?",
+    title: "RTO vs RPO: Recovery Time and Recovery Point Objectives",
+    excerpt:
+      "RTO is how long a system can be down; RPO is how much data you can afford to lose. How each is set, measured, and what drives it in the cloud.",
+    term: "RTO and RPO",
+    answer:
+      "Recovery Time Objective (RTO) is the longest a system can be unavailable after a disruption before the impact becomes unacceptable. Recovery Point Objective (RPO) is the most data, measured in time, that can be lost: how far back the restored copy may be. RTO is about downtime; RPO is about data loss.",
+    readTime: "6 min",
+    body: `
+## RTO and RPO in one example
+
+An order database fails at 14:00. The last usable copy is from 13:45, and the service is back at 15:30.
+
+- The **recovery point** was 13:45, so fifteen minutes of orders were lost. If the RPO was 30 minutes, it was met.
+- The **recovery time** was 90 minutes. If the RTO was one hour, it was missed.
+
+The two objectives are independent. A system can lose no data and still be down for a day, or come back in minutes with an hour of data missing.
+
+## How are RTO and RPO set?
+
+They are **business decisions** more than technical ones. A business impact analysis asks, for each application, what an hour of downtime costs and what losing an hour of data costs in revenue, regulatory exposure, customer harm and reputation. The answers set the targets.
+
+Targets usually come in tiers: a handful of critical applications with tight objectives, more with moderate ones, and the rest recoverable within a day or longer. Tiering matters because tighter objectives cost more to meet.
+
+## What drives RPO?
+
+RPO is set by **how often a copy is made** and **how far behind it runs**:
+
+- **Periodic backups and snapshots**: the worst-case data loss is roughly the interval between them, plus the time to complete one.
+- **Asynchronous replication**: data loss is the replication lag at the moment of failure, which varies with load.
+- **Synchronous replication**: writes are acknowledged only once both copies have them, so data loss can approach zero, at the cost of latency and distance limits.
+
+## What drives RTO?
+
+RTO is set by **everything that has to happen before users are served again**:
+
+1. Detecting the failure and deciding to recover.
+2. Provisioning or activating infrastructure in the recovery location.
+3. Restoring or promoting data.
+4. Starting services **in dependency order**: the database before the application, the application before the load balancer.
+5. Redirecting traffic, including DNS changes and their time to live.
+6. Verifying that the application works.
+
+Steps that can run in parallel reduce the total; the longest chain of steps that must run one after another (the critical path) sets it.
+
+## Required, predicted and actual RTO and RPO
+
+A useful discipline is to keep three numbers apart for each application:
+
+| Number | Where it comes from |
+| --- | --- |
+| **Required** | The target the business set |
+| **Predicted** | What the current design and protection should achieve |
+| **Actual** | What a test or real recovery measured |
+
+Plans fail when these are blurred: when the required number is quoted as if it had been measured, or a prediction is never checked against a test.
+
+## RTO and RPO vs MTD
+
+**Maximum tolerable downtime (MTD)**, also called maximum tolerable period of disruption, is the point beyond which the business suffers unacceptable or irreversible harm. RTO must sit inside it, with enough margin to verify the recovery and resume normal operation.
+
+## Next steps
+
+- [What is cloud disaster recovery?](/learn/cloud-disaster-recovery): the strategies that deliver different RTOs and RPOs
+- [What is DSPM?](/learn/dspm): finding the data stores whose loss would hurt most
+- [What is a cloud asset inventory?](/learn/cloud-asset-inventory): knowing what has to recover
+`,
+    faqs: [
+      {
+        q: "What does RTO stand for?",
+        a: "RTO stands for Recovery Time Objective: the maximum acceptable time between a disruption and the restoration of a service. It is a target set by the business, usually through a business impact analysis.",
+      },
+      {
+        q: "What does RPO stand for?",
+        a: "RPO stands for Recovery Point Objective: the maximum acceptable amount of data loss, expressed as time. An RPO of 15 minutes means the recovered data may be at most 15 minutes older than the moment of failure.",
+      },
+      {
+        q: "Which is more important, RTO or RPO?",
+        a: "Neither in general. It depends on the application. A payments ledger may tolerate some downtime but no data loss, so its RPO is tight. A public website may tolerate losing recent content but not long outages, so its RTO is tight. Each application needs both set deliberately.",
+      },
+      {
+        q: "Can RPO be zero?",
+        a: "Close to it, with synchronous replication, where a write is only confirmed once every copy has it. That adds latency and limits how far apart the copies can be, so true zero RPO is usually reserved for the most critical data. It also does not protect against corruption or deletion, which replicate too.",
+      },
+      {
+        q: "How do you know an RTO can actually be met?",
+        a: "By testing. A design and a plan give a predicted recovery time; only a drill or a real recovery measures the actual one. Recording the prediction before each test, and comparing it with the measured result afterwards, is what shows whether the plan is realistic.",
+      },
+    ],
+    related: [
+      { label: "What is cloud disaster recovery?", href: "/learn/cloud-disaster-recovery" },
+      { label: "What is a cloud asset inventory?", href: "/learn/cloud-asset-inventory" },
+      { label: "What is DSPM?", href: "/learn/dspm" },
+      { label: "What is CSPM?", href: "/learn/cspm" },
+    ],
+  },  {
+    slug: "cloud-disaster-recovery",
+    author: "poonam-yadav",
+    question: "What is cloud disaster recovery?",
+    title: "What is Cloud Disaster Recovery? Strategies, RTO/RPO, Testing",
+    excerpt:
+      "Cloud disaster recovery restores applications and data after a major failure: backup and restore, pilot light, warm standby, multi-site, how to choose.",
+    term: "Cloud Disaster Recovery",
+    answer:
+      "Cloud disaster recovery is the set of strategies, configurations and procedures that restore applications and data after a major disruption (a regional outage, data corruption, deletion or a cyberattack) using cloud infrastructure as the recovery site. Strategies range from restoring backups to running fully active copies in more than one region.",
+    readTime: "8 min",
+    body: `
+## Disaster recovery vs high availability
+
+High availability keeps a service running through **small, expected failures**: an instance dies, a disk fails, an availability zone goes dark. It is designed into the architecture and usually works automatically.
+
+Disaster recovery handles **large or unusual failures** that high availability does not cover: a whole region unavailable, data deleted or encrypted by an attacker, a bad change replicated everywhere at once. Replication alone is not disaster recovery. A corrupted table replicates as faithfully as a good one. That is why point-in-time copies, isolated from the primary, remain part of every serious plan.
+
+## What are the cloud disaster recovery strategies?
+
+Four strategies are commonly described, including in cloud providers' own disaster recovery guidance. They trade cost against recovery time and data loss:
+
+| Strategy | What runs in the recovery region | Typical RTO / RPO | Relative cost |
+| --- | --- | --- | --- |
+| **Backup and restore** | Nothing but copies of data and infrastructure definitions | Hours | Lowest |
+| **Pilot light** | Data replicated continuously; core services provisioned but switched off or scaled to zero | Tens of minutes | Low |
+| **Warm standby** | A complete, scaled-down copy of the environment, running | Minutes | Medium |
+| **Multi-site active/active** | A full copy serving live traffic in more than one region | Near zero | Highest |
+
+The figures are orders of magnitude and carry no promise. Real recovery time depends on the application, its data volume and the procedure, which is why it has to be tested.
+
+### Backup and restore
+
+Data is backed up, ideally to another region and account, and infrastructure is defined as code so it can be recreated. After a disaster, the environment is rebuilt and data restored. Cheapest to run; slowest to recover.
+
+### Pilot light
+
+The data layer is replicated continuously to the recovery region, and the rest of the environment exists in a minimal state. Recovery means switching on and scaling up the application tier around data that is already there.
+
+### Warm standby
+
+A functional, smaller copy of the whole environment runs all the time. Recovery means scaling it to production size and redirecting traffic. Because it is always running, it can also be tested more easily.
+
+### Multi-site active/active
+
+Two or more regions serve production traffic simultaneously. Losing one means the others absorb its load. It gives the fastest recovery but requires the application to handle data consistency across regions, which is a design decision, not a configuration switch.
+
+## How to choose a strategy
+
+Start from the business targets rather than the technology. A [business impact analysis](/learn/rto-vs-rpo) gives each application a required RTO and RPO; the strategy is the cheapest one that meets them. Most organisations use several at once: active/active for a few critical services, backup and restore for most internal systems.
+
+## What makes a disaster recovery plan work?
+
+1. **A complete inventory** of what each application depends on: the database, the queue, the secrets, the DNS records, the identity provider.
+2. **A recovery order** that follows those dependencies.
+3. **Protection that matches the targets**: backup frequency and replication that can deliver the RPO.
+4. **Isolation**: copies in a separate account or with immutability, so an attacker or a mistake cannot delete the primary and the backup together.
+5. **Testing**: regular drills that measure real recovery time and data loss against the targets.
+6. **Drift control**: a check that the environment still matches the plan, because a new database added without a replica quietly breaks it.
+
+## Regulation
+
+Disaster recovery is increasingly a regulatory expectation as well as good practice. Financial-sector rules such as the EU's Digital Operational Resilience Act (DORA) expect tested ICT business continuity and recovery arrangements, and healthcare rules such as the HIPAA Security Rule require a contingency plan including data backup and disaster recovery procedures.
+
+## Next steps
+
+- [What is the difference between RTO and RPO?](/learn/rto-vs-rpo): the two targets every strategy is measured against
+- [What is DSPM?](/learn/dspm): finding the data stores whose loss would hurt most
+- [What is a cloud asset inventory?](/learn/cloud-asset-inventory): the starting point of every recovery plan
+`,
+    faqs: [
+      {
+        q: "What is the difference between backup and disaster recovery?",
+        a: "A backup is a copy of data. Disaster recovery is the whole capability to bring an application back: the copies, the infrastructure to run on, the order in which components start, the procedure, and the testing that proves it works. Backups are one input to disaster recovery, not a substitute for it.",
+      },
+      {
+        q: "Is multi-region replication enough for disaster recovery?",
+        a: "Not on its own. Replication protects against losing a location, but it also copies deletions, corruption and ransomware encryption to the other region. Point-in-time backups kept isolated from the primary are still needed, along with a tested procedure for failing over.",
+      },
+      {
+        q: "How often should disaster recovery be tested?",
+        a: "At least as often as regulation or internal policy requires, and after significant changes to the application. Many organisations test critical applications several times a year and the rest annually. What matters is that each test measures actual recovery time and data loss against the targets.",
+      },
+      {
+        q: "What is pilot light in disaster recovery?",
+        a: "A strategy where the data layer is continuously replicated to the recovery region while the rest of the environment is kept minimal or switched off. In a disaster, the application tier is started and scaled up around data that is already in place.",
+      },
+      {
+        q: "What is drift in disaster recovery?",
+        a: "Drift is any change to the environment since the recovery plan was approved that the plan does not reflect, such as a new resource without protection, a dependency that moved, a changed recovery site. Undetected drift is how a plan that was correct when signed becomes wrong without anyone editing it.",
+      },
+    ],
+    related: [
+      { label: "What is the difference between RTO and RPO?", href: "/learn/rto-vs-rpo" },
+      { label: "What is a cloud asset inventory?", href: "/learn/cloud-asset-inventory" },
+      { label: "What is DSPM?", href: "/learn/dspm" },
+      { label: "What is CSPM?", href: "/learn/cspm" },
+    ],
   },
 ];
 

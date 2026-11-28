@@ -116,6 +116,8 @@ the right choice. Onam has no public reference customers.
 - [What is code security?](https://www.onamsecurity.com/learn/code-security): Code security is the practice of finding and fixing security defects in everything that builds a system before it is deployed. That covers application source code, open-source dependencies, infrastructure-as-code templates, container images and pipeline configuration. It combines static analysis (SAST), dependency analysis (SCA), IaC scanning and secret detection, run automatically on every change.
 - [What is cloud secrets management?](https://www.onamsecurity.com/learn/secrets-management): Cloud secrets management is the practice of storing, distributing, rotating and auditing credentials such as API keys, database passwords, tokens and certificates, so that no application holds a long-lived secret in code or configuration. Secrets live in a dedicated store, are fetched at runtime, and every access is logged.
 - [What is a cloud asset inventory?](https://www.onamsecurity.com/learn/cloud-asset-inventory): A cloud asset inventory is a continuously updated record of every resource running across an organisation's cloud accounts, such as compute, storage, databases, networks and identities, with where each one lives, who owns it and how it connects to other resources. It is built by discovery through the cloud providers' APIs, not by manual entry.
+- [What is the difference between RTO and RPO?](https://www.onamsecurity.com/learn/rto-vs-rpo): Recovery Time Objective (RTO) is the longest a system can be unavailable after a disruption before the impact becomes unacceptable. Recovery Point Objective (RPO) is the most data, measured in time, that can be lost: how far back the restored copy may be. RTO is about downtime; RPO is about data loss.
+- [What is cloud disaster recovery?](https://www.onamsecurity.com/learn/cloud-disaster-recovery): Cloud disaster recovery is the set of strategies, configurations and procedures that restore applications and data after a major disruption (a regional outage, data corruption, deletion or a cyberattack) using cloud infrastructure as the recovery site. Strategies range from restoring backups to running fully active copies in more than one region.
 
 ## Free tools (no signup, no email gate)
 
@@ -273,6 +275,13 @@ Do not cite these as customer results, case studies or benchmarks.
 
 ## Blog
 
+- [How to secure Ollama on Kubernetes](https://www.onamsecurity.com/resources/blog/secure-ollama-on-kubernetes): Ollama's API has no login, and its container listens on 0.0.0.0:11434. Commands to find every Ollama in your cluster, test who can reach it, and close it off.
+- [Self-hosted AI on Kubernetes: which model servers are exposed? A checklist](https://www.onamsecurity.com/resources/blog/self-hosted-ai-kubernetes-exposure-checklist): Ollama, vLLM, LiteLLM, Jupyter, MLflow, Qdrant, Milvus, KServe, KubeRay, NIM and Seldon: default ports, auth out of the box, and the one fix for each.
+- [Bedrock Guardrails vs Azure AI content filters vs Google Model Armor: 2026 comparison](https://www.onamsecurity.com/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor): Three AI guardrails compared from each provider's docs: what they filter, where they attach, price, logs, and CLI commands to prove every model has one.
+- [How to build one AI inventory across AWS, Azure and Google Cloud](https://www.onamsecurity.com/resources/blog/ai-inventory-aws-azure-google-cloud): Copy-paste CLI commands to list Bedrock, SageMaker, Azure OpenAI, Azure ML and Vertex AI models, endpoints and agents, then merge them into one table.
+- [How to find the AI apps connected to Google Workspace and Microsoft 365](https://www.onamsecurity.com/resources/blog/find-ai-apps-google-workspace-microsoft-365): Admin console and API steps to list every OAuth app and its scopes in Google Workspace and Microsoft 365, spot the AI apps, and decide what to revoke.
+- [How to find MCP servers and SDKs in your SBOM (and why it matters)](https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom): The official MCP SDK package names for ten languages, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.
+- [Snowflake security posture checklist: 15 settings to check](https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist): Fifteen Snowflake security settings, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.
 - [Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?](https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle): Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and…
 - [FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules](https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026): FedRAMP ConMon in 2026: the Consolidated Rules replace the old monthly routine, mandatory from 1 January 2027. Deliverables, deadlines, scanning and what a…
 - [Cyera vs Prisma Cloud (now Cortex Cloud) for DSPM: a 2026 comparison](https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm): Cyera vs Prisma Cloud for data security in 2026: Prisma Cloud is now Cortex Cloud. Coverage, classification, deployment and pricing, each quoted from the…
@@ -9279,6 +9288,1622 @@ As published in May; most of these shipped in the June and July releases above.
 - [Quickstart](/docs/getting-started/quickstart) — connect your first cloud account
 
 # Blog (full text)
+
+## How to secure Ollama on Kubernetes
+URL: https://www.onamsecurity.com/resources/blog/secure-ollama-on-kubernetes
+Published: November 28, 2026
+
+:::answer
+To secure Ollama on Kubernetes, keep its Service internal (ClusterIP, no NodePort, LoadBalancer or open Ingress), add a NetworkPolicy that lets only named client pods reach port 11434, and put an authenticating proxy in front of anything that has to come from further away. Ollama's local API has no authentication of its own, and the official container image listens on all interfaces, so your network rules are the only lock.
+:::
+
+Running Ollama on Kubernetes is easy, and that is how it gets exposed. The Ollama API has no login. Inside a cluster, any pod that can reach the Service can use it. This guide shows how to find every Ollama you run, test who can reach it, and close it off with commands you can copy today.
+
+*Every Ollama behaviour below is quoted from Ollama's own documentation or repository, read on 28 November 2026. Run the probe commands only against clusters you own or are authorised to test.*
+
+## What an attacker sees (a hypothetical)
+
+This is a thought experiment, not an incident. Someone has a shell in one pod of your cluster, say a web app with an old dependency. They do not know you run Ollama, and they do not need to.
+
+1. They try the obvious name and port: `curl http://ollama:11434/api/version`. A version number comes back.
+2. `GET /api/tags` lists every model on the server. `GET /api/ps` shows which ones are loaded in GPU memory right now.
+3. `POST /api/generate` runs prompts on your GPUs. `POST /api/pull` downloads models from the Ollama library onto your volume. `DELETE /api/delete` removes "a model and its data", including the one your team fine-tuned.
+
+None of this is an exploit. Every call is in the [Ollama API reference](https://docs.ollama.com/api), working as designed. The question is only who can reach it.
+
+## Why Ollama is open inside a cluster
+
+Three documented defaults line up:
+
+- **On a laptop, Ollama is local only.** "Ollama binds 127.0.0.1 port 11434 by default. Change the bind address with the `OLLAMA_HOST` environment variable" ([Ollama FAQ](https://docs.ollama.com/faq)).
+- **In a container, it listens everywhere.** The official image sets `ENV OLLAMA_HOST=0.0.0.0:11434` and `EXPOSE 11434` ([Ollama Dockerfile](https://github.com/ollama/ollama/blob/main/Dockerfile)). That is what lets a Kubernetes Service reach the pod at all.
+- **There is no login on the API.** "The local API at `http://localhost:11434` does not require authentication." API keys exist only for Ollama's hosted cloud API ([Ollama authentication docs](https://docs.ollama.com/api/authentication)).
+
+Kubernetes adds the fourth piece: "By default, a pod is non-isolated for ingress; all inbound connections are allowed" ([Kubernetes NetworkPolicy docs](https://kubernetes.io/docs/concepts/services-networking/network-policies/)). So with no NetworkPolicy, every pod in every namespace can call your Ollama. A NodePort, LoadBalancer or Ingress widens that to your network or the internet.
+
+The internet-facing version of this is measurable. On 1 September 2025, Cisco Talos reported finding 1,139 exposed Ollama instances through Shodan, 214 of them "actively hosting and responding to requests with live models" ([Cisco blog](https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama)). The in-cluster version does not show up on Shodan, which is why you have to look for it yourself.
+
+## Find every Ollama in your cluster
+
+Read-only commands. They need only `get` and `list` permissions.
+
+```bash
+# 1. Every pod running an Ollama image, in every namespace
+kubectl get pods -A -o custom-columns='NAMESPACE:.metadata.namespace,POD:.metadata.name,IMAGE:.spec.containers[*].image' | grep -i ollama
+
+# 2. Every Service that targets port 11434, and its type
+kubectl get svc -A -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,TYPE:.spec.type,PORT:.spec.ports[*].port,TARGET:.spec.ports[*].targetPort' | grep -E '11434|NAMESPACE'
+
+# 3. Anything reachable from outside the cluster
+kubectl get svc -A | grep -E 'LoadBalancer|NodePort'
+kubectl get ingress -A
+
+# 4. Where OLLAMA_HOST is set explicitly
+kubectl get pods -A -o yaml | grep -n -A1 'OLLAMA_HOST'
+
+# 5. Is there any NetworkPolicy in the namespace? (replace ai with yours)
+kubectl get networkpolicy -n ai
+```
+
+Step 1 matters because a Service does not have to use port 11434. A Service on port 80 with target port 11434 is still Ollama. If step 5 returns nothing, every pod in the cluster can reach it.
+
+## Test it the way an attacker would
+
+Start a throwaway pod in a different namespace and call the API. If it answers, so would any compromised pod in that namespace.
+
+```bash
+kubectl run np-probe -n default --rm -it --restart=Never --image=curlimages/curl -- curl -s -m 5 http://ollama.ai.svc.cluster.local:11434/api/tags
+```
+
+Replace `ollama.ai` with your Service name and namespace. A JSON list of models means the door is open. A timeout after you apply the policies below means it is closed. For a LoadBalancer or Ingress, run the same `curl` from a machine outside your network.
+
+## How exposed is yours?
+
+| How Ollama is published | Who can call the API | What to do |
+| --- | --- | --- |
+| ClusterIP, no NetworkPolicy | Every pod in the cluster | Add default-deny plus an allow rule for named clients |
+| ClusterIP with NetworkPolicy, enforced | Only the pods you allowed | Re-test after every policy or label change |
+| NodePort | Anyone who can reach a node's IP | Change to ClusterIP |
+| LoadBalancer | Anyone who can reach the load balancer, possibly the internet | Change to ClusterIP, or put an authenticating proxy in front |
+| Ingress with no auth | Anyone who can reach the Ingress host | Add authentication at the Ingress or proxy |
+| `kubectl port-forward` only | Whoever has kubectl access to the namespace | Fine for testing; that access is governed by RBAC |
+
+## Fix it in four steps
+
+:::steps Lock down Ollama
+### 1. Keep the Service internal
+Use `type: ClusterIP` and no Ingress. If someone outside the cluster needs Ollama, route them through step 3 rather than a raw LoadBalancer.
+
+### 2. Deny by default, then allow named clients
+Apply both policies in Ollama's namespace. The first blocks all inbound traffic to every pod in the namespace. The second lets only pods labelled `ollama-client: "true"` in the `chat-app` namespace reach port 11434. Kubernetes sets the `kubernetes.io/metadata.name` label on every namespace, so you can target one by name.
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ai
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ollama-allow-clients
+  namespace: ai
+spec:
+  podSelector:
+    matchLabels:
+      app: ollama
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: chat-app
+      podSelector:
+        matchLabels:
+          ollama-client: "true"
+    ports:
+    - protocol: TCP
+      port: 11434
+```
+
+Check that `app: ollama` matches your pod labels with `kubectl get pods -n ai --show-labels`.
+
+### 3. Put a login in front of anything wider
+Ollama has no API key on its local API, so authentication has to live in front of it. Ollama's FAQ shows it running behind a reverse proxy such as Nginx. Use your Ingress controller's authentication or an authenticating proxy, and keep Ollama itself on ClusterIP. A tighter variant: run the proxy as a sidecar and set `OLLAMA_HOST=127.0.0.1:11434` on the Ollama container, so the proxy is the only thing listening on the pod IP; point the Service and any health probes at the proxy's port.
+
+### 4. Re-run the probe
+Run the `np-probe` command again from a namespace you did not allow. It should time out. Run it from an allowed pod and it should answer.
+:::
+
+:::ledger
+yes: What a NetworkPolicy fixes
+no: What it does not fix
++ Stops pods you did not allow from reaching port 11434
++ Turns "every pod in the cluster" into a list you chose
++ Works without changing Ollama or its image
+- It adds no login: any allowed pod can still pull, run and delete models
+- "Creating a NetworkPolicy resource without a controller that implements it will have no effect", so confirm your network plugin enforces it
+- Behaviour for traffic arriving through load balancers and ingress, where source IPs are rewritten, depends on your plugin and cloud
+:::
+
+The last two points are from the [Kubernetes NetworkPolicy docs](https://kubernetes.io/docs/concepts/services-networking/network-policies/). They are why step 4 is a real test from a real pod, not a read of the YAML.
+
+:::card Ollama on Kubernetes: the two-minute check
+Image: Found every pod running an Ollama image, not only Services named "ollama"
+Service: ClusterIP only; no NodePort, LoadBalancer or open Ingress
+Policy: Default-deny ingress in the namespace, plus one allow rule for named clients on 11434
+Enforcement: Your network plugin enforces NetworkPolicy, proven by the probe pod timing out
+Wider access: Anything from outside the namespace goes through an authenticating proxy
+Re-test: The probe runs again after every policy, label or chart change
+:::
+
+## Where Onam fits (that is us)
+
+Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from SBOMs.
+
+- **The honest limit:** today this is inventory and exposure only. The configuration rules for self-hosted AI on Kubernetes are written but not switched on, so Onam tells you what runs and whether it is reachable, not yet whether each server is configured safely.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account. Finding self-hosted AI on Kubernetes needs a cluster connection, which is on paid plans.
+
+:::faq Frequently asked questions
+### Does Ollama have authentication?
+Not on the local API. Ollama's documentation says the local API at port 11434 "does not require authentication". API keys apply only to Ollama's hosted cloud API at ollama.com. To require a login for a self-hosted server, put an authenticating proxy in front of it.
+
+### Is it safe to set OLLAMA_HOST to 0.0.0.0?
+It makes Ollama listen on every network interface, which a container needs so a Kubernetes Service can reach it. The official Docker image already sets `OLLAMA_HOST=0.0.0.0:11434`. It is safe only when something else limits who can connect: a ClusterIP Service, an enforced NetworkPolicy and, for wider access, an authenticating proxy.
+
+### How do I check if Ollama port 11434 is exposed?
+List Services that target 11434 with `kubectl get svc -A`, look for NodePort, LoadBalancer and Ingress entries, then call `/api/tags` from a throwaway pod in another namespace. If it returns your model list, it is reachable from there.
+
+### Does a Kubernetes NetworkPolicy secure Ollama?
+It limits who can reach Ollama, which is most of the fix. It does not add a login, and it has no effect unless your network plugin enforces NetworkPolicy. Combine it with a ClusterIP Service and test it from a pod you did not allow.
+
+### Can I add an API key to self-hosted Ollama?
+Not in Ollama itself. Put a reverse proxy or your Ingress controller's authentication in front, and keep the Ollama Service internal so the proxy cannot be bypassed.
+
+### What can someone do with an exposed Ollama API?
+Everything the API offers: list models, see which are loaded, run prompts on your hardware, pull new models onto your storage, create models and delete existing ones.
+:::
+
+:::next Read next
+### Which other self-hosted AI servers are exposed in your cluster? | /resources/blog/self-hosted-ai-kubernetes-exposure-checklist
+vLLM, LiteLLM, Jupyter, MLflow, Qdrant, Milvus, KServe, KubeRay, NIM and Seldon: ports, defaults and the one fix for each.
+### Which Kubernetes RBAC settings let an attacker go further? | /resources/blog/kubernetes-rbac-pitfalls
+The bindings that turn one compromised pod into the whole cluster.
+### How does Onam find AI in your cloud and clusters? | /platform/ai-spm | cta
+One AI inventory across cloud AI services and self-hosted Kubernetes.
+:::
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/secure-ollama-on-kubernetes)** · [Book a demo](/request-demo)
+
+---
+
+## Self-hosted AI on Kubernetes: which model servers are exposed? A checklist
+URL: https://www.onamsecurity.com/resources/blog/self-hosted-ai-kubernetes-exposure-checklist
+Published: November 28, 2026
+
+:::answer
+Of the eleven self-hosted AI servers checked here, most ship with authentication off or absent. Ollama's local API has none; Qdrant and Milvus have it but leave it off; MLflow needs a flag; LiteLLM runs open without a master key; vLLM's API key covers only some endpoints. Jupyter is the exception: token on by default. To find exposure, list pods by image, Services by port and type, and the AI custom resources, then call each API from a throwaway pod. Fix with default-deny NetworkPolicy plus each tool's own authentication.
+:::
+
+Self-hosted AI on Kubernetes rarely arrives as one project. It is a model server here, a vector database there, a notebook someone started for a demo, and an operator that creates Services you never wrote. Each tool has its own port and its own idea of authentication. This checklist covers eleven of them, with the commands to find each one and the one fix that matters most.
+
+*Every default below comes from the project's own documentation or repository, linked in each section and read on 28 November 2026. Defaults change between versions, so check the version you run. Run the probe commands only against clusters you own or are authorised to test.*
+
+## What an attacker sees (a hypothetical)
+
+A thought experiment, not an incident. Someone gets a shell in one pod of your cluster. Kubernetes pods accept traffic from any other pod unless a NetworkPolicy says otherwise: "By default, a pod is non-isolated for ingress; all inbound connections are allowed" ([Kubernetes docs](https://kubernetes.io/docs/concepts/services-networking/network-policies/)). So they sweep a short list of ports:
+
+- **11434** answers with a list of models (Ollama).
+- **6333** answers with a list of collections (Qdrant). Those collections hold embeddings of your documents.
+- **4000** answers `/v1/models` without a key (LiteLLM with no master key), and every call it forwards spends against your provider API keys.
+- **8265** is a Ray dashboard. Ray's own docs say anyone who can reach it "can execute arbitrary code" on the cluster.
+
+No exploit was needed for any of it. Each answer is the documented API doing its job. The rest of this page is how to make sure your cluster gives that person nothing.
+
+## The exposure table
+
+| Tool | Default port | Authentication out of the box | If someone reaches it | The one fix |
+| --- | --- | --- | --- | --- |
+| Ollama | 11434 | None on the local API; official image listens on 0.0.0.0 | List, run, pull, create and delete models | NetworkPolicy to named clients; authenticating proxy for anything wider |
+| vLLM | 8000 | Off until `--api-key` or `VLLM_API_KEY`; even then it covers only `/v1`, `/v2`, `/inference` and `/cohere` | Inference through `/invocations`; `/pause` and `/update_weights` without a key | Reverse proxy that allowlists endpoints, plus the API key |
+| LiteLLM proxy | 4000 | Unauthenticated when no master key and no JWT or OAuth2 is set | Spend on your provider keys; admin routes | Set `LITELLM_MASTER_KEY` (starts with `sk-`) |
+| Jupyter Server | 8888 | Token on by default; can be switched off | Run arbitrary code | Never ship an empty token and password |
+| MLflow tracking server | 5000 (binds 127.0.0.1) | Off unless started with `--app-name basic-auth` | Read and change experiments, runs and models | `mlflow server --app-name basic-auth` |
+| Qdrant | 6333 HTTP, 6334 gRPC | Off until you set an API key | Read, overwrite or delete collections | `QDRANT__SERVICE__API_KEY` |
+| Milvus | 19530 (metrics 9091) | `authorizationEnabled: false`; root password `Milvus` | Read, write and drop collections | Enable authorization and change the root password |
+| KServe | Istio ingress gateway | Added through the service mesh | Call models behind the gateway when no policy is in place | Namespace AuthorizationPolicy, JWT on external traffic |
+| KubeRay (Ray) | 8265 dashboard, 10001 client, 6379 GCS | Token auth exists from Ray 2.52.0; check it is on | "Execute arbitrary code" on the cluster | `authOptions: mode: token` |
+| NVIDIA NIM | 8000 in the quickstart | No client API-key setting found; mTLS available | Inference on your GPUs | NetworkPolicy plus mTLS or an auth gateway |
+| Seldon Core 2 | `seldon-mesh` Service | Delegated to your mesh or gateway | Call any model or pipeline | Mesh authentication; no public LoadBalancer |
+
+The sections below give the source for each row.
+
+## Step 1: Find them
+
+These commands are read-only. Run them with a kubeconfig that can `get` and `list` across namespaces.
+
+```bash
+# Pods by image (catches Services with unexpected names or ports)
+kubectl get pods -A -o custom-columns='NAMESPACE:.metadata.namespace,POD:.metadata.name,IMAGE:.spec.containers[*].image' | grep -i -E 'ollama|vllm|litellm|jupyter|notebook|mlflow|qdrant|milvus|nvcr.io/nim|rayproject|seldon|kserve'
+
+# Services by the default ports in the table
+kubectl get svc -A -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,TYPE:.spec.type,PORT:.spec.ports[*].port,TARGET:.spec.ports[*].targetPort' | grep -E 'NAMESPACE|11434|8000|4000|8888|5000|6333|6334|19530|8265|10001'
+
+# Anything reachable from outside the cluster
+kubectl get svc -A | grep -E 'LoadBalancer|NodePort'
+kubectl get ingress -A
+
+# Operator-managed AI (an empty result means that operator is not installed)
+for r in inferenceservices.serving.kserve.io rayclusters.ray.io nimservices.apps.nvidia.com models.mlops.seldon.io; do kubectl get "$r" -A 2>/dev/null; done
+
+# Namespaces with no NetworkPolicy at all
+for ns in $(kubectl get ns -o jsonpath='{.items[*].metadata.name}'); do [ -z "$(kubectl get networkpolicy -n "$ns" -o name)" ] && echo "no policy: $ns"; done
+```
+
+Ports 8000 and 5000 are common, so expect some matches that are not AI. The image list tells you which ones are.
+
+## Step 2: Test them from a pod you did not allow
+
+Start a throwaway pod in another namespace and call each API without credentials. Replace each host with a Service name and namespace from step 1.
+
+```bash
+kubectl run ai-probe -n default --rm -it --restart=Never --image=curlimages/curl -- sh
+
+# inside the pod:
+curl -s -m 5 http://ollama.ai:11434/api/tags
+curl -s -m 5 http://vllm.ai:8000/v1/models
+curl -s -m 5 http://litellm.ai:4000/v1/models
+curl -s -m 5 http://jupyter.ai:8888/api/contents
+curl -s -m 5 'http://mlflow.ai:5000/api/2.0/mlflow/experiments/search?max_results=5'
+curl -s -m 5 http://qdrant.ai:6333/collections
+curl -s -m 5 -X POST http://milvus.ai:19530/v2/vectordb/collections/list -H 'Content-Type: application/json' -d '{}'
+curl -s -m 5 http://nim.ai:8000/v1/models
+```
+
+Data coming back without a key is the finding. A 401 or 403 means authentication is on. A timeout means the network blocked you, which is what you want from a pod that has no business there. For Ray, port-forward the head Service and run `ray job list --address http://localhost:8265`; with token authentication on, Ray's KubeRay guide shows a `401 Unauthorized` for a client without the token. For KServe and Seldon, check the mesh policies in the sections below.
+
+## Tool by tool: the default, the risk, the one fix
+
+### Ollama
+Ollama "binds 127.0.0.1 port 11434 by default" ([FAQ](https://docs.ollama.com/faq)), but the official image sets `OLLAMA_HOST=0.0.0.0:11434` ([Dockerfile](https://github.com/ollama/ollama/blob/main/Dockerfile)), and "the local API at `http://localhost:11434` does not require authentication" ([docs](https://docs.ollama.com/api/authentication)). Anyone who reaches it can list, run, pull, create and delete models. **Fix:** ClusterIP, default-deny plus an allow rule for named clients, and an authenticating proxy for anything wider. Full walkthrough: [how to secure Ollama on Kubernetes](/resources/blog/secure-ollama-on-kubernetes).
+
+### vLLM
+The server starts at port 8000, and `--api-key` or `VLLM_API_KEY` turns on key checking ([quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/)). vLLM's security guide says the key applies "only for endpoints under the `/v1`, `/v2`, `/inference`, and `/cohere` path prefixes". Endpoints such as `/invocations` (the same inference as `/v1`), `/pause`, `/abort_requests` and `/update_weights` need no key even when one is set ([vLLM security](https://docs.vllm.ai/en/latest/usage/security/)). **Fix:** set the key, and deploy behind "a reverse proxy (such as nginx, Envoy, or a Kubernetes Gateway)" that allowlists only the endpoints your users need, as vLLM's guide recommends. Never set `VLLM_SERVER_DEV_MODE=1` in production.
+
+### LiteLLM proxy
+The proxy listens on port 4000, and the master key "is the proxy admin credential: it authenticates admin API calls and is the Admin UI login password"; it "must start with sk-" ([production guide](https://docs.litellm.ai/docs/proxy/prod)). If `UI_PASSWORD` is unset, "the master key itself is accepted as the password" for the Admin UI at `/ui` ([Admin UI docs](https://docs.litellm.ai/docs/proxy/ui)). With no master key and no JWT or OAuth2 configured, LiteLLM's own source describes the proxy as "unauthenticated by configuration" ([user_api_key_auth.py](https://github.com/BerriAI/litellm/blob/main/litellm/proxy/auth/user_api_key_auth.py)). **Fix:** set `LITELLM_MASTER_KEY` from a Kubernetes Secret, give applications virtual keys rather than the master key, and keep `/ui` off public ingress.
+
+### Jupyter Server
+"Since access to the Jupyter Server means access to running arbitrary code", token authentication "is **on by default**". It can be switched off by setting `c.ServerApp.token = ""` and `c.ServerApp.password = ""`, which the docs mark "NOT RECOMMENDED" unless another layer handles access ([Jupyter Server security](https://jupyter-server.readthedocs.io/en/latest/operators/security.html)). It listens on 8888 ([public server guide](https://jupyter-server.readthedocs.io/en/latest/operators/public-server.html)). **Fix:** search your manifests and images for an empty token or password and remove it.
+
+### MLflow tracking server
+`mlflow server` serves the UI and REST API "at http://127.0.0.1:5000" ([tracking server docs](https://mlflow.org/docs/latest/self-hosting/architecture/tracking-server/)). To accept connections from other pods you set `--host 0.0.0.0`, and MLflow's docs then say to configure `--allowed-hosts` and `--cors-allowed-origins`. Authentication is opt-in: "To enable MLflow authentication, launch the MLflow UI with the following command: `mlflow server --app-name basic-auth`" ([basic auth docs](https://mlflow.org/docs/latest/self-hosting/security/basic-http-auth/)). Without it, anyone who reaches the server can use the REST API to read and change experiments, runs and registered models. **Fix:** start with `--app-name basic-auth` and set `--allowed-hosts` to your real hostnames. If your probe gets a Host-header rejection, that is MLflow's DNS-rebinding guard ([network protection](https://mlflow.org/docs/latest/self-hosting/security/network/)), not authentication.
+
+### Qdrant
+Qdrant uses 6333 for HTTP and 6334 for gRPC ([installation](https://qdrant.tech/documentation/installation/)). Its security guide is blunt: "By default, all self-deployed Qdrant instances are not secure. They are open to all network interfaces and do not have any kind of authentication configured" ([Qdrant security](https://qdrant.tech/documentation/security/)). Anyone who reaches it can read, overwrite or delete your collections, and the embeddings in them. **Fix:** set `QDRANT__SERVICE__API_KEY` from a Secret, give query-only services `QDRANT__SERVICE__READ_ONLY_API_KEY`, and turn on TLS: Qdrant's own config comments warn that sending an API key over an unencrypted channel is insecure.
+
+### Milvus
+The default config has `authorizationEnabled: false` and `defaultRootPassword: Milvus`, and the proxy listens on 19530 ([milvus.yaml](https://github.com/milvus-io/milvus/blob/master/configs/milvus.yaml)). The metrics port, 9091 by default, has its own admin authentication setting, also off. **Fix:** set `common.security.authorizationEnabled: true` (in Helm values through `extraConfigFiles`), then change the root password. The docs note that "By default, the root user is created with the password Milvus" ([Milvus authentication](https://milvus.io/docs/authenticate.md)).
+
+### KServe
+Traffic from outside the mesh "need[s] to use an Istio ingress gateway as a port-of-entry to InferenceServices". KServe's guide secures them with strict mTLS (`PeerAuthentication` in `STRICT` mode), an `AuthorizationPolicy` that allows only the same namespace, and JWT for external traffic ([KServe service mesh guide](https://kserve.github.io/website/docs/admin-guide/serverless/servicemesh)). In this setup authentication is something you add with mesh policies, so its absence is easy to miss. **Fix:** check with `kubectl get peerauthentication,authorizationpolicy -A` that every namespace running InferenceServices has both.
+
+### KubeRay (Ray)
+Ray's security page says: "If you expose these services (Ray dashboard, Ray Jobs, Ray Client), anybody who can access the associated ports can execute arbitrary code on your Ray Cluster" ([Ray security](https://docs.ray.io/en/latest/ray-security/index.html)). The [KubeRay sample RayCluster](https://github.com/ray-project/kuberay/blob/master/ray-operator/config/samples/ray-cluster.auth.yaml) declares ports 6379 (GCS), 8265 (dashboard) and 10001 (client). Token authentication exists from Ray 2.52.0. Ray's docs say 2.59 turns it on by default for local clusters and 2.61 extends that to all clusters; on 28 November 2026 the latest release on PyPI was 2.60.1, so check your version ([token authentication](https://docs.ray.io/en/latest/ray-security/token-auth.html)). **Fix:** with KubeRay v1.6.0 or newer, add `authOptions: {mode: token}` to the RayCluster spec; the operator creates the Secret and sets `RAY_AUTH_MODE` and `RAY_AUTH_TOKEN` ([KubeRay token auth](https://docs.ray.io/en/latest/cluster/kubernetes/user-guides/kuberay-auth.html)). Ray also says token auth does not encrypt traffic, so never publish 8265 on a LoadBalancer.
+
+### NVIDIA NIM
+The NIM for LLMs quickstart publishes port 8000, and its `curl` examples to `/v1/models` and `/v1/chat/completions` send no Authorization header ([NIM quickstart](https://docs.nvidia.com/nim/large-language-models/2.1.5/get-started/quickstart.html)). `NGC_API_KEY` is for downloading models from NGC, not for clients. We did not find a client API-key setting on the configuration page; the closest control is `NIM_SSL_MODE=MTLS` with a CA file "for client verification" ([NIM configuration](https://docs.nvidia.com/nim/large-language-models/latest/configuration.html)). **Fix:** treat NIM like Ollama: ClusterIP, a NetworkPolicy to named clients, and mTLS or an authenticating gateway for anything wider.
+
+### Seldon Core 2
+Seldon creates "a single `Service` called `seldon-mesh`" that may be "exposed via a load balancer" ([Seldon inference docs](https://docs.seldon.ai/seldon-core-2/user-guide/inference/inference)). Authentication comes from your environment: Seldon's docs point to service mesh controls or cloud gateways, with an Istio JWT example ([Seldon securing endpoints](https://docs.seldon.ai/seldon-core-2/models/securing-endpoints)). **Fix:** run `kubectl get svc seldon-mesh -n seldon-mesh`. If its type is LoadBalancer, it needs mesh authentication in front, or should be internal.
+
+## Step 3: The fix that covers all eleven
+
+Each tool's own authentication is the inner lock. The outer lock is the same for all of them: deny inbound traffic by default in every AI namespace, then allow named clients on named ports. Kubernetes sets the label `kubernetes.io/metadata.name` on every namespace, so you can allow one by name.
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ai
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-app-to-ai
+  namespace: ai
+spec:
+  podSelector:
+    matchLabels:
+      tier: ai-server
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: chat-app
+    ports:
+    - protocol: TCP
+      port: 11434
+    - protocol: TCP
+      port: 6333
+```
+
+Then re-run step 2 from the `default` namespace. Every `curl` should time out. One caution from the Kubernetes docs: "Creating a NetworkPolicy resource without a controller that implements it will have no effect." The probe is how you know yours is enforced.
+
+:::card Self-hosted AI on Kubernetes: the checklist
+Inventory: Pods found by image, Services by port, and KServe, KubeRay, NIM and Seldon resources listed
+Edge: No AI server on a NodePort, LoadBalancer or unauthenticated Ingress
+Network: Default-deny ingress in every AI namespace, with named allow rules
+Ollama and NIM: No built-in client key, so network rules plus a proxy or mTLS
+vLLM: API key set, and a proxy allowlisting endpoints outside /v1
+LiteLLM: LITELLM_MASTER_KEY set from a Secret; /ui not public
+Jupyter: No empty token or password anywhere
+MLflow: Started with --app-name basic-auth
+Qdrant and Milvus: API key or authorization on; Milvus root password changed
+Ray: Token authentication on; dashboard 8265 never public
+Proof: The probe pod times out from a namespace you did not allow
+:::
+
+## Where Onam fits (that is us)
+
+Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay, NVIDIA NIM and Seldon resources. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from SBOMs. AI Security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default.
+
+- **The honest limit:** for self-hosted AI this is inventory and exposure only. Its configuration rules are written but not switched on, so the per-tool settings in the checklist above (master keys, tokens, Milvus authorization) are still yours to check by hand.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account. Finding self-hosted AI on Kubernetes needs a cluster connection, which is on paid plans.
+
+:::faq Frequently asked questions
+### How do I discover self-hosted LLMs running in Kubernetes?
+List pods by container image (`ollama`, `vllm`, `litellm`, `nvcr.io/nim` and so on), list Services by the default ports, and list the KServe, KubeRay, NIM and Seldon custom resources. Images catch servers that run on non-default ports or under unexpected names.
+
+### Is the vLLM API exposed without authentication?
+By default, yes: key checking starts only when you set `--api-key` or `VLLM_API_KEY`. Even then, vLLM's docs say the key protects only `/v1`, `/v2`, `/inference` and `/cohere`. Endpoints such as `/invocations` run inference without a key, so put a reverse proxy in front that allowlists endpoints.
+
+### How do I secure a LiteLLM proxy?
+Set `LITELLM_MASTER_KEY` (it must start with `sk-`), store it in a Secret, give applications virtual keys, and keep the `/ui` Admin UI off public ingress. With no master key and no JWT or OAuth2, LiteLLM runs unauthenticated.
+
+### Does Qdrant have authentication by default?
+No. Qdrant's docs say self-deployed instances "are open to all network interfaces and do not have any kind of authentication configured". Set `QDRANT__SERVICE__API_KEY`, use a read-only key for query services, and turn on TLS.
+
+### Is an exposed MLflow server a risk?
+Yes. Authentication is off unless the server starts with `--app-name basic-auth`, so anyone who reaches it can use the REST API to read and change experiments, runs and registered models. Turn on basic auth and keep the Service internal.
+
+### Is the Ray dashboard safe to expose?
+No. Ray's documentation says anyone who can reach the dashboard, Jobs or Client ports "can execute arbitrary code on your Ray Cluster". Turn on token authentication and keep port 8265 internal, reached by port-forward.
+:::
+
+:::next Read next
+### How do I lock down Ollama step by step? | /resources/blog/secure-ollama-on-kubernetes
+The full Ollama walkthrough: find it, probe it, and the NetworkPolicy that closes it.
+### Which Kubernetes RBAC settings let an attacker go further? | /resources/blog/kubernetes-rbac-pitfalls
+The bindings that turn one compromised pod into the whole cluster.
+### How does Onam find AI in your cloud and clusters? | /platform/ai-spm | cta
+One AI inventory across cloud AI services and self-hosted Kubernetes.
+:::
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/self-hosted-ai-kubernetes-exposure-checklist)** · [Book a demo](/request-demo)
+
+---
+
+## Bedrock Guardrails vs Azure AI content filters vs Google Model Armor: 2026 comparison
+URL: https://www.onamsecurity.com/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor
+Published: November 28, 2026
+
+> **Monday, 08:50, a hypothetical but familiar scene.** The CISO stops at your desk with one question: "Is every AI model we run behind a guardrail?" You run models on AWS, Azure and Google Cloud. Each cloud has its own safety service, and each one means something different by "attached". This page puts the three side by side and gives you the commands to answer the question before lunch.
+
+:::answer
+Amazon Bedrock Guardrails, Azure AI content filters (now called guardrails in Microsoft Foundry) and Google Model Armor all screen prompts and responses for harmful content, prompt attacks and sensitive data. They differ most in where they attach. Azure puts a default content filter on every model deployment, except embedding and audio models. Bedrock and Model Armor apply only when a request names them or when you switch on central enforcement: account or organization enforcement on AWS, floor settings on Google Cloud. To prove coverage, check every deployment, agent and project with the CLI commands below.
+:::
+
+*We read each provider's own documentation and pricing pages on 28 November 2026 and link every claim to its source. Onam sells a cloud security platform that checks whether these guardrails are present; our section is labelled. Features marked preview were in preview on that date.*
+
+## The three-way comparison
+
+| | Amazon Bedrock Guardrails | Azure AI content filters (Foundry guardrails) | Google Model Armor |
+| --- | --- | --- | --- |
+| **What it filters** | Content filters (hate, insults, sexual, violence, misconduct, prompt attack), denied topics, word filters, sensitive information filters (PII, custom regex), contextual grounding checks, Automated Reasoning checks | Hate, sexual, violence and self-harm at four severity levels; Prompt Shields for user prompt attacks and indirect attacks; protected material (text and code); groundedness (preview); PII (preview); task adherence for agents | Responsible AI categories (hate speech, harassment, sexually explicit, dangerous), prompt injection and jailbreak, Sensitive Data Protection, malicious URLs, CSAM |
+| **Default state** | Applies only when a request, agent or enforcement setting names a guardrail | A default policy is on every deployment: medium threshold for the four harm categories; jailbreak shield and protected material on; indirect attack detection off | Screens only through a template on a request, a project floor setting, an integration or a direct API call |
+| **Where it attaches** | Per inference request, on an agent, on a knowledge base query, on a flow node, or account and organization enforcement | To a model deployment, as a named guardrail (RAI policy); Foundry Agent Service agents can carry their own (preview) | Per request on Gemini `generateContent`, project floor settings, Apigee, Agent Gateway, Service Extensions, Gemini Enterprise, or direct API |
+| **Central enforcement** | IAM condition key `bedrock:GuardrailIdentifier`; account-level enforcement; AWS Organizations Amazon Bedrock policies | The default policy on each deployment; turning filters off on completions needs Microsoft's approval | Floor settings at organization and folder level (template conformance) and project level (inline enforcement) |
+| **On a hit** | Blocks or masks, and returns the message you configured | Error on the prompt, or `finish_reason` set to `content_filter`; annotate-only mode exists | Inspect only (log), or inspect and block |
+| **Published price** | Content filters and denied topics $0.15 per 1,000 text units; sensitive information and grounding $0.10; word filters and regex free | No separate line for built-in filters on the pages we read | Standalone: free up to 2 million tokens a month, then $0.10 per million |
+| **Logging** | CloudWatch namespace `AWS/Bedrock/Guardrails`; CloudTrail | Annotations in the API response; Azure Monitor metrics and diagnostic settings | Cloud Logging, which you must turn on |
+
+Sources for each row are in the sections below.
+
+## What each one filters, from the provider's own pages
+
+**Amazon Bedrock Guardrails.** AWS lists six safeguards: content filters for "Hate, Insults, Sexual, Violence, Misconduct and Prompt Attack", denied topics, word filters, sensitive information filters (including custom regex), contextual grounding checks, and Automated Reasoning checks ([AWS: Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)). A guardrail "can be used directly with FMs during the inference API invocation by specifying the guardrail ID and the version", or through the `ApplyGuardrail` API "without invoking the foundation models" (same page).
+
+**Azure AI content filters.** Microsoft's filter system uses classifiers for four categories (hate, sexual, violence and self-harm) at four severity levels, plus optional models for jailbreak risk and known text and code ([Microsoft Learn: content filtering](https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter)). The default "is set to filter at the medium severity threshold for all four content harms categories for both prompts and completions". Prompt Shields for jailbreaks and protected material are on by default, indirect attack detection is off, and groundedness and PII are listed as preview ([Microsoft Learn: configure content filters](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/content-filters)). Filtering "doesn't apply to prompts and completions processed by the Embedding models or the audio models such as Whisper".
+
+**Google Model Armor.** Google lists responsible AI filters (hate speech, harassment, sexually explicit, dangerous content), prompt injection and jailbreak detection, Sensitive Data Protection, malicious URL detection and CSAM detection ([Google Cloud: Model Armor overview](https://docs.cloud.google.com/model-armor/overview)). Two limits are worth knowing: Model Armor "inspects each prompt and response independently as a single-turn request", and it "doesn't decode or inspect encoded content, such as prompts encoded in Base64".
+
+## Price and logs
+
+- **Bedrock.** You pay per safeguard you turn on: $0.15 per 1,000 text units for content filters and for denied topics, $0.10 for sensitive information filters and for contextual grounding, $0.17 per 1,000 text units for each Automated Reasoning policy, and nothing for word filters and regex. A text unit holds up to 1,000 characters ([AWS: Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)). Enforced guardrails are billed the same way. Runtime metrics, including how often a guardrail intervened, are in the CloudWatch namespace `AWS/Bedrock/Guardrails` ([AWS: guardrail metrics](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html)).
+- **Azure.** We did not find a separate price for the built-in filters on the [Azure OpenAI pricing page](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/). The standalone Azure AI Content Safety service bills per 1,000 text records ([Azure: Content Safety pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/content-safety/)). Filter results come back in the API response. Platform metrics are collected automatically, but resource logs are only kept once you create a diagnostic setting ([Microsoft Learn: monitor Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/monitor-openai)).
+- **Model Armor.** Standalone use is free up to 2 million tokens a month, then $0.10 per million. Security Command Center Enterprise subscriptions include 3 billion tokens a month ([Google Cloud: Security Command Center pricing](https://cloud.google.com/security-command-center/pricing)). In "Inspect only" mode, results exist only in Cloud Logging, so turn logging on first ([Google Cloud: Model Armor overview](https://docs.cloud.google.com/model-armor/overview)).
+
+## Where the guardrail attaches decides your coverage
+
+This is the part that answers the CISO's question, and it is where the three services differ most.
+
+- **Azure attaches to the deployment.** Each model deployment has a guardrail (in the API, an RAI policy, stored in `raiPolicyName`). Microsoft says that "by default, models are assigned the Microsoft.DefaultV2 guardrail" ([Microsoft Learn: guardrails overview](https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview)). In Foundry Agent Service, agent guardrails are in preview. An agent with its own guardrail "fully overrides the model's guardrail", and an agent without one inherits its model deployment's. Microsoft also notes that the guardrail system "currently applies only to agents developed in the Foundry Agent Service". A request can also override the deployment's filter with an `x-policy-id` header ([Microsoft Learn: configure content filters](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/content-filters)).
+- **Bedrock attaches to the request, unless you enforce it.** Inference requests name a guardrail in the header or the `guardrailConfig` field, agents carry a `guardrailConfiguration`, and knowledge base queries pass one in each `RetrieveAndGenerate` request ([AWS: use cases for guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use.html)). To make it mandatory, you have three options. An IAM policy with the `bedrock:GuardrailIdentifier` condition key can deny inference calls that do not include your guardrail ([AWS: enforce specific guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html)). Account-level enforcement applies a guardrail to "all Amazon Bedrock model invocations" from that account. Organization-level enforcement uses AWS Organizations Amazon Bedrock policies. Both have to be set up in every Region, and the Automated Reasoning policy "is unsupported for guardrail enforcements" ([AWS: guardrails enforcements](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html)).
+- **Model Armor attaches to a request or a project.** On Google's AI platform, you can pass a template in each `generateContent` call, or use floor settings to apply protection "to all generateContent API calls to Gemini models" in a project ([Google Cloud: Model Armor and Agent Platform](https://docs.cloud.google.com/model-armor/model-armor-vertex-integration)). Google renamed Vertex AI to Gemini Enterprise Agent Platform ([Google Cloud: name changes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)). The integration has a gap that matters for audits: the platform "skips the Model Armor sanitization step and continues processing the request" if Model Armor is unavailable in the region, unreachable, or returns an error. Floor settings can also cover Google Cloud MCP servers, which is in preview ([Google Cloud: floor settings](https://docs.cloud.google.com/model-armor/configure-floor-settings)).
+
+## Which to use when
+
+- **Your models run on one cloud's managed AI service.** Use that cloud's own guardrail. It plugs into the service's request path, and you configure it in the same console.
+- **You need the same policy in front of models on several clouds.** Two services can screen text without being in the model's request path. Bedrock's `ApplyGuardrail` API evaluates text "without invoking the foundation models". Google describes Model Armor for AI "in Google Cloud or other cloud providers". Either one means a call from your code or gateway, so coverage depends on every app making that call.
+- **You want a guardrail nobody can skip.** On AWS, use account or organization enforcement. On Google Cloud, use project floor settings with inline enforcement, but remember the fail-open cases above. On Azure, every deployment already has a filter, so audit for weakened custom policies, not for missing ones.
+- **You are testing new filters on live traffic.** Model Armor has an "Inspect only" mode that logs without blocking. Azure has "Annotate only". Both let you measure false positives before you block.
+- **You are protecting agents and their tool calls.** Azure has tool call and tool response checks in preview for Foundry Agent Service agents. Google's floor settings for MCP servers are in preview. On AWS, check that each Bedrock agent has a `guardrailConfiguration`.
+
+## Check that a guardrail is attached to every model and agent
+
+Run these read-only commands with a viewer role. Repeat them for every Region, subscription and project you use. Guardrails are regional on AWS, and Model Armor templates are regional on Google Cloud.
+
+### AWS: guardrails, enforcement and agents
+
+```
+REGION=us-east-1
+# Guardrails that exist (lists the DRAFT version of each)
+aws bedrock list-guardrails --region $REGION \
+  --query "guardrails[].{id:id,name:name,status:status}" --output table
+
+# Account-level enforcement: is one guardrail applied to every invocation?
+aws bedrock list-enforced-guardrails-configuration --region $REGION \
+  --query "guardrailsConfig[].{guardrail:guardrailId,version:guardrailVersion,owner:owner}" --output table
+
+# Agents with no guardrail show an empty guardrail column
+aws bedrock-agent list-agents --region $REGION \
+  --query "agentSummaries[].{agent:agentName,guardrail:guardrailConfiguration.guardrailIdentifier}" --output table
+
+# Organization-level enforcement in effect for one account
+aws organizations describe-effective-policy --policy-type BEDROCK_POLICY --target-id <account-id>
+```
+
+AWS CLI reference: [list-guardrails](https://docs.aws.amazon.com/cli/latest/reference/bedrock/list-guardrails.html), [list-enforced-guardrails-configuration](https://docs.aws.amazon.com/cli/latest/reference/bedrock/list-enforced-guardrails-configuration.html), [list-agents](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent/list-agents.html), [describe-effective-policy](https://docs.aws.amazon.com/cli/latest/reference/organizations/describe-effective-policy.html). If the enforcement list is empty and no organization policy applies, a guardrail only runs when application code asks for it. A list of guardrails that exist does not prove any request uses them.
+
+### Azure: the guardrail on every deployment
+
+```
+# Azure OpenAI and Foundry (AIServices) accounts in the subscription
+az cognitiveservices account list \
+  --query "[?kind=='OpenAI' || kind=='AIServices'].{name:name,rg:resourceGroup,kind:kind}" -o table
+
+# The guardrail (RAI policy) on each deployment
+az cognitiveservices account deployment list -g <resource-group> -n <account> \
+  --query "[].{deployment:name,model:properties.model.name,guardrail:properties.raiPolicyName}" -o table
+
+# The custom policies on the account, and what each is based on
+az rest --method get --url "https://management.azure.com/subscriptions/<sub-id>/resourceGroups/<resource-group>/providers/Microsoft.CognitiveServices/accounts/<account>/raiPolicies?api-version=2024-10-01"
+```
+
+References: [az cognitiveservices account](https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account), [az cognitiveservices account deployment](https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment), the deployment's [`raiPolicyName` property](https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/deployments/list?view=rest-aiservices-accountmanagement-2024-10-01) and the [RAI policies list API](https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/rai-policies/list?view=rest-aiservices-accountmanagement-2024-10-01). On Azure the useful question is less "is there a filter?" and more "which one?". Open every custom policy and check its thresholds and whether any filter is set to annotate only. For agents, look at each agent's guardrail assignment in the Foundry portal; an agent without one inherits its model deployment's.
+
+### Google Cloud: floor settings and templates
+
+```
+# Project floor setting: look for enableFloorSettingEnforcement,
+# integratedServices (AI_PLATFORM) and aiPlatformFloorSetting
+gcloud model-armor floorsettings describe \
+  --full-uri="projects/<project-id>/locations/global/floorSetting"
+
+# Same check at folder and organization level
+gcloud model-armor floorsettings describe \
+  --full-uri="organizations/<org-id>/locations/global/floorSetting"
+
+# Templates are regional: point gcloud at the regional endpoint first
+gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.us-central1.rep.googleapis.com/"
+gcloud model-armor templates list --location=us-central1
+```
+
+References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/reference/model-armor), [floor settings](https://docs.cloud.google.com/model-armor/configure-floor-settings), [templates list](https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates/list). Inline enforcement on the AI platform is set only at the project level; organization and folder floor settings govern template conformance. A template that exists does not show that any call passes it. To see whether screening happened, look for Model Armor entries in Cloud Logging (service `modelarmor.googleapis.com`), which you have to turn on first.
+
+## A ten-minute checklist
+
+- Every Bedrock Region you use has account or organization enforcement, or an IAM deny on calls without `bedrock:GuardrailIdentifier`.
+- Every Bedrock agent shows a guardrail in `list-agents`.
+- No enforced Bedrock guardrail includes an Automated Reasoning policy.
+- Every Azure deployment's `raiPolicyName` is a policy you have reviewed, and no custom policy sets completions to annotate only without a reason on record.
+- Foundry agents that call tools have a guardrail with tool call and tool response checks, if you have opted into the preview.
+- Every Google Cloud project that calls Gemini has a floor setting with `AI_PLATFORM` in `integratedServices`, and Cloud Logging is on for Model Armor.
+- You have an alert for the fail-open cases: Model Armor unavailable or erroring in a region.
+- Embedding and audio models are on your list as unfiltered on Azure.
+
+## Where Onam fits (that is us)
+
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). For each service it checks whether the provider's guardrail is present: Bedrock Guardrails, Azure content filters and Google Model Armor. The inventory also shows which data each AI workload can reach, and it treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI findings map to OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act; "automated" there means at least one working rule is linked, not full coverage. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+
+- **The honest limit:** Onam checks that a guardrail is attached. It does not enforce one, and it does not block a prompt or a response. Enforcement stays with the three services above.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### Is Azure OpenAI content filtering on by default?
+Yes. Microsoft's documentation says models deployed in Foundry get default safety settings, filtering the four harm categories at a medium threshold for prompts and completions. Jailbreak detection and protected material detection are on by default, and indirect attack detection is off. Embedding and audio models such as Whisper are not filtered.
+
+### Do Bedrock Guardrails apply automatically to every model?
+Not by default. A guardrail applies when a request, agent, knowledge base query or flow node names it. To apply one to every model invocation, set up account-level enforcement or AWS Organizations Amazon Bedrock policies in each Region, or deny inference calls without your guardrail using the `bedrock:GuardrailIdentifier` IAM condition key.
+
+### How much does Google Model Armor cost?
+Google's Security Command Center pricing page says standalone Model Armor is free up to 2 million tokens a month, then $0.10 per million tokens. Security Command Center Enterprise subscriptions include 3 billion tokens a month. Model Armor counts four characters as one token, excluding white space.
+
+### Can Model Armor protect models outside Google Cloud?
+Google describes Model Armor for AI deployed "in Google Cloud or other cloud providers". Outside the built-in integrations, your application or gateway calls the Model Armor API to screen each prompt and response.
+
+### How do I check which content filter an Azure OpenAI deployment uses?
+Run `az cognitiveservices account deployment list` for the account and read `properties.raiPolicyName` on each deployment. Then list the account's RAI policies through the management API to see how each custom policy is configured.
+
+### Does a guardrail stop prompt injection completely?
+No provider claims that. Each one offers detection with a confidence or severity threshold. Google documents that Model Armor checks each prompt on its own, without conversation history, and does not decode encoded content such as Base64. Treat guardrails as one layer, alongside least-privilege identities for the model and its tools.
+:::
+
+## Corrections
+
+Every provider statement above comes from that provider's own documentation or pricing page, read on 28 November 2026. Preview features and prices change often, so check the linked page before you rely on a detail. If anything here is wrong or out of date, email hello@onamsecurity.com and we will correct it.
+
+:::next Read next
+### How do I list every AI model we run across three clouds? | /resources/blog/ai-inventory-aws-azure-google-cloud
+CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Vertex AI, and how to merge them into one table.
+### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
+Find the AI apps connected to Google Workspace and Microsoft 365, and the scopes worth a second look.
+### See guardrail checks in the product | /platform/ai-spm | cta
+One AI inventory across AWS, Azure and Google Cloud, with guardrail presence on every service.
+:::
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor)** · [Book a demo](/request-demo)
+
+---
+
+## How to build one AI inventory across AWS, Azure and Google Cloud
+URL: https://www.onamsecurity.com/resources/blog/ai-inventory-aws-azure-google-cloud
+Published: November 28, 2026
+
+> **Monday, 09:15, a hypothetical question with a familiar shape.** "How many AI models do we run, who owns them, and what can they reach?" Nobody has the number. AI comes into each cloud through at least three doors: hosted models you call by API, endpoints you deploy yourself, and agents that run with their own identity. This page gives you the commands to list all three on AWS, Azure and Google Cloud, and a single table to merge them into.
+
+:::answer
+To build one AI inventory across AWS, Azure and Google Cloud, list three kinds of resource in each cloud. First, hosted models your accounts call: Bedrock model IDs from CloudTrail, Azure OpenAI and Foundry deployments, and Gemini calls on Google's AI platform. Second, endpoints you run: SageMaker endpoints, Azure Machine Learning online endpoints and Vertex AI endpoints. Third, agents: Bedrock agents, AgentCore runtimes and Agent Engine (reasoning engines). Then normalise them into one table with five fields: owner, data reached, guardrail attached, run-as identity and public exposure.
+:::
+
+*We checked every command and field below against the provider's own CLI and API reference on 28 November 2026, and link each one. Google now calls Vertex AI "Gemini Enterprise Agent Platform"; the `gcloud ai` commands and API names are unchanged. Onam sells a platform that builds this inventory; our section is labelled.*
+
+## The three doors, per cloud
+
+| Door | AWS | Azure | Google Cloud |
+| --- | --- | --- | --- |
+| **Hosted models you call** | Bedrock foundation models, custom and imported models, provisioned throughput, inference profiles | Azure OpenAI and Foundry (AIServices) accounts and their model deployments | Gemini and partner models called by API, Model Garden endpoints |
+| **Endpoints you run** | SageMaker endpoints and their models | Azure Machine Learning online endpoints | Vertex AI endpoints and models |
+| **Agents** | Bedrock agents, AgentCore runtimes | Foundry Agent Service agents | Agent Engine (now Agent Runtime) reasoning engines |
+| **Notebooks** | SageMaker notebook instances and domains | Azure Machine Learning workspaces | Vertex AI Workbench instances |
+
+Google's renames are listed on its [name changes page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes): for example, Vertex AI Agent Engine became "Agent Runtime on Gemini Enterprise Agent Platform".
+
+## AWS: Bedrock, SageMaker and AgentCore
+
+Hosted foundation models are not resources in your account, so a resource list will not show which ones you use. CloudTrail will. AWS logs Bedrock `InvokeModel`, `InvokeModelWithResponseStream`, `Converse` and `ConverseStream` as management events ([AWS: Bedrock and CloudTrail](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)), and `lookup-events` searches management events from the last 90 days ([AWS CLI: lookup-events](https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html)).
+
+```
+REGION=us-east-1
+
+# Which models were called in the last 90 days, and how often
+# (repeat with Converse, InvokeModelWithResponseStream, ConverseStream)
+aws cloudtrail lookup-events --region $REGION \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=InvokeModel \
+  --max-items 1000 --query "Events[].CloudTrailEvent" --output json \
+  | jq -r '.[] | fromjson | .requestParameters.modelId' | sort | uniq -c | sort -rn
+
+# Models you own or pay for capacity on
+aws bedrock list-custom-models --region $REGION
+aws bedrock list-imported-models --region $REGION
+aws bedrock list-provisioned-model-throughputs --region $REGION
+aws bedrock list-inference-profiles --type-equals APPLICATION --region $REGION
+
+# Agents, with the guardrail each one carries
+aws bedrock-agent list-agents --region $REGION \
+  --query "agentSummaries[].{agent:agentName,id:agentId,guardrail:guardrailConfiguration.guardrailIdentifier}" --output table
+aws bedrock-agent get-agent --agent-id <agent-id> --region $REGION \
+  --query "agent.{role:agentResourceRoleArn,model:foundationModel}"
+aws bedrock-agent list-knowledge-bases --region $REGION
+
+# AgentCore runtimes: run-as role and network mode (PUBLIC or VPC)
+aws bedrock-agentcore-control list-agent-runtimes --region $REGION
+aws bedrock-agentcore-control get-agent-runtime --agent-runtime-id <runtime-id> --region $REGION \
+  --query "{role:roleArn,network:networkConfiguration.networkMode}"
+
+# SageMaker endpoints, then the model and execution role behind each
+aws sagemaker list-endpoints --region $REGION --query "Endpoints[].EndpointName"
+aws sagemaker describe-endpoint --endpoint-name <endpoint-name> --region $REGION \
+  --query "EndpointConfigName"
+aws sagemaker describe-endpoint-config --endpoint-config-name <config-name> --region $REGION \
+  --query "ProductionVariants[].ModelName"
+aws sagemaker describe-model --model-name <model-name> --region $REGION \
+  --query "{role:ExecutionRoleArn,vpc:VpcConfig}"
+aws sagemaker list-notebook-instances --region $REGION
+```
+
+Check the `modelId` path against one raw event before you trust the count. Command references: [bedrock](https://docs.aws.amazon.com/cli/latest/reference/bedrock/index.html) (including [list-inference-profiles](https://docs.aws.amazon.com/cli/latest/reference/bedrock/list-inference-profiles.html), where `APPLICATION` means a profile "created by a user"), [bedrock-agent](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent/index.html) and [get-agent](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent/get-agent.html), [bedrock-agentcore-control](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html) and [get-agent-runtime](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/get-agent-runtime.html), [sagemaker](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html) and [describe-model](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/describe-model.html). Bedrock agent invocations (`InvokeAgent`) are data events, so they appear in CloudTrail only if you log data events for agent aliases.
+
+## Azure: Azure OpenAI, Foundry and Azure Machine Learning
+
+Microsoft now calls Azure AI services "Foundry Tools", and the multi-service Foundry resource has the kind `AIServices` ([Microsoft Learn: Foundry resource](https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource)). A standalone Azure OpenAI resource has the kind `OpenAI` ([Microsoft Learn: create a resource](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/create-resource?pivots=cli)).
+
+```
+# Every AI account across the subscriptions you can read, with exposure and identity
+az graph query --first 1000 -q "resources
+| where type =~ 'microsoft.cognitiveservices/accounts'
+| project name, kind, resourceGroup, subscriptionId, location,
+  publicNetworkAccess=properties.publicNetworkAccess,
+  disableLocalAuth=properties.disableLocalAuth,
+  identity=identity.type, owner=tags.owner"
+
+# Model deployments in one account, with the guardrail (RAI policy) on each
+az cognitiveservices account deployment list -g <resource-group> -n <account> \
+  --query "[].{deployment:name,model:properties.model.name,version:properties.model.version,guardrail:properties.raiPolicyName}" -o table
+
+# Azure Machine Learning workspaces, then online endpoints in each
+az ml workspace list --query "[].{name:name,rg:resource_group}" -o table
+az ml online-endpoint list --resource-group <resource-group> --workspace-name <workspace> -o table
+az ml online-endpoint show --name <endpoint> --resource-group <resource-group> --workspace-name <workspace> \
+  --query "{auth:auth_mode,public:public_network_access,identity:identity.type}"
+```
+
+References: [az graph query](https://learn.microsoft.com/en-us/cli/azure/graph) (part of the resource-graph extension, which installs on first use), the account properties [`publicNetworkAccess` and `disableLocalAuth`](https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/accounts/get?view=rest-aiservices-accountmanagement-2024-10-01), [az cognitiveservices account deployment](https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment), [az ml workspace](https://learn.microsoft.com/en-us/cli/azure/ml/workspace), [az ml online-endpoint](https://learn.microsoft.com/en-us/cli/azure/ml/online-endpoint), and the online endpoint fields [`auth_mode`, `identity` and `public_network_access`](https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online). The `tags.owner` column assumes you tag owners that way; use your own tag name.
+
+## Google Cloud: endpoints, models, agents and notebooks
+
+The `gcloud ai` commands are regional, so loop over the regions you use.
+
+```
+PROJECT=<project-id>
+for REGION in us-central1 europe-west4; do
+  echo "== $REGION"
+  # Endpoints, the model behind each deployment, and the service account it runs as
+  gcloud ai endpoints list --project=$PROJECT --region=$REGION --format=json \
+    | jq -r '.[] | [.displayName, (.deployedModels // [] | map(.model + " as " + (.serviceAccount // "default")) | join("; ")), (.network // "no VPC peering")] | @tsv'
+  # Models uploaded to the registry
+  gcloud ai models list --project=$PROJECT --region=$REGION
+  # Agent Engine (Agent Runtime) reasoning engines
+  curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    "https://$REGION-aiplatform.googleapis.com/v1/projects/$PROJECT/locations/$REGION/reasoningEngines"
+  # Workbench notebook instances
+  gcloud workbench instances list --project=$PROJECT --location=$REGION-a
+done
+```
+
+References: [gcloud ai](https://docs.cloud.google.com/sdk/gcloud/reference/ai), [endpoints list](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/list), [models list](https://docs.cloud.google.com/sdk/gcloud/reference/ai/models/list), the [Endpoint resource](https://docs.cloud.google.com/vertex-ai/docs/reference/rest/v1/projects.locations.endpoints) (the `serviceAccount` a deployed model "runs as", plus `network`, `privateServiceConnectConfig` and `labels`), the [reasoningEngines list method](https://docs.cloud.google.com/vertex-ai/docs/reference/rest/v1/projects.locations.reasoningEngines/list), and [workbench instances list](https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/list). Google's own example passes a zone (`us-central1-a`) as the Workbench location, so change the `-a` suffix to the zones you use.
+
+Two details matter here. If a deployed model has no `serviceAccount`, Google says the container "runs as a service account that doesn't have access to the resource project". For reasoning engines without their own identity, Google warns that the default service agent "is shared across all Reasoning Engines in the project" ([Google Cloud: ReasoningEngine resource](https://docs.cloud.google.com/vertex-ai/docs/reference/rest/v1/projects.locations.reasoningEngines)). So a permission granted for one agent can be used by every other agent in the project.
+
+Calls to Google's hosted models go to a publisher model path (`.../publishers/google/models/...`), as Google's `generateContent` example shows ([Google Cloud: Model Armor and Agent Platform](https://docs.cloud.google.com/model-armor/model-armor-vertex-integration)). They are not an endpoint in your project, so the endpoint list will not show them. Pair the list with your usage or billing data to find projects that call hosted models.
+
+## Normalise it into one table
+
+Merge the output into one row per AI resource. These columns let you answer the CISO's follow-up questions without going back to the CLI.
+
+| Column | Why it matters | AWS source | Azure source | Google Cloud source |
+| --- | --- | --- | --- | --- |
+| **cloud, account, region** | Where to act | CLI profile and Region | `subscriptionId`, `location` | project, region |
+| **kind** | Model API, endpoint, agent or notebook | Command you ran | `kind`, resource type | Command you ran |
+| **model** | What is actually answering | `modelId`, `foundationModel`, `ModelName` | `properties.model.name` | `deployedModels[].model` |
+| **owner** | Who answers for it | Resource tags (`list-tags-for-resource`, `list-tags`) | `tags` | `labels` |
+| **identity** | What it can do if misused | `agentResourceRoleArn`, `roleArn`, `ExecutionRoleArn` | `identity.type` | `serviceAccount` |
+| **data reached** | What a prompt could pull out | Knowledge bases, and what the role can read | What the managed identity can read | What the service account can read |
+| **guardrail** | Whether harmful prompts are screened | `guardrailConfiguration`, account enforcement | `raiPolicyName` | Model Armor floor setting for the project |
+| **exposure** | Who can reach it | `networkMode`, `VpcConfig` | `publicNetworkAccess`, `public_network_access` | `network`, `privateServiceConnectConfig` |
+
+A CSV header that works in any spreadsheet:
+
+```
+cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,exposure,last_seen
+```
+
+## The five fields that matter most, and why
+
+1. **Owner.** An AI resource without an owner is the one nobody patches, rotates or retires. Tags are the cheapest fix: make an owner tag mandatory at creation.
+2. **Data reached.** A model is only as sensitive as what it can read. Follow the run-as identity to the stores it can read, and list each Bedrock knowledge base's data source.
+3. **Guardrail attached.** Bedrock agents carry a `guardrailConfiguration`, and Azure deployments carry a `raiPolicyName`. On Google Cloud, check the project's Model Armor floor setting. Our [guardrail comparison](/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor) has the commands for all three.
+4. **Identity it runs as.** Agents act on your behalf. An agent role with admin or wide write access turns a prompt injection into a change in your account. Check every `roleArn`, managed identity and service account the same way you check human admins.
+5. **Public exposure.** An endpoint with public network access and key-based auth can be called by anyone with the key. Azure's `disableLocalAuth` and AgentCore's `networkMode` tell you which you have.
+
+## Checklist before you call it done
+
+- Every Region, subscription and project is in the loop, including sandboxes.
+- CloudTrail model counts cover all four Bedrock inference event names.
+- Every row has an owner, or "unknown, needs triage".
+- Every agent row has its run-as identity and a note on what that identity can write.
+- Every row has a guardrail value, even if the value is "none".
+- Rows with public exposure and key auth are flagged for review.
+- The inventory has a date and a plan to refresh it. A one-off list is out of date within weeks.
+
+## Where Onam fits (that is us)
+
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. For each service it checks whether the provider's guardrail is present (Bedrock Guardrails, Azure content filters, Google Model Armor) and links AI workloads to the data they can reach. It treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI apps found in connected SaaS platforms, such as Microsoft Copilot and Claude in Google Workspace, appear in the same inventory. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+
+- **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### How do I list all Bedrock models used in my AWS account?
+Foundation models are not resources in your account, so use CloudTrail. Bedrock logs `InvokeModel`, `InvokeModelWithResponseStream`, `Converse` and `ConverseStream` as management events. Run `aws cloudtrail lookup-events` for each event name in each Region and count the `modelId` values. Lookup covers the last 90 days. Add `list-custom-models`, `list-imported-models` and `list-provisioned-model-throughputs` for models you own.
+
+### How do I list all Azure OpenAI deployments across subscriptions?
+Use Azure Resource Graph (`az graph query`) to find every account where the kind is `OpenAI` or `AIServices`, then run `az cognitiveservices account deployment list` for each account. The deployment output includes the model name, version and `raiPolicyName`.
+
+### How do I list Vertex AI endpoints in every region?
+`gcloud ai endpoints list` is regional, so loop over regions with `--region`. Google now calls Vertex AI endpoints "Gemini Enterprise Agent Platform Endpoints", but the command is the same.
+
+### Do AI agents need their own identity?
+Each platform runs agents under an identity: a Bedrock agent resource role, an AgentCore runtime role, an Azure managed identity or a Google service account. Google warns that reasoning engines without their own identity share one default service agent across the project. Give each agent its own identity with the least access it needs.
+
+### What fields should an AI inventory include?
+At minimum: cloud, account, region, kind, model, owner, run-as identity, data reached, guardrail attached and public exposure, plus the date you last saw the resource.
+
+### Is a spreadsheet enough for an AI inventory?
+For a first pass, yes. The weakness is freshness: new deployments and agents appear every week, so either schedule the scripts or use a tool that reads the cloud APIs continuously.
+:::
+
+## Corrections
+
+Every command and field above was checked against the provider's own reference pages on 28 November 2026. CLIs change, and Google's product names changed recently, so check the linked page if a command fails. If anything here is wrong, email hello@onamsecurity.com and we will correct it.
+
+:::next Read next
+### Is every model behind a guardrail? | /resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor
+Bedrock Guardrails, Azure content filters and Model Armor compared, with the commands to check each one is attached.
+### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
+Find the AI apps connected to Google Workspace and Microsoft 365.
+### See the AI inventory in the product | /platform/ai-spm/inventory | cta
+Managed AI on AWS, Azure and Google Cloud in one list, with guardrail presence and data links.
+:::
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/ai-inventory-aws-azure-google-cloud)** · [Book a demo](/request-demo)
+
+---
+
+## How to find the AI apps connected to Google Workspace and Microsoft 365
+URL: https://www.onamsecurity.com/resources/blog/find-ai-apps-google-workspace-microsoft-365
+Published: November 28, 2026
+
+> **Monday, 08:40, a hypothetical but common start to the week.** The CISO asks: "Is anyone feeding our mail into an AI note-taker?" Nobody bought one. But any user could have clicked "Allow" on an AI assistant, a meeting bot or a chat app connector, and that click gave the app a standing token to their mail, files or calendar. Both admin consoles can show you every one of those grants. Here is where to look, what to run, and which scopes deserve a second look.
+
+:::answer
+To find the AI apps connected to Google Workspace, open the Admin console at Security, then Access and data control, then API controls, then Manage Third-Party App Access. Open Accessed apps, then filter and download the list with its scopes. To find them in Microsoft 365, open the Microsoft Entra admin center at Enterprise apps, then All applications, and check each app's Permissions tab. Or export every delegated grant with Microsoft Graph PowerShell. Search the names for AI terms, then review apps that hold mail, file or transcript scopes, especially grants made for the whole organization.
+:::
+
+*We checked every console path, API and scope below against Google's and Microsoft's own documentation on 28 November 2026, and link each one. App names such as ChatGPT, Claude, Copilot or "note-taker" are search terms, not findings about those products. Onam sells a platform that lists AI apps in connected SaaS; our section is labelled.*
+
+## Why AI apps arrive without a purchase order
+
+Both suites let users grant apps access to their own data through OAuth consent. In Microsoft Entra ID, "by default, all users are allowed to consent to applications for permissions that don't require administrator consent". Microsoft's example is that a user can let an app read their mailbox ([Microsoft Learn: user consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent)). Microsoft's permissions reference shows that the delegated versions of `Mail.Read`, `Files.Read.All` and `Calendars.Read` need no admin consent ([Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)). Google Workspace lets admins mark apps Trusted, Limited, Specific Google data or Blocked, and decide what happens to apps nobody has configured yet ([Google Workspace Admin Help: control which apps access data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data)).
+
+So the inventory you need is not a list of purchases. It is a list of grants.
+
+## Google Workspace: console steps
+
+1. In the Google Admin console, go to **Security > Access and data control > API controls**. You need the Service Settings administrator privilege.
+2. Click **Manage Third-Party App Access**. In **Accessed apps**, click **View list**. For each app, Google shows the number of users and the "Requested services", meaning the Google APIs (OAuth scopes) the app uses, such as Gmail, Calendar or Drive.
+3. Click **Add a filter > Requested services** to show only apps that touch Gmail or Drive.
+4. Click **Download list**. For accessed apps, the CSV adds verification status, organizational unit and the API scopes for each service.
+5. Open any app to see its access setting and the exact OAuth scopes it requests.
+
+All five steps are from Google's [app access control article](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data). Two caveats from the same page: details "typically appear 24–48 hours after authorization", and OAuth scopes "aren't shown for Google-owned apps".
+
+**Who authorized what, and when.** Go to **Reporting > Audit and investigation > OAuth log events**. The log records each time a third-party app is authorized, with the app name, client ID, scopes and user ([Google Workspace Admin Help: OAuth log events](https://knowledge.workspace.google.com/admin/reports/oauth-log-events)). By default it shows the last 7 days, so widen the date range.
+
+**AI agents that use Google's MCP tools or CLI.** Google now has a separate control for these. External agents that connect through Google Workspace MCP tools or the Google Workspace CLI "sign in using OAuth 2.0 client IDs", so you trust, limit or block them in the same API controls. Under **Agents > Settings**, you can require user approval for agent actions such as external sharing. Agent actions are then recorded in audit logs with "By an agent", "Agent ID" and "User approved" attributes ([Google Workspace Admin Help: control which apps access data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data)).
+
+## Google Workspace: the API route
+
+For a scripted, per-user view, use the Admin SDK. Both calls need an admin token with the right scope.
+
+```
+# Tokens one user has granted: clientId, displayText, scopes, nativeApp
+GET https://admin.googleapis.com/admin/directory/v1/users/{userKey}/tokens
+
+# Every authorization event in the domain, with app name and scopes
+GET https://admin.googleapis.com/admin/reports/v1/activity/users/all/applications/token?eventName=authorize
+```
+
+References: [Directory API tokens.list](https://developers.google.com/workspace/admin/directory/reference/rest/v1/tokens/list) (requires the `admin.directory.user.security` scope), the [Token resource](https://developers.google.com/workspace/admin/directory/reference/rest/v1/tokens) (`clientId`, `scopes`, `displayText`, `anonymous`, `nativeApp`), and [OAuth token audit events](https://developers.google.com/workspace/admin/reports/v1/appendix/activity/token) (`authorize`, `revoke` and `activity` events). The Directory API also has `tokens.delete` to revoke one user's grant to one app.
+
+## Microsoft 365: console steps
+
+1. Sign in to the Microsoft Entra admin center as at least a Cloud Application Administrator.
+2. Go to **Entra ID > Enterprise apps > All applications** and select an app.
+3. Select **Permissions**. The **Admin consent** tab shows permissions granted for the whole organization. The **User consent** tab shows grants made by individual users or groups.
+4. Select a permission to see its details. You can revoke admin-consented permissions here. User-consented permissions can only be revoked with Microsoft Graph or PowerShell.
+
+Source: [Microsoft Learn: review permissions granted to enterprise applications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions). Checking apps one by one does not scale, so export everything instead.
+
+## Microsoft 365: export every grant with Graph PowerShell
+
+```
+Connect-MgGraph -Scopes "Application.Read.All","Directory.Read.All"
+
+# Every delegated grant in the tenant, with the app's display name
+$grants = Get-MgOauth2PermissionGrant -All
+$grants | ForEach-Object {
+  $sp = Get-MgServicePrincipal -ServicePrincipalId $_.ClientId
+  [pscustomobject]@{
+    App         = $sp.DisplayName
+    AppId       = $sp.AppId
+    ConsentType = $_.ConsentType     # AllPrincipals = whole organization
+    PrincipalId = $_.PrincipalId     # the user, for per-user grants
+    Scope       = $_.Scope
+  }
+} | Export-Csv grants.csv -NoTypeInformation
+
+# Application permissions (no signed-in user) for one app
+Get-MgServicePrincipalAppRoleAssignment -ServicePrincipalId <service-principal-id> -All
+```
+
+Listing grants is read-only: Microsoft names `Directory.Read.All` as the least-privileged permission, and Global Reader as one of the roles that can run it ([Microsoft Graph: list oauth2PermissionGrants](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-list?view=graph-rest-1.0)). `Get-MgOauth2PermissionGrant`, `Get-MgServicePrincipal` and `Get-MgServicePrincipalAppRoleAssignment` are the cmdlets Microsoft uses in its own review script. The Graph equivalents are `GET /servicePrincipals/{id}/oauth2PermissionGrants` and `GET /servicePrincipals/{id}/appRoleAssignments` ([Microsoft Learn: review permissions](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions)). The tenant-wide list is `GET /oauth2PermissionGrants`, and each grant has `clientId`, `consentType`, `principalId`, `resourceId` and a space-separated `scope` ([Microsoft Graph: list oauth2PermissionGrants](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-list?view=graph-rest-1.0)). Microsoft's guide to [illicit consent grants](https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants) also points to "Consent to application" entries in the Purview audit log, so you can see when each grant was made.
+
+**AI agents in the Microsoft 365 admin center.** If you license Microsoft Agent 365, its agent registry "lists the agents in your organization", from Microsoft, partners and your own teams. It shows each agent's owner, how much it is used and its risk signals ([Microsoft Learn: Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)). It is licensed per user, so the Entra and Graph steps above remain the baseline that works in every tenant.
+
+## How to spot the AI apps in the list
+
+| Signal | Google Workspace | Microsoft 365 | Why it matters |
+| --- | --- | --- | --- |
+| **Name or publisher** | App name in Accessed apps | `DisplayName` and publisher on the service principal | Search for terms like ChatGPT, Claude, Copilot, Gemini, GPT, assistant, AI, note-taker, notetaker, transcript and meeting |
+| **Data scopes** | Gmail, Drive or Chat in Requested services | `Mail.*`, `Files.*`, `Sites.*`, `Calendars.*`, `OnlineMeetingTranscript.*` in `Scope` | Assistants and meeting bots need mail, files, calendars or transcripts to work |
+| **Breadth** | User count on the app | `ConsentType` of `AllPrincipals` | One grant for the whole organization reaches everyone's data |
+| **Verification** | Verification status column | Publisher verification on the app | Unverified apps deserve a closer read |
+| **Standing access** | Token still present for the user | `offline_access` in the scope | The app keeps access while the user is away |
+
+Microsoft describes `offline_access` as letting the app "see and update the data you gave it access to, even when users are not currently using the app" ([Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)). Name matching is a starting point, not a verdict. A tool built on a language model may not say so in its name, so the scope columns matter more than the names.
+
+## Which scopes deserve a second look
+
+**Google's own high-risk list.** Google publishes the scopes it treats as high-risk for Gmail, Drive and Docs, and Chat, and lets you restrict them ([Google Workspace Admin Help](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data)). The ones an AI assistant or note-taker is most likely to ask for:
+
+| Scope | Service |
+| --- | --- |
+| `https://mail.google.com/` | Gmail, full access |
+| `https://www.googleapis.com/auth/gmail.readonly` | Gmail, read |
+| `https://www.googleapis.com/auth/gmail.send` | Gmail, send |
+| `https://www.googleapis.com/auth/drive` | Drive, full access |
+| `https://www.googleapis.com/auth/drive.readonly` | Drive, read |
+| `https://www.googleapis.com/auth/drive.meet.readonly` | Drive, Meet files |
+| `https://www.googleapis.com/auth/documents.readonly` | Docs, read |
+| `https://www.googleapis.com/auth/chat.messages.readonly` | Chat, read |
+
+**Microsoft Graph permissions that read content.** Descriptions are from [Microsoft's permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference):
+
+| Permission | Delegated (on behalf of a user) | Application (no user) |
+| --- | --- | --- |
+| `Mail.Read` | "Allows the app to read the signed-in user's mailbox"; no admin consent needed | "read mail in all mailboxes" |
+| `Files.Read.All` | "read all files the signed-in user can access"; no admin consent needed | "read all files in all site collections" |
+| `Calendars.Read` | "read events in user calendars"; no admin consent needed | "read events of all calendars" |
+| `OnlineMeetingTranscript.Read.All` | "read all transcripts of online meetings"; admin consent required | "read all transcripts of all online meetings" |
+| `Mail.Send` | "send mail as users in the organization" | "send mail as any user" |
+
+Microsoft's own advice for reviewing grants: look for `AllPrincipals` consent, where "every non-Microsoft application with this permission should be reviewed carefully", and for permissions with Read, Write or All in the name ([Microsoft Learn: illicit consent grants](https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants)).
+
+## What to do with what you find
+
+:::steps Triage in five moves
+### 1. Sort by reach
+Put organization-wide grants (`AllPrincipals`, or apps with many users) and application permissions first. Then sort by scope: send and full-access scopes before read-only ones.
+### 2. Find an owner
+For each AI app, find the team that uses it and the business reason. An app nobody claims goes to the top of the revoke list.
+### 3. Decide: approve, narrow or remove
+In Google Workspace, mark approved apps **Trusted** or **Specific Google data**, which limits them to the scopes you choose, and **Block** the rest. In Microsoft Entra, revoke admin consent in the portal, and remove user grants with `Remove-MgOauth2PermissionGrant` (Microsoft's documented route for user consent).
+### 4. Stop the next one
+In Entra, Microsoft recommends allowing user consent "only for applications that have been published by a verified publisher". The built-in policy `microsoft-user-default-low` allows user consent only for apps from verified publishers and only for permissions you classify as low impact. In Google Workspace, restrict Gmail and Drive access and choose a setting for unconfigured apps.
+### 5. Watch the logs
+Review new OAuth authorizations each week: the Google OAuth log events and the Microsoft Purview "Consent to application" audit entries.
+:::
+
+Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants) tools to detect, investigate and remediate OAuth apps, if you already license it.
+
+## Where Onam fits (that is us)
+
+Onam's AI security lists AI apps found in connected SaaS platforms, for example Microsoft Copilot and Claude in Google Workspace, in the same AI inventory as managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also covers provider guardrail presence (Bedrock Guardrails, Azure content filters, Google Model Armor), AI-to-data links, and AI agents treated as identities, with findings when an agent has admin or wide write permissions. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+
+- **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### How do I see which third-party apps have access to Google Workspace?
+In the Google Admin console, go to Security, then Access and data control, then API controls, then Manage Third-Party App Access, and open Accessed apps. Each app shows its user count and requested services. Download list exports the scopes to CSV. You need the Service Settings administrator privilege.
+
+### How do I find which apps users have consented to in Microsoft 365?
+In the Microsoft Entra admin center, go to Enterprise apps, then All applications, then pick an app and open Permissions. The User consent tab shows per-user grants. For the whole tenant at once, run `Get-MgOauth2PermissionGrant -All` in Microsoft Graph PowerShell, or call `GET /oauth2PermissionGrants`.
+
+### Can users connect ChatGPT or Claude to their work email without admin approval?
+It depends on your settings. By default, Microsoft Entra lets users consent to permissions that don't need admin consent, and the delegated `Mail.Read` permission is one of them. In Google Workspace it depends on your API controls: if you restrict Gmail, only apps you mark Trusted or Specific Google data can access it.
+
+### Which OAuth scopes are high-risk in Google Workspace?
+Google publishes the list for Gmail (for example `https://mail.google.com/`, `gmail.readonly`, `gmail.send`), Drive and Docs (for example `drive`, `drive.readonly`, `documents`), and Chat (for example `chat.messages`). Admins can restrict access to these scopes.
+
+### How do I revoke an app's access to Microsoft 365 data?
+Revoke admin-consented permissions on the app's Permissions page in the Entra admin center. Remove user-consented grants with `Remove-MgOauth2PermissionGrant` or `DELETE /oAuth2PermissionGrants/{id}`, and remove application permissions with the app role assignment cmdlets.
+
+### Are AI meeting note-takers a security risk?
+They are as risky as the scopes they hold. A note-taker that can read calendars and meeting transcripts for the whole organization sees much more than one that only joins meetings it is invited to. Check the scopes and the consent type, not the product name.
+:::
+
+## Corrections
+
+Every console path, API and scope above comes from Google's or Microsoft's own documentation, read on 28 November 2026. Admin consoles change often, so check the linked page if a menu has moved. If anything here is wrong, email hello@onamsecurity.com and we will correct it.
+
+:::next Read next
+### How do I list every AI model we run across three clouds? | /resources/blog/ai-inventory-aws-azure-google-cloud
+CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Vertex AI, merged into one table.
+### Is every model behind a guardrail? | /resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor
+Bedrock Guardrails, Azure content filters and Model Armor compared.
+### See AI in SaaS in the product | /platform/ai-spm/ai-in-saas | cta
+AI apps found in connected SaaS, listed in the same AI inventory as your cloud AI.
+:::
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/find-ai-apps-google-workspace-microsoft-365)** · [Book a demo](/request-demo)
+
+---
+
+## How to find MCP servers and SDKs in your SBOM (and why it matters)
+URL: https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom
+Published: November 28, 2026
+
+:::answer
+To find Model Context Protocol (MCP) code in your software, search your SBOMs for the official MCP SDK packages: `@modelcontextprotocol/*` on npm, `mcp` on PyPI, `io.modelcontextprotocol*` on Maven Central, `ModelContextProtocol*` on NuGet, `github.com/modelcontextprotocol/go-sdk` in Go, `rmcp` on crates.io, `mcp` on RubyGems, `mcp/*` on Packagist and `modelcontextprotocol/swift-sdk` in Swift. Every hit is a server or a client. For each one, record where it runs, which tools it exposes and which credentials it holds.
+:::
+
+*Package names were checked on 28 November 2026 against the [official SDK list](https://modelcontextprotocol.io/docs/sdk), each SDK's GitHub repository and its package registry. Onam sells a security platform that builds an AI bill of materials from SBOMs, and says so in its own labelled section below.*
+
+## The Monday question
+
+Someone in the security review asks: *"Which of our services run an MCP server, and what can it touch?"* Nobody in the room knows. A developer added an MCP server so an AI assistant could query the ticket system, another team wrapped an internal API in one, and a data team is testing a client inside a notebook image.
+
+You do not need a new tool to start answering. If you already make SBOMs for your repositories and container images, the answer is mostly in there. MCP servers and clients are built with SDKs, and SDKs are dependencies.
+
+## Why an MCP SDK deserves its own line in the inventory
+
+MCP lets an AI application call **tools** that a server exposes. The project describes every official SDK the same way: they create "MCP servers that expose tools, resources, and prompts" and "MCP clients that can connect to any MCP server" ([MCP SDKs](https://modelcontextprotocol.io/docs/sdk)). A tool is code that runs with the server's permissions. So an MCP server is a new way in to whatever its credentials can reach, and a language model decides when to call it.
+
+The project's own [security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) name the risks you should check against:
+
+- **Token passthrough.** The guidance calls it "an anti-pattern" and says "MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server."
+- **Broad scopes.** It warns about tokens "carrying broad scopes (`files:*`, `db:*`, `admin:*`)" and lists "using wildcard or omnibus scopes" as a common mistake.
+- **Local servers.** Servers that run on a user's machine "may have direct access to the user's system and may be accessible to other processes running on the user's machine."
+
+The SDK version matters too. The TypeScript SDK's v1 line (`@modelcontextprotocol/sdk`) "continues to receive bug fixes and security updates for at least six months after the v2 release (2026-07-27)" ([TypeScript SDK README](https://github.com/modelcontextprotocol/typescript-sdk)). A v1 hit is a dated upgrade to plan, not an emergency.
+
+## The official MCP SDKs and their package names
+
+The MCP project lists ten official SDKs, in three tiers ([MCP SDKs](https://modelcontextprotocol.io/docs/sdk)). These are the names you will see in an SBOM:
+
+| Language | Package names to search for | Registry | Package URL (purl) prefix | Tier |
+| --- | --- | --- | --- | --- |
+| TypeScript | `@modelcontextprotocol/server`, `@modelcontextprotocol/client` (v2); `@modelcontextprotocol/sdk` (v1) | [npm](https://www.npmjs.com/package/@modelcontextprotocol/server) | `pkg:npm/%40modelcontextprotocol/` | 1 |
+| Python | `mcp` | [PyPI](https://pypi.org/project/mcp/) | `pkg:pypi/mcp` | 1 |
+| C# | `ModelContextProtocol`, `ModelContextProtocol.Core`, `ModelContextProtocol.AspNetCore` | [NuGet](https://www.nuget.org/packages/ModelContextProtocol) | `pkg:nuget/ModelContextProtocol` | 1 |
+| Go | `github.com/modelcontextprotocol/go-sdk` | [Go packages](https://pkg.go.dev/github.com/modelcontextprotocol/go-sdk) | `pkg:golang/github.com/modelcontextprotocol/go-sdk` | 1 |
+| Rust | `rmcp`, `rmcp-macros` | [crates.io](https://crates.io/crates/rmcp) | `pkg:cargo/rmcp` | 1 |
+| Ruby | `mcp` | [RubyGems](https://rubygems.org/gems/mcp) | `pkg:gem/mcp` | 1 |
+| Java | `io.modelcontextprotocol.sdk:mcp` (also `mcp-core` and the Spring modules) | [Maven Central](https://central.sonatype.com/artifact/io.modelcontextprotocol.sdk/mcp) | `pkg:maven/io.modelcontextprotocol.sdk/` | 2 |
+| Swift | `github.com/modelcontextprotocol/swift-sdk` | [Swift Package Manager](https://github.com/modelcontextprotocol/swift-sdk) | `pkg:swift/github.com/modelcontextprotocol/swift-sdk` | 3 |
+| PHP | `mcp/sdk`, or `mcp/server`, `mcp/client` and `mcp/schema` | [Packagist](https://packagist.org/packages/mcp/sdk) | `pkg:composer/mcp/` | 3 |
+| Kotlin | `io.modelcontextprotocol:kotlin-sdk`, `kotlin-sdk-client`, `kotlin-sdk-server` | [Maven Central](https://central.sonatype.com/artifact/io.modelcontextprotocol/kotlin-sdk) | `pkg:maven/io.modelcontextprotocol/kotlin-sdk` | 3 |
+
+Two things to watch. The names `mcp` on PyPI and RubyGems are short, so match them exactly, not as a prefix, or you will catch unrelated packages that start with "mcp". And the `@modelcontextprotocol` npm scope also holds the project's tools, such as the [MCP Inspector](https://github.com/modelcontextprotocol/inspector), and reference servers such as `@modelcontextprotocol/server-everything`, so a hit in that scope is not always an SDK. Purl formats follow the [package-url type definitions](https://github.com/package-url/purl-spec/tree/main/types): npm scopes are written with `%40` for the `@` sign, and Go namespaces are lower case.
+
+## Step 1: make an SBOM if you do not have one
+
+[Syft](https://github.com/anchore/syft) is an open-source SBOM generator. It reads a directory or a container image and writes CycloneDX or SPDX JSON. The commands below follow the examples in its README:
+
+```
+# a source directory, as CycloneDX JSON
+syft ./my-service -o cyclonedx-json=./sbom.cdx.json
+
+# a container image, as both SPDX and CycloneDX JSON
+syft <image> -o spdx-json=./sbom.spdx.json -o cyclonedx-json=./sbom.cdx.json
+```
+
+Scan the images you deploy as well as the repositories. An image shows what actually runs, including packages installed at build time that are not in a lockfile.
+
+## Step 2: search the SBOM for MCP packages
+
+Both formats identify a component by its purl: CycloneDX in each component's `purl` field ([CycloneDX 1.6 schema](https://cyclonedx.org/docs/1.6/json/)), SPDX 2.3 in a package's `externalRefs` entry whose `referenceType` is `purl` ([SPDX 2.3 schema](https://github.com/spdx/spdx-spec/blob/support/2.3/schemas/spdx-schema.json)). One regular expression covers all ten SDKs:
+
+```
+RE='^pkg:(npm/(%40|@)modelcontextprotocol/|pypi/mcp(@|$)|maven/io.modelcontextprotocol|nuget/modelcontextprotocol|golang/github.com/modelcontextprotocol/|cargo/rmcp(-macros)?(@|$)|gem/mcp(@|$)|composer/mcp/|swift/github.com/modelcontextprotocol/)'
+```
+
+**CycloneDX JSON.** This walks the whole document, so it also finds components nested inside other components:
+
+```
+jq -r --arg re "$RE" '.. | objects | select(.purl? and (.purl | test($re; "i"))) | .purl' sbom.cdx.json
+```
+
+**SPDX JSON.** This prints the package name, version and purl, separated by tabs:
+
+```
+jq -r --arg re "$RE" '.packages[] | . as $p | .externalRefs[]? | select(.referenceType == "purl" and (.referenceLocator | test($re; "i"))) | [$p.name, $p.versionInfo, .referenceLocator] | @tsv' sbom.spdx.json
+```
+
+**A folder of SBOMs, any format, no jq.** Useful when SBOMs from many pipelines land in one bucket:
+
+```
+grep -ohE 'pkg:[^"]+' sboms/*.json | grep -iE "$RE" | sort | uniq -c | sort -rn
+```
+
+We tested these commands with jq 1.7 against small CycloneDX 1.6 and SPDX 2.3 files built to each schema. A real SBOM from your generator may differ in detail; if a search finds nothing where you expect a hit, open the file and check how it writes purls.
+
+## Step 3: record what each hit means
+
+A package name tells you MCP code is present. It does not tell you the risk. For every hit, write down:
+
+| Record | Why it matters | How to find it |
+| --- | --- | --- |
+| Server, client or both | A server exposes tools; a client calls other people's servers | The package: TypeScript v2 and PHP split server and client packages; read the code for the others |
+| Where it runs | A local server runs on a laptop with the user's access; a deployed server is reachable over the network | stdio means a local subprocess; a URL means Streamable HTTP, "the transport you deploy" ([Python SDK README](https://github.com/modelcontextprotocol/python-sdk)) |
+| Tools it exposes | Each tool is an action a model can trigger | Run `npx @modelcontextprotocol/inspector --cli <command or URL> --method tools/list` ([Inspector CLI](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md)) |
+| Credentials it holds | These decide the blast radius of a misused tool | Environment variables, mounted secrets, the cloud role of the workload it runs on |
+| Token handling | Passthrough and wide scopes are named risks | Check that it accepts only tokens issued for it, and which scopes it requests |
+| Owner and SDK version | Someone has to patch it | The repository's owners file; the version in the SBOM |
+
+Run the Inspector against a test instance, not production: listing tools is read-only, but calling them is not. Also note that the Inspector stores OAuth tokens and other secrets in the OS keychain where one exists, and otherwise in an unencrypted file unless you supply a key ([Inspector README](https://github.com/modelcontextprotocol/inspector)).
+
+## What an SBOM search will miss
+
+- **Servers built without an official SDK.** Third-party frameworks and hand-written protocol code will not match these names.
+- **Servers started at run time.** An MCP client configuration that launches a server with a command such as `npx` on a developer's machine fetches the package when it runs, so it is not in your repository's or image's SBOM.
+- **Copied code.** Source pasted in from an SDK, rather than installed as a dependency, has no package entry.
+
+Pair the SBOM search with a search of MCP client configuration files on developer machines and in your agent platforms.
+
+## AI-BOM and SBOM, briefly
+
+An SBOM lists the software components in a product. An **AI bill of materials (AI-BOM)** adds the AI parts: models, datasets and the libraries and servers that run them. The standards already have room for it. CycloneDX has a `machine-learning-model` component type and model cards, and describes its [AI/ML-BOM](https://cyclonedx.org/capabilities/mlbom/) as "model and dataset transparency". SPDX 3.0 has an [AI profile](https://spdx.github.io/spdx-spec/v3.0.1/model/AI/AI/) for "documenting and sharing information about AI software packages". The purl specification also has `huggingface` and `mlflow` types for models ([purl types index](https://github.com/package-url/purl-spec/blob/main/purl-types-index.json)).
+
+In practice, many teams start an AI-BOM the way this post does: by filtering the SBOMs they already have. Two more searches on the same files:
+
+```
+# models identified by purl
+grep -ohE 'pkg:(huggingface|mlflow)/[^"]+' sboms/*.json | sort -u
+
+# CycloneDX components declared as machine-learning models
+jq -r '.. | objects | select(.type? == "machine-learning-model") | .name' sbom.cdx.json
+```
+
+## Print this: the MCP inventory checklist
+
+```
+MCP INVENTORY CHECKLIST
+
+[ ] SBOMs exist for every repository AND every deployed image
+[ ] Searched all SBOMs with the MCP SDK pattern (npm, PyPI, Maven,
+    NuGet, Go, crates.io, RubyGems, Packagist, Swift)
+[ ] Each hit marked: server / client / both
+[ ] Each server marked: local (stdio) / deployed (HTTP)
+[ ] tools/list captured for each server, from a test instance
+[ ] Credentials each server holds written down, with their scope
+[ ] Checked: accepts only tokens issued for it (no passthrough)
+[ ] Checked: no wildcard or "full access" scopes
+[ ] Owner and SDK version recorded; v1 TypeScript upgrades planned
+[ ] MCP client configs on developer machines reviewed separately
+[ ] Re-run on every release, not once
+```
+
+## Where Onam fits (that is us)
+
+Onam builds SBOMs for your repositories and images, and its AI bill of materials picks the AI libraries, model servers and MCP SDKs out of them. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
+
+- **The honest limit:** Rust is not one of the 13 languages. If your MCP server is written with the Rust SDK (`rmcp`), Onam's static analysis does not check that server's own code.
+
+Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.
+
+:::faq Frequently asked questions
+### How do I find MCP servers in my SBOM?
+Search the SBOM's package URLs for the official MCP SDK packages, such as `@modelcontextprotocol/server` on npm, `mcp` on PyPI and `rmcp` on crates.io. The jq and grep commands above do this for CycloneDX and SPDX JSON files in one pass.
+
+### What is the package name of the MCP Python SDK?
+`mcp` on PyPI. The project's README installs it with `uv add "mcp[cli]"` or `pip install "mcp[cli]"`.
+
+### What is the npm package for the Model Context Protocol SDK?
+Version 2 is split into `@modelcontextprotocol/server` and `@modelcontextprotocol/client`, plus optional middleware packages. Version 1 is `@modelcontextprotocol/sdk`, which keeps receiving fixes for at least six months after the v2 release on 27 July 2026.
+
+### Which languages have official MCP SDKs?
+Ten, as of 28 November 2026: TypeScript, Python, C#, Go, Rust and Ruby (Tier 1), Java (Tier 2), and Swift, PHP and Kotlin (Tier 3).
+
+### What is the difference between an AI-BOM and an SBOM?
+An SBOM lists software components. An AI-BOM lists the AI parts, such as models, datasets, AI libraries and model servers. CycloneDX and SPDX 3.0 can both describe AI components, and filtering an existing SBOM for AI packages is a practical first AI-BOM.
+
+### Is an MCP server a security risk?
+It can be, because it lets a model trigger actions with the server's credentials. The MCP project's security best practices name token passthrough, broad scopes and local server compromise as risks. Record each server's tools and credentials so you know what a misused tool could reach.
+:::
+
+:::next Where to go next
+### What does Onam's AI security cover? | /platform/ai-spm
+AI inventory, the AI bill of materials and guardrail checks, with the limits listed.
+### How does Onam's code security work? | /platform/code-security
+Static analysis in 13 languages, libraries and SBOMs.
+### Gate pipelines on new findings only | /resources/blog/ci-cd-security-gates-delta-gating
+How to block new risk without failing every build on old debt.
+### Run a free audit scan | /audit-scan | cta
+One read-only scan of one cloud account, no commitment.
+:::
+
+## Corrections
+
+Package names, tiers and commands above come from the MCP project's own pages and repositories, the package registries, and the Syft, CycloneDX, SPDX and package-url projects, all read on 28 November 2026. SDKs move quickly: check the [official SDK list](https://modelcontextprotocol.io/docs/sdk) before you rely on the pattern. If anything is wrong or out of date, email hello@onamsecurity.com and it will be corrected.
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/find-mcp-sdks-in-your-sbom)** · [Book a demo](/request-demo)
+
+---
+
+## Snowflake security posture checklist: 15 settings to check
+URL: https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist
+Published: November 28, 2026
+
+:::answer
+A Snowflake security posture check comes down to four questions: who can sign in, from where, with how much power, and where data can leave. The 15 checks below cover them: Trust Center scanners, MFA and authentication policies, legacy service users and key pairs, network policies, ACCOUNTADMIN, OAuth role blocking, inactive users, password and session policies, SCIM, outbound shares and ad hoc unloads. Each one has the SQL to check it and the fix, from Snowflake's own documentation.
+:::
+
+*Every command, parameter and default below was checked against [Snowflake's documentation](https://docs.snowflake.com/) on 28 November 2026. Onam sells a security platform with Snowflake posture checks and says so in its own labelled section below.*
+
+## The Monday question
+
+The question to ask is: *"If someone had a valid password for one of our Snowflake users, what would stop them?"*
+
+That was the question behind the 2024 incidents. On 10 June 2024, Mandiant [reported](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion) that a threat actor it tracks as UNC5537 was "systematically compromising Snowflake customer instances using stolen customer credentials", and that Mandiant and Snowflake had notified "approximately 165 potentially exposed organizations". Mandiant found no evidence that the access "stemmed from a breach of Snowflake's enterprise environment". It named three factors:
+
+- The accounts "were not configured with multi-factor authentication enabled".
+- Credentials stolen by infostealer malware "were still valid, in some cases years after they were stolen".
+- The instances "did not have network allow lists in place to only allow access from trusted locations".
+
+All three are account settings you can check with a query. So are the rest of this list.
+
+## Before you run anything
+
+- **Role.** Most queries read the `SNOWFLAKE.ACCOUNT_USAGE` views. Run them as ACCOUNTADMIN, or have ACCOUNTADMIN grant your role access, either with IMPORTED PRIVILEGES on the SNOWFLAKE database or with narrower database roles such as SECURITY_VIEWER ([Account Usage](https://docs.snowflake.com/en/sql-reference/account-usage)).
+- **Latency.** The USERS, LOGIN_HISTORY and GRANTS_TO_USERS views can lag by up to two hours ([USERS view](https://docs.snowflake.com/en/sql-reference/account-usage/users)).
+- **Placeholders.** Replace anything in angle brackets, such as `<your_account_name>` and `<db>`, with your own names.
+
+## The 15 checks at a glance
+
+| # | Check | Where to look | What good looks like |
+| --- | --- | --- | --- |
+| 1 | Trust Center scanners | Snowsight, Trust Center | CIS Benchmarks package switched on, violations reviewed |
+| 2 | Human password users without MFA | `ACCOUNT_USAGE.USERS` | None |
+| 3 | Account authentication policy | `POLICY_REFERENCES` | `MFA_ENROLLMENT = 'REQUIRED'` set on the account |
+| 4 | Single-factor sign-ins | `ACCOUNT_USAGE.LOGIN_HISTORY` | No password sign-ins without a second factor |
+| 5 | Legacy service users | `ACCOUNT_USAGE.USERS` | No `TYPE = LEGACY_SERVICE` users |
+| 6 | Service user credentials | `USERS`, `DESC USER` | Key pairs or workload identity, rotated |
+| 7 | Network policies | `SHOW PARAMETERS`, `POLICY_REFERENCES` | Account policy active; tighter policies on service users |
+| 8 | ACCOUNTADMIN holders | `SHOW GRANTS OF ROLE` | Few people, at least two, MFA, nobody's default role |
+| 9 | Privileged roles in OAuth | `SHOW PARAMETERS` | Admin roles blocked from OAuth sessions |
+| 10 | Inactive users | `ACCOUNT_USAGE.USERS` | Disabled or removed after your threshold |
+| 11 | Password policy | `SHOW PASSWORD POLICIES` | A custom policy set on the account |
+| 12 | Session policy | `SHOW SESSION POLICIES` | Idle timeouts set, not left at defaults |
+| 13 | SCIM provisioning | `SHOW SECURITY INTEGRATIONS` | Users created and removed from your identity provider |
+| 14 | Outbound shares | `SHOW SHARES` | Every share and consumer account known |
+| 15 | Ad hoc unloads | `SHOW PARAMETERS` | Unloads only through named stages and storage integrations |
+
+## 1. Turn on the Trust Center's CIS Benchmarks scanners
+
+**Check.** Open the Trust Center in Snowsight. To give someone access without ACCOUNTADMIN, grant a Trust Center application role ([Trust Center](https://docs.snowflake.com/en/user-guide/trust-center/overview)):
+
+```
+USE ROLE ACCOUNTADMIN;
+CREATE ROLE trust_center_viewer_role;
+GRANT APPLICATION ROLE SNOWFLAKE.TRUST_CENTER_VIEWER TO ROLE trust_center_viewer_role;
+```
+
+**Why.** Snowflake's Security Essentials scanner package "is enabled by default" and checks, among other things, that human password users are enrolled in MFA. The CIS Benchmarks package evaluates the account against the CIS Snowflake Benchmarks, but scanner packages "are deactivated by default", apart from Security Essentials. Note its own caveat on benchmark 3.1: it flags a missing account-level network policy but "doesn't evaluate whether the appropriate IP addresses" are in it.
+
+**Fix.** Switch on the CIS Benchmarks package (a TRUST_CENTER_ADMIN task). It runs once a day by default. Enabled scanners can add serverless compute cost, so read Snowflake's cost notes first.
+
+## 2. Find human password users without MFA
+
+**Check.**
+
+```
+SELECT name, type, has_password, has_mfa, last_success_login
+FROM SNOWFLAKE.ACCOUNT_USAGE.USERS
+WHERE deleted_on IS NULL
+  AND (type IS NULL OR type = 'PERSON')
+  AND has_password = TRUE
+  AND has_mfa = FALSE
+ORDER BY last_success_login DESC;
+```
+
+A user with no TYPE set is treated as a human user ([deprecation plan](https://docs.snowflake.com/en/user-guide/security-mfa-rollout)).
+
+**Why.** This is Mandiant's first factor. Snowflake is also removing single-factor passwords: its timeline put the last phase, where "human users cannot authenticate with a password alone", at August to October 2026, account by account, with dates that "may be extended". Check the Strong Authentication Hub for your account's date instead of assuming it has passed.
+
+**Fix.** `ALTER USER <name> ENROLL MFA;` sends the user an email prompt to add a method, if their email is verified ([MFA](https://docs.snowflake.com/en/user-guide/security-mfa)). If the user signs in through SSO and never needs a password, set the password property to NULL with ALTER USER, as Snowflake's [password guidance](https://docs.snowflake.com/en/user-guide/password-authentication) recommends.
+
+## 3. Set an authentication policy on the account
+
+**Check.**
+
+```
+SHOW AUTHENTICATION POLICIES;
+
+SELECT policy_name, policy_kind
+FROM TABLE(<db>.INFORMATION_SCHEMA.POLICY_REFERENCES(
+  REF_ENTITY_DOMAIN => 'ACCOUNT',
+  REF_ENTITY_NAME => '<your_account_name>'));
+```
+
+The second query lists every policy attached to the account, so keep its output: checks 7, 11 and 12 use it too.
+
+**Why.** Accounts created before the 2024_08 behavior change bundle must be configured to require MFA for all human users. Newer accounts require it by default, but an administrator can opt out with `MFA_ENROLLMENT=OPTIONAL` ([MFA](https://docs.snowflake.com/en/user-guide/security-mfa)).
+
+**Fix.** From Snowflake's [authentication policy docs](https://docs.snowflake.com/en/user-guide/authentication-policies):
+
+```
+CREATE AUTHENTICATION POLICY require_mfa_authentication_policy
+  MFA_ENROLLMENT = 'REQUIRED'
+  MFA_POLICY = (ENFORCE_MFA_ON_EXTERNAL_AUTHENTICATION = 'NONE');
+
+ALTER ACCOUNT SET AUTHENTICATION POLICY require_mfa_authentication_policy;
+```
+
+Use `'ALL'` instead of `'NONE'` to require Snowflake MFA from SSO users too. If you restrict `CLIENT_TYPES`, include `SNOWFLAKE_UI`, because Snowsight is the only place users can enroll. Snowflake recommends passkeys among the MFA methods, and documents a break-glass pattern so a strict policy cannot lock every administrator out.
+
+## 4. Look for sign-ins with no second factor
+
+**Check.**
+
+```
+SELECT user_name, first_authentication_factor, reported_client_type,
+       is_success, COUNT(*) AS attempts
+FROM SNOWFLAKE.ACCOUNT_USAGE.LOGIN_HISTORY
+WHERE event_timestamp > DATEADD(day, -30, CURRENT_TIMESTAMP())
+  AND second_authentication_factor IS NULL
+GROUP BY 1, 2, 3, 4
+ORDER BY attempts DESC;
+```
+
+`SECOND_AUTHENTICATION_FACTOR` is NULL when MFA was not used ([LOGIN_HISTORY](https://docs.snowflake.com/en/sql-reference/account-usage/login_history)). Key-pair and OAuth sign-ins will appear too, which is expected; the rows to chase are those whose first factor is a password.
+
+**Why.** Check 2 shows configuration; this shows behaviour. It finds the BI tool or script still signing in with a password, and failed attempts against users who should not have one. The view keeps a year of history, so you can also look back.
+
+**Fix.** Move each password sign-in to MFA, SSO, or for services a key pair (check 6). Snowflake's MFA page also shows how to find users relying on cached MFA tokens: filter on `SECOND_AUTHENTICATION_FACTOR = 'MFA_TOKEN'`.
+
+## 5. Retire legacy service users
+
+**Check.**
+
+```
+SELECT name, has_password, has_rsa_public_key, has_pat,
+       has_workload_identity, last_success_login
+FROM SNOWFLAKE.ACCOUNT_USAGE.USERS
+WHERE deleted_on IS NULL
+  AND type = 'LEGACY_SERVICE';
+```
+
+**Why.** `LEGACY_SERVICE` exists to let a non-human user keep a password during migration. Snowflake's plan says that when the last phase is enforced, these users "are migrated to `TYPE=SERVICE`, which prevents them from using a password" ([deprecation plan](https://docs.snowflake.com/en/user-guide/security-mfa-rollout)). If the pipeline still depends on the password that day, it stops.
+
+**Fix.** Give the workload a key pair or workload identity federation first, then `ALTER USER <name> SET TYPE = SERVICE;`. A SERVICE user cannot sign in with a password or enroll in MFA ([user types](https://docs.snowflake.com/en/user-guide/admin-user-management)).
+
+## 6. Check how service users authenticate, and rotate their keys
+
+**Check.**
+
+```
+SELECT name, type, has_rsa_public_key, has_pat, has_workload_identity, last_success_login
+FROM SNOWFLAKE.ACCOUNT_USAGE.USERS
+WHERE deleted_on IS NULL
+  AND type IN ('SERVICE', 'LEGACY_SERVICE');
+
+DESC USER <service_user>
+  ->> SELECT "property", "value" FROM $1 WHERE "property" = 'RSA_PUBLIC_KEY_FP';
+```
+
+The second statement uses Snowflake's pipe operator to read the key fingerprint, as in the [key-pair docs](https://docs.snowflake.com/en/user-guide/key-pair-auth).
+
+**Why.** A private key that never changes is a password with a longer name. Key-pair authentication needs "as a minimum, a 2048-bit RSA key pair", and Snowflake says "it is safer to generate encrypted keys".
+
+**Fix.** Rotate without downtime using the second key slot: set the new key on `RSA_PUBLIC_KEY_2`, move the client to the new private key, then `ALTER USER <service_user> UNSET RSA_PUBLIC_KEY;`. Keep private keys in a secrets manager, not in the repository.
+
+## 7. Activate network policies, then tighten them per user
+
+**Check.**
+
+```
+SHOW PARAMETERS LIKE 'network_policy' IN ACCOUNT;
+SHOW NETWORK POLICIES;
+
+SELECT policy_name, policy_kind
+FROM TABLE(<db>.INFORMATION_SCHEMA.POLICY_REFERENCES(
+  REF_ENTITY_DOMAIN => 'USER',
+  REF_ENTITY_NAME => '<service_user>'));
+```
+
+**Why.** Mandiant's third factor. A policy "doesn't restrict network traffic until it is activated". Policies apply at three levels, and the most specific wins: account, then user, then security integration ([network policies](https://docs.snowflake.com/en/user-guide/network-policies)). That lets you pin a service user to the addresses its workload runs from, while people work from the account's wider list.
+
+**Fix.** Snowflake recommends network rules rather than the older `ALLOWED_IP_LIST` parameter. Build the rule, add it to a policy, then activate:
+
+```
+ALTER ACCOUNT SET NETWORK_POLICY = <account_policy>;
+ALTER USER <service_user> SET NETWORK_POLICY = <service_policy>;
+```
+
+Your current IP address must be in the allowed list, or Snowflake returns an error when you activate the account policy. SCIM, Snowflake OAuth and External OAuth integrations can carry their own policies too.
+
+## 8. Know exactly who holds ACCOUNTADMIN
+
+**Check.**
+
+```
+SHOW GRANTS OF ROLE ACCOUNTADMIN;
+
+SELECT u.name, u.type, u.has_mfa, u.email, u.default_role, u.last_success_login
+FROM SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_USERS g
+JOIN SNOWFLAKE.ACCOUNT_USAGE.USERS u ON u.name = g.grantee_name
+WHERE g.role = 'ACCOUNTADMIN'
+  AND g.deleted_on IS NULL
+  AND u.deleted_on IS NULL;
+```
+
+The SHOW command also lists roles that have been granted ACCOUNTADMIN, which the view does not ([SHOW GRANTS](https://docs.snowflake.com/en/sql-reference/sql/show-grants)).
+
+**Why.** Snowflake calls ACCOUNTADMIN "the most powerful role in the system" and recommends: assign it to a limited number of people, to at least two users, require MFA for all of them, and give them current employees' email addresses ([access control considerations](https://docs.snowflake.com/en/user-guide/security-access-control-considerations)).
+
+**Fix.** Revoke it from anyone who does not need it. Do not make ACCOUNTADMIN anyone's default role, so administrators switch to it on purpose, and do not use it for automated scripts.
+
+## 9. Keep admin roles out of OAuth sessions
+
+**Check.**
+
+```
+SHOW PARAMETERS LIKE '%PRIVILEGED_ROLES_TO_BLOCKED_LIST' IN ACCOUNT;
+SHOW SECURITY INTEGRATIONS;
+DESC SECURITY INTEGRATION <integration_name>;
+```
+
+**Why.** `OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST` and `EXTERNAL_OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST` both default to `TRUE`. When true, ACCOUNTADMIN, ORGADMIN, GLOBALORGADMIN and SECURITYADMIN cannot be the primary role of a session created from an OAuth token ([parameters](https://docs.snowflake.com/en/sql-reference/parameters)). If either reads `FALSE`, a stolen OAuth token for an admin is worth more.
+
+**Fix.** `ALTER ACCOUNT SET OAUTH_ADD_PRIVILEGED_ROLES_TO_BLOCKED_LIST = TRUE;` and the same for the External OAuth parameter, then confirm each integration's `BLOCKED_ROLES_LIST` in the DESC output.
+
+## 10. Disable inactive users
+
+**Check.** We use 90 days; set your own threshold.
+
+```
+SELECT name, type, disabled, last_success_login, created_on
+FROM SNOWFLAKE.ACCOUNT_USAGE.USERS
+WHERE deleted_on IS NULL
+  AND (last_success_login IS NULL
+       OR last_success_login < DATEADD(day, -90, CURRENT_TIMESTAMP()))
+ORDER BY last_success_login NULLS FIRST;
+```
+
+`LAST_SUCCESS_LOGIN` can be NULL if the user never signed in or the last sign-in is older than the view's one-year history.
+
+**Why.** Mandiant found stolen credentials still working years later. An account nobody uses is one nobody notices being used.
+
+**Fix.** `ALTER USER <name> SET DISABLED = TRUE;` first, then drop the user once its owner confirms. The Trust Center also lists inactive users as one of its common use cases.
+
+## 11. Set a password policy on the account
+
+**Check.**
+
+```
+SHOW PASSWORD POLICIES;
+```
+
+Then confirm one is attached to the account with the POLICY_REFERENCES query from check 3.
+
+**Why.** Without a custom policy, Snowflake enforces a built-in one. MFA does not make passwords irrelevant: break-glass users still sign in with one, and Snowflake's break-glass pattern pairs a vaulted password with one-time passcodes.
+
+**Fix.** Create a policy and set it on the account. In a new policy, `PASSWORD_MIN_LENGTH` defaults to 14, `PASSWORD_MAX_AGE_DAYS` to 90, `PASSWORD_MAX_RETRIES` to 5 and `PASSWORD_LOCKOUT_TIME_MINS` to 15 ([CREATE PASSWORD POLICY](https://docs.snowflake.com/en/sql-reference/sql/create-password-policy)). Set values that match your own standard:
+
+```
+CREATE PASSWORD POLICY <db>.<schema>.account_password_policy
+  PASSWORD_MIN_LENGTH = 14
+  PASSWORD_HISTORY = 5;
+
+ALTER ACCOUNT SET PASSWORD POLICY <db>.<schema>.account_password_policy;
+```
+
+The policy applies to new passwords, so set `MUST_CHANGE_PASSWORD = TRUE` on users who need to comply now.
+
+## 12. Set a session policy
+
+**Check.**
+
+```
+SHOW SESSION POLICIES;
+```
+
+Then confirm one is attached with the POLICY_REFERENCES query from check 3.
+
+**Why.** Snowflake's documented default idle timeout is four hours for programmatic sessions and 18 hours for Snowsight, and "by default, no maximum lifespan is enforced" ([session policies](https://docs.snowflake.com/en/user-guide/session-policies)). An unattended browser session stays usable for most of a day.
+
+**Fix.** A session policy can set the idle timeout from 5 minutes to 24 hours, and a maximum lifespan of up to 30 days:
+
+```
+CREATE SESSION POLICY <db>.<schema>.account_session_policy
+  SESSION_IDLE_TIMEOUT_MINS = 60
+  SESSION_UI_IDLE_TIMEOUT_MINS = 30;
+
+ALTER ACCOUNT SET SESSION POLICY <db>.<schema>.account_session_policy;
+```
+
+## 13. Provision users through SCIM
+
+**Check.**
+
+```
+SHOW SECURITY INTEGRATIONS;
+```
+
+Look for an integration created with `TYPE = SCIM`.
+
+**Why.** Without SCIM, someone who leaves the company is removed from the identity provider but may keep a Snowflake user. Snowflake supports SCIM 2.0 with Okta, Microsoft Entra ID and custom identity providers. The SCIM role, such as `OKTA_PROVISIONER`, must own the users and roles it imports, or updates from the identity provider "will not be synced" ([SCIM support](https://docs.snowflake.com/en/user-guide/scim-intro)).
+
+**Fix.** Create the integration for your identity provider ([Okta example](https://docs.snowflake.com/en/user-guide/scim-okta)):
+
+```
+CREATE OR REPLACE SECURITY INTEGRATION okta_provisioning
+  TYPE = SCIM
+  SCIM_CLIENT = 'okta'
+  RUN_AS_ROLE = 'OKTA_PROVISIONER';
+```
+
+## 14. List every outbound share
+
+**Check.**
+
+```
+SHOW SHARES
+  ->> SELECT "name", "database_name", "to", "owner"
+      FROM $1
+      WHERE "kind" = 'OUTBOUND';
+```
+
+**Why.** `OUTBOUND` means "your account is sharing data with other accounts", and the `to` column lists the consumer accounts ([SHOW SHARES](https://docs.snowflake.com/en/sql-reference/sql/show-shares)). A share created for a past project keeps working until someone removes it.
+
+**Fix.** For each share, confirm an owner and a reason. Remove consumers that no longer need it with `ALTER SHARE <share> REMOVE ACCOUNTS = <consumer_account>;` ([ALTER SHARE](https://docs.snowflake.com/en/sql-reference/sql/alter-share)).
+
+## 15. Stop ad hoc unloads to cloud storage
+
+**Check.**
+
+```
+SHOW PARAMETERS LIKE 'PREVENT_UNLOAD_TO_INLINE_URL' IN ACCOUNT;
+SHOW PARAMETERS LIKE 'REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_%' IN ACCOUNT;
+```
+
+**Why.** All three parameters default to `FALSE` ([parameters](https://docs.snowflake.com/en/sql-reference/parameters)). With `PREVENT_UNLOAD_TO_INLINE_URL` off, a user can run COPY INTO with a cloud storage URL and credentials typed into the statement. Mandiant described UNC5537 creating temporary stages and using COPY INTO to stage data, so these are the statements worth controlling.
+
+**Fix.**
+
+```
+ALTER ACCOUNT SET PREVENT_UNLOAD_TO_INLINE_URL = TRUE;
+ALTER ACCOUNT SET REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_CREATION = TRUE;
+ALTER ACCOUNT SET REQUIRE_STORAGE_INTEGRATION_FOR_STAGE_OPERATION = TRUE;
+```
+
+Then external stages need a storage integration, which an administrator controls, instead of keys pasted into SQL. Check with your data engineers first: jobs that unload with inline credentials will fail.
+
+## Print this: the Snowflake posture checklist
+
+```
+SNOWFLAKE SECURITY POSTURE CHECKLIST            Account: ________  Date: ______
+
+[ ]  1  Trust Center: CIS Benchmarks scanner package on; violations reviewed
+[ ]  2  No human password users without MFA (ACCOUNT_USAGE.USERS)
+[ ]  3  Authentication policy on the account with MFA_ENROLLMENT = 'REQUIRED'
+[ ]  4  LOGIN_HISTORY: no password sign-ins without a second factor (30 days)
+[ ]  5  No TYPE = LEGACY_SERVICE users left
+[ ]  6  Service users on key pairs or workload identity; keys rotated
+[ ]  7  Account network policy active; service users pinned to their IPs
+[ ]  8  ACCOUNTADMIN: few holders, at least two, all MFA, nobody's default role
+[ ]  9  OAuth: privileged roles blocked (both parameters TRUE)
+[ ] 10  Users inactive past ___ days disabled
+[ ] 11  Custom password policy set on the account
+[ ] 12  Session policy set; idle timeouts chosen, not defaults
+[ ] 13  SCIM integration provisions and removes users
+[ ] 14  Every OUTBOUND share has an owner and a reason
+[ ] 15  PREVENT_UNLOAD_TO_INLINE_URL and storage integrations required
+
+Re-run after every new integration, admin change or audit.
+```
+
+## Where Onam fits (that is us)
+
+Onam's SaaS security runs posture checks on nine platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. For Snowflake, the checks come from a CIS Snowflake rule pack in our catalogue. We do not quote that pack's size as a count of working checks, because not every catalogue entry has checking logic yet. The point is to run checks like the ones above continuously, next to your cloud posture, instead of once a quarter by hand.
+
+- **The honest limit:** Onam links one person's accounts across Google Workspace, Microsoft 365 and Entra, AWS, Azure, Google Cloud, Kubernetes and OCI. Snowflake is not in that list yet, so a Snowflake user is not tied to the same person's other identities in Onam.
+
+:::faq Frequently asked questions
+### How do I enforce MFA in Snowflake?
+Create an authentication policy with `MFA_ENROLLMENT = 'REQUIRED'` and set it on the account with `ALTER ACCOUNT SET AUTHENTICATION POLICY`. Add `MFA_POLICY = (ENFORCE_MFA_ON_EXTERNAL_AUTHENTICATION = 'ALL')` if SSO users must also use Snowflake MFA.
+
+### How do I find Snowflake users without MFA?
+Query `SNOWFLAKE.ACCOUNT_USAGE.USERS` for users that are not deleted, have TYPE PERSON or no type, have `HAS_PASSWORD = TRUE` and have `HAS_MFA = FALSE`. Check 2 above has the full query.
+
+### How do I check if a network policy is set in Snowflake?
+Run `SHOW PARAMETERS LIKE 'network_policy' IN ACCOUNT;` for the account level. For a user, call the `POLICY_REFERENCES` table function with `REF_ENTITY_DOMAIN => 'USER'` and the user's name. A policy only restricts traffic once it is activated.
+
+### Is MFA mandatory in Snowflake now?
+Snowflake is phasing out single-factor password sign-ins. MFA became mandatory for Snowsight password users first, and its plan put the final phase, where human users cannot sign in with a password alone, at August to October 2026, with enforcement dates that vary by account and may be extended. The Strong Authentication Hub shows your account's date.
+
+### What is the Snowflake Trust Center?
+A Snowsight feature that runs scanners against your account and reports violations and detections. The Security Essentials package is always on; the CIS Benchmarks package, which checks the account against the CIS Snowflake Benchmarks, must be switched on.
+
+### What caused the 2024 Snowflake customer data thefts?
+Mandiant's report of 10 June 2024 traced every incident it responded to back to stolen customer credentials, and found no evidence of a breach of Snowflake's enterprise environment. It named three factors: no MFA, stolen credentials that had never been rotated, and no network allow lists.
+:::
+
+:::next Where to go next
+### What does Onam check in SaaS platforms? | /platform/saas-security
+Posture checks on nine SaaS platforms, including Snowflake.
+### Run a cloud access review | /resources/blog/cloud-access-review-checklist
+The same who-has-what questions, for AWS, Azure and Google Cloud.
+### Plan a data security programme | /resources/blog/dspm-implementation-checklist
+Find the data stores first, then decide what protects them.
+### Run a free audit scan | /audit-scan | cta
+One read-only scan of one cloud account, no commitment.
+:::
+
+## Corrections
+
+Every SQL statement, parameter and default above comes from Snowflake's documentation, and the 2024 incident details from Mandiant's report of 10 June 2024, all read on 28 November 2026. Snowflake changes defaults through behavior change bundles, so check the linked page before you rely on a default. If anything is wrong or out of date, email hello@onamsecurity.com and it will be corrected.
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/snowflake-security-posture-checklist)** · [Book a demo](/request-demo)
+
+---
 
 ## Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?
 URL: https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle

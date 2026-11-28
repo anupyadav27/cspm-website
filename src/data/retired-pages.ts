@@ -40,8 +40,6 @@ export const RETIRED_PAGES: Record<string, string> = {
   // Learn explainers that only sold a retired product
   "/learn/finops": "/learn",
   "/learn/cloud-cost-allocation": "/learn",
-  "/learn/rto-vs-rpo": "/learn",
-  "/learn/cloud-disaster-recovery": "/learn",
   "/learn/agentic-aiops": "/onam-ai",
   // Blog posts retired and merged on 27 Nov 2026 (blog review): each 301s to the post that absorbed it
   "/resources/blog/onam-vs-wiz-orca-prisma-cloud": "/resources/blog/wiz-vs-orca-poc-questions",

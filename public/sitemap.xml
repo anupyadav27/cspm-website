@@ -692,6 +692,14 @@
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
+    <loc>https://www.onamsecurity.com/learn/rto-vs-rpo</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/learn/cloud-disaster-recovery</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
     <loc>https://www.onamsecurity.com/compare/onam-vs-wiz</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
@@ -730,6 +738,34 @@
   <url>
     <loc>https://www.onamsecurity.com/company/team/ajay-chaudhary</loc>
     <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/secure-ollama-on-kubernetes</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/self-hosted-ai-kubernetes-exposure-checklist</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/ai-inventory-aws-azure-google-cloud</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/find-ai-apps-google-workspace-microsoft-365</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle</loc>
