@@ -733,7 +733,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam read our prompts or model data?",
-        a: "Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.",
+        a: "Prompt-text detection is not available yet; its setting is off by default.",
       },
       {
         q: "Do AI security findings appear in compliance reports?",
@@ -826,7 +826,7 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: violet400,
     label: "AI in SaaS",
     question: "Which AI apps have found their way into our SaaS?",
-    headline: "The AI apps in your connected Google Workspace, in the same inventory as your cloud AI.",
+    headline: "The AI apps in your connected Google Workspace (being verified), in the same inventory as your cloud AI.",
     metaDescription:
       "AI in SaaS (being verified): the AI apps Onam finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude, in one AI inventory.",
     sub: "AI in SaaS (being verified) lists the AI apps Onam finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude. They sit next to your managed and self-hosted AI in one AI inventory, under Inventory › AI in SaaS.",
@@ -851,7 +851,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam read what people type into those AI apps?",
-        a: "AI in SaaS lists the apps. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.",
+        a: "AI in SaaS lists the apps. Prompt-text detection is not available yet; its setting is off by default.",
       },
       {
         q: "Is this SaaS security or AI security?",
@@ -882,12 +882,12 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "Find the AI your teams run themselves on Kubernetes, and the pieces exposed with no login in front.",
     metaDescription:
       "Self-hosted AI on Kubernetes: model servers, notebooks and vector databases found by a read-only classifier and checked for exposure without authentication.",
-    sub: "A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. Each one joins the AI inventory and is checked for exposure without a login in front of it (shown live for a NodePort Service). Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
+    sub: "A classifier reads the images, ports, environment variables and labels in each connected cluster and recognises self-hosted AI: model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. Each one joins the AI inventory and is checked for exposure without a login in front of it (shown live for a NodePort Service). Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     painPoint:
       "A model server started for a test can stay running with no login in front of it. Behind a public load balancer or ingress, that is an open model API, a notebook that can run code, or an open copy of your embeddings.",
     mechanism: [
       "Clusters are read through the read-only ServiceAccount you create when you connect them. Onam deploys no agent or scanner in the cluster and changes no object; the cluster's API server must be reachable from Onam.",
-      "A classifier reads the images and custom resources in each cluster and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
+      "A classifier reads the images, ports, environment variables and labels in each cluster and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
       "Each one is added to the AI inventory and joined with the network exposure found in the same scan, so each workload is checked for exposure without a login in front of it (shown live for a NodePort Service).",
       "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     ],
@@ -930,7 +930,7 @@ export const platformPages: Record<string, ProductPageData> = {
       { v: "Not yet", l: "guardrail checks and admin findings on AI agents" },
       { v: "CIEM", l: "links AI to the identity it runs as" },
       { v: "S3", l: "buckets your Bedrock knowledge bases read from" },
-      { v: "0", l: "data read: links come from configuration" },
+      { v: "Config", l: "the links come from the knowledge base's configuration" },
     ],
     icon: KeyRound,
     iconColor: violet400,
@@ -945,7 +945,7 @@ export const platformPages: Record<string, ProductPageData> = {
     mechanism: [
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as.",
       "Identity risk is shown where the IAM engine has recorded that identity's access.",
-      "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration. Onam does not read the data.",
+      "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration.",
       "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Onam does not send prompts to your models or call them.",
     ],
     whatYouGet: [
@@ -960,7 +960,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam read the data our AI uses?",
-        a: "AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration. Data Security classifies data only in the stores you choose to scan.",
+        a: "AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration.",
       },
       {
         q: "Are AI services shown on attack paths?",

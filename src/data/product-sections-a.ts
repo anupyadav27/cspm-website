@@ -798,7 +798,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Classify the workloads",
-        body: "A classifier reads images and custom resources and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
+        body: "A classifier reads images, ports, environment variables and labels and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
         proof: "Ollama · Jupyter · Qdrant",
         icon: ScanSearch,
       },
@@ -855,7 +855,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Link knowledge bases to buckets",
         body: "Each Bedrock knowledge base is linked to the S3 buckets it reads from, taken from its configuration.",
-        proof: "Data is never read",
+        proof: "Links from configuration",
         icon: Database,
       },
       {
@@ -883,8 +883,8 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: ShieldCheck,
       },
       {
-        title: "No data read",
-        body: "Links come from configuration. Onam does not read the data.",
+        title: "Links from configuration",
+        body: "The links come from the knowledge base's configuration.",
         icon: Lock,
       },
     ],

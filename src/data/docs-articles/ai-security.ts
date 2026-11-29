@@ -125,7 +125,7 @@ See AI Security on your own clouds, with someone who builds it.
 ### We already use Bedrock Guardrails. What does Onam add?
 Bedrock Guardrails filters content on the models you attach it to. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Today Onam covers what guardrails do not: each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service); SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as; and Onam records which S3 buckets a Bedrock knowledge base reads from. Onam does not replace the guardrail or test its policy.
 ### Does Onam read our prompts or model data?
-**Prompt-text detection** is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
+**Prompt-text detection** is not available yet; its setting is off by default.
 ### Do I need to deploy anything for AI Security?
 No extra component. It runs in the posture scan of the cloud accounts and Kubernetes clusters you have already connected, when your plan includes AI Security. If a cluster is not connected yet, follow [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Which clouds are covered?
@@ -159,7 +159,7 @@ chips: Cloud roles · Read-only ServiceAccount · Container-image SBOMs · Conne
 
 ## How does Onam recognise a self-hosted model server?
 
-From the workload itself. A classifier reads the images and custom resources in each connected cluster and labels the common building blocks of self-hosted AI. Pick one:
+From the workload itself. A classifier reads the images, ports, environment variables and labels in each connected cluster and labels the common building blocks of self-hosted AI. Pick one:
 
 :::switchboard What the classifier sees, and what it calls it
 ### ollama/ollama | info
@@ -321,7 +321,7 @@ Pick a SageMaker notebook, Bedrock knowledge base or Azure AI services account, 
 
 For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link taken from the knowledge base's configuration.
 
-The link records **that** a knowledge base uses a bucket, from its configuration. It does not read the data.
+The link records **that** a knowledge base uses a bucket, from its configuration.
 
 :::screen /screens/ai-security/ais-inventory-saas.webp
 url: app.onamsecurity.com/ui/ai-security?tab=inventory
@@ -330,7 +330,7 @@ size: 1440x944
 hidpi: yes
 caption: Real console, Onam's internal test workspace, captured 27 Nov 2026. Account, tenant and resource IDs redacted.
 1 @ 41,91.7: Each link names the AI asset, how it uses the store, and the store. Here, an AI knowledge base **retrieves from** a data store.
-2 @ 78.2,72.8: Links come from each service's configuration. Data contents are not read.
+2 @ 78.2,72.8: Links come from each service's configuration.
 3 @ 53.5,28: **AI in SaaS** (being verified) lists AI apps found in connected Google Workspace tenants, here Microsoft Copilot and Claude.
 :::
 
@@ -362,9 +362,9 @@ Pick a cloud and see exactly what is checked.
 
 :::faq
 ### Can Onam tell us which models were trained on customer data?
-Not directly. Onam shows which S3 buckets an Amazon Bedrock knowledge base reads from. It does not inspect the model itself.
+Not directly. Onam shows which S3 buckets an Amazon Bedrock knowledge base reads from. It does not scan model files.
 ### Does Onam read the data our AI uses?
-AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration. Data Security classifies data only in the stores you choose to scan. See [DSPM classification](/docs/dspm/classification).
+AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration. See [DSPM classification](/docs/dspm/classification).
 :::
 `,
   },

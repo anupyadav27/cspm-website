@@ -727,7 +727,7 @@ export const flowsA: Record<string, FlowData> = {
       name: "Onam AI Security",
       sub: "Finds self-hosted AI and open access",
       steps: [
-        "Read images and resources",
+        "Read images, ports and labels",
         "Classify AI workloads",
         "Join network exposure",
         "Configuration rules switched on",
@@ -791,7 +791,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     caption:
-      "How Onam checks self-hosted AI: each connected Kubernetes cluster, read through a read-only ServiceAccount, goes into Onam AI Security with its model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. It reads images and custom resources, classifies AI workloads, joins them with network exposure, with configuration rules switched on. Each workload is checked for exposure without a login in front of it (shown live for a NodePort Service). The example shows the internet reaching a model server through a NodePort Service with no login. The outputs are model servers, notebooks, vector databases, configuration rules, exposure checks and a read-only connection.",
+      "How Onam checks self-hosted AI: each connected Kubernetes cluster, read through a read-only ServiceAccount, goes into Onam AI Security with its model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. It reads images, ports, environment variables and labels, classifies AI workloads, joins them with network exposure, with configuration rules switched on. Each workload is checked for exposure without a login in front of it (shown live for a NodePort Service). The example shows the internet reaching a model server through a NodePort Service with no login. The outputs are model servers, notebooks, vector databases, configuration rules, exposure checks and a read-only connection.",
   },
 
   // ai-spm-agents: sub, stats (not-yet items, CIEM, S3), mechanism (identity links, identity
@@ -825,7 +825,7 @@ export const flowsA: Record<string, FlowData> = {
         { label: "Execution identity", icon: "KeyRound" },
         { label: "Bedrock knowledge base", icon: "Boxes" },
         { label: "Store it reads", icon: "Database" },
-        { label: "No data read", icon: "Lock" },
+        { label: "From configuration", icon: "Lock" },
       ],
       chips: ["Example"],
     },
@@ -867,17 +867,17 @@ export const flowsA: Record<string, FlowData> = {
         color: "#0891B2",
       },
       {
-        id: "noread",
+        id: "fromconfig",
         icon: "Lock",
-        label: "No data read",
-        hint: "Links from configuration",
+        label: "Configuration-based links",
+        hint: "From knowledge base configuration",
         color: "#059669",
       },
     ],
     footnote:
       "Onam does not send prompts to your models or call them. AI is not drawn onto attack paths yet.",
     caption:
-      "How Onam shows what an AI service can reach: AWS and Azure AI, CIEM's effective access and the Amazon S3 buckets Bedrock knowledge bases read go into Onam AI Security. It links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, shows identity risk where the IAM engine has recorded that identity's access, and links each Bedrock knowledge base to the S3 buckets it reads, taken from its configuration. The example shows an AI service, the identity it runs as, and the data store its Bedrock knowledge base reads, taken from configuration. The outputs are AI identity links, identity risk, AI-to-data links, guardrail and agent findings (not available yet), a note that Onam does not send prompts to your models or call them, and no data read.",
+      "How Onam shows what an AI service can reach: AWS and Azure AI, CIEM's effective access and the Amazon S3 buckets Bedrock knowledge bases read go into Onam AI Security. It links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, shows identity risk where the IAM engine has recorded that identity's access, and links each Bedrock knowledge base to the S3 buckets it reads, taken from its configuration. The example shows an AI service, the identity it runs as, and the data store its Bedrock knowledge base reads, taken from configuration. The outputs are AI identity links, identity risk, AI-to-data links, guardrail and agent findings (not available yet), a note that Onam does not send prompts to your models or call them, and configuration-based links.",
   },
 
   // container-security: sub, painPoint (root pod, service account listing secrets, old image), mechanism
