@@ -82,7 +82,7 @@ the right choice. Onam has no public reference customers.
 - [AI Inventory and AI Bill of Materials](https://www.onamsecurity.com/platform/ai-spm/inventory): Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries, model servers and MCP SDKs in the SBOMs Onam…
 - [AI in SaaS](https://www.onamsecurity.com/platform/ai-spm/ai-in-saas): AI in SaaS lists the AI apps Onam finds in the SaaS platforms you have connected, such as Microsoft Copilot or Claude in Google Workspace. They sit next to your managed and…
 - [Self-hosted AI on Kubernetes](https://www.onamsecurity.com/platform/ai-spm/self-hosted): A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks, vector databases and serving platforms. Each…
-- [AI Agents, Data and Guardrails](https://www.onamsecurity.com/platform/ai-spm/agents): Onam links each AI service to the identity it runs as and the data stores it reads, marks AI execution identities as AI agents with admin and wide-write findings, and checks that…
+- [AI Agents, Data and Guardrails](https://www.onamsecurity.com/platform/ai-spm/agents): Onam links each AI service to the identity it runs as and each Amazon Bedrock knowledge base to the data stores it reads, marks AI execution identities as AI agents with admin and…
 - [Container & Kubernetes Security (KSPM)](https://www.onamsecurity.com/platform/container-security): Kubernetes Security Posture Management (KSPM) and container security in one place. It covers image vulnerabilities, Kubernetes RBAC, network policies, pod security standards and…
 - [Vulnerability Management](https://www.onamsecurity.com/platform/vulnerability): Onam combines EPSS probability, network reachability and CISA KEV status, so you fix first the CVEs most likely to be exploited in your environment.
 - [AI Code Fix](https://www.onamsecurity.com/platform/ai-code-fix): AI Code Fix takes the findings from a completed code scan, rewrites each affected source file with a large language model, and commits the result to a separate branch for your…
@@ -292,6 +292,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Orca Security alternatives & competitors 2026: 8 compared, in their own words](https://www.onamsecurity.com/resources/blog/orca-security-alternatives): Orca Security alternatives for 2026, each quoted from its own site with a date: Wiz, Cortex Cloud, Defender, CrowdStrike, Sysdig, Upwind, Aqua, Tenable.
 - [Wiz vs Orca POC: 30 questions to ask in any CNAPP trial](https://www.onamsecurity.com/resources/blog/wiz-vs-orca-poc-questions): Running a Wiz vs Orca (or any CNAPP) POC? 30 vendor-neutral questions grouped by week: access, coverage, accuracy, prioritisation, remediation and cost.
 - [DSPM implementation checklist: a practical rollout for cloud data](https://www.onamsecurity.com/resources/blog/dspm-implementation-checklist): A step-by-step DSPM implementation checklist: inventory every data store, classify it, map who can reach it, and fix exposure in a sensible order.
+- [DSPM best practices: 10 habits that keep cloud data safe after rollout](https://www.onamsecurity.com/resources/blog/dspm-best-practices): DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to…
 - [Is every hop our customer data takes encrypted? Data lineage security in practice](https://www.onamsecurity.com/resources/blog/data-lineage-security-unencrypted-hops): Every bucket passes its encryption check, yet the data still lands somewhere unprotected. How data lineage security finds the weak hop in a pipeline.
 - [Why does a fixed cloud finding come back? IaC security scanning that fixes the template](https://www.onamsecurity.com/resources/blog/iac-security-scanning-fix-at-source): Console fixes are undone by the next terraform apply. A practical guide to IaC security scanning that traces cloud findings back to the template line.
 - [How do we add a CI/CD security gate engineers do not switch off?](https://www.onamsecurity.com/resources/blog/ci-cd-security-gates-delta-gating): Security gates that fail every build get switched off. How to design CI/CD security gates around new findings, clear output and an exception path.
@@ -320,6 +321,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Anup Yadav, Founder & CEO](https://www.onamsecurity.com/company/team/anup-yadav)
 - [Poonam Yadav, Head of Engineering](https://www.onamsecurity.com/company/team/poonam-yadav)
 - [Ajay Chaudhary, COO](https://www.onamsecurity.com/company/team/ajay-chaudhary)
+- [Partners](https://www.onamsecurity.com/partners): partner request form for MSPs, MSSPs, system integrators, resellers and technology partners; the model and terms are agreed on a call.
 - [Contact](https://www.onamsecurity.com/company/contact)
 - [Trust Center](https://www.onamsecurity.com/trust): how Onam connects to your clouds, what it stores, encryption, sub-processors, vulnerability disclosure.
 
@@ -2763,25 +2765,17 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 
 | Feature | Detail |
 | --- | --- |
-| SageMaker endpoint access control | public versus VPC-only |
-| Bedrock model invocation audit | — |
-| Training job isolation | VPC and security groups |
-| Model artifact encryption at rest | — |
+| SageMaker notebook instances | direct internet access, encryption |
+| SageMaker models | network isolation |
 | AI Coverage tab | per AI product: connected or not, how Onam reads it, checks active and waiting |
-| SageMaker Studio network isolation | — |
-| ML service role scoping | — |
-| Logging and monitoring | for inference and training |
-| Azure AI services and Azure OpenAI accounts | public network access, key-based sign-in, diagnostic logs, managed identity, outbound access, customer-managed keys |
-| Azure Machine Learning workspaces | public access, managed network, customer-managed keys |
-| Vertex AI endpoints | public access (no VPC or Private Service Connect), customer-managed keys, request logging |
-| Vertex AI datasets | customer-managed keys, classification label |
-| Vertex AI Workbench instances | public IP, default service account, Secure Boot |
+| Azure AI services and Azure OpenAI accounts | public network access, key-based sign-in |
+| Vertex AI Workbench instances | customer-managed keys, Secure Boot, egress |
+| Vertex AI datasets and batch prediction jobs | customer-managed keys |
 | Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure (inventory and exposure only) |
 | AI bill of materials | AI libraries, model servers and MCP SDKs taken from SBOMs |
 | Guardrail presence | Bedrock Guardrails, Azure content filters, Google Model Armor |
-| AI-to-data links | which data stores an AI service reads |
+| AI-to-data links | which data stores an Amazon Bedrock knowledge base reads |
 | AI agents as identities | admin and wide-write findings on AI execution identities, and identity risk on every AI workload |
-| AI compliance | OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act with automated checks; MITRE ATLAS and OWASP Agentic 2026 attestation-only |
 
 ### AI Assistant
 
@@ -4934,18 +4928,16 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 3 @ 3,74.9: AI on every connected cloud in one list, with the account and region each runs in.
 :::
 
-The tabs, in the order the console shows them:
+The main tabs, in the order the console shows them:
 
 | Tab | What it answers |
 | --- | --- |
 | **Overview** | Not available yet (planned). Today, Inventory and Findings show your AI and its findings |
 | **Inventory** | What AI do we run, and where? Services and models, agents, libraries (AI-BOM) and AI in SaaS |
-| **Applications** | Which AI belongs together? Assets grouped by the `onam-ai-app` tag, links between AI assets, and code |
 | **Findings** | What should we fix first? Grouped by category, with views for fix first, new this week and internet exposed |
-| **Threats** | Is anything suspicious happening on our AI? Detections on AI assets, from Onam threat detection |
 | **Compliance** | Where do we stand on AI frameworks? By framework or by resource |
-| **Coverage** | What can Onam see, and what can't it? Per AI product, with what to do about the gaps |
-| **Settings** | Prompt-text detection (off by default), AI detectors, the tool limit per AI agent and the application tag |
+| **Coverage** | What can Onam see? Per AI product: connected or not, how Onam reads it, and checks active or waiting |
+| **Settings** | Prompt-text detection (not available yet; off by default), AI detectors and the tool limit per AI agent |
 
 Every AI finding is a normal Onam finding, so it also flows into [compliance reports](/docs/compliance/frameworks) and exports.
 
@@ -4956,13 +4948,12 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 :::ledger
 + Finds managed AI services on AWS, Azure and Google Cloud
 + Finds self-hosted AI on your Kubernetes clusters, and flags it when it is **exposed without authentication**
-+ Lists the AI components in your software from your SBOMs: the **AI bill of materials**
++ Lists the AI components in your container images from their SBOMs: the **AI bill of materials**
 + Finds **AI apps in your connected SaaS**, such as Microsoft Copilot or Claude in Google Workspace
 + Checks that a provider guardrail is attached **on all three clouds**: Bedrock Guardrails, Azure content filters or Google Model Armor
-+ Shows which data stores an AI service reads, and flags **AI agents with admin or wide write access**
-+ Maps AI findings to **OWASP Top 10 for LLM 2025**, **NIST AI RMF**, **ISO/IEC 42001** and the **EU AI Act**
++ Shows which data stores an Amazon Bedrock knowledge base reads, and flags **AI agents with admin or wide write access**
 - Send prompts to your models, red-team them, or measure what a guardrail blocks
-- Read prompt or answer text, unless an admin turns on **prompt-text detection** in Settings
+- Read prompt or answer text: **prompt-text detection** is not available yet, and its setting is off by default
 - Run configuration rules on self-hosted AI (they are written, not yet switched on)
 - Draw AI findings on attack paths (not switched on yet)
 - Cover AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud, or connect to the OpenAI platform
@@ -4975,7 +4966,7 @@ Cloud roles, a read-only ServiceAccount, and the SBOMs you already have.
 ### Which of our AI has no guardrail, and is any of it open? | /docs/ai-security/guardrails-and-exposure
 Guardrail presence on three clouds; self-hosted servers with no login.
 ### What data can our AI read, and what can our agents do? | /docs/ai-security/data-and-agents
-One hop each: the identity it runs as and the stores it reads.
+One hop each: the identity it runs as and, for Bedrock knowledge bases, the stores they read.
 ### What does "mapped to the EU AI Act" actually mean? | /docs/ai-security/compliance
 Partly automated, you attest, and why a mapping is not coverage.
 ### Does it cover our clouds? | /docs/ai-security/coverage
@@ -4988,15 +4979,15 @@ See AI Security on your own clouds, with someone who builds it.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-Bedrock Guardrails filters content on the models you attach it to. Onam checks **whether** a guardrail is attached, across models, deployments and agents, and does the same for Azure content filters and Google Model Armor, so one view answers "which of our AI has no guardrail?" on all three clouds. It also covers what guardrails do not: AI servers exposed without authentication, the identity each AI service runs as, which data stores it reads, and the mapping to AI frameworks. Onam does not replace the guardrail or test its policy.
+Bedrock Guardrails filters content on the models you attach it to. Onam checks **whether** a guardrail is attached, and does the same for Azure content filters and Google Model Armor, so one view answers "which of our AI has no guardrail?" on all three clouds. It also covers what guardrails do not: AI servers exposed without authentication, the identity each AI service runs as, which data stores a Bedrock knowledge base reads, and the mapping to AI frameworks. Onam does not replace the guardrail or test its policy.
 ### Does Onam read our prompts or model data?
-Not by default. AI Security works from configuration and metadata: what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your SBOMs. Reading prompt and answer text, to find prompt injection, jailbreaks and sensitive answers, is a setting called **prompt-text detection**. It is off unless an admin turns it on. Onam never reads training data or model weights.
+No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your SBOMs. **Prompt-text detection** is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
 ### Do I need to deploy anything for AI Security?
 No extra component. It runs in the posture scan of the cloud accounts and Kubernetes clusters you have already connected. If a cluster is not connected yet, follow [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Which clouds are covered?
 AWS, Azure and Google Cloud for managed AI services, plus self-hosted AI on any connected Kubernetes cluster. Oracle Cloud, Alibaba Cloud and IBM Cloud AI services are not covered. See [Coverage by cloud](/docs/ai-security/coverage).
 ### We already have a CNAPP with AI-SPM. Why look at Onam?
-Ask it four questions: does it check that a guardrail is attached on AWS, Azure **and** Google Cloud; does it find a model server someone runs on your own Kubernetes cluster; does it list the AI libraries and MCP SDKs in your code; and does it show which data each AI service reads and which AI agents hold admin rights? Onam does all four, read-only, in the posture scan you already run. Where it stops is written on every page.
+Ask it four questions: does it check that a guardrail is attached on AWS, Azure **and** Google Cloud; does it find a model server someone runs on your own Kubernetes cluster; does it list the AI libraries and MCP SDKs in your container images; and does it show which data stores your Bedrock knowledge bases read and which AI agents hold admin rights? Onam does all four, read-only, in the posture scan you already run. Where it stops is written on every page.
 ### Our clusters are private. Can Onam still see self-hosted AI?
 Only if Onam can reach the cluster's API server, for example a public endpoint restricted to Onam's egress IPs. Onam deploys no agent or scanner in the cluster. See [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Will Onam find staff using AI tools on their laptops?
@@ -5031,7 +5022,7 @@ From the workload itself. A classifier reads the images and custom resources in 
 ### jupyter/scipy-notebook | info
 **Notebook.** A notebook that is open to anyone can run code. Also recognised: MLflow.
 ### KServe InferenceService | info
-**Serving platform** (custom resource). Also recognised: KubeRay, NVIDIA NIM and Seldon.
+**Serving platform** (custom resource). Also recognised: KubeRay and NVIDIA NIM.
 :::
 
 Clusters are read through the read-only ServiceAccount you create in [Connect Kubernetes clusters](/docs/onboarding/kubernetes). Onam deploys no agent or scanner in the cluster and changes no object. The cluster's API server must be reachable from Onam, for example a public endpoint restricted to Onam's egress IPs.
@@ -5063,7 +5054,7 @@ Yes. **Inventory › AI in SaaS** lists AI apps found in the SaaS platforms you'
 
 ## What is the AI bill of materials?
 
-It is the list of AI software inside your applications, read from the SBOMs Onam builds for your code and images. It answers "which AI software do we ship?" and lives under **Inventory › Libraries (AI-BOM)**.
+It is the list of AI software inside your applications, read from the SBOMs Onam builds for your container images. It answers "which AI software do we ship?" and lives under **Inventory › Libraries (AI-BOM)**.
 
 - **AI libraries:** the frameworks and SDKs your services import.
 - **Model servers:** the serving software packaged in your images.
@@ -5076,10 +5067,9 @@ Read more about SBOMs in [Dependencies and SBOM](/docs/code-security/sca-sbom).
 + Self-hosted model servers, notebooks, vector databases and serving platforms on connected clusters
 + AI libraries, model servers and MCP SDKs from your SBOMs
 + AI apps in your connected SaaS platforms (**AI in SaaS**)
-+ Groups AI into applications from the `onam-ai-app` tag, links between AI assets, and code
 - Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections, or Bedrock knowledge-base data sources (not discovered yet)
 - AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud
-- The OpenAI platform itself: use of the OpenAI API from your code appears only as a library in the AI BOM
+- The OpenAI platform itself: use of the OpenAI API appears only as a library in the AI BOM, from your container images
 - AI on a laptop or anywhere outside the accounts and clusters you connected
 :::
 
@@ -5098,9 +5088,7 @@ Yes, if the cluster is connected. The classifier recognises Ollama and the other
 ### Do I have to install an agent in the cluster?
 No. Discovery uses the read-only ServiceAccount from [Connect Kubernetes clusters](/docs/onboarding/kubernetes). Onam deploys no agent or scanner in the cluster and changes no object.
 ### Where does the AI bill of materials come from?
-From the SBOMs Onam builds for your repositories and images. It is a view of those SBOMs filtered to AI libraries, model servers and MCP SDKs, so it is as complete as the code and images you have connected.
-### How do I group our AI into applications?
-Put the tag `onam-ai-app=<application name>` on your AI resources. Onam also groups assets it can link to each other and to code. Onam never adds the tag itself.
+From the SBOMs Onam builds for your container images. It is a view of those SBOMs filtered to AI libraries, model servers and MCP SDKs, so it is as complete as the images you have connected.
 ### Can I export the inventory?
 Yes. Inventory, Findings and the other AI tabs export to PDF and Excel or CSV, like the rest of the console.
 :::
@@ -5112,7 +5100,7 @@ URL: https://www.onamsecurity.com/docs/ai-security/guardrails-and-exposure
 
 :::hero light
 eyebrow: Which of our AI has no guardrail, and is any of it open to the internet?
-title: Onam checks both on every scan: guardrail attached, and login in front.
+title: Onam checks both: guardrail attached, and login in front.
 lead: Missing Bedrock Guardrails, Azure content filters or Google Model Armor, and self-hosted model servers that answer anyone, raise findings in your usual queue.
 chips: Bedrock Guardrails · Azure content filters · Model Armor · Self-hosted on Kubernetes
 :::
@@ -5124,12 +5112,12 @@ Whether a provider guardrail is attached, and whether a self-hosted AI server ca
 :::xray
 :::
 
-| Cloud | Guardrail checked | Checked on |
-| --- | --- | --- |
-| AWS | Amazon Bedrock Guardrails | Models, deployments and agents |
-| Azure | Azure AI content filters | Models, deployments and agents |
-| Google Cloud | Google Model Armor | Models, deployments and agents |
-| Self-hosted on Kubernetes | No provider guardrail to check | Exposure without authentication instead |
+| Cloud | Guardrail checked |
+| --- | --- |
+| AWS | Amazon Bedrock Guardrails |
+| Azure | Azure AI content filters |
+| Google Cloud | Google Model Armor |
+| Self-hosted on Kubernetes | No provider guardrail to check; exposure without authentication instead |
 
 ## Why is an open model server a big deal?
 
@@ -5161,7 +5149,7 @@ Attach one in the provider's console; the next scan resolves the finding. Fix th
 ### Find it
 Open **AI Security › Findings** and use the **Fix first** view. Each guardrail finding names the model, deployment or agent.
 ### Weigh it
-Look at the identity the AI runs as and which data stores it reads ([AI and your data](/docs/ai-security/data-and-agents)). A model with a powerful identity that reads sensitive data and has no guardrail comes first.
+Look at the identity the AI runs as and, for a Bedrock knowledge base, which data stores it reads ([AI and your data](/docs/ai-security/data-and-agents)). A model with a powerful identity that reads sensitive data and has no guardrail comes first.
 ### Attach a guardrail
 In the provider's console, attach a Bedrock guardrail, an Azure content filter or a Model Armor template. Onam does not change your AI configuration.
 ### Confirm on the next scan
@@ -5169,7 +5157,7 @@ The next scan sees the guardrail and the finding is resolved.
 :::
 
 :::ledger
-+ Guardrail attached or not, on every model, deployment and agent, every scan
++ Guardrail attached or not
 + Self-hosted AI exposed without authentication
 + Configuration findings on cloud AI services, such as public endpoints and logging off
 - Test prompts against a guardrail or judge its policy
@@ -5189,7 +5177,7 @@ How these findings become framework evidence.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-A check that the guardrail is actually attached, on every model, deployment and agent, in every account, every scan, plus the same check for Azure content filters and Google Model Armor. Guardrails filter content; they do not tell you which endpoint has none, whether a self-hosted model server is open to the internet, or what an AI agent's role can do. Onam covers those and puts them in one queue.
+A check that a guardrail is attached, plus the same check for Azure content filters and Google Model Armor. Guardrails filter content; they do not tell you which endpoint has none, whether a self-hosted model server is open to the internet, or what an AI agent's role can do. Onam covers those and puts them in one queue.
 ### Does Onam test whether our guardrail actually blocks prompt injection?
 No. That needs prompts sent to the model, and Onam does not call your models. Use the provider's own evaluation tools or a dedicated AI red-teaming tool for that.
 ### Will Onam stop an exposed model server?
@@ -5204,22 +5192,22 @@ URL: https://www.onamsecurity.com/docs/ai-security/data-and-agents
 :::hero light
 eyebrow: What data can our AI read, and what can our AI agents do?
 title: A model is only as risky as what it can reach.
-lead: Onam links each AI service to the identity it runs as and the data stores it reads, so you can see what an AI finding puts at risk.
+lead: Onam links each AI service to the identity it runs as, and each Amazon Bedrock knowledge base to the data stores it reads, so you can see what an AI finding puts at risk.
 chips: CIEM · DSPM
 :::
 
 ## How do I see what one AI agent can reach?
 
-Pick it, and look both ways: the role it runs as on one side, the stores it reads on the other.
+Pick one, and look both ways: the role it runs as on one side and, for a Bedrock knowledge base, the stores it reads on the other.
 
 :::rings
 :::
 
-## How does Onam know which data an AI service reads?
+## How does Onam know which data a knowledge base reads?
 
-For each AI service, Onam records which data stores it reads, as a link between the AI resource and the store. [DSPM](/docs/dspm/overview) labels the same stores, so a link to a store holding personal or other sensitive data tells you this AI reads sensitive data.
+For each Amazon Bedrock knowledge base, Onam records which data stores it reads, as a link between the knowledge base and the store. [DSPM](/docs/dspm/overview) labels the same stores, so a link to a store holding personal or other sensitive data tells you this knowledge base reads sensitive data.
 
-The link records **that** an AI service uses a store, from the service's configuration. It does not read the data.
+The link records **that** a knowledge base uses a store, from its configuration. It does not read the data.
 
 :::screen /screens/ai-security/ais-inventory-saas.webp
 url: app.onamsecurity.com/ui/ai-security?tab=inventory
@@ -5245,26 +5233,10 @@ Because an agent acts through a role, and an over-powered role turns a prompt-in
 
 Where Onam can resolve the identity an AI workload runs as, the workload also shows that identity's risk, from Onam's IAM analysis. Right-sizing follows the normal [right-sizing workflow](/docs/ciem/right-sizing).
 
-## Does Onam watch what our AI does at run time?
-
-Partly. AI Security's **Threats** tab shows suspicious activity on your AI assets, found in your AI activity logs by Onam threat detection. The rest of AI Security is posture: what your AI is allowed to do and what it can reach.
-
-:::screen /screens/ai-security/ais-threats.webp
-url: app.onamsecurity.com/ui/ai-security?tab=threats
-alt: The AI Security Threats tab with counters for open AI threats, critical or high, on AI assets and in an incident, filters for why the activity counts as AI and for AI application, and one medium threat on a Bedrock guardrail.
-size: 1440x696
-hidpi: yes
-caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Account and tenant IDs redacted.
-1 @ 61.1,47: Threats on AI assets are counted on their own.
-2 @ 35.4,67.4: Filter by why the activity counts as AI, or by AI application.
-3 @ 93.5,86.6: Each threat names the detection that raised it.
-:::
-
 :::ledger
-+ Which data stores each AI service reads, with DSPM's sensitivity labels
++ Which data stores each Amazon Bedrock knowledge base reads, with DSPM's sensitivity labels
 + AI execution identities marked as AI agents, with admin and wide-write findings
 + The identity risk on AI workloads, where the identity can be resolved
-+ Suspicious activity on AI assets, on the Threats tab
 - Draw multi-hop paths: AI is not on attack paths yet
 - Join SAST findings to AI applications: they stay in Code security
 - See data reached in ways the scan cannot see, such as credentials embedded in code
@@ -5282,11 +5254,9 @@ Pick a cloud and see exactly what is checked.
 
 :::faq
 ### Can Onam tell us which models were trained on customer data?
-Onam shows which data stores each AI service reads. If DSPM has classified those stores as holding personal or other sensitive data, you see the combination. It does not inspect the model itself.
-### Our Bedrock agent has a role with AdministratorAccess "just for the demo". Will Onam flag it?
-Yes. The role is marked as an AI agent and its admin access raises a finding.
+Not directly. Onam shows which data stores an Amazon Bedrock knowledge base reads. If DSPM has classified those stores as holding personal or other sensitive data, you see the combination. It does not inspect the model itself.
 ### Does Onam read the data our AI uses?
-No. AI Security links an AI service to a store from the service's configuration. Classification of the store itself is DSPM's job, on the stores you choose. See [DSPM classification](/docs/dspm/classification).
+No. AI Security links a Bedrock knowledge base to a store from the knowledge base's configuration. Classification of the store itself is DSPM's job, on the stores you choose. See [DSPM classification](/docs/dspm/classification).
 :::
 
 ---
@@ -5388,7 +5358,7 @@ chips: AWS · Azure · Google Cloud · Kubernetes
 ### Google Cloud | yes
 **Vertex AI endpoints, datasets and Workbench instances:** inventory, configuration checks and Google Model Armor presence.
 ### Kubernetes | partial
-**Self-hosted AI on any connected cluster, on any cloud or on-premises:** model servers (Ollama, vLLM, TGI, LiteLLM, llama.cpp, LocalAI), Jupyter, MLflow, vector databases (Qdrant, Weaviate, Chroma, Milvus, pgvector, Redis as a vector store) and serving resources (KServe, KubeRay, NVIDIA NIM, Seldon). Inventory and exposure without authentication today; configuration rules are written, not yet switched on.
+**Self-hosted AI on any connected cluster, on any cloud or on-premises:** model servers (Ollama, vLLM, TGI, LiteLLM, llama.cpp, LocalAI), Jupyter, MLflow, vector databases (Qdrant, Weaviate, Chroma, Milvus, pgvector, Redis as a vector store) and serving resources (KServe, KubeRay, NVIDIA NIM). Inventory and exposure without authentication today; configuration rules are written, not yet switched on.
 ### Oracle Cloud | no
 Managed AI services on Oracle Cloud are not checked. Self-hosted AI on an OKE cluster is covered as Kubernetes once the cluster is connected.
 ### Alibaba Cloud | no
@@ -5396,12 +5366,12 @@ Managed AI services on Alibaba Cloud are not checked. Self-hosted AI on a connec
 ### IBM Cloud | no
 IBM watsonx and other IBM Cloud AI services are not checked.
 ### OpenAI platform | no
-Not connected. Use of OpenAI libraries in your code appears in the AI bill of materials.
+Not connected. Use of OpenAI libraries in your container images appears in the AI bill of materials.
 :::
 
 The AI bill of materials comes from your SBOMs and does not depend on the cloud. Connect clouds and clusters in [Connect a cloud](/docs/onboarding/aws).
 
-## How do I see what Onam can't see in my estate?
+## How do I see what Onam covers in my estate?
 
 Open AI Security's **Coverage** tab. It lists each AI product, whether Onam is connected to it, how much of it Onam can read, and how many checks are active or still waiting.
 
@@ -5423,7 +5393,7 @@ A product can show **Connected** with no active checks: Onam can see it but does
 + Managed AI services on AWS, Azure and Google Cloud
 + Self-hosted AI on any connected Kubernetes cluster: inventory and exposure
 + The AI bill of materials, whatever the cloud
-+ A live Coverage tab that shows what Onam can and cannot see
++ A live Coverage tab that shows, per AI product, what Onam can see
 - Oracle Cloud, Alibaba Cloud or IBM Cloud AI services
 - The OpenAI platform
 - Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections or Bedrock knowledge-base data sources (not discovered yet)
@@ -5447,7 +5417,7 @@ Vertex AI endpoints, datasets and Workbench instances, their configuration, and 
 ### We run models on OKE in Oracle Cloud. Is that covered?
 The managed AI services on Oracle Cloud are not. Self-hosted AI on an OKE cluster is covered as Kubernetes once the cluster is connected: inventory and exposure.
 ### Is the OpenAI API covered?
-Not as a connected platform. Use of OpenAI libraries in your code appears in the AI bill of materials.
+Not as a connected platform. Use of OpenAI libraries in your container images appears in the AI bill of materials.
 :::
 
 ---
@@ -6518,7 +6488,7 @@ The platform runs **30 engines**, each a dedicated microservice responsible for 
 | Network Security | Domain | 7-layer network posture model, exposure and reachability analysis |
 | Encryption Security | Domain | KMS key rotation, TLS certificates, at-rest encryption coverage |
 | Container Security | Domain | EKS / ECS / AKS / GKE posture, pod security, image scanning, K8s RBAC |
-| AI Security | Domain | Bedrock, SageMaker, Azure OpenAI and Vertex AI configuration, self-hosted AI on Kubernetes (inventory and exposure), AI bill of materials, guardrail presence, AI framework mappings |
+| AI Security | Domain | Bedrock, SageMaker, Azure OpenAI and Vertex AI configuration, self-hosted AI on Kubernetes (inventory and exposure), AI bill of materials, guardrail presence |
 | API Security | Domain | API gateway and endpoint posture |
 | Vulnerability | Domain | NVD CVEs, EPSS, CISA KEV, OSV; SBOM generation; DAST scanning |
 | Agentless Scanner | Domain | Snapshot-based workload scanning — no agent on the host |
@@ -9666,7 +9636,7 @@ Proof: The probe pod times out from a namespace you did not allow
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay, NVIDIA NIM and Seldon resources. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from SBOMs. AI Security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default.
+Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** for self-hosted AI this is inventory and exposure only. Its configuration rules are written but not switched on, so the per-tool settings in the checklist above (master keys, tokens, Milvus authorization) are still yours to check by hand.
 
@@ -9841,7 +9811,7 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 ## Where Onam fits (that is us)
 
-Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). For each service it checks whether the provider's guardrail is present: Bedrock Guardrails, Azure content filters and Google Model Armor. The inventory also shows which data each AI workload can reach, and it treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI findings map to OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act; "automated" there means at least one working rule is linked, not full coverage. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). For each service it checks whether the provider's guardrail is present: Bedrock Guardrails, Azure content filters and Google Model Armor. For Amazon Bedrock knowledge bases, it also shows which data stores they read, and it treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI findings map to OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act; "automated" there means at least one working rule is linked, not full coverage. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam checks that a guardrail is attached. It does not enforce one, and it does not block a prompt or a response. Enforcement stays with the three services above.
 
@@ -10051,7 +10021,7 @@ cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,expos
 
 ## Where Onam fits (that is us)
 
-Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. For each service it checks whether the provider's guardrail is present (Bedrock Guardrails, Azure content filters, Google Model Armor) and links AI workloads to the data they can reach. It treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI apps found in connected SaaS platforms, such as Microsoft Copilot and Claude in Google Workspace, appear in the same inventory. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. For each service it checks whether the provider's guardrail is present (Bedrock Guardrails, Azure content filters, Google Model Armor) and links Amazon Bedrock knowledge bases to the data stores they read. It treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI apps found in connected SaaS platforms, such as Microsoft Copilot and Claude in Google Workspace, appear in the same inventory. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
 
@@ -10238,7 +10208,7 @@ Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/e
 
 ## Where Onam fits (that is us)
 
-Onam's AI security lists AI apps found in connected SaaS platforms, for example Microsoft Copilot and Claude in Google Workspace, in the same AI inventory as managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also covers provider guardrail presence (Bedrock Guardrails, Azure content filters, Google Model Armor), AI-to-data links, and AI agents treated as identities, with findings when an agent has admin or wide write permissions. AI security does not read prompt or answer text unless an admin turns on prompt-text detection, which is off by default. Onam never reads training data or model weights.
+Onam's AI security lists AI apps found in connected SaaS platforms, for example Microsoft Copilot and Claude in Google Workspace, in the same AI inventory as managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also covers provider guardrail presence (Bedrock Guardrails, Azure content filters, Google Model Armor), links from Amazon Bedrock knowledge bases to the data stores they read, and AI agents treated as identities, with findings when an agent has admin or wide write permissions. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
 
@@ -10433,7 +10403,7 @@ MCP INVENTORY CHECKLIST
 
 ## Where Onam fits (that is us)
 
-Onam builds SBOMs for your repositories and images, and its AI bill of materials picks the AI libraries, model servers and MCP SDKs out of them. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
+Onam's AI bill of materials picks the AI libraries, model servers and MCP SDKs out of the SBOMs Onam builds for your container images. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
 
 - **The honest limit:** Rust is not one of the 13 languages. If your MCP server is written with the Rust SDK (`rmcp`), Onam's static analysis does not check that server's own code.
 
@@ -12334,6 +12304,184 @@ By exposure: sensitive data reachable from the internet first, then sensitive da
 **Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
 
 **[Start free](/start-free?from=/resources/blog/dspm-implementation-checklist)** · [Book a demo](/request-demo)
+
+---
+
+## DSPM best practices: 10 habits that keep cloud data safe after rollout
+URL: https://www.onamsecurity.com/resources/blog/dspm-best-practices
+Published: November 28, 2026
+
+:::answer
+DSPM best practices for a first rollout: agree what "sensitive" means before you scan, connect every account and region including test copies, give each sensitive store a named owner, map who can reach each store as well as how it is configured, and fix in order of exposure. After rollout, keep the confidence of each label visible, follow the copies, fix at the template, and track a few numbers over time.
+:::
+
+*This guide covers the habits that keep DSPM useful once it is running. For the step-by-step first rollout, see the [DSPM implementation checklist](/resources/blog/dspm-implementation-checklist); for the basics, see [What is DSPM?](/learn/dspm). It is tool-neutral until the last section, which describes Onam and is labelled.*
+
+## What are DSPM best practices for a first rollout?
+
+Five matter most in the first month:
+
+1. **Write the sensitivity policy first.** Three or four categories (personal, health, payment, secrets), each tied to the regulation or contract that makes it matter.
+2. **Connect everything, not just production.** Every account, subscription, project and region. Test environments loaded with production records are where weak controls tend to live.
+3. **Name an owner for each sensitive store.** "Unknown, needs triage" is a fine first owner. No owner at all is not.
+4. **Map access, not only settings.** A private, encrypted store that an over-privileged role can read is still exposed.
+5. **Fix by exposure, not by the order you found things.** Sensitive data reachable from the internet comes first.
+
+## DSPM best practices at a glance
+
+| # | Practice | Why it matters | Sign it's working |
+| --- | --- | --- | --- |
+| 1 | A short, written sensitivity policy | Labels mean the same thing to every team | Every label maps to a policy category |
+| 2 | Full coverage, including non-production | Copies outside production are where controls are weakest | New accounts and regions show up without a ticket |
+| 3 | A named owner for each sensitive store | Findings without an owner don't get fixed | The share of sensitive stores with an owner goes up |
+| 4 | A confidence level on every label | Vague names produce wrong labels | Low-confidence labels go to a person to confirm |
+| 5 | Decide where content scanning runs | Privacy review, cost and trust | Scope written down and approved before it is switched on |
+| 6 | Map access from the data's side | Exposure comes from identities and paths, not only the store's own settings | You can answer "who can read this table?" |
+| 7 | Rank by sensitivity and reachability | You will find more than you can fix | The top of the list is reachable sensitive data |
+| 8 | Follow the copies | Backups, replicas and exports often don't keep the source's controls | Each sensitive store shows where its copies are |
+| 9 | Fix at the source, in the pipeline | One template can create a hundred exposed buckets | Repeat findings drop after a template fix |
+| 10 | Track trends, not just counts | A falling total can hide new exposure | Five numbers reviewed every month |
+
+## 1. Keep the sensitivity policy short and written down
+
+Long classification schemes fail because nobody applies them the same way. Start with the categories your regulations and contracts actually name, and write one line for each: what it covers, why it matters, and who decides edge cases. Add categories later when a real case needs one.
+
+## 2. Cover every account and region, and keep it that way
+
+Coverage drifts. New accounts, new projects and new regions appear every quarter, and a DSPM programme that relies on someone remembering to connect them goes stale. Connect at the organisation level where your cloud allows it, so new accounts come in by default, and check regions you believe you don't use.
+
+## 3. Give every sensitive store an owner
+
+An owner is the person who can say "yes, this data should be here" or "delete it". Use the tags or labels your teams already apply, such as team or cost centre, to fill in most owners automatically, and send the rest to a triage queue with a deadline.
+
+## 4. Record how confident each label is
+
+A table with columns named `ssn` and `date_of_birth` is a confident label. A bucket called `backup-old` is a guess. Keep the confidence next to the label, send low-confidence labels to the owner to confirm, and don't let a guess drive an urgent ticket.
+
+## 5. Decide where content scanning runs before you switch it on
+
+Reading the contents of files and rows gives more precise labels than names and tags alone, but it is the part of DSPM your privacy and legal teams will ask about. Agree up front:
+
+- Where the scanner runs: in your own account, or in the vendor's.
+- Whether it samples or reads everything, and which stores are in scope.
+- What leaves your account: labels and counts only, or matched values too.
+- Who can see the results.
+
+Write the answers down and get them approved. It is much easier than explaining them after the first scan.
+
+## 6. Map access from the data's side
+
+The useful question is not "what can this role do?" but "who can read this table?". For each sensitive store, list the identities that can read, write or delete it, any other accounts or external parties its policies let in, and whether it is reachable from the internet. Then compare what is granted with what is used: an identity that can read customer data but has not touched it in months is the cheapest fix you have. This is where DSPM meets [CIEM](/learn/ciem).
+
+## 7. Rank by sensitivity and reachability
+
+You will find more issues than you can fix in a sprint. A simple order works:
+
+1. Sensitive data reachable from the internet.
+2. Sensitive data readable by identities that are over-privileged or unused.
+3. Sensitive data without encryption or access logging.
+4. Everything else.
+
+A reachable path to the data matters more than the severity of any single setting. That is [attack path analysis](/learn/cloud-attack-path) with the data store as the target.
+
+## 8. Follow the copies
+
+One production database becomes replicas, warehouse loads, nightly exports and a test copy. Each copy is made by a different team on a different day, with whatever settings were convenient. When a store is labelled sensitive, find its copies and treat them the same, and delete the ones nobody needs: a copy that no longer exists can't leak.
+
+## 9. How does DSPM fit into DevSecOps?
+
+Fix at the source. If one template creates every export bucket, fixing that template fixes every bucket it will ever create. In practice:
+
+- **Declare sensitivity at creation.** Tag data stores with a classification and an owner in your infrastructure code.
+- **Check in the pipeline.** A store tagged as restricted must have public access blocked, encryption on and logging on, or the change doesn't merge.
+- **Confirm at runtime.** DSPM checks that what was declared is what is actually there, and flags stores that were never tagged.
+
+A Terraform example for an S3 bucket:
+
+```hcl
+resource "aws_s3_bucket" "customer_exports" {
+  bucket = "example-customer-exports"
+  tags = {
+    data-classification = "restricted"
+    owner               = "payments-team"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "customer_exports" {
+  bucket                  = aws_s3_bucket.customer_exports.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+```
+
+To list the S3 buckets tagged as restricted, with a read-only call:
+
+```
+aws resourcegroupstaggingapi get-resources \
+  --resource-type-filters s3 \
+  --tag-filters Key=data-classification,Values=restricted \
+  --query "ResourceTagMappingList[].ResourceARN"
+```
+
+The tagging API returns tagged resources, so compare its output with a full bucket list to find stores nobody has classified. Command from the AWS CLI reference: [get-resources](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html) (accessed 28 November 2026).
+
+## 10. Track five numbers every month
+
+Counts of findings go up when coverage grows, so they say little on their own. These five show whether the programme is working:
+
+- The share of sensitive stores with a named owner.
+- The number of sensitive stores reachable from the internet.
+- The number of identities that can read sensitive data but have not used that access in the last 30 days.
+- The median days from finding to fix for the top-priority group.
+- The share of stores with no label or a low-confidence one.
+
+## How long does a DSPM rollout take?
+
+It depends less on the tool than on three things: how many accounts and regions you have, whether content scanning needs a privacy review first, and how quickly owners can be named. Connecting accounts and building the first inventory is usually the quick part. Confirming labels and cleaning up access take longer, because they need people. Plan it in phases: connect and inventory; classify and confirm; map access and fix the top of the list; then make it continuous.
+
+## What DSPM capabilities does a cloud-first organisation need?
+
+- Discovery across the clouds and accounts you run, including managed databases, warehouses and streams, not only object storage.
+- Classification from metadata, with content scanning where you choose it, and a confidence level on each label.
+- Access mapping joined to identity: who is granted access, and who has actually used it.
+- Exposure context: public access, cross-account access, encryption, logging and data residency.
+- Lineage, so copies of sensitive data are found and held to the same standard.
+- A ranked list that puts reachable sensitive data first, with the fix for each item.
+
+When you compare vendors, ask where scanning runs, what leaves your account, and whether copies are followed. Our [DSPM vendor guide](/resources/blog/cyera-competitors-dspm) quotes the main vendors on those points from their own sites.
+
+## How Onam approaches it
+
+[Onam's Data Security engine](/platform/data-security) is its DSPM. It inventories data stores across your connected clouds through read-only posture roles. By default it labels each store from metadata: its name, description, tags and schema. Where you choose to deploy Onam's DSPM scanner in your own cloud account (AWS: S3, RDS and Aurora snapshots; Azure: Blob, Files, Azure SQL; Google Cloud: Cloud Storage, BigQuery, Cloud SQL) or the on-premises collector, it also reads samples of files and rows and classifies their contents with country-specific detectors. Content scanning is opt-in per tenant: nothing configured means nothing scanned.
+
+For practices 6 to 8, each store carries the ways it can be reached: the grants that make it public, the other accounts its policy lets in, the principals seen accessing it in the last 30 days, and the attack paths on the shared security graph that end at it. Data lineage follows copies across up to 8 hops of replication, backup, ETL, streaming and export. One limit: copies made by scripts are not visible today; only copies the cloud records are followed. The detail is in the [DSPM documentation](/docs/dspm/overview).
+
+Want to see it on one of your accounts? [Request a demo](/request-demo).
+
+:::faq Frequently asked questions
+### What are the most important DSPM best practices?
+Agree what "sensitive" means, cover every account including non-production, give each sensitive store an owner, map who can reach it, and fix in order of exposure. After that, follow the copies and fix problems in the templates that create stores.
+
+### How does DSPM fit into DevSecOps?
+Tag data stores with a classification and an owner in infrastructure code, block changes in the pipeline that leave a restricted store public, unencrypted or unlogged, and use DSPM at runtime to confirm the declared state and catch stores that were never tagged.
+
+### Should a DSPM tool read the contents of our data?
+It depends on how precise you need the labels to be. Metadata (names, tags, schemas) is less intrusive; reading sampled contents is more precise. Decide where the scanner runs, what it sends back and who can see results before switching it on.
+
+### How do you measure whether DSPM is working?
+Track trends rather than finding counts: owner coverage, sensitive stores reachable from the internet, unused access to sensitive data, time to fix the top-priority findings, and the share of stores with no confident label.
+:::
+
+*Read next: [DSPM implementation checklist](/resources/blog/dspm-implementation-checklist), [What is DSPM?](/learn/dspm), and [What is CIEM?](/learn/ciem).*
+
+
+## Try it on your own cloud
+
+**Start free.** The free plan covers up to 25 units of cloud security, with API-based scanning only: posture (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Posture scanning connects through read-only cloud roles, the free plan deploys no agent or scanner, and no card is needed. Register, and the team emails you the login.
+
+**[Start free](/start-free?from=/resources/blog/dspm-best-practices)** · [Book a demo](/request-demo)
 
 ---
 

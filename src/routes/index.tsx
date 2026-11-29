@@ -69,7 +69,7 @@ const PLATFORM_FAQ = [
   },
   {
     q: "What does AI-SPM cover?",
-    a: "The AI in your estate: an AI inventory and an AI bill of materials built from your SBOMs, whether a provider guardrail is attached (Bedrock Guardrails, Azure content filters, Google Model Armor), which data each AI service can reach, AI agents as identities with findings for admin or wide write access, and AI apps found in your connected SaaS platforms. Self-hosted AI on Kubernetes is found and checked for exposure.",
+    a: "The AI in your estate: an AI inventory and an AI bill of materials built from your SBOMs, whether a provider guardrail is attached (Bedrock Guardrails, Azure content filters, Google Model Armor), which data stores your Amazon Bedrock knowledge bases read, AI agents as identities with findings for admin or wide write access, and AI apps found in your connected SaaS platforms. Self-hosted AI on Kubernetes is found and checked for exposure.",
   },
   {
     q: "Which clouds, code hosts and SaaS apps does Onam connect to?",

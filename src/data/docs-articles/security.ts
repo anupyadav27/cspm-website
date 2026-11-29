@@ -575,25 +575,17 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 
 | Feature | Detail |
 | --- | --- |
-| SageMaker endpoint access control | public versus VPC-only |
-| Bedrock model invocation audit | — |
-| Training job isolation | VPC and security groups |
-| Model artifact encryption at rest | — |
+| SageMaker notebook instances | direct internet access, encryption |
+| SageMaker models | network isolation |
 | AI Coverage tab | per AI product: connected or not, how Onam reads it, checks active and waiting |
-| SageMaker Studio network isolation | — |
-| ML service role scoping | — |
-| Logging and monitoring | for inference and training |
-| Azure AI services and Azure OpenAI accounts | public network access, key-based sign-in, diagnostic logs, managed identity, outbound access, customer-managed keys |
-| Azure Machine Learning workspaces | public access, managed network, customer-managed keys |
-| Vertex AI endpoints | public access (no VPC or Private Service Connect), customer-managed keys, request logging |
-| Vertex AI datasets | customer-managed keys, classification label |
-| Vertex AI Workbench instances | public IP, default service account, Secure Boot |
+| Azure AI services and Azure OpenAI accounts | public network access, key-based sign-in |
+| Vertex AI Workbench instances | customer-managed keys, Secure Boot, egress |
+| Vertex AI datasets and batch prediction jobs | customer-managed keys |
 | Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure (inventory and exposure only) |
 | AI bill of materials | AI libraries, model servers and MCP SDKs taken from SBOMs |
 | Guardrail presence | Bedrock Guardrails, Azure content filters, Google Model Armor |
-| AI-to-data links | which data stores an AI service reads |
+| AI-to-data links | which data stores an Amazon Bedrock knowledge base reads |
 | AI agents as identities | admin and wide-write findings on AI execution identities, and identity risk on every AI workload |
-| AI compliance | OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act with automated checks; MITRE ATLAS and OWASP Agentic 2026 attestation-only |
 
 ### AI Assistant
 

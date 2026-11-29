@@ -642,19 +642,19 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "List AI libraries and servers",
-        body: "AI libraries, model servers and MCP SDKs are picked out of the SBOMs Onam already builds for your code and images.",
+        body: "AI libraries, model servers and MCP SDKs are picked out of the SBOMs Onam already builds for your container images.",
         icon: Package,
       },
       {
         title: "Check configuration and guardrails",
-        body: "AI-native rules check network isolation, execution-role scope, artifact encryption and inference and training logging, and whether a provider guardrail is attached.",
+        body: "AI-native rules check settings such as notebook internet access, network isolation, encryption keys and key-based sign-in, and whether a provider guardrail is attached.",
         proof: "Guardrail presence, not strength",
         icon: ShieldCheck,
       },
       {
         title: "Link identities, data and findings",
-        body: "Each AI service is joined to the data stores it reads and the identity it runs as, and findings join the platform's findings queue.",
-        proof: "Prompt-text detection off by default",
+        body: "Each AI service is joined to the identity it runs as, Bedrock knowledge bases to the data stores they read, and findings join the platform's queue.",
+        proof: "Prompt and answer text not read",
         icon: Share2,
       },
     ],
@@ -668,7 +668,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Guardrail presence in one view",
-        body: "Whether a provider guardrail is attached to your models, deployments and agents. This shows presence, not strength.",
+        body: "Whether a provider guardrail is attached. This shows presence, not strength.",
         icon: ShieldCheck,
         chips: ["Bedrock Guardrails", "Azure content filters", "Google Model Armor"],
       },
@@ -679,25 +679,19 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "AI identity and data links",
-        body: "The data stores each AI service reads, and AI execution identities marked as AI agents, with admin and wide-write findings.",
+        body: "The data stores each Bedrock knowledge base reads, and AI execution identities marked as AI agents, with admin and wide-write findings.",
         icon: Users,
       },
       {
         title: "Coverage you can check",
-        body: "A Coverage tab shows, per AI product, what Onam can and cannot see.",
+        body: "A Coverage tab shows, per AI product, what Onam can see.",
         icon: Eye,
-      },
-      {
-        title: "Findings mapped to AI frameworks",
-        body: "Mapped to OWASP Top 10 for LLM Applications 2025 and three more. A mapping is evidence for some controls, not a verdict.",
-        icon: ClipboardCheck,
-        chips: ["NIST AI RMF", "ISO/IEC 42001", "EU AI Act"],
       },
     ],
   },
 
   "ai-spm-inventory": {
-    stepsHeading: "From accounts and code to one AI inventory",
+    stepsHeading: "From accounts and images to one AI inventory",
     steps: [
       {
         title: "Read managed AI services",
@@ -707,7 +701,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Filter your SBOMs for AI",
-        body: "The SBOMs Onam builds for your repositories and images are filtered to AI libraries, model servers and MCP SDKs.",
+        body: "The SBOMs Onam builds for your container images are filtered to AI libraries, model servers and MCP SDKs.",
         proof: "Inventory › Libraries (AI-BOM)",
         icon: Package,
       },
@@ -715,11 +709,6 @@ export const sectionsA: Record<string, ProductSections> = {
         title: "Add cluster and SaaS AI",
         body: "Self-hosted AI on connected Kubernetes clusters and AI apps in your connected SaaS join the same inventory.",
         icon: Boxes,
-      },
-      {
-        title: "Group AI into applications",
-        body: "The onam-ai-app tag and the links Onam finds between AI assets and code group your AI into applications. Onam never adds the tag.",
-        icon: Layers,
       },
       {
         title: "Show what is covered",
@@ -742,9 +731,9 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Package,
       },
       {
-        title: "AI grouped by application",
-        body: "Applications built from the onam-ai-app tag and from links between AI assets and code.",
-        icon: Layers,
+        title: "Exports like the rest",
+        body: "The inventory exports to PDF and Excel or CSV, like the rest of the console.",
+        icon: FileText,
       },
       {
         title: "Honest coverage per product",
@@ -793,8 +782,8 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Boxes,
       },
       {
-        title: "No prompts read by default",
-        body: "Prompt or answer text is read only if an admin turns on prompt-text detection, which is off by default.",
+        title: "No prompts read",
+        body: "Prompt or answer text is not read. Prompt-text detection is not available yet; its setting is off by default.",
         icon: Lock,
       },
       {
@@ -873,20 +862,15 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Link AI to its data",
-        body: "Each AI service is linked to the data stores it reads, from its configuration. DSPM labels show which stores are sensitive.",
+        body: "Each Bedrock knowledge base is linked to the data stores it reads, from its configuration. DSPM labels show which stores are sensitive.",
         proof: "Data is never read",
         icon: Database,
       },
       {
         title: "Check guardrail presence",
-        body: "Onam checks that a provider guardrail is attached to your models, deployments and agents. It checks presence, not strength.",
+        body: "Onam checks whether a provider guardrail is attached. It checks presence, not strength.",
         proof: "No prompts sent to models",
         icon: ShieldCheck,
-      },
-      {
-        title: "Watch AI activity",
-        body: "The Threats tab shows suspicious activity on AI assets, found in your AI activity logs by Onam threat detection.",
-        icon: Activity,
       },
     ],
     outcomesHeading: "What your team sees around each AI",
@@ -897,20 +881,20 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: KeyRound,
       },
       {
-        title: "Which data each AI reads",
-        body: "Links from each AI service to the stores it reads, with DSPM's sensitivity labels.",
+        title: "Which data knowledge bases read",
+        body: "Links from each Bedrock knowledge base to the stores it reads, with DSPM's sensitivity labels.",
         icon: Database,
       },
       {
         title: "Guardrail attached or not",
-        body: "Presence on every model, deployment and agent, every scan.",
+        body: "Whether a provider guardrail is attached. Presence, not strength.",
         icon: ShieldCheck,
         chips: ["Bedrock Guardrails", "Azure content filters", "Google Model Armor"],
       },
       {
-        title: "Suspicious activity on AI",
-        body: "Threats on AI assets counted on their own, with the detection that raised each one.",
-        icon: Activity,
+        title: "No data read",
+        body: "Links come from configuration. Onam does not read the data.",
+        icon: Lock,
       },
     ],
   },

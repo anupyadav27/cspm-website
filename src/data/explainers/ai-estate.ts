@@ -52,7 +52,7 @@ export const LANES: { id: EstateNode["lane"]; label: string }[] = [
 export const LENSES: { id: Lens; label: string; hint: string }[] = [
   { id: "run", label: "What you run", hint: "Every AI resource the last scan found, in one inventory." },
   { id: "exposed", label: "What's exposed", hint: "Missing guardrails and AI open to anyone, flagged each scan." },
-  { id: "reaches", label: "What it reaches", hint: "The identity each AI runs as, and the data stores it reads. One hop each." },
+  { id: "reaches", label: "What it reaches", hint: "The identity each AI runs as and, for Bedrock knowledge bases, the data stores they read. One hop each." },
 ];
 
 export const GUARDRAIL_LINE = "Onam checks that a guardrail is attached. It does not test what it blocks.";
@@ -84,7 +84,6 @@ export const AI_ESTATE: EstateNode[] = [
         mapped: true,
       },
     },
-    reads: { name: "customer-tickets", store: "S3 bucket" },
     deepLink: { question: "Which of our AI has no guardrail?", href: "/docs/ai-security/guardrails-and-exposure" },
   },
   {
@@ -173,7 +172,7 @@ export const AI_ESTATE: EstateNode[] = [
     id: "support-api",
     lane: "software",
     name: "support-api",
-    type: "Repository",
+    type: "Container image",
     where: "From its SBOM",
     ingredients: ["AI library", "Model SDK", "MCP SDK"],
     deepLink: { question: "Which AI software do we ship?", href: "/docs/ai-security/discovery-and-bom" },

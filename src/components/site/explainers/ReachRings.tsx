@@ -6,14 +6,14 @@ import { Bot, Database, KeyRound } from "@/components/site/icons";
  * :::
  *
  * Keyring and library card (illustrative). Pick an AI agent: on the left, the identity it runs
- * as and what that identity may do; on the right, the data stores it reads. Each is one hop:
+ * as and what that identity may do; on the right, the data stores it reads (Bedrock knowledge bases only). Each is one hop:
  * AI is not on attack paths yet, so nothing is chained beyond the first link.
  */
 const AGENTS = [
   {
-    id: "support-assistant",
-    type: "Bedrock agent · AWS",
-    role: "support-agent-role",
+    id: "support-kb",
+    type: "Bedrock knowledge base · AWS",
+    role: "support-kb-role",
     rights: [{ t: "Wide write access", bad: true }, { t: "Marked as an AI agent in CIEM", bad: false }],
     reads: [{ t: "customer-tickets", s: "S3 · holds personal data (DSPM label)", bad: true }],
   },
@@ -22,7 +22,7 @@ const AGENTS = [
     type: "SageMaker notebook · AWS",
     role: "ml-exec-role",
     rights: [{ t: "Admin access", bad: true }, { t: "Marked as an AI agent in CIEM", bad: false }],
-    reads: [{ t: "churn-training", s: "S3 · no sensitive label", bad: false }],
+    reads: [],
   },
 ];
 
@@ -75,6 +75,11 @@ export function ReachRings() {
           <div className="flex items-center gap-2 text-[13px] font-semibold text-navy-600">
             <Database className="h-4 w-4 text-cyan-bright" aria-hidden /> Reads
           </div>
+          {a.reads.length === 0 && (
+            <p className="mt-1 text-[14px] text-body">
+              No data link shown: links are drawn for Bedrock knowledge bases only.
+            </p>
+          )}
           <ul className="mt-1 space-y-1">
             {a.reads.map((r) => (
               <li key={r.t}>
@@ -86,7 +91,7 @@ export function ReachRings() {
         </div>
       </div>
       <figcaption className="mt-4 text-[13px] text-muted-500">
-        One hop each: the identity it runs as, and the stores it reads. AI is not drawn on attack paths yet.
+        One hop each: the identity it runs as and, for Bedrock knowledge bases, the stores it reads. AI is not drawn on attack paths yet.
       </figcaption>
     </figure>
   );

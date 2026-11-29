@@ -506,7 +506,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "guard",
         icon: "ShieldCheck",
         label: "Guardrail presence",
-        hint: "Models, deployments, agents",
+        hint: "Presence, not strength",
         color: "#059669",
       },
       {
@@ -520,7 +520,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "data",
         icon: "Database",
         label: "AI-to-data links",
-        hint: "Which stores each reads",
+        hint: "Bedrock knowledge bases",
         color: "#D97706",
       },
       {
@@ -532,15 +532,15 @@ export const flowsA: Record<string, FlowData> = {
       },
     ],
     footnote:
-      "Covers AWS, Azure, Google Cloud and Kubernetes; not Oracle, Alibaba or IBM Cloud. Prompt-text detection is off by default.",
+      "Covers AWS, Azure, Google Cloud and Kubernetes; not Oracle, Alibaba or IBM Cloud. Prompt and answer text are not read.",
     caption:
-      "How Onam AI Security works: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam already builds go into Onam AI Security. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and joins each AI service to the data it reads and the identity it runs as, read-only and with no agent. The example shows an AI service with a public endpoint and no guardrail, linked to a data store and an execution identity. The outputs are an AI inventory, an AI bill of materials, guardrail presence, exposed self-hosted AI, AI-to-data links and AI agents as identities.",
+      "How Onam AI Security works: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam already builds go into Onam AI Security. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and joins each AI service to the identity it runs as and Bedrock knowledge bases to the data they read, read-only and with no agent. The example shows an AI service with a public endpoint and no guardrail, linked to a data store and an execution identity. The outputs are an AI inventory, an AI bill of materials, guardrail presence, exposed self-hosted AI, AI-to-data links and AI agents as identities.",
   },
 
   // ai-spm-inventory: sub, stats (3 clouds, 175 catalogue products), mechanism (cloud roles, SBOM filter,
-  // cluster and SaaS AI, onam-ai-app tag, Coverage tab), faqs (not discovered yet, OpenAI only via AI-BOM).
+  // cluster and SaaS AI, Coverage tab), faqs (not discovered yet, OpenAI only via AI-BOM). Claims audit 29 Nov 2026: no app grouping (S-17).
   "ai-spm-inventory": {
-    heading: "From your accounts and code to one AI inventory",
+    heading: "From your accounts and images to one AI inventory",
     intro:
       "Onam reads the managed AI in your clouds, filters your SBOMs for AI software, and puts it with your cluster and SaaS AI in one inventory.",
     stages: ["Where AI lives", "Find and group it", "One inventory", "What you get"],
@@ -558,7 +558,7 @@ export const flowsA: Record<string, FlowData> = {
       steps: [
         "Read managed AI",
         "Filter SBOMs for AI",
-        "Group into applications",
+        "Add cluster and SaaS AI",
         "Show coverage per product",
       ],
       footer: "Read-only roles and the SBOMs you have",
@@ -604,10 +604,10 @@ export const flowsA: Record<string, FlowData> = {
         color: "#DB2777",
       },
       {
-        id: "apps",
-        icon: "Layers",
-        label: "AI applications",
-        hint: "From the onam-ai-app tag",
+        id: "export",
+        icon: "FileText",
+        label: "Exports",
+        hint: "PDF, Excel or CSV",
         color: "#059669",
       },
       {
@@ -621,7 +621,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Oracle Cloud, Alibaba Cloud and IBM Cloud AI are not covered. OpenAI API use shows up only as a library in the AI BOM.",
     caption:
-      "How Onam builds the AI inventory: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected SaaS and your SBOMs go into Onam AI Security. It reads managed AI, filters the SBOMs for AI software, groups AI into applications and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, AI applications and a Coverage tab.",
+      "How Onam builds the AI inventory: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected SaaS and your SBOMs go into Onam AI Security. It reads managed AI, filters the SBOMs for AI software, adds cluster and SaaS AI and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, exports and a Coverage tab.",
   },
 
   // ai-spm-ai-in-saas: sub, mechanism (read-only SaaS connectors, AI apps such as Microsoft Copilot or Claude
@@ -686,7 +686,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "prompts",
         icon: "Lock",
         label: "No prompts read",
-        hint: "Unless an admin opts in",
+        hint: "Prompt or answer text",
         color: "#059669",
       },
       {
@@ -705,9 +705,9 @@ export const flowsA: Record<string, FlowData> = {
       },
     ],
     footnote:
-      "AI in SaaS lists the apps; prompt-text detection is off by default, and Onam never reads training data or model weights.",
+      "AI in SaaS lists the apps; prompt-text detection is not available yet, and AI Security never reads training data or model weights.",
     caption:
-      "How Onam finds AI in SaaS: your connected SaaS platforms, such as Google Workspace, go into Onam AI Security alongside the cloud and self-hosted AI already in the inventory. It reads the connected platforms, finds the AI apps, adds them to the AI inventory and leaves platform settings to SaaS security. The example shows Microsoft Copilot and Claude found in Google Workspace. The outputs are AI apps in SaaS, one AI inventory, the Inventory › AI in SaaS view, no prompts read by default, settings kept in SaaS security, and exports.",
+      "How Onam finds AI in SaaS: your connected SaaS platforms, such as Google Workspace, go into Onam AI Security alongside the cloud and self-hosted AI already in the inventory. It reads the connected platforms, finds the AI apps, adds them to the AI inventory and leaves platform settings to SaaS security. The example shows Microsoft Copilot and Claude found in Google Workspace. The outputs are AI apps in SaaS, one AI inventory, the Inventory › AI in SaaS view, no prompts read, settings kept in SaaS security, and exports.",
   },
 
   // ai-spm-self-hosted: sub, stats (read-only ServiceAccount, paid plans), mechanism (classifier list,
@@ -722,7 +722,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Model servers", icon: "Server", hint: "Ollama, vLLM, LiteLLM" },
       { label: "Notebooks", icon: "FileCode2", hint: "Jupyter, MLflow" },
       { label: "Vector databases", icon: "Database", hint: "Qdrant, Milvus, pgvector" },
-      { label: "Serving platforms", icon: "Boxes", hint: "KServe, KubeRay, Seldon" },
+      { label: "Serving platforms", icon: "Boxes", hint: "KServe, KubeRay, NIM" },
     ],
     engine: {
       name: "Onam AI Security",
@@ -796,11 +796,11 @@ export const flowsA: Record<string, FlowData> = {
   },
 
   // ai-spm-agents: sub, stats (3 guardrails, CIEM, DSPM), mechanism (AI agents in CIEM, tool limit, identity
-  // risk, data links from configuration, guardrail presence, Threats tab), faqs (not on attack paths yet).
+  // risk, Bedrock knowledge-base data links, guardrail presence), faqs (not on attack paths yet). Claims audit 29 Nov 2026: no Threats tab (S-12).
   "ai-spm-agents": {
     heading: "From one AI service to everything it can reach",
     intro:
-      "Onam links each AI service to the identity it runs as and the data it reads, flags over-powered AI agents, and checks that a guardrail is attached.",
+      "Onam links each AI service to its identity and Bedrock knowledge bases to the data they read, flags over-powered AI agents, and checks guardrail presence.",
     stages: ["Your AI", "Link identity and data", "See the risk", "What you get"],
     inputs: [
       { label: "AWS", hint: "Bedrock and SageMaker roles" },
@@ -808,7 +808,6 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Google Cloud", hint: "Google Model Armor" },
       { label: "CIEM", icon: "KeyRound", hint: "Effective access" },
       { label: "DSPM", icon: "Database", hint: "Sensitivity labels" },
-      { label: "AI activity logs", icon: "Activity", hint: "For the Threats tab", accent: true },
     ],
     engine: {
       name: "Onam AI Security",
@@ -828,7 +827,7 @@ export const flowsA: Record<string, FlowData> = {
         { label: "Admin role", icon: "KeyRound", flag: true },
         { label: "No guardrail", icon: "ShieldAlert", flag: true },
         { label: "Data store", icon: "Database" },
-        { label: "Activity logs", icon: "Activity" },
+        { label: "Too many tools", icon: "Wrench" },
       ],
       chips: ["Example"],
     },
@@ -859,7 +858,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "guard",
         icon: "ShieldCheck",
         label: "Guardrail presence",
-        hint: "Models, deployments, agents",
+        hint: "Presence, not strength",
         color: "#059669",
       },
       {
@@ -870,17 +869,17 @@ export const flowsA: Record<string, FlowData> = {
         color: "#0891B2",
       },
       {
-        id: "threats",
-        icon: "Activity",
-        label: "Threats on AI",
-        hint: "From AI activity logs",
+        id: "noread",
+        icon: "Lock",
+        label: "No data read",
+        hint: "Links from configuration",
         color: "#DC2626",
       },
     ],
     footnote:
       "Onam checks guardrail presence, not strength, and never reads the data. AI is not drawn onto attack paths yet.",
     caption:
-      "How Onam shows what an AI service can reach: AWS, Azure and Google Cloud AI, CIEM's effective access, DSPM's sensitivity labels and AI activity logs go into Onam AI Security. It marks AI agents, flags admin and wide-write access, links each AI service to the data it reads and checks guardrail presence. The example shows an AI agent with an admin role, no guardrail and a link to a data store. The outputs are AI agents as identities, identity risk, AI-to-data links, guardrail presence, tool limit findings and threats on AI.",
+      "How Onam shows what an AI service can reach: AWS, Azure and Google Cloud AI, CIEM's effective access and DSPM's sensitivity labels go into Onam AI Security. It marks AI agents, flags admin and wide-write access, links each Bedrock knowledge base to the data it reads and checks guardrail presence. The example shows an AI agent with an admin role, no guardrail and a link to a data store. The outputs are AI agents as identities, identity risk, AI-to-data links, guardrail presence, tool limit findings and no data read.",
   },
 
   // container-security: sub, painPoint (root pod, service account listing secrets, old image), mechanism

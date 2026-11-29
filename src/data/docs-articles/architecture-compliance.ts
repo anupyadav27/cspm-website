@@ -43,7 +43,7 @@ The platform runs **30 engines**, each a dedicated microservice responsible for 
 | Network Security | Domain | 7-layer network posture model, exposure and reachability analysis |
 | Encryption Security | Domain | KMS key rotation, TLS certificates, at-rest encryption coverage |
 | Container Security | Domain | EKS / ECS / AKS / GKE posture, pod security, image scanning, K8s RBAC |
-| AI Security | Domain | Bedrock, SageMaker, Azure OpenAI and Vertex AI configuration, self-hosted AI on Kubernetes (inventory and exposure), AI bill of materials, guardrail presence, AI framework mappings |
+| AI Security | Domain | Bedrock, SageMaker, Azure OpenAI and Vertex AI configuration, self-hosted AI on Kubernetes (inventory and exposure), AI bill of materials, guardrail presence |
 | API Security | Domain | API gateway and endpoint posture |
 | Vulnerability | Domain | NVD CVEs, EPSS, CISA KEV, OSV; SBOM generation; DAST scanning |
 | Agentless Scanner | Domain | Snapshot-based workload scanning — no agent on the host |
