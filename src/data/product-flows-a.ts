@@ -862,8 +862,8 @@ export const flowsA: Record<string, FlowData> = {
       {
         id: "noprompts",
         icon: "ShieldCheck",
-        label: "Never prompts your models",
-        hint: "Or calls them",
+        label: "Doesn't prompt your models",
+        hint: "Or call them",
         color: "#0891B2",
       },
       {

@@ -861,7 +861,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "List what is not available",
         body: "Findings for AI agents with admin or wide write access, and guardrail checks, are not available yet.",
-        proof: "Never prompts or calls your models",
+        proof: "Doesn't prompt or call your models",
         icon: ShieldAlert,
       },
     ],
