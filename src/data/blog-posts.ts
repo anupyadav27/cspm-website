@@ -204,7 +204,7 @@ Re-test: The probe runs again after every policy, label or chart change
 
 Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from container-image SBOMs.
 
-- **The honest limit:** today this is inventory and exposure only. The configuration rules for self-hosted AI on Kubernetes are written but not switched on, so Onam tells you what runs and whether it is reachable, not yet whether each server is configured safely.
+- **What Onam checks:** what runs and whether it is reachable. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.
 
 ${ONAM_PRICES} Finding self-hosted AI on Kubernetes needs a cluster connection, which is on paid plans.
 
@@ -421,9 +421,9 @@ Proof: The probe pod times out from a namespace you did not allow
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from container-image SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from container-image SBOMs. Prompt-text detection is not available yet; its setting is off by default.
 
-- **The honest limit:** for self-hosted AI this is inventory and exposure only. Its configuration rules are written but not switched on, so the per-tool settings in the checklist above (master keys, tokens, Milvus authorization) are still yours to check by hand.
+- **The honest limit:** Configuration rules for self-hosted model servers, notebooks and vector databases are switched on, but this post does not say which per-tool settings in the checklist above (master keys, tokens, Milvus authorization) they cover, so check those by hand.
 
 ${ONAM_PRICES} Finding self-hosted AI on Kubernetes needs a cluster connection, which is on paid plans.
 
@@ -595,9 +595,9 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 ## Where Onam fits (that is us)
 
-Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). For each service it checks whether the provider's guardrail is present: Bedrock Guardrails, Azure content filters and Google Model Armor. For Amazon Bedrock knowledge bases, it also shows which data stores they read, and it treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI findings map to OWASP Top 10 for LLM 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act; "automated" there means at least one working rule is linked, not full coverage. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Findings for AI agents with admin or wide write access are not available yet. The Compliance tab lists the AI frameworks; few AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 
-- **The honest limit:** Onam checks that a guardrail is attached. It does not enforce one, and it does not block a prompt or a response. Enforcement stays with the three services above.
+- **The honest limit:** guardrail checks in Onam are not available yet, and Onam does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
 
 ${ONAM_PRICES}
 
@@ -630,8 +630,8 @@ Every provider statement above comes from that provider's own documentation or p
 CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Vertex AI, and how to merge them into one table.
 ### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
 Find the AI apps connected to Google Workspace and Microsoft 365, and the scopes worth a second look.
-### See guardrail checks in the product | /platform/ai-spm | cta
-One AI inventory across AWS, Azure and Google Cloud, with guardrail presence on every service.
+### See AI security in the product | /platform/ai-spm | cta
+One AI inventory across AWS, Azure and Google Cloud. Guardrail checks are not available yet.
 :::
 `,
   },
@@ -804,7 +804,7 @@ cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,expos
 
 ## Where Onam fits (that is us)
 
-Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. For each service it checks whether the provider's guardrail is present (Bedrock Guardrails, Azure content filters, Google Model Armor) and links Amazon Bedrock knowledge bases to the data stores they read. It treats AI agents as identities, with findings when an agent has admin or wide write permissions. AI apps found in connected SaaS platforms, such as Microsoft Copilot and Claude in Google Workspace, appear in the same inventory. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Findings for AI agents with admin or wide write access are not available yet. AI apps found in connected Google Workspace tenants, such as Microsoft Copilot and Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
 
@@ -840,7 +840,7 @@ Bedrock Guardrails, Azure content filters and Model Armor compared, with the com
 ### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
 Find the AI apps connected to Google Workspace and Microsoft 365.
 ### See the AI inventory in the product | /platform/ai-spm/inventory | cta
-Managed AI on AWS, Azure and Google Cloud in one list, with guardrail presence and data links.
+Managed AI on AWS, Azure and Google Cloud in one list, with Bedrock knowledge-base links to S3 buckets.
 :::
 `,
   },
@@ -861,7 +861,7 @@ Managed AI on AWS, Azure and Google Cloud in one list, with guardrail presence a
 To find the AI apps connected to Google Workspace, open the Admin console at Security, then Access and data control, then API controls, then Manage Third-Party App Access. Open Accessed apps, then filter and download the list with its scopes. To find them in Microsoft 365, open the Microsoft Entra admin center at Enterprise apps, then All applications, and check each app's Permissions tab. Or export every delegated grant with Microsoft Graph PowerShell. Search the names for AI terms, then review apps that hold mail, file or transcript scopes, especially grants made for the whole organization.
 :::
 
-*We checked every console path, API and scope below against Google's and Microsoft's own documentation on 28 November 2026, and link each one. App names such as ChatGPT, Claude, Copilot or "note-taker" are search terms, not findings about those products. Onam sells a platform that lists AI apps in connected SaaS; our section is labelled.*
+*We checked every console path, API and scope below against Google's and Microsoft's own documentation on 28 November 2026, and link each one. App names such as ChatGPT, Claude, Copilot or "note-taker" are search terms, not findings about those products. Onam sells a platform that lists AI apps found in connected Google Workspace tenants (being verified); our section is labelled.*
 
 ## Why AI apps arrive without a purchase order
 
@@ -990,7 +990,7 @@ Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/e
 
 ## Where Onam fits (that is us)
 
-Onam's AI security lists AI apps found in connected SaaS platforms, for example Microsoft Copilot and Claude in Google Workspace, in the same AI inventory as managed AI on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also covers provider guardrail presence (Bedrock Guardrails, Azure content filters, Google Model Armor), links from Amazon Bedrock knowledge bases to the data stores they read, and AI agents treated as identities, with findings when an agent has admin or wide write permissions. AI security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
+Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
 
@@ -1026,7 +1026,7 @@ CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Ve
 ### Is every model behind a guardrail? | /resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor
 Bedrock Guardrails, Azure content filters and Model Armor compared.
 ### See AI in SaaS in the product | /platform/ai-spm/ai-in-saas | cta
-AI apps found in connected SaaS, listed in the same AI inventory as your cloud AI.
+AI apps found in connected Google Workspace tenants (being verified), listed in the same AI inventory as your cloud AI.
 :::
 `,
   },
@@ -1212,7 +1212,7 @@ It can be, because it lets a model trigger actions with the server's credentials
 
 :::next Where to go next
 ### What does Onam's AI security cover? | /platform/ai-spm
-AI inventory, the AI bill of materials and guardrail checks, with the limits listed.
+AI inventory and the AI bill of materials, with the limits listed.
 ### How does Onam's code security work? | /platform/code-security
 Static analysis in 13 languages, libraries and SBOMs.
 ### Gate pipelines on new findings only | /resources/blog/ci-cd-security-gates-delta-gating
@@ -2158,7 +2158,7 @@ In the places the Security Hub pages we read do not describe:
 2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with 1,023 Kubernetes rule definitions (not every definition is a working check yet). Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
 3. **SaaS.** Onam runs posture checks on nine platforms: M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
 4. **Your source code.** Onam scans 13 languages with 835 rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.
-5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker, Bedrock), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed, and it checks whether provider guardrails are attached.
+5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Guardrail checks are not available yet.
 6. **Longer identity chains.** On AWS, Onam follows assume-role chains up to 12 hops. On Google Cloud, it follows service-account impersonation chains up to 4 hops.
 7. **Compliance breadth.** Onam has 144 compliance frameworks: 119 with automated checks and 25 attestation-only. Security Hub CSPM lists FSBP, CIS, PCI DSS and NIST among its standards ([Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)).
 
@@ -2172,7 +2172,7 @@ In the places the Security Hub pages we read do not describe:
 | Unused access | 90-day lookback, with scoped-down policy recommendations | AWS and Google Cloud, from audit logs over a 30-day window | Same; Security Hub also writes the replacement policy |
 | SaaS posture | Not described on the pages we read | 9 platforms | Different |
 | Source code to cloud | Lambda code scanning add-on | Static analysis in 13 languages, linked to the workload | Different |
-| AI inventory and guardrails | Not described on the pages we read | AWS, Azure, Google Cloud and self-hosted Kubernetes | Different |
+| AI inventory | Not described on the pages we read | AWS, Azure, Google Cloud and self-hosted Kubernetes | Different |
 | Threat detection | GuardDuty | Reads audit logs and matches threat intelligence; reads GuardDuty findings from your S3 export | Different approach |
 | Automated response | Automation rules and EventBridge | Guidance only | **Onam does not** |
 | Pricing unit | Per resource unit; AWS's worked examples use $3.75 a unit a month | $20 a unit a month (Complete) or $14 (Posture), minimum 25 units, counted by resource type | Units differ |
@@ -2194,7 +2194,7 @@ no: What Onam does not do
 + In-cluster Kubernetes posture and RBAC escalation checks
 + Posture checks on nine SaaS platforms, and one person's accounts linked across platforms
 + Code findings linked to the workload built from them
-+ AI inventory, exposure and guardrail checks on AWS, Azure, Google Cloud and self-hosted Kubernetes
++ AI inventory on AWS, Azure, Google Cloud and self-hosted Kubernetes, and exposure checks on self-hosted AI
 - Does not take containment actions (quarantine, revoke, block); response is guidance
 - Does not read GuardDuty from the API by default; it reads your S3 export
 - Does not turn logging on for you

@@ -353,7 +353,7 @@ export function LensMap() {
         <summary className="cursor-pointer select-none font-semibold text-white">View as table</summary>
         <div className="mt-2 overflow-x-auto">
           <table className="w-full text-left text-[13px]">
-            <caption className="pb-2 text-left text-[12px]">Illustrative demo estate. Every check shown is one AI Security runs today.</caption>
+            <caption className="pb-2 text-left text-[12px]">Illustrative demo estate. Every name is made up.</caption>
             <thead>
               <tr className="text-white">
                 <th className="py-1 pr-3 font-semibold">Resource</th>
@@ -386,7 +386,7 @@ export function LensMap() {
         </div>
       </details>
       <figcaption className="mt-2 px-1 text-[12px] text-on-night-muted">
-        Illustrative demo estate. Every check shown is one AI Security runs today.
+        Illustrative demo estate. Every name is made up.
       </figcaption>
     </figure>
   );

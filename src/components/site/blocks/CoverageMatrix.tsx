@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
  * | Capability | AWS | Azure | Google Cloud |
  * | --- | --- | --- | --- |
  * | AI inventory | yes | yes | yes |
- * | Guardrail presence | yes (Bedrock Guardrails) | partial | planned |
+ * | Example row | yes | partial | planned |
  * | Other clouds | no | no | no |
  * :::
  *

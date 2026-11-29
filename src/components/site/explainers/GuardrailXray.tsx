@@ -5,15 +5,14 @@ import { AlertTriangle, CheckCircle2, Cpu, LockOpen, Server } from "@/components
  * :::xray
  * :::
  *
- * Guardrail X-ray (illustrative). Drag the slider across four AI resources: the X-ray side
- * shows what Onam sees — whether a guardrail is attached, or whether a self-hosted server is
- * open with no login. The guardrail itself stays closed: Onam sees that it is there, and does
- * not test what it blocks. All states are in the server HTML as a list.
+ * Guardrail X-ray (illustrative). Not used on any page since the 29 Nov 2026 claims rework:
+ * guardrail checks are not available yet. The X-ray side shows that, and whether a self-hosted
+ * server is exposed with no login in front. All states are in the server HTML as a list.
  */
 const MODELS = [
-  { name: "support-assistant", type: "Bedrock agent", seen: "No guardrail attached", status: "warn" as const },
-  { name: "chat-prod", type: "Azure OpenAI deployment", seen: "Content filter attached", status: "ok" as const },
-  { name: "pricing-model", type: "Vertex AI endpoint", seen: "No Model Armor template", status: "warn" as const },
+  { name: "support-assistant", type: "Bedrock agent", seen: "Guardrail check not available yet", status: "na" as const },
+  { name: "chat-prod", type: "Azure OpenAI deployment", seen: "Content filter check not available yet", status: "na" as const },
+  { name: "pricing-model", type: "Vertex AI endpoint", seen: "Model Armor check not available yet", status: "na" as const },
   { name: "llm-gpu", type: "Ollama on Kubernetes", seen: "Open, no login in front", status: "critical" as const },
 ];
 
@@ -21,6 +20,7 @@ const LOOK = {
   ok: { Icon: CheckCircle2, cls: "text-[#A7F3D0]", ring: "ring-[#34D399]/60" },
   warn: { Icon: AlertTriangle, cls: "text-[#FDE68A]", ring: "ring-[#FBBF24]/70" },
   critical: { Icon: LockOpen, cls: "text-[#FECACA]", ring: "ring-[#F87171]" },
+  na: { Icon: Cpu, cls: "text-on-night-muted", ring: "ring-white/20" },
 };
 
 export function GuardrailXray() {
@@ -82,7 +82,7 @@ export function GuardrailXray() {
         ))}
       </ul>
       <figcaption className="mt-2 text-[13px] text-on-night-muted">
-        Onam sees whether a guardrail is attached and whether a self-hosted server is open. It does not open the guardrail to test what it blocks.
+        Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Onam checks whether a self-hosted server is exposed with no login in front.
       </figcaption>
     </figure>
   );

@@ -8,7 +8,7 @@ import type { Hotspot } from "./parse";
  * alt: The AI Security Findings tab …
  * size: 1440x1004
  * caption: Real console, Onam's internal test tenant, captured 26 Nov 2026. Account IDs redacted.
- * 1 @ 29.2,35.9: No guardrail: models and agents without a provider guardrail, counted at the top.
+ * 1 @ 29.2,35.9: Each finding names the asset, its AI service and its region.
  * 2 @ 11.5,62.3: …
  * :::
  *

@@ -5,8 +5,8 @@ import { Bot, Database, KeyRound } from "@/components/site/icons";
  * :::rings
  * :::
  *
- * Keyring and library card (illustrative). Pick an AI agent: on the left, the identity it runs
- * as and what that identity may do; on the right, the data stores it reads (Bedrock knowledge bases only). Each is one hop:
+ * Keyring and library card (illustrative). Pick an AI service: on the left, the identity it runs
+ * as; on the right, the S3 buckets it reads from (Bedrock knowledge bases only). Each is one hop:
  * AI is not on attack paths yet, so nothing is chained beyond the first link.
  */
 const AGENTS = [
@@ -14,14 +14,14 @@ const AGENTS = [
     id: "support-kb",
     type: "Bedrock knowledge base · AWS",
     role: "support-kb-role",
-    rights: [{ t: "Wide write access", bad: true }, { t: "Marked as an AI agent in CIEM", bad: false }],
-    reads: [{ t: "customer-tickets", s: "S3 · holds personal data (DSPM label)", bad: true }],
+    rights: [{ t: "Identity risk where IAM has recorded access", bad: false }],
+    reads: [{ t: "customer-tickets", s: "S3 bucket", bad: false }],
   },
   {
     id: "churn-notebook",
     type: "SageMaker notebook · AWS",
     role: "ml-exec-role",
-    rights: [{ t: "Admin access", bad: true }, { t: "Marked as an AI agent in CIEM", bad: false }],
+    rights: [{ t: "Identity risk where IAM has recorded access", bad: false }],
     reads: [],
   },
 ];
@@ -32,7 +32,7 @@ export function ReachRings() {
   return (
     <figure className="my-8 rounded-2xl border border-line bg-white p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="radiogroup" aria-label="Pick an AI agent" className="flex flex-wrap gap-2">
+        <div role="radiogroup" aria-label="Pick an AI service" className="flex flex-wrap gap-2">
           {AGENTS.map((x, i) => (
             <button
               key={x.id}
@@ -91,7 +91,7 @@ export function ReachRings() {
         </div>
       </div>
       <figcaption className="mt-4 text-[13px] text-muted-500">
-        One hop each: the identity it runs as and, for Bedrock knowledge bases, the stores it reads. AI is not drawn on attack paths yet.
+        One hop each: the identity it runs as and, for Bedrock knowledge bases, the S3 buckets it reads from. AI is not drawn on attack paths yet.
       </figcaption>
     </figure>
   );

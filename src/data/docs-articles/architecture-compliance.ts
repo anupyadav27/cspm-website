@@ -43,7 +43,7 @@ The platform runs **30 engines**, each a dedicated microservice responsible for 
 | Network Security | Domain | 7-layer network posture model, exposure and reachability analysis |
 | Encryption Security | Domain | KMS key rotation, TLS certificates, at-rest encryption coverage |
 | Container Security | Domain | EKS / ECS / AKS / GKE posture, pod security, image scanning, K8s RBAC |
-| AI Security | Domain | Bedrock, SageMaker, Azure OpenAI and Vertex AI configuration, self-hosted AI on Kubernetes (inventory and exposure), AI bill of materials, guardrail presence |
+| AI Security | Domain | SageMaker, Azure OpenAI and Vertex AI configuration, Bedrock knowledge bases (inventory only), self-hosted AI on Kubernetes (inventory, exposure and configuration rules), AI bill of materials |
 | API Security | Domain | API gateway and endpoint posture |
 | Vulnerability | Domain | NVD CVEs, EPSS, CISA KEV, OSV; SBOM generation; DAST scanning |
 | Agentless Scanner | Domain | Snapshot-based workload scanning — no agent on the host |
@@ -143,7 +143,7 @@ The output serves three audiences: a **posture dashboard** for security engineer
 
 - **Web tier** — the Onam console, where you investigate findings, run scans, and configure your tenant; protected by SSO, RBAC, and tenant-scoped routing.
 - **Core pipeline (sequential)** — Onboarding (credential validation), DI (enumeration and enrichment), Check (rule evaluation), Attack Path (graph build). These run in order because each consumes the previous stage's output.
-- **Security domains (parallel)** — IAM/CIEM, Network, Data Security, Database Security, Encryption, Container, AI Security, API Security, Vulnerability, CDR, CWPP, CNAPP. These run simultaneously after inventory completes.
+- **Security domains (parallel)** — IAM/CIEM, Network, Data Security, Database Security, Encryption, Container, API Security, Vulnerability, CDR, CWPP, CNAPP. These run simultaneously after inventory completes. AI Security runs after the posture check and DSPM steps when your plan includes it.
 - **Intelligence layer** — Compliance mapping, FAIR risk scoring, and AI-generated threat narratives from the Remediation/Fix engine.
 
 You don't enable domains individually. Once a cloud account is connected, every applicable domain runs on every scan.
@@ -160,7 +160,7 @@ You don't enable domains individually. Once a cloud account is connected, every 
 | **Network Security** | Which paths from the internet to my crown jewels are still reachable? | 7-layer network posture model |
 | **Container Security** | Are my clusters and images compromised or misconfigured? | EKS · ECS · AKS · GKE · any K8s |
 | **Vulnerability Management** | Which CVEs are exploitable in my live workloads? | NVD · EPSS · CISA KEV · OSV · SBOM · DAST |
-| **AI Security** | Are my AI/ML services safe? | Bedrock · SageMaker · Azure OpenAI · Vertex |
+| **AI Security** | Are my AI/ML services safe? | SageMaker · Bedrock knowledge bases · Azure OpenAI · Vertex |
 | **Attack Path & CDR** | How would an attacker move through my environment? Are there active threats? | Neo4j graph traversal · per-hop MITRE ATT&CK · L1/L2/L3 detection |
 | **SecOps (SAST/DAST/SCA/IaC)** | Are vulnerabilities entering my code before deploy? | SAST in 13 languages · DAST · SCA/SBOM · IaC scanning |
 | **Compliance** | What's my pass rate against my framework obligations? | 144 frameworks (119 with automated checks) incl. CIS, NIST, PCI-DSS, HIPAA, ISO 27001, SOC 2, GDPR, FedRAMP |
@@ -400,7 +400,7 @@ Schedules are managed in the console under **Scans → Schedules** or via \`/api
 | 1 | Credential validation | Onboarding | Verified credential reference; \`scan_run_id\` issued |
 | 2 | Enumeration & enrichment | Discovery & Inventory (DI) | \`asset_inventory\` records and \`asset_relationships\` edges |
 | 3 | Rule evaluation | Check + Check Engine API | PASS/FAIL per rule per resource across the posture catalog (11,856 rule definitions) |
-| 4 | Domain fan-out (parallel) | IAM/CIEM, Data Security, Network, Container, Encryption, Database, AI Security, API Security, Vulnerability, Agentless Scanner, CDR, CWPP, CNAPP | Per-domain findings in \`security_findings\` |
+| 4 | Domain fan-out (parallel) | IAM/CIEM, Data Security, Network, Container, Encryption, Database, API Security, Vulnerability, Agentless Scanner, CDR, CWPP, CNAPP (AI Security runs after the posture check and DSPM steps when your plan includes it) | Per-domain findings in \`security_findings\` |
 | 5 | Attack-path graph build | Attack Path v2 | Neo4j graph, confirmed paths, choke-point ranking |
 | 6 | Compliance mapping | Compliance | Per-control results and scores across 144 frameworks |
 | 7 | Risk quantification | Risk (FAIR, Layer 4) | \`risk_report\`, \`risk_summary\`, \`risk_trends\` |
@@ -430,7 +430,7 @@ Then the **domain engines fan out in parallel**, each reading the same inventory
 - **Container Security** — EKS/ECS/AKS/GKE posture, pod security, image scanning, K8s RBAC
 - **Encryption Security** — KMS rotation, TLS certificates, at-rest coverage
 - **Database Security** — RDS, Aurora, DynamoDB, Redshift configuration
-- **AI Security** — Bedrock, SageMaker, Azure OpenAI, Vertex posture
+- **AI Security** — SageMaker, Azure OpenAI, Vertex posture; Bedrock knowledge bases (inventory only)
 - **API Security** — gateway and endpoint exposure
 - **Vulnerability** — CVE correlation against NVD, EPSS, CISA KEV, and OSV; SBOM generation
 - **Agentless Scanner** — snapshot-based workload scanning
@@ -674,7 +674,7 @@ The platform tracks **144 frameworks**. **119 have automated checks**: at least 
 | **US federal** | NIST 800-53 · NIST 800-171 · FedRAMP Moderate · FedRAMP High · CISA CE |
 | **Standards and regulations** | ISO 27001:2022 · SOC 2 · PCI DSS · HIPAA · GDPR |
 | **Regional** | RBI (banks) · RBI (NBFCs) · Canada PBMM |
-| **AI** | OWASP Top 10 for LLM Applications 2025 · NIST AI RMF · ISO/IEC 42001 · EU AI Act (automated) · MITRE ATLAS · OWASP Agentic 2026 (attestation-only) |
+| **AI** | OWASP Top 10 for LLM Applications 2025 · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls · MITRE ATLAS (threat model) · OWASP Agentic 2026 (not scored yet). Few AI controls are mapped to automated checks today; the rest you attest |
 
 To request a framework, email hello@onamsecurity.com with the framework name and version.
 

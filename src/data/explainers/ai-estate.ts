@@ -1,13 +1,13 @@
 /**
  * The illustrative AI estate drawn by `:::lensmap ai-estate` on /docs/ai-security/overview.
  *
- * Every name here is made up. Every *check* is one AI Security runs today, and carries the
+ * Every name here is made up. Each *check* carries the
  * fact it rests on (`fact`, a key in marketing/facts/product.yaml or limits.yaml). The test
  * in ai-estate.test.ts fails if a check has no fact or a node uses a "must never appear" claim.
  *
  * Truth guards (research_notes/Product update Nov 2026/ai_security_console_validation.md):
  *  - No data link or identity is drawn on Azure or Google nodes (O1 not confirmed per type).
- *  - Self-hosted AI shows inventory and exposure only; its reach is not drawn.
+ *  - Self-hosted AI shows its inventory entry and exposure check; its reach is not drawn.
  *  - Reach is one hop (runs as / reads); AI is not on attack paths, so nothing is chained.
  */
 
@@ -51,12 +51,17 @@ export const LANES: { id: EstateNode["lane"]; label: string }[] = [
 
 export const LENSES: { id: Lens; label: string; hint: string }[] = [
   { id: "run", label: "What you run", hint: "Every AI resource the last scan found, in one inventory." },
-  { id: "exposed", label: "What's exposed", hint: "Missing guardrails and AI open to anyone." },
-  { id: "reaches", label: "What it reaches", hint: "The identity each AI runs as and, for Bedrock knowledge bases, the data stores they read. One hop each." },
+  {
+    id: "exposed",
+    label: "What's exposed",
+    hint: "Self-hosted AI exposed through a LoadBalancer, NodePort or Ingress with no login.",
+  },
+  { id: "reaches", label: "What it reaches", hint: "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as and, for knowledge bases, the S3 buckets they read. One hop each." },
 ];
 
-export const GUARDRAIL_LINE = "Onam checks that a guardrail is attached. It does not test what it blocks.";
-export const FRAMEWORKS = "OWASP Top 10 for LLM 2025 · NIST AI RMF · ISO/IEC 42001 · EU AI Act";
+export const GUARDRAIL_LINE = "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.";
+export const FRAMEWORKS =
+  "OWASP Top 10 for LLM 2025 · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls";
 
 const SPM = "product.yaml capabilities.ai_spm_live_items";
 
@@ -65,26 +70,12 @@ export const AI_ESTATE: EstateNode[] = [
     id: "support-assistant",
     lane: "cloud",
     name: "support-assistant",
-    type: "Bedrock agent",
+    type: "Bedrock knowledge base",
     where: "AWS",
-    exposed: {
-      status: "warn",
-      label: "No guardrail attached",
-      meaning: "No Amazon Bedrock guardrail is attached to this agent.",
-      fact: `${SPM}[2]`,
-      mapped: true,
-    },
     runsAs: {
       name: "support-agent-role",
-      check: {
-        status: "warn",
-        label: "Wide write access",
-        meaning: "The role it runs as is marked as an AI agent and can write across many resources.",
-        fact: `${SPM}[4]`,
-        mapped: true,
-      },
     },
-    deepLink: { question: "Which of our AI has no guardrail?", href: "/docs/ai-security/guardrails-and-exposure" },
+    deepLink: { question: "What identity does our AI run as?", href: "/docs/ai-security/data-and-agents" },
   },
   {
     id: "churn-notebook",
@@ -94,15 +85,8 @@ export const AI_ESTATE: EstateNode[] = [
     where: "AWS",
     runsAs: {
       name: "ml-exec-role",
-      check: {
-        status: "critical",
-        label: "Admin access",
-        meaning: "The execution role is marked as an AI agent and has admin access.",
-        fact: `${SPM}[4]`,
-        mapped: true,
-      },
     },
-    deepLink: { question: "What can our AI agents do?", href: "/docs/ai-security/data-and-agents" },
+    deepLink: { question: "What identity does our AI run as?", href: "/docs/ai-security/data-and-agents" },
   },
   {
     id: "chat-prod",
@@ -110,13 +94,7 @@ export const AI_ESTATE: EstateNode[] = [
     name: "chat-prod",
     type: "Azure OpenAI deployment",
     where: "Azure",
-    exposed: {
-      status: "ok",
-      label: "Content filter attached",
-      meaning: "An Azure AI content filter is in front of this deployment.",
-      fact: `${SPM}[2]`,
-    },
-    deepLink: { question: "Which of our AI has no guardrail?", href: "/docs/ai-security/guardrails-and-exposure" },
+    deepLink: { question: "Does it cover our clouds?", href: "/docs/ai-security/coverage" },
   },
   {
     id: "pricing-model",
@@ -124,14 +102,7 @@ export const AI_ESTATE: EstateNode[] = [
     name: "pricing-model",
     type: "Vertex AI endpoint",
     where: "Google Cloud",
-    exposed: {
-      status: "warn",
-      label: "No Model Armor",
-      meaning: "No Google Model Armor template protects this endpoint.",
-      fact: `${SPM}[2]`,
-      mapped: true,
-    },
-    deepLink: { question: "Which of our AI has no guardrail?", href: "/docs/ai-security/guardrails-and-exposure" },
+    deepLink: { question: "Does it cover our clouds?", href: "/docs/ai-security/coverage" },
   },
   {
     id: "llm-gpu",
@@ -141,14 +112,13 @@ export const AI_ESTATE: EstateNode[] = [
     where: "Kubernetes · ns ml",
     exposed: {
       status: "critical",
-      label: "Open, no login",
-      meaning: "A self-hosted model server that answers anyone, with no authentication in front.",
+      label: "Exposed, no login",
+      meaning: "A self-hosted model server exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
       fact: `${SPM}[0]`,
-      mapped: true,
     },
     reachNote: "Reach is not drawn for self-hosted AI today.",
     loophole: true,
-    deepLink: { question: "Is any of our AI open to the internet?", href: "/docs/ai-security/guardrails-and-exposure" },
+    deepLink: { question: "Is any of our self-hosted AI exposed?", href: "/docs/ai-security/guardrails-and-exposure" },
   },
   {
     id: "vectors",

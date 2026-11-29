@@ -161,7 +161,7 @@ Each row links to its product page. **Available with limits** means the capabili
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
 | [SaaS Security (SSPM)](/platform/saas-security) | Posture checks for business SaaS platforms. | Available with limits | 9 platforms; 433 CIS rules across 6 of them | GitHub, Bitbucket and Okta have posture checks but no CIS rule pack yet. |
-| [AI Security](/platform/ai-spm) | Inventory and risk checks for AI and machine-learning services such as SageMaker, Bedrock, Azure OpenAI and Vertex AI, and for self-hosted AI on Kubernetes. | Available with limits | Cloud AI services on AWS, Azure and Google Cloud; self-hosted AI on Kubernetes (inventory and exposure) | AWS: SageMaker and Bedrock. Azure: Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Shadow AI detection is not available yet. Configuration rules for self-hosted AI are written but not switched on. AI services do not appear on attack paths yet. AI services on OCI, Alibaba Cloud and IBM Cloud are not checked. |
+| [AI Security](/platform/ai-spm) | Inventory and risk checks for AI and machine-learning services such as SageMaker, Bedrock, Azure OpenAI and Vertex AI, and for self-hosted AI on Kubernetes. | Available with limits | Cloud AI services on AWS, Azure and Google Cloud; self-hosted AI on Kubernetes (inventory, exposure and configuration rules) | AWS: SageMaker, and Bedrock knowledge bases (inventory only). Azure: Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Shadow AI detection is not available yet. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. AI services do not appear on attack paths yet. AI services on OCI, Alibaba Cloud and IBM Cloud are not checked. |
 | [AI Assistant](/platform/ai-assistant) | Answers posture questions asked in plain language. | Available | — | — |
 | [Remediation](/platform/remediation) | Fix guidance and a ready-made AI fix prompt for each finding. | Available | — | Guidance only. Onam does not change the customer’s cloud. |
 | [Compliance](/platform/compliance) | Maps findings to frameworks with evidence per control. | Available with limits | 144 frameworks: 119 with automated checks, 25 attestation-only | Controls with no automated check are marked for manual review. |
@@ -576,16 +576,16 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 | Feature | Detail |
 | --- | --- |
 | SageMaker notebook instances | direct internet access, encryption |
-| SageMaker models | network isolation |
+| SageMaker models | placed in a VPC |
 | AI Coverage tab | per AI product: connected or not, how Onam reads it, checks active and waiting |
 | Azure AI services and Azure OpenAI accounts | public network access, key-based sign-in |
 | Vertex AI Workbench instances | customer-managed keys, Secure Boot, egress |
 | Vertex AI datasets and batch prediction jobs | customer-managed keys |
-| Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure (inventory and exposure only) |
+| Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure; configuration rules switched on |
 | AI bill of materials | AI libraries and MCP SDKs taken from the SBOMs of your container images |
-| Guardrail presence | Bedrock Guardrails, Azure content filters, Google Model Armor |
-| AI-to-data links | which data stores an Amazon Bedrock knowledge base reads |
-| AI agents as identities | admin and wide-write findings on AI execution identities, and identity risk on every AI workload |
+| Guardrail checks | not available yet: Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor |
+| AI-to-data links | which S3 buckets an Amazon Bedrock knowledge base reads from |
+| AI identity links | SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to the identity they run as; identity risk where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet. |
 
 ### AI Assistant
 

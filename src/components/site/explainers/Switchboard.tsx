@@ -4,7 +4,7 @@ import { CheckCircle2, Circle, AlertTriangle } from "@/components/site/icons";
 /**
  * :::switchboard Pick a cloud
  * ### AWS | yes
- * Amazon SageMaker and Amazon Bedrock …          (markdown body)
+ * Amazon SageMaker, and Amazon Bedrock knowledge bases (inventory only) …   (markdown body)
  * ### Oracle Cloud | no
  * Not covered today.
  * ### Kubernetes | partial          (or `auto` for "Partly automated")

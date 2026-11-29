@@ -112,8 +112,8 @@ export const DOC_SECTIONS: DocSection[] = [
     items: [
       { title: "Overview", slug: "ai-security/overview" },
       { title: "Discovery and AI bill of materials", slug: "ai-security/discovery-and-bom" },
-      { title: "Guardrail and exposure checks", slug: "ai-security/guardrails-and-exposure" },
-      { title: "AI and your data, AI agents", slug: "ai-security/data-and-agents" },
+      { title: "Exposure checks", slug: "ai-security/guardrails-and-exposure" },
+      { title: "AI and your data, AI identities", slug: "ai-security/data-and-agents" },
       { title: "AI compliance mappings", slug: "ai-security/compliance" },
       { title: "Coverage by cloud", slug: "ai-security/coverage" },
     ],

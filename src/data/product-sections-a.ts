@@ -630,14 +630,14 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Find cloud AI resources",
-        body: "Read-only APIs find SageMaker, Bedrock and model artifacts on AWS, Azure OpenAI and Azure Machine Learning, and Vertex AI endpoints, datasets and Workbench on Google Cloud.",
+        body: "Read-only APIs find SageMaker, Bedrock knowledge bases and model artifacts on AWS, Azure OpenAI and Azure Machine Learning, and Vertex AI endpoints, datasets and Workbench on Google Cloud.",
         proof: "AWS · Azure · Google Cloud",
         icon: Cloud,
       },
       {
         title: "Classify self-hosted AI",
         body: "In each connected Kubernetes cluster, read through a read-only ServiceAccount, a classifier finds model servers, notebooks and vector databases and checks for exposure without authentication.",
-        proof: "Ollama · vLLM · Qdrant",
+        proof: "Ollama · Jupyter · Qdrant",
         icon: Boxes,
       },
       {
@@ -646,15 +646,14 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Package,
       },
       {
-        title: "Check configuration and guardrails",
-        body: "AI-native rules check settings such as notebook internet access, network isolation, encryption keys and key-based sign-in, and whether a provider guardrail is attached.",
-        proof: "Guardrail presence, not strength",
+        title: "Check AI configuration",
+        body: "AI-native rules check settings such as notebook internet access, placement in a VPC, encryption keys and key-based sign-in. Guardrail checks are not available yet.",
         icon: ShieldCheck,
       },
       {
-        title: "Link identities, data and findings",
-        body: "Each AI service is joined to the identity it runs as, Bedrock knowledge bases to the data stores they read, and findings join the platform's queue.",
-        proof: "Prompt and answer text not read",
+        title: "Link identities and data",
+        body: "SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as, and knowledge bases to the S3 buckets they read from.",
+        proof: "Links from configuration",
         icon: Share2,
       },
     ],
@@ -662,24 +661,18 @@ export const sectionsA: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "One AI inventory, cloud and cluster",
-        body: "Cloud AI services, self-hosted AI on Kubernetes and AI apps in connected SaaS in one inventory, plus an AI bill of materials.",
+        body: "Cloud AI services, self-hosted AI on Kubernetes and Google Workspace AI apps (being verified) in one inventory, plus an AI-BOM.",
         icon: Boxes,
         chips: ["AWS", "Azure", "Google Cloud", "Kubernetes"],
       },
       {
-        title: "Guardrail presence in one view",
-        body: "Whether a provider guardrail is attached. This shows presence, not strength.",
-        icon: ShieldCheck,
-        chips: ["Bedrock Guardrails", "Azure content filters", "Google Model Armor"],
-      },
-      {
-        title: "Exposed self-hosted AI found",
-        body: "Model servers, notebooks and vector databases on Kubernetes that are exposed without authentication.",
+        title: "Self-hosted AI checked for exposure",
+        body: "Model servers, notebooks and vector databases on Kubernetes, checked for a LoadBalancer, NodePort or Ingress with no login in front.",
         icon: LockOpen,
       },
       {
         title: "AI identity and data links",
-        body: "The data stores each Bedrock knowledge base reads, and AI execution identities marked as AI agents, with admin and wide-write findings.",
+        body: "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as, and the S3 buckets knowledge bases read.",
         icon: Users,
       },
       {
@@ -695,7 +688,7 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Read managed AI services",
-        body: "The same read-only cloud roles that feed CSPM record SageMaker and Bedrock, Azure OpenAI and Azure Machine Learning, and Vertex AI resources.",
+        body: "The same read-only cloud roles that feed CSPM record SageMaker and Bedrock knowledge bases, Azure OpenAI and Azure Machine Learning, and Vertex AI resources.",
         proof: "AWS · Azure · Google Cloud",
         icon: Cloud,
       },
@@ -707,7 +700,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Add cluster and SaaS AI",
-        body: "Self-hosted AI on connected Kubernetes clusters and AI apps in your connected SaaS join the same inventory.",
+        body: "Self-hosted AI on connected Kubernetes clusters and, being verified, AI apps in connected Google Workspace join the same inventory.",
         icon: Boxes,
       },
       {
@@ -721,7 +714,7 @@ export const sectionsA: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "Managed AI in one list",
-        body: "Every SageMaker, Bedrock, Azure OpenAI, Azure Machine Learning and Vertex AI resource Onam can read, with its settings.",
+        body: "Every SageMaker, Bedrock knowledge base, Azure OpenAI, Azure Machine Learning and Vertex AI resource Onam can read, with its settings.",
         icon: Boxes,
         chips: ["AWS", "Azure", "Google Cloud"],
       },
@@ -753,7 +746,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Find the AI apps",
-        body: "Onam lists the AI apps it finds in those platforms, such as Microsoft Copilot or Claude in Google Workspace.",
+        body: "Being verified: Onam lists the AI apps it finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude.",
         proof: "Inventory › AI in SaaS",
         icon: Search,
       },
@@ -772,7 +765,7 @@ export const sectionsA: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "AI apps nobody listed",
-        body: "The AI apps found in the SaaS platforms you connected, such as Microsoft Copilot or Claude in Google Workspace.",
+        body: "The AI apps found in connected Google Workspace tenants (being verified), such as Microsoft Copilot or Claude.",
         icon: Search,
         chips: ["Microsoft Copilot", "Claude", "Google Workspace"],
       },
@@ -782,8 +775,8 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Boxes,
       },
       {
-        title: "No prompts read",
-        body: "Prompt or answer text is not read. Prompt-text detection is not available yet; its setting is off by default.",
+        title: "Prompt-text detection: not yet",
+        body: "Prompt-text detection is not available yet; its setting is off by default.",
         icon: Lock,
       },
       {
@@ -805,19 +798,18 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Classify the workloads",
-        body: "A classifier reads images and custom resources and recognises model servers, notebooks, vector databases and serving platforms.",
-        proof: "Ollama · vLLM · Qdrant · KServe",
+        body: "A classifier reads images and custom resources and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
+        proof: "Ollama · Jupyter · Qdrant",
         icon: ScanSearch,
       },
       {
         title: "Check for open access",
-        body: "Each AI workload is joined with the network exposure from the same scan to find servers that answer without authentication.",
+        body: "Each AI workload is joined with the network exposure from the same scan: a LoadBalancer, NodePort or internet-facing Ingress with no login in front.",
         icon: Globe,
       },
       {
-        title: "Raise findings in your queue",
-        body: "Exposed self-hosted AI raises a finding next to the rest. Configuration rules for self-hosted AI are written, not yet switched on.",
-        proof: "Inventory and exposure only today",
+        title: "Run the configuration rules",
+        body: "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
         icon: ShieldAlert,
       },
     ],
@@ -825,13 +817,13 @@ export const sectionsA: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "Self-hosted AI in the inventory",
-        body: "Model servers, notebooks, vector databases and serving platforms on every connected cluster.",
+        body: "Model servers, notebooks and vector databases on every connected cluster.",
         icon: Server,
-        chips: ["Ollama", "vLLM", "Jupyter", "Qdrant", "KServe"],
+        chips: ["Ollama", "Jupyter", "Qdrant"],
       },
       {
-        title: "Open AI servers found",
-        body: "Self-hosted AI exposed without authentication, as findings in your usual queue.",
+        title: "Exposure checked",
+        body: "Each self-hosted AI workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front.",
         icon: LockOpen,
       },
       {
@@ -841,7 +833,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "One inventory for all AI",
-        body: "Cluster AI next to your managed AI, AI in SaaS and AI bill of materials.",
+        body: "Cluster AI next to your managed AI, AI in SaaS (being verified) and AI bill of materials.",
         icon: Boxes,
       },
     ],
@@ -851,45 +843,44 @@ export const sectionsA: Record<string, ProductSections> = {
     stepsHeading: "From an AI service to its reach",
     steps: [
       {
-        title: "Mark AI agents in CIEM",
-        body: "Bedrock and SageMaker roles and other AI execution identities are marked as AI agents and reviewed as a group.",
+        title: "Link AI to its identity",
+        body: "SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as.",
         icon: Users,
       },
       {
-        title: "Flag over-powered agents",
-        body: "An agent with admin access, wide write access, or more tools than the limit in Settings gets a finding.",
-        icon: ShieldAlert,
+        title: "Show recorded identity risk",
+        body: "Identity risk is shown where the IAM engine has recorded that identity's access.",
+        icon: KeyRound,
       },
       {
-        title: "Link knowledge bases to data",
-        body: "Each Bedrock knowledge base is linked to the data stores it reads, from its configuration. DSPM labels show which stores are sensitive.",
+        title: "Link knowledge bases to buckets",
+        body: "Each Bedrock knowledge base is linked to the S3 buckets it reads from, taken from its configuration.",
         proof: "Data is never read",
         icon: Database,
       },
       {
-        title: "Check guardrail presence",
-        body: "Onam checks whether a provider guardrail is attached. It checks presence, not strength.",
+        title: "Say what is not yet",
+        body: "Findings for AI agents with admin or wide write access are not available yet. Guardrail checks are not available yet either.",
         proof: "No prompts sent to models",
-        icon: ShieldCheck,
+        icon: ShieldAlert,
       },
     ],
     outcomesHeading: "What your team sees around each AI",
     outcomes: [
       {
-        title: "AI agents as identities",
-        body: "AI execution identities marked as AI agents, with admin and wide-write findings, and identity risk on AI workloads.",
+        title: "The identity each AI runs as",
+        body: "SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to their identity, with identity risk where IAM has recorded access.",
         icon: KeyRound,
       },
       {
         title: "What knowledge bases read",
-        body: "Links from each Bedrock knowledge base to the stores it reads, with DSPM's sensitivity labels.",
+        body: "Links from each Bedrock knowledge base to the S3 buckets it reads from.",
         icon: Database,
       },
       {
-        title: "Guardrail attached or not",
-        body: "Whether a provider guardrail is attached. Presence, not strength.",
+        title: "Guardrail and agent findings",
+        body: "Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet.",
         icon: ShieldCheck,
-        chips: ["Bedrock Guardrails", "Azure content filters", "Google Model Armor"],
       },
       {
         title: "No data read",

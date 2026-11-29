@@ -128,7 +128,6 @@ const LINES: Line[] = [
     points: [
       { label: "AI inventory", icon: Boxes },
       { label: "AI-BOM", icon: Package },
-      { label: "Guardrails", icon: ShieldCheck },
       { label: "AI agents", icon: Bot },
       { label: "AI in SaaS", icon: AppWindow },
     ],

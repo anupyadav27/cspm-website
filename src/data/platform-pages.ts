@@ -680,7 +680,7 @@ export const platformPages: Record<string, ProductPageData> = {
     hideDemo: true,
     stats: [
       { v: "3", l: "clouds for managed AI: AWS, Azure, Google Cloud" },
-      { v: "K8s", l: "self-hosted AI: inventory and exposure" },
+      { v: "K8s", l: "self-hosted AI: inventory, exposure and configuration rules" },
       { v: "AI-BOM", l: "from the SBOMs Onam builds for your container images" },
       { v: "0", l: "agents installed: read-only" },
     ],
@@ -690,30 +690,29 @@ export const platformPages: Record<string, ProductPageData> = {
     question: "Are my AI workloads introducing security risks I haven't thought about?",
     headline: "AI security posture for the AI in your clouds, and the AI you run yourself on Kubernetes.",
     metaDescription:
-      "AI security posture (AI-SPM): one AI inventory and AI bill of materials, guardrail presence, exposed self-hosted AI, Bedrock knowledge-base data links and AI agent identities, on AWS, Azure, Google Cloud and Kubernetes.",
-    sub: "SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model servers, notebooks and vector databases on your own Kubernetes clusters: AI has its own settings, identities and data paths. Onam finds the AI in your estate and checks how each piece is set up, read-only and with no agent.",
+      "AI security posture (AI-SPM): one AI inventory and AI bill of materials, self-hosted AI checked for exposure, Bedrock knowledge-base links to S3 buckets and the identity AI runs as, on AWS, Azure, Google Cloud and Kubernetes.",
+    sub: "SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model servers, notebooks and vector databases on your own Kubernetes clusters: AI has its own settings, identities and data paths. Onam finds the AI in your estate and checks how each piece is set up, read-only and with no agent.",
     // Source: AWS SageMaker docs, "Connect a notebook instance in a VPC to external resources" — without a VPC,
     // direct internet access is enabled by default (accessed 27 Nov 2026).
     painPoint:
       "A data scientist starts a SageMaker notebook to test a model. Unless it is placed in a VPC, it has direct internet access by default; its execution role often holds far more rights than the test needs; and its training data comes from a bucket the security team has never reviewed. Multiply that by every experiment in your organisation.",
     mechanism: [
-      "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints, notebooks, training jobs, Bedrock and model artifacts; on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
-      "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers such as Ollama, vLLM and LiteLLM, Jupyter and MLflow, vector databases such as Qdrant and Milvus, and KServe, KubeRay and NVIDIA NIM resources), adds it to the inventory and checks whether it is exposed without authentication. Clusters are read through a read-only ServiceAccount.",
+      "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints, notebooks, training jobs and model artifacts, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
+      "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Clusters are read through a read-only ServiceAccount.",
       "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
-      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, network isolation on SageMaker models, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Onam also checks whether a provider guardrail (Bedrock Guardrails, Azure content filters or Google Model Armor) is attached.",
-      "Each AI service is joined to the identity it runs as, and each Amazon Bedrock knowledge base to the data stores it reads. AI execution identities are marked as AI agents in CIEM, with findings for admin or wide write access, and AI workloads show their identity's risk where Onam can resolve the identity.",
-      "AI findings land in the same findings queue as the rest of the platform, and in an AI Security area of the console with Inventory, Applications, Findings, Threats, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet). Onam checks configuration and does not attack-test models. It does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.",
+      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.",
+      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet.",
+      "AI findings appear in an AI Security area of the console with Inventory, Findings, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet), and can be exported from the AI Security Findings tab (CSV, PDF). Onam checks configuration and does not attack-test models. Prompt-text detection is not available yet; its setting is off by default.",
     ],
     whatYouGet: [
       "One AI inventory across cloud AI services and self-hosted AI on Kubernetes",
       "An AI bill of materials: AI libraries and MCP SDKs from the SBOMs of your container images",
-      "AI in SaaS: AI apps found in your connected SaaS platforms, such as Microsoft Copilot or Claude in Google Workspace",
-      "Guardrail presence: Bedrock Guardrails, Azure content filters, Google Model Armor",
-      "Self-hosted model servers, notebooks and vector databases exposed without authentication",
-      "AI-to-data links: which data stores each Amazon Bedrock knowledge base reads",
-      "AI agents as identities, with admin and wide-write findings, and identity risk on AI workloads where Onam can resolve the identity",
+      "AI in SaaS (being verified): AI apps found in connected Google Workspace tenants",
+      "Self-hosted model servers, notebooks and vector databases, checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front",
+      "AI-to-data links: which S3 buckets each Amazon Bedrock knowledge base reads from",
+      "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as, with identity risk where the IAM engine has recorded that identity's access",
       "SageMaker notebooks: direct internet access and encryption",
-      "SageMaker models: network isolation",
+      "SageMaker models: placed in a VPC",
       "A Coverage tab that shows, per AI product, what Onam can see",
       "Azure AI services and Azure OpenAI: public network access and key-based sign-in",
       "Vertex AI Workbench instances: customer-managed keys, Secure Boot and egress",
@@ -722,30 +721,30 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which AI services are covered today?",
-        a: "AWS: SageMaker and Bedrock. Azure: Azure AI services accounts, including Azure OpenAI, and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Kubernetes: self-hosted model servers, notebooks, vector databases and serving resources on any connected cluster, for inventory and exposure; configuration rules for self-hosted AI are written but not switched on yet. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not checked.",
+        a: "AWS: SageMaker, and Bedrock knowledge bases (inventory only). Azure: Azure AI services accounts, including Azure OpenAI, and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Kubernetes: self-hosted model servers, notebooks and vector databases on any connected cluster, such as Ollama, Jupyter and Qdrant, for inventory and exposure. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not checked.",
       },
       {
         q: "Why does AI security need a separate engine if I already have CSPM?",
-        a: "AI services add settings that matter only for AI, such as notebook internet access, model network isolation, customer-managed keys, key-based sign-in and guardrails. AI Security reads them as AI, applies AI-specific rules, finds the AI teams run themselves, and puts the findings in the same queue as everything else. AI services are not drawn onto attack paths yet.",
+        a: "AI services add settings that matter only for AI, such as notebook internet access, whether a model is placed in a VPC, customer-managed keys and key-based sign-in. AI Security reads them as AI, applies AI-specific rules and finds the AI teams run themselves. AI services are not drawn onto attack paths yet.",
       },
       {
         q: "What about Azure and Google Cloud AI services?",
-        a: "Both are covered, proven on live Azure and Google Cloud accounts in October 2026. On Azure, Onam checks Azure AI services accounts (including Azure OpenAI) for public network access and key-based sign-in. On Google Cloud, it checks Vertex AI Workbench instances for customer-managed keys, Secure Boot and egress, and Vertex AI datasets and batch prediction jobs for customer-managed keys. AWS has the longest list of services.",
+        a: "Both are covered, proven on live Azure and Google Cloud test accounts in November 2026. On Azure, Onam checks Azure AI services accounts (including Azure OpenAI) for public network access and key-based sign-in. On Google Cloud, it checks Vertex AI Workbench instances for customer-managed keys, Secure Boot and egress, and Vertex AI datasets and batch prediction jobs for customer-managed keys.",
       },
       {
         q: "Does Onam read our prompts or model data?",
-        a: "No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your container images' SBOMs. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.",
+        a: "Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.",
       },
       {
         q: "Do AI security findings appear in compliance reports?",
-        a: "Yes. AI findings sit in the same findings queue and exports as the rest of the platform. In Compliance, they map to OWASP Top 10 for LLM Applications 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act, where some controls are partly automated (an Onam rule checks them) and the rest you attest. MITRE ATLAS is used for the threat model, and OWASP Agentic 2026 is not scored yet. A mapping links findings to controls; it does not mean every control is checked automatically.",
+        a: "AI findings can be exported from the AI Security Findings tab (CSV, PDF). The Compliance tab lists the AI frameworks, including selected EU AI Act controls; few AI controls are mapped to automated checks today, and the rest you attest. MITRE ATLAS is used for the threat model, and OWASP Agentic 2026 is not scored yet. A mapping links findings to controls; it does not mean every control is checked automatically.",
       },
     ],
     related: [
       { label: "AI inventory and AI bill of materials", href: "/platform/ai-spm/inventory" },
       { label: "AI in SaaS", href: "/platform/ai-spm/ai-in-saas" },
       { label: "Self-hosted AI on Kubernetes", href: "/platform/ai-spm/self-hosted" },
-      { label: "AI agents, data and guardrails", href: "/platform/ai-spm/agents" },
+      { label: "AI identities and data", href: "/platform/ai-spm/agents" },
       { label: "AI Security docs", href: "/docs/ai-security/overview" },
       { label: "CSPM", href: "/platform/cspm" },
       { label: "Data Security", href: "/platform/data-security" },
@@ -776,22 +775,22 @@ export const platformPages: Record<string, ProductPageData> = {
     painPoint:
       "Ask three teams which AI services they use and you get three different lists. A notebook started for a test, a Bedrock model wired into one service, an AI SDK added to an image last sprint: none of it reached the security team's list, because nobody had to ask before starting it.",
     mechanism: [
-      "The posture scan records each managed AI resource and its settings through the same read-only cloud roles that feed CSPM: Amazon SageMaker and Amazon Bedrock on AWS; Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces on Azure; Vertex AI endpoints, datasets and Workbench instances on Google Cloud.",
+      "The posture scan records each managed AI resource and its settings through the same read-only cloud roles that feed CSPM: Amazon SageMaker, and Amazon Bedrock knowledge bases (inventory only), on AWS; Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces on Azure; Vertex AI endpoints, datasets and Workbench instances on Google Cloud.",
       "The AI bill of materials is a view of the SBOMs Onam builds for your container images, filtered to AI libraries and MCP SDKs. It answers \"which AI software do we ship?\" and lives under Inventory › Libraries (AI-BOM).",
-      "Self-hosted AI on connected Kubernetes clusters and AI apps in your connected SaaS join the same inventory.",
+      "Self-hosted AI on connected Kubernetes clusters joins the same inventory, and so, being verified, do AI apps in connected Google Workspace tenants.",
       "The Coverage tab lists each AI product in the AI product catalogue (175 in catalogue 1.0: cloud, self-run, SaaS and code) with its connection state, how Onam reads it, and its checks active versus waiting for verification.",
     ],
     whatYouGet: [
       "One inventory of managed AI services on AWS, Azure and Google Cloud",
       "An AI bill of materials: AI libraries and MCP SDKs from the SBOMs of your container images",
-      "Self-hosted AI and AI in SaaS in the same inventory",
+      "Self-hosted AI, and AI in SaaS (being verified), in the same inventory",
       "A Coverage tab: per AI product, the connection state, how Onam reads it and which checks are active",
       "Exports to PDF and Excel or CSV, like the rest of the console",
     ],
     faqs: [
       {
         q: "Which managed AI services are discovered?",
-        a: "On AWS, Amazon SageMaker and Amazon Bedrock. On Azure, Azure AI services accounts, including Azure OpenAI, and Azure Machine Learning workspaces. On Google Cloud, Vertex AI endpoints, datasets and Workbench instances. They come through the same read-only cloud roles that feed CSPM.",
+        a: "On AWS, Amazon SageMaker, and Amazon Bedrock knowledge bases (inventory only). On Azure, Azure AI services accounts, including Azure OpenAI, and Azure Machine Learning workspaces. On Google Cloud, Vertex AI endpoints, datasets and Workbench instances. They come through the same read-only cloud roles that feed CSPM.",
       },
       {
         q: "Where does the AI bill of materials come from?",
@@ -799,7 +798,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "What is not discovered yet?",
-        a: "Vertex AI feature stores, vector search and Colab, and Azure Machine Learning connections. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
+        a: "Not discovered yet: Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow; Amazon Bedrock AgentCore. Not in the AI inventory yet: Azure Machine Learning compute, Azure AI Search, Google Model Armor templates and Amazon Bedrock guardrails. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
       },
       {
         q: "What does the Coverage tab tell me?",
@@ -818,7 +817,7 @@ export const platformPages: Record<string, ProductPageData> = {
     docsHref: "/docs/ai-security/discovery-and-bom",
     hideDemo: true,
     stats: [
-      { v: "SaaS", l: "AI apps in the platforms you connected" },
+      { v: "SaaS", l: "AI apps in connected Google Workspace tenants (being verified)" },
       { v: "1", l: "AI inventory with your cloud and cluster AI" },
       { v: "Off", l: "prompt-text detection: not available yet" },
       { v: "0", l: "agents or browser extensions" },
@@ -827,20 +826,20 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: violet400,
     label: "AI in SaaS",
     question: "Which AI apps have found their way into our SaaS?",
-    headline: "The AI apps in your connected SaaS, in the same inventory as your cloud AI.",
+    headline: "The AI apps in your connected Google Workspace, in the same inventory as your cloud AI.",
     metaDescription:
-      "AI in SaaS: the AI apps Onam finds in your connected SaaS platforms, such as Microsoft Copilot or Claude in Google Workspace, in one AI inventory.",
-    sub: "AI in SaaS lists the AI apps Onam finds in the SaaS platforms you have connected, such as Microsoft Copilot or Claude in Google Workspace. They sit next to your managed and self-hosted AI in one AI inventory, under Inventory › AI in SaaS.",
+      "AI in SaaS (being verified): the AI apps Onam finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude, in one AI inventory.",
+    sub: "AI in SaaS (being verified) lists the AI apps Onam finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude. They sit next to your managed and self-hosted AI in one AI inventory, under Inventory › AI in SaaS.",
     painPoint:
       "AI rarely arrives through a purchase order. Someone connects an AI assistant to the company workspace to summarise documents, and colleagues follow. The security team hears about it later, if at all, and only for the one platform it happened to look at.",
     mechanism: [
       "You connect your SaaS platforms once, through the same read-only connectors that SaaS security uses, with no agent or browser extension.",
-      "Onam lists the AI apps it finds in those platforms, such as Microsoft Copilot or Claude in Google Workspace.",
-      "They appear in AI Security under Inventory › AI in SaaS, in the same AI inventory as managed AI services, self-hosted AI and the AI bill of materials.",
+      "Onam lists the AI apps it finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude. This is being verified.",
+      "Being verified: they appear in AI Security under Inventory › AI in SaaS, in the same AI inventory as managed AI services, self-hosted AI and the AI bill of materials.",
       "The platform's own settings, such as admin roles and sharing, stay in SaaS security. The AI apps found there belong to AI security posture (AI-SPM).",
     ],
     whatYouGet: [
-      "AI apps found in your connected SaaS platforms",
+      "AI apps found in connected Google Workspace tenants (being verified)",
       "Examples from today's console: Microsoft Copilot and Claude in Google Workspace",
       "One AI inventory with your managed AI, self-hosted AI and AI bill of materials",
       "Exports to PDF and Excel or CSV, like the rest of the console",
@@ -848,11 +847,11 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which SaaS platforms does it look in?",
-        a: "The SaaS platforms you have connected to Onam for SaaS security, through their read-only connectors. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
+        a: "Google Workspace tenants you have connected to Onam for SaaS security, through the read-only connector. This is being verified. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
       },
       {
         q: "Does Onam read what people type into those AI apps?",
-        a: "No. AI in SaaS lists the apps. AI Security does not read prompt or answer text: prompt-text detection is not available yet, and its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.",
+        a: "AI in SaaS lists the apps. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.",
       },
       {
         q: "Is this SaaS security or AI security?",
@@ -880,32 +879,32 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: violet400,
     label: "Self-hosted AI on Kubernetes",
     question: "Is anyone running a model server on our clusters with no login in front of it?",
-    headline: "Find the AI your teams run themselves on Kubernetes, and the pieces open to anyone.",
+    headline: "Find the AI your teams run themselves on Kubernetes, and the pieces exposed with no login in front.",
     metaDescription:
       "Self-hosted AI on Kubernetes: model servers, notebooks and vector databases found by a read-only classifier and checked for exposure without authentication.",
-    sub: "A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks, vector databases and serving platforms. Each one joins the AI inventory and is checked for exposure without authentication. Today this is inventory and exposure only.",
+    sub: "A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. Each one joins the AI inventory and is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     painPoint:
       "A model server started for a test can stay running with no login in front of it. Behind a public load balancer or ingress, that is an open model API, a notebook that can run code, or an open copy of your embeddings.",
     mechanism: [
       "Clusters are read through the read-only ServiceAccount you create when you connect them. Onam deploys no agent or scanner in the cluster and changes no object; the cluster's API server must be reachable from Onam.",
-      "A classifier reads the images and custom resources in each cluster and recognises model servers (Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp, LocalAI), notebooks (Jupyter, MLflow), vector databases (Qdrant, Weaviate, Chroma, Milvus, pgvector, Redis as a vector store) and serving platforms (KServe, KubeRay, NVIDIA NIM).",
-      "Each one is added to the AI inventory and joined with the network exposure found in the same scan. A server reachable without authentication raises the finding Self-hosted AI exposed without authentication.",
-      "Configuration rules for self-hosted AI are written but not switched on yet, so today this page covers inventory and exposure only.",
+      "A classifier reads the images and custom resources in each cluster and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
+      "Each one is added to the AI inventory and joined with the network exposure found in the same scan, so each workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+      "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     ],
     whatYouGet: [
-      "Self-hosted model servers, notebooks, vector databases and serving platforms in the AI inventory",
-      "Self-hosted AI exposed without authentication, as findings in your usual queue",
+      "Self-hosted model servers, notebooks and vector databases in the AI inventory, such as Ollama, Jupyter and Qdrant",
+      "Each self-hosted AI workload checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it",
       "A read-only connection: no agent or scanner in the cluster, no object changed",
-      "The same inventory as your managed AI, AI in SaaS and AI bill of materials",
+      "The same inventory as your managed AI, AI in SaaS (being verified) and AI bill of materials",
     ],
     faqs: [
       {
         q: "A team runs Ollama on a GPU node in our cluster. Will Onam find it?",
-        a: "Yes, if the cluster is connected. The classifier recognises Ollama and the other model servers from the workload itself, adds it to the AI inventory and checks whether it is reachable without authentication.",
+        a: "Yes, if the cluster is connected. The classifier recognises Ollama from the workload itself, adds it to the AI inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
       },
       {
         q: "Does Onam check the configuration of our self-hosted AI?",
-        a: "Not yet. The configuration rules for self-hosted AI are written but not switched on. Today Onam finds self-hosted AI and checks whether it is exposed without authentication.",
+        a: "Yes. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. Onam also finds self-hosted AI and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
       },
       {
         q: "Do I have to install anything in the cluster?",
@@ -919,8 +918,8 @@ export const platformPages: Record<string, ProductPageData> = {
     related: [
       { label: "AI Security (AI-SPM) overview", href: "/platform/ai-spm" },
       { label: "Container & Kubernetes Security (KSPM)", href: "/platform/container-security" },
-      { label: "AI agents, data and guardrails", href: "/platform/ai-spm/agents" },
-      { label: "Guardrail and exposure checks docs", href: "/docs/ai-security/guardrails-and-exposure" },
+      { label: "AI identities and data", href: "/platform/ai-spm/agents" },
+      { label: "Exposure checks docs", href: "/docs/ai-security/guardrails-and-exposure" },
     ],
   },
 
@@ -928,32 +927,31 @@ export const platformPages: Record<string, ProductPageData> = {
     docsHref: "/docs/ai-security/data-and-agents",
     hideDemo: true,
     stats: [
-      { v: "3", l: "provider guardrails checked for presence" },
-      { v: "CIEM", l: "AI execution identities marked as AI agents" },
-      { v: "DSPM", l: "labels on the stores your Bedrock knowledge bases read" },
+      { v: "Not yet", l: "guardrail checks and admin findings on AI agents" },
+      { v: "CIEM", l: "links AI to the identity it runs as" },
+      { v: "S3", l: "buckets your Bedrock knowledge bases read from" },
       { v: "0", l: "data read: links come from configuration" },
     ],
     icon: KeyRound,
     iconColor: violet400,
-    label: "AI Agents, Data and Guardrails",
-    question: "What can our AI agents do, what data can our AI read, and does it have a guardrail?",
-    headline: "A model is only as risky as what it can reach. See the identity, the data and the guardrail.",
+    label: "AI Identities and Data",
+    question: "What identity does our AI run as, and what data can it read?",
+    headline: "A model is only as risky as what it can reach. See the identity and the data.",
     metaDescription:
-      "AI agents as identities, AI-to-data links and guardrail presence: admin and wide-write findings on AI agents, the stores each Bedrock knowledge base reads, guardrails attached.",
-    sub: "Onam links each AI service to the identity it runs as and each Amazon Bedrock knowledge base to the data stores it reads, marks AI execution identities as AI agents with admin and wide-write findings, and checks whether a provider guardrail is attached.",
+      "The identity AI runs as and AI-to-data links: SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to their identity, and the S3 buckets each Bedrock knowledge base reads from.",
+    sub: "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet.",
     painPoint:
-      "An AI agent gets a role with administrator access just for the demo, reads a bucket nobody has classified, and has no guardrail attached. Each setting looks harmless on its own. Together they turn a prompt-injection problem into an account takeover.",
+      "An AI agent gets a role with administrator access just for the demo, reads a bucket nobody has classified, and nothing filters its prompts. Each setting looks harmless on its own. Together they turn a prompt-injection problem into an account takeover.",
     mechanism: [
-      "In CIEM, Bedrock and SageMaker roles and other AI execution identities are marked as AI agents. An agent with admin access, with wide write access, or with more tools than the limit set in Settings gets a finding.",
-      "Where Onam can resolve the identity an AI workload runs as, the workload also shows that identity's risk, from Onam's IAM analysis.",
-      "For each Amazon Bedrock knowledge base, Onam records which data stores it reads, as a link from the knowledge base's configuration. DSPM labels the same stores, so a link to a store holding personal or other sensitive data shows that this knowledge base reads sensitive data. Onam does not read the data.",
-      "Onam checks whether a provider guardrail is attached: Bedrock Guardrails on AWS, Azure content filters on Azure and Google Model Armor on Google Cloud. It checks presence, not strength, and does not send prompts to your models.",
+      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as. Findings for AI agents with admin or wide write access are not available yet. An agent with more tools than the limit set in Settings gets a finding.",
+      "Identity risk is shown where the IAM engine has recorded that identity's access.",
+      "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration. Onam does not read the data.",
+      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Onam does not send prompts to your models.",
     ],
     whatYouGet: [
-      "AI execution identities marked as AI agents, with admin and wide-write findings",
-      "Identity risk on AI workloads, where the identity can be resolved",
-      "AI-to-data links: which data stores each Amazon Bedrock knowledge base reads, with DSPM's sensitivity labels",
-      "Guardrail presence: Bedrock Guardrails, Azure content filters, Google Model Armor",
+      "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as",
+      "Identity risk, where the IAM engine has recorded that identity's access",
+      "AI-to-data links: which S3 buckets each Amazon Bedrock knowledge base reads from",
     ],
     faqs: [
       {
@@ -1276,7 +1274,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Which frameworks are supported?",
-        a: "144 in total: 119 with automated checks and 25 attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, findings map to OWASP Top 10 for LLM Applications 2025, NIST AI RMF, ISO/IEC 42001 and the EU AI Act; MITRE ATLAS and OWASP Agentic 2026 are attestation-only.",
+        a: "144 in total: 119 with automated checks and 25 attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, the Compliance tab lists the AI frameworks, including selected EU AI Act controls; few AI controls are mapped to automated checks today, and the rest you attest.",
       },
       {
         q: "What happens to exceptions in compliance reports?",

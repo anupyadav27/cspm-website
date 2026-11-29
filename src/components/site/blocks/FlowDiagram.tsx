@@ -3,7 +3,7 @@ import { wrapText, plainText } from "./shared";
 
 /**
  * :::flow How AI security posture works
- * Cloud AI services | SageMaker, Bedrock, Azure AI, Vertex AI || Self-hosted AI | Ollama, vLLM on Kubernetes
+ * Cloud AI services | SageMaker, Bedrock knowledge bases, Azure AI, Vertex AI || Self-hosted AI | Ollama, Jupyter, Qdrant on Kubernetes
  * Read-only discovery | Cloud roles and cluster reads
  * AI inventory | Every AI resource, one list
  * Findings | In your queue

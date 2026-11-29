@@ -164,7 +164,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
       {
         title: "AI in SaaS",
         href: "/platform/ai-spm/ai-in-saas",
-        desc: "AI apps in your connected SaaS",
+        desc: "Google Workspace AI apps (being verified)",
       },
       {
         title: "Self-hosted AI",
@@ -172,9 +172,9 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
         desc: "Model servers on Kubernetes, open or not",
       },
       {
-        title: "AI Agents & Guardrails",
+        title: "AI Identities & Data",
         href: "/platform/ai-spm/agents",
-        desc: "What your AI can reach, guardrail attached",
+        desc: "What your AI can reach: identity and data",
       },
     ],
   },

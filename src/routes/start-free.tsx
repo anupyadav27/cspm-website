@@ -47,7 +47,7 @@ const INCLUDED = [
   "Compliance reports against the frameworks Onam supports",
   "Identity and permissions (CIEM): who and what can do too much",
   "Data security (DSPM) through your cloud's APIs: where your data stores are and how they are set up",
-  "AI security (AI-SPM): the AI services in your cloud, missing guardrails and what they can reach",
+  "AI security (AI-SPM): the AI services in your cloud and what they can reach",
 ];
 const NOT_INCLUDED = [
   "Kubernetes posture (KSPM)",
