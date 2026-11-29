@@ -213,7 +213,7 @@ Read more about SBOMs in [Dependencies and SBOM](/docs/code-security/sca-sbom).
 + Self-hosted model servers, notebooks, vector databases and serving platforms on connected clusters
 + AI libraries and MCP SDKs from the SBOMs of your container images
 + AI apps in your connected SaaS platforms (**AI in SaaS**)
-- Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections, or Bedrock knowledge-base data sources (not discovered yet)
+- Vertex AI feature stores, vector search and Colab, or Azure Machine Learning connections (not discovered yet)
 - AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud
 - The OpenAI platform itself: use of the OpenAI API appears only as a library in the AI BOM, from your container images
 - AI on a laptop or anywhere outside the accounts and clusters you connected
@@ -554,7 +554,7 @@ A product can show **Connected** with no active checks: Onam can see it but does
 + A live Coverage tab that shows, per AI product, what Onam can see
 - Oracle Cloud, Alibaba Cloud or IBM Cloud AI services
 - The OpenAI platform
-- Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections or Bedrock knowledge-base data sources (not discovered yet)
+- Vertex AI feature stores, vector search and Colab, or Azure Machine Learning connections (not discovered yet)
 - Configuration rules on self-hosted AI (written, not yet switched on)
 :::
 

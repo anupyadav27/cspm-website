@@ -799,7 +799,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "What is not discovered yet?",
-        a: "Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections, and Bedrock knowledge-base data sources. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
+        a: "Vertex AI feature stores, vector search and Colab, and Azure Machine Learning connections. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
       },
       {
         q: "What does the Coverage tab tell me?",
