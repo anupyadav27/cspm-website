@@ -726,7 +726,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Why does AI security need a separate engine if I already have CSPM?",
-        a: "AI services add settings that matter only for AI: network mode of endpoints, execution role scoping, artifact encryption, invocation logging, guardrails. AI Security reads them as AI, applies AI-specific rules, finds the AI teams run themselves, and puts the findings in the same queue as everything else. AI services are not drawn onto attack paths yet.",
+        a: "AI services add settings that matter only for AI, such as notebook internet access, model network isolation, customer-managed keys, key-based sign-in and guardrails. AI Security reads them as AI, applies AI-specific rules, finds the AI teams run themselves, and puts the findings in the same queue as everything else. AI services are not drawn onto attack paths yet.",
       },
       {
         q: "What about Azure and Google Cloud AI services?",

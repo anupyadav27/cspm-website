@@ -861,7 +861,7 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: ShieldAlert,
       },
       {
-        title: "Link AI to its data",
+        title: "Link knowledge bases to data",
         body: "Each Bedrock knowledge base is linked to the data stores it reads, from its configuration. DSPM labels show which stores are sensitive.",
         proof: "Data is never read",
         icon: Database,
@@ -881,7 +881,7 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: KeyRound,
       },
       {
-        title: "Which data knowledge bases read",
+        title: "What knowledge bases read",
         body: "Links from each Bedrock knowledge base to the stores it reads, with DSPM's sensitivity labels.",
         icon: Database,
       },

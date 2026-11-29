@@ -309,7 +309,7 @@ The next scan sees the guardrail and the finding is resolved.
 :::ledger
 + Guardrail attached or not
 + Self-hosted AI exposed without authentication
-+ Configuration findings on cloud AI services, such as public endpoints and logging off
++ Configuration findings on cloud AI services, such as public network access and key-based sign-in
 - Test prompts against a guardrail or judge its policy
 - Send prompts to your models, red-team them or scan model weights
 - Run configuration rules on self-hosted AI (written, not yet switched on)
@@ -498,7 +498,7 @@ The pass rate counts fully automated controls and the controls you have attested
     title: "AI Security coverage by cloud",
     breadcrumb: "AI Security / Coverage by cloud",
     description:
-      "Which AI services AI Security discovers and checks on AWS, Azure, Google Cloud and Kubernetes, which clouds are not covered, and how the Coverage tab shows the gaps.",
+      "Which AI services AI Security discovers and checks on AWS, Azure, Google Cloud and Kubernetes, which clouds are not covered, and what the Coverage tab shows per AI product.",
     body: `
 :::hero light
 eyebrow: Does it cover our clouds?

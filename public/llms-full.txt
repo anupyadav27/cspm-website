@@ -5159,7 +5159,7 @@ The next scan sees the guardrail and the finding is resolved.
 :::ledger
 + Guardrail attached or not
 + Self-hosted AI exposed without authentication
-+ Configuration findings on cloud AI services, such as public endpoints and logging off
++ Configuration findings on cloud AI services, such as public network access and key-based sign-in
 - Test prompts against a guardrail or judge its policy
 - Send prompts to your models, red-team them or scan model weights
 - Run configuration rules on self-hosted AI (written, not yet switched on)

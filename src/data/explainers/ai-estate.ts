@@ -51,7 +51,7 @@ export const LANES: { id: EstateNode["lane"]; label: string }[] = [
 
 export const LENSES: { id: Lens; label: string; hint: string }[] = [
   { id: "run", label: "What you run", hint: "Every AI resource the last scan found, in one inventory." },
-  { id: "exposed", label: "What's exposed", hint: "Missing guardrails and AI open to anyone, flagged each scan." },
+  { id: "exposed", label: "What's exposed", hint: "Missing guardrails and AI open to anyone." },
   { id: "reaches", label: "What it reaches", hint: "The identity each AI runs as and, for Bedrock knowledge bases, the data stores they read. One hop each." },
 ];
 
