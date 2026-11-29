@@ -5123,7 +5123,7 @@ On the **Findings** tab of AI Security, grouped by category, with the configurat
 + Configuration findings on cloud AI services, such as public network access and key-based sign-in
 - Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor): not available yet
 - Test prompts against a guardrail or judge its policy
-- Send prompts to your models, red-team them or scan model weights
+- Send prompts to your models, red-team them or scan model files
 - Change anything: attaching a guardrail or closing an exposed service is your change
 :::
 

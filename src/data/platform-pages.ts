@@ -946,7 +946,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as.",
       "Identity risk is shown where the IAM engine has recorded that identity's access.",
       "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration. Onam does not read the data.",
-      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Onam does not send prompts to your models.",
+      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Onam does not send prompts to your models or call them.",
     ],
     whatYouGet: [
       "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as",
