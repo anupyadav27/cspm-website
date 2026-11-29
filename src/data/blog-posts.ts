@@ -1184,7 +1184,7 @@ MCP INVENTORY CHECKLIST
 
 ## Where Onam fits (that is us)
 
-Onam's AI bill of materials picks the AI libraries, model servers and MCP SDKs out of the SBOMs Onam builds for your container images. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
+Onam's AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam builds for your container images. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
 
 - **The honest limit:** Rust is not one of the 13 languages. If your MCP server is written with the Rust SDK (\`rmcp\`), Onam's static analysis does not check that server's own code.
 

@@ -204,7 +204,6 @@ Yes. **Inventory › AI in SaaS** lists AI apps found in the SaaS platforms you'
 It is the list of AI software inside your applications, read from the SBOMs Onam builds for your container images. It answers "which AI software do we ship?" and lives under **Inventory › Libraries (AI-BOM)**.
 
 - **AI libraries:** the frameworks and SDKs your services import.
-- **Model servers:** the serving software packaged in your images.
 - **MCP SDKs:** the Model Context Protocol libraries that let an application expose tools to an AI agent or call them.
 
 Read more about SBOMs in [Dependencies and SBOM](/docs/code-security/sca-sbom).
@@ -212,7 +211,7 @@ Read more about SBOMs in [Dependencies and SBOM](/docs/code-security/sca-sbom).
 :::ledger
 + Managed AI resources and their settings on AWS, Azure and Google Cloud
 + Self-hosted model servers, notebooks, vector databases and serving platforms on connected clusters
-+ AI libraries, model servers and MCP SDKs from your SBOMs
++ AI libraries and MCP SDKs from the SBOMs of your container images
 + AI apps in your connected SaaS platforms (**AI in SaaS**)
 - Vertex AI feature stores, vector search and Colab, Azure Machine Learning connections, or Bedrock knowledge-base data sources (not discovered yet)
 - AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud
@@ -235,7 +234,7 @@ Yes, if the cluster is connected. The classifier recognises Ollama and the other
 ### Do I have to install an agent in the cluster?
 No. Discovery uses the read-only ServiceAccount from [Connect Kubernetes clusters](/docs/onboarding/kubernetes). Onam deploys no agent or scanner in the cluster and changes no object.
 ### Where does the AI bill of materials come from?
-From the SBOMs Onam builds for your container images. It is a view of those SBOMs filtered to AI libraries, model servers and MCP SDKs, so it is as complete as the images you have connected.
+From the SBOMs Onam builds for your container images. It is a view of those SBOMs filtered to AI libraries and MCP SDKs, so it is as complete as the images you have connected.
 ### Can I export the inventory?
 Yes. Inventory, Findings and the other AI tabs export to PDF and Excel or CSV, like the rest of the console.
 :::

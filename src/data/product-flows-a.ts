@@ -499,7 +499,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "bom",
         icon: "Package",
         label: "AI bill of materials",
-        hint: "Libraries, servers, MCP SDKs",
+        hint: "AI libraries, MCP SDKs",
         color: "#0891B2",
       },
       {
@@ -586,7 +586,7 @@ export const flowsA: Record<string, FlowData> = {
         id: "bom",
         icon: "Package",
         label: "AI bill of materials",
-        hint: "Libraries, servers, MCP SDKs",
+        hint: "AI libraries, MCP SDKs",
         color: "#0891B2",
       },
       {
@@ -822,16 +822,16 @@ export const flowsA: Record<string, FlowData> = {
     },
     visual: {
       kind: "hub",
-      center: { label: "AI agent", icon: "Bot" },
+      center: { label: "AI service", icon: "Cpu" },
       around: [
-        { label: "Admin role", icon: "KeyRound", flag: true },
-        { label: "No guardrail", icon: "ShieldAlert", flag: true },
-        { label: "Marked in CIEM", icon: "Users" },
-        { label: "Too many tools", icon: "Wrench" },
+        { label: "Execution identity", icon: "KeyRound" },
+        { label: "Bedrock knowledge base", icon: "Boxes" },
+        { label: "Store it reads", icon: "Database" },
+        { label: "No data read", icon: "Lock" },
       ],
       chips: ["Example"],
     },
-    visualNote: { text: "Over-powered and unguarded", color: "#B42318" },
+    visualNote: { text: "Identity, knowledge base and its data", color: "#B42318" },
     outputs: [
       {
         id: "agents",
@@ -879,7 +879,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Onam checks guardrail presence, not strength, and never reads the data. AI is not drawn onto attack paths yet.",
     caption:
-      "How Onam shows what an AI service can reach: AWS, Azure and Google Cloud AI, CIEM's effective access and DSPM's sensitivity labels go into Onam AI Security. It marks AI agents, flags admin and wide-write access, links each Bedrock knowledge base to the data it reads and checks guardrail presence. The example shows an AI agent with an admin role, no guardrail and too many tools, marked as an AI agent in CIEM. The outputs are AI agents as identities, identity risk, AI-to-data links, guardrail presence, tool limit findings and no data read.",
+      "How Onam shows what an AI service can reach: AWS, Azure and Google Cloud AI, CIEM's effective access and DSPM's sensitivity labels go into Onam AI Security. It marks AI agents, flags admin and wide-write access, links each Bedrock knowledge base to the data it reads and checks guardrail presence. The example shows an AI service, the identity it runs as, and the data store its Bedrock knowledge base reads, from configuration only. The outputs are AI agents as identities, identity risk, AI-to-data links, guardrail presence, tool limit findings and no data read.",
   },
 
   // container-security: sub, painPoint (root pod, service account listing secrets, old image), mechanism

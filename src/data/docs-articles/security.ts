@@ -582,7 +582,7 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 | Vertex AI Workbench instances | customer-managed keys, Secure Boot, egress |
 | Vertex AI datasets and batch prediction jobs | customer-managed keys |
 | Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure (inventory and exposure only) |
-| AI bill of materials | AI libraries, model servers and MCP SDKs taken from SBOMs |
+| AI bill of materials | AI libraries and MCP SDKs taken from the SBOMs of your container images |
 | Guardrail presence | Bedrock Guardrails, Azure content filters, Google Model Armor |
 | AI-to-data links | which data stores an Amazon Bedrock knowledge base reads |
 | AI agents as identities | admin and wide-write findings on AI execution identities, and identity risk on every AI workload |

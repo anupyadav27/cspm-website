@@ -681,7 +681,7 @@ export const platformPages: Record<string, ProductPageData> = {
     stats: [
       { v: "3", l: "clouds for managed AI: AWS, Azure, Google Cloud" },
       { v: "K8s", l: "self-hosted AI: inventory and exposure" },
-      { v: "AI-BOM", l: "from the SBOMs Onam already builds" },
+      { v: "AI-BOM", l: "from the SBOMs Onam builds for your container images" },
       { v: "0", l: "agents installed: read-only" },
     ],
     icon: Cpu,
@@ -699,14 +699,14 @@ export const platformPages: Record<string, ProductPageData> = {
     mechanism: [
       "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints, notebooks, training jobs, Bedrock and model artifacts; on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
       "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers such as Ollama, vLLM and LiteLLM, Jupyter and MLflow, vector databases such as Qdrant and Milvus, and KServe, KubeRay and NVIDIA NIM resources), adds it to the inventory and checks whether it is exposed without authentication. Clusters are read through a read-only ServiceAccount.",
-      "An AI bill of materials picks the AI libraries, model servers and MCP SDKs out of the SBOMs Onam already builds for your container images.",
+      "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
       "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, network isolation on SageMaker models, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Onam also checks whether a provider guardrail (Bedrock Guardrails, Azure content filters or Google Model Armor) is attached.",
       "Each AI service is joined to the identity it runs as, and each Amazon Bedrock knowledge base to the data stores it reads. AI execution identities are marked as AI agents in CIEM, with findings for admin or wide write access, and AI workloads show their identity's risk where Onam can resolve the identity.",
       "AI findings land in the same findings queue as the rest of the platform, and in an AI Security area of the console with Inventory, Applications, Findings, Threats, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet). Onam checks configuration and does not attack-test models. It does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.",
     ],
     whatYouGet: [
       "One AI inventory across cloud AI services and self-hosted AI on Kubernetes",
-      "An AI bill of materials: AI libraries, model servers and MCP SDKs from your SBOMs",
+      "An AI bill of materials: AI libraries and MCP SDKs from the SBOMs of your container images",
       "AI in SaaS: AI apps found in your connected SaaS platforms, such as Microsoft Copilot or Claude in Google Workspace",
       "Guardrail presence: Bedrock Guardrails, Azure content filters, Google Model Armor",
       "Self-hosted model servers, notebooks and vector databases exposed without authentication",
@@ -762,28 +762,28 @@ export const platformPages: Record<string, ProductPageData> = {
     stats: [
       { v: "3", l: "clouds for managed AI: AWS, Azure, Google Cloud" },
       { v: "175", l: "AI products in the coverage catalogue 1.0" },
-      { v: "AI-BOM", l: "from the SBOMs Onam already builds" },
+      { v: "AI-BOM", l: "from the SBOMs Onam builds for your container images" },
       { v: "0", l: "agents installed: read-only" },
     ],
     icon: Boxes,
     iconColor: violet400,
     label: "AI Inventory and AI Bill of Materials",
     question: "What AI is running in our clouds, and which AI software do we ship?",
-    headline: "One AI inventory and an AI bill of materials, from the accounts and code you already connected.",
+    headline: "One AI inventory and an AI bill of materials, from the accounts and container images you already connected.",
     metaDescription:
-      "AI inventory and AI bill of materials (AI-BOM): managed AI on AWS, Azure and Google Cloud, plus AI libraries, model servers and MCP SDKs from your SBOMs.",
-    sub: "Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries, model servers and MCP SDKs in the SBOMs Onam builds for your container images. A Coverage tab shows, per AI product, what Onam can see.",
+      "AI inventory and AI bill of materials (AI-BOM): managed AI on AWS, Azure and Google Cloud, plus AI libraries and MCP SDKs from the SBOMs Onam builds for your container images.",
+    sub: "Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in the SBOMs Onam builds for your container images. A Coverage tab shows, per AI product, what Onam can see.",
     painPoint:
       "Ask three teams which AI services they use and you get three different lists. A notebook started for a test, a Bedrock model wired into one service, an AI SDK added to an image last sprint: none of it reached the security team's list, because nobody had to ask before starting it.",
     mechanism: [
       "The posture scan records each managed AI resource and its settings through the same read-only cloud roles that feed CSPM: Amazon SageMaker and Amazon Bedrock on AWS; Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces on Azure; Vertex AI endpoints, datasets and Workbench instances on Google Cloud.",
-      "The AI bill of materials is a view of the SBOMs Onam builds for your container images, filtered to AI libraries, model servers and MCP SDKs. It answers \"which AI software do we ship?\" and lives under Inventory › Libraries (AI-BOM).",
+      "The AI bill of materials is a view of the SBOMs Onam builds for your container images, filtered to AI libraries and MCP SDKs. It answers \"which AI software do we ship?\" and lives under Inventory › Libraries (AI-BOM).",
       "Self-hosted AI on connected Kubernetes clusters and AI apps in your connected SaaS join the same inventory.",
       "The Coverage tab lists each AI product in the AI product catalogue (175 in catalogue 1.0: cloud, self-run, SaaS and code) with its connection state, how Onam reads it, and its checks active versus waiting for verification.",
     ],
     whatYouGet: [
       "One inventory of managed AI services on AWS, Azure and Google Cloud",
-      "An AI bill of materials: AI libraries, model servers and MCP SDKs from your SBOMs",
+      "An AI bill of materials: AI libraries and MCP SDKs from the SBOMs of your container images",
       "Self-hosted AI and AI in SaaS in the same inventory",
       "A Coverage tab: per AI product, the connection state, how Onam reads it and which checks are active",
       "Exports to PDF and Excel or CSV, like the rest of the console",
@@ -795,7 +795,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Where does the AI bill of materials come from?",
-        a: "From the SBOMs Onam builds for your container images. It is a view of those SBOMs filtered to AI libraries, model servers and MCP SDKs, so it is as complete as the images you have connected.",
+        a: "From the SBOMs Onam builds for your container images. It is a view of those SBOMs filtered to AI libraries and MCP SDKs, so it is as complete as the images you have connected.",
       },
       {
         q: "What is not discovered yet?",

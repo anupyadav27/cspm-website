@@ -642,7 +642,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "List AI libraries and servers",
-        body: "AI libraries, model servers and MCP SDKs are picked out of the SBOMs Onam already builds for your container images.",
+        body: "AI libraries and MCP SDKs are picked out of the SBOMs Onam already builds for your container images.",
         icon: Package,
       },
       {
@@ -701,7 +701,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Filter your SBOMs for AI",
-        body: "The SBOMs Onam builds for your container images are filtered to AI libraries, model servers and MCP SDKs.",
+        body: "The SBOMs Onam builds for your container images are filtered to AI libraries and MCP SDKs.",
         proof: "Inventory › Libraries (AI-BOM)",
         icon: Package,
       },
@@ -727,7 +727,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "The AI software you ship",
-        body: "An AI bill of materials from your SBOMs: AI libraries, model servers and MCP SDKs, with the image they came from.",
+        body: "An AI bill of materials from your container images' SBOMs: AI libraries and MCP SDKs, with the image they came from.",
         icon: Package,
       },
       {
