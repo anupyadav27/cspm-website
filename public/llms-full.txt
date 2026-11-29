@@ -4919,12 +4919,12 @@ AI Security has its own area in the console. **Inventory** lists every AI resour
 
 :::screen /screens/ai-security/ais-inventory-services-models.webp
 url: app.onamsecurity.com/ui/ai-security?tab=inventory
-alt: The AI Security Inventory tab, Services and models view: a table of AI notebooks, endpoints, models and guardrails on AWS and Azure, with account, region, kind, service and model columns.
+alt: The AI Security Inventory tab, Services and models view: a table of AI resources on AWS and Azure, with provider, account, region, service and model columns.
 size: 1440x1004
 hidpi: yes
 caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Account and tenant IDs redacted.
 1 @ 57,26.4: Four views of your AI: **services and models**, **agents**, **libraries (AI-BOM)** from your container images' SBOMs, and **AI in SaaS** (being verified).
-2 @ 76,40.2: Each row is typed: notebook, endpoint, model or guardrail, with its service and model.
+2 @ 76,40.2: Each row names the AI resource, its service and, where there is one, its model.
 3 @ 3,74.9: AI on every connected cloud in one list, with the account and region each runs in.
 :::
 
@@ -5066,7 +5066,7 @@ Read more about SBOMs in [Dependencies and SBOM](/docs/code-security/sca-sbom).
 + AI libraries and MCP SDKs from the SBOMs of your container images
 + AI apps in connected Google Workspace tenants (**AI in SaaS**, being verified)
 - Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow, or Amazon Bedrock AgentCore (not discovered yet)
-- Azure Machine Learning compute, Azure AI Search, Google Model Armor templates or Amazon Bedrock guardrails (not in the AI inventory yet)
+- Azure Machine Learning compute, Azure AI Search or Google Model Armor templates (not in the AI inventory yet)
 - AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud
 - The OpenAI platform itself: use of the OpenAI API appears only as a library in the AI BOM, from your container images
 - AI on a laptop or anywhere outside the accounts and clusters you connected
@@ -5363,7 +5363,7 @@ A product can show **Connected** with no active checks: Onam can see it but does
 - Oracle Cloud, Alibaba Cloud or IBM Cloud AI services
 - The OpenAI platform
 - Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow, or Amazon Bedrock AgentCore (not discovered yet)
-- Azure Machine Learning compute, Azure AI Search, Google Model Armor templates or Amazon Bedrock guardrails (not in the AI inventory yet)
+- Azure Machine Learning compute, Azure AI Search or Google Model Armor templates (not in the AI inventory yet)
 :::
 
 :::next Keep going

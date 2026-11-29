@@ -798,7 +798,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "What is not discovered yet?",
-        a: "Not discovered yet: Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow; Amazon Bedrock AgentCore. Not in the AI inventory yet: Azure Machine Learning compute, Azure AI Search, Google Model Armor templates and Amazon Bedrock guardrails. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
+        a: "Not discovered yet: Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow; Amazon Bedrock AgentCore. Not in the AI inventory yet: Azure Machine Learning compute, Azure AI Search and Google Model Armor templates. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
       },
       {
         q: "What does the Coverage tab tell me?",
