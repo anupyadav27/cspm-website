@@ -202,7 +202,7 @@ Re-test: The probe runs again after every policy, label or chart change
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from SBOMs.
+Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from container-image SBOMs.
 
 - **The honest limit:** today this is inventory and exposure only. The configuration rules for self-hosted AI on Kubernetes are written but not switched on, so Onam tells you what runs and whether it is reachable, not yet whether each server is configured safely.
 
@@ -421,7 +421,7 @@ Proof: The probe pod times out from a namespace you did not allow
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a \`get\`/\`list\`/\`watch\` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from container-image SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** for self-hosted AI this is inventory and exposure only. Its configuration rules are written but not switched on, so the per-tool settings in the checklist above (master keys, tokens, Milvus authorization) are still yours to check by hand.
 
@@ -1045,7 +1045,7 @@ AI apps found in connected SaaS, listed in the same AI inventory as your cloud A
 To find Model Context Protocol (MCP) code in your software, search your SBOMs for the official MCP SDK packages: \`@modelcontextprotocol/*\` on npm, \`mcp\` on PyPI, \`io.modelcontextprotocol*\` on Maven Central, \`ModelContextProtocol*\` on NuGet, \`github.com/modelcontextprotocol/go-sdk\` in Go, \`rmcp\` on crates.io, \`mcp\` on RubyGems, \`mcp/*\` on Packagist and \`modelcontextprotocol/swift-sdk\` in Swift. Every hit is a server or a client. For each one, record where it runs, which tools it exposes and which credentials it holds.
 :::
 
-*Package names were checked on 28 November 2026 against the [official SDK list](https://modelcontextprotocol.io/docs/sdk), each SDK's GitHub repository and its package registry. Onam sells a security platform that builds an AI bill of materials from SBOMs, and says so in its own labelled section below.*
+*Package names were checked on 28 November 2026 against the [official SDK list](https://modelcontextprotocol.io/docs/sdk), each SDK's GitHub repository and its package registry. Onam sells a security platform that builds an AI bill of materials from container-image SBOMs, and says so in its own labelled section below.*
 
 ## The Monday question
 

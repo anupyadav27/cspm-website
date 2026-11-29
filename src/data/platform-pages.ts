@@ -734,7 +734,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam read our prompts or model data?",
-        a: "No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your SBOMs. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.",
+        a: "No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your container images' SBOMs. Prompt-text detection is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.",
       },
       {
         q: "Do AI security findings appear in compliance reports?",
@@ -772,7 +772,7 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "One AI inventory and an AI bill of materials, from the accounts and container images you already connected.",
     metaDescription:
       "AI inventory and AI bill of materials (AI-BOM): managed AI on AWS, Azure and Google Cloud, plus AI libraries and MCP SDKs from the SBOMs Onam builds for your container images.",
-    sub: "Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in the SBOMs Onam builds for your container images. A Coverage tab shows, per AI product, what Onam can see.",
+    sub: "Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in your container images' SBOMs. A Coverage tab shows, per AI product, what Onam can see.",
     painPoint:
       "Ask three teams which AI services they use and you get three different lists. A notebook started for a test, a Bedrock model wired into one service, an AI SDK added to an image last sprint: none of it reached the security team's list, because nobody had to ask before starting it.",
     mechanism: [

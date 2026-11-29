@@ -79,7 +79,7 @@ the right choice. Onam has no public reference customers.
 - [Network Security](https://www.onamsecurity.com/platform/network-security): Most tools tell you which security groups have port 22 open. Onam traces the full 7-layer network path, from VPC isolation to WAF coverage and flow log monitoring, and shows what…
 - [DSPM — Data Security Posture Management](https://www.onamsecurity.com/platform/data-security): Onam's DSPM inventories every data store across your clouds, classifies what it holds from metadata and, where you deploy its scanner, from its contents, and joins it to exposure,…
 - [AI Security (AI-SPM)](https://www.onamsecurity.com/platform/ai-spm): SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model servers, notebooks…
-- [AI Inventory and AI Bill of Materials](https://www.onamsecurity.com/platform/ai-spm/inventory): Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in the SBOMs Onam builds for your…
+- [AI Inventory and AI Bill of Materials](https://www.onamsecurity.com/platform/ai-spm/inventory): Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in your container images' SBOMs. A…
 - [AI in SaaS](https://www.onamsecurity.com/platform/ai-spm/ai-in-saas): AI in SaaS lists the AI apps Onam finds in the SaaS platforms you have connected, such as Microsoft Copilot or Claude in Google Workspace. They sit next to your managed and…
 - [Self-hosted AI on Kubernetes](https://www.onamsecurity.com/platform/ai-spm/self-hosted): A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks, vector databases and serving platforms. Each…
 - [AI Agents, Data and Guardrails](https://www.onamsecurity.com/platform/ai-spm/agents): Onam links each AI service to the identity it runs as and each Amazon Bedrock knowledge base to the data stores it reads, marks AI execution identities as AI agents with admin and…
@@ -4923,7 +4923,7 @@ alt: The AI Security Inventory tab, Services and models view: a table of AI note
 size: 1440x1004
 hidpi: yes
 caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Account and tenant IDs redacted.
-1 @ 57,26.4: Four views of your AI: **services and models**, **agents**, **libraries (AI-BOM)** from your SBOMs, and **AI in SaaS**.
+1 @ 57,26.4: Four views of your AI: **services and models**, **agents**, **libraries (AI-BOM)** from your container images' SBOMs, and **AI in SaaS**.
 2 @ 76,40.2: Each row is typed: notebook, endpoint, model or guardrail, with its service and model.
 3 @ 3,74.9: AI on every connected cloud in one list, with the account and region each runs in.
 :::
@@ -4962,7 +4962,7 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 
 :::next Where do you want to go next?
 ### How does Onam find AI we didn't list? | /docs/ai-security/discovery-and-bom
-Cloud roles, a read-only ServiceAccount, and the SBOMs you already have.
+Cloud roles, a read-only ServiceAccount, and the SBOMs of your container images.
 ### Which of our AI has no guardrail, and is any of it open? | /docs/ai-security/guardrails-and-exposure
 Guardrail presence on three clouds; self-hosted servers with no login.
 ### What data can our AI read, and what can our agents do? | /docs/ai-security/data-and-agents
@@ -4981,7 +4981,7 @@ See AI Security on your own clouds, with someone who builds it.
 ### We already use Bedrock Guardrails. What does Onam add?
 Bedrock Guardrails filters content on the models you attach it to. Onam checks **whether** a guardrail is attached, and does the same for Azure content filters and Google Model Armor, so one view answers "which of our AI has no guardrail?" on all three clouds. It also covers what guardrails do not: AI servers exposed without authentication, the identity each AI service runs as, which data stores a Bedrock knowledge base reads, and the mapping to AI frameworks. Onam does not replace the guardrail or test its policy.
 ### Does Onam read our prompts or model data?
-No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your SBOMs. **Prompt-text detection** is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
+No. AI Security works from configuration and metadata and does not read prompt or answer text: it uses what the cloud APIs report about each AI resource, what the Kubernetes API reports about each workload, and the package lists in your container images' SBOMs. **Prompt-text detection** is not available yet; its setting is off by default. AI Security never reads training data or model weights. Data Security classifies data only in the stores you choose to scan.
 ### Do I need to deploy anything for AI Security?
 No extra component. It runs in the posture scan of the cloud accounts and Kubernetes clusters you have already connected. If a cluster is not connected yet, follow [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Which clouds are covered?
@@ -5005,9 +5005,9 @@ URL: https://www.onamsecurity.com/docs/ai-security/discovery-and-bom
 
 :::hero light
 eyebrow: How does Onam find AI we didn't list?
-title: From four places you've already connected: your clouds, your clusters, your SBOMs and your SaaS.
-lead: Managed AI services come from read-only cloud roles, self-hosted AI from a workload classifier, AI components from the SBOMs Onam already holds, and AI apps from your connected SaaS.
-chips: Cloud roles · Read-only ServiceAccount · SBOMs · Connected SaaS
+title: From four places you've already connected: your clouds, your clusters, your container images and your SaaS.
+lead: Managed AI services come from read-only cloud roles, self-hosted AI from a workload classifier, AI components from the SBOMs Onam builds for your container images, and AI apps from your connected SaaS.
+chips: Cloud roles · Read-only ServiceAccount · Container-image SBOMs · Connected SaaS
 :::
 
 ## How does Onam recognise a self-hosted model server?
@@ -5368,7 +5368,7 @@ IBM watsonx and other IBM Cloud AI services are not checked.
 Not connected. Use of OpenAI libraries in your container images appears in the AI bill of materials.
 :::
 
-The AI bill of materials comes from your SBOMs and does not depend on the cloud. Connect clouds and clusters in [Connect a cloud](/docs/onboarding/aws).
+The AI bill of materials comes from the SBOMs of your container images and does not depend on the cloud. Connect clouds and clusters in [Connect a cloud](/docs/onboarding/aws).
 
 ## How do I see what Onam covers in my estate?
 
@@ -9415,7 +9415,7 @@ Re-test: The probe runs again after every policy, label or chart change
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from SBOMs.
+Onam's AI security finds self-hosted AI on Kubernetes, Ollama included, and checks whether it is exposed. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). Self-hosted model servers appear in the same AI inventory as your cloud AI services on AWS, Azure and Google Cloud, next to an AI bill of materials built from container-image SBOMs.
 
 - **The honest limit:** today this is inventory and exposure only. The configuration rules for self-hosted AI on Kubernetes are written but not switched on, so Onam tells you what runs and whether it is reachable, not yet whether each server is configured safely.
 
@@ -9635,7 +9635,7 @@ Proof: The probe pod times out from a namespace you did not allow
 
 ## Where Onam fits (that is us)
 
-Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security finds self-hosted AI on Kubernetes and checks it for exposure without authentication. It recognises model servers and gateways such as Ollama, vLLM, Text Generation Inference, LiteLLM, llama.cpp and LocalAI; vector databases; notebooks and MLflow; and KServe, KubeRay and NVIDIA NIM resources. It connects through a read-only ServiceAccount bound to a `get`/`list`/`watch` ClusterRole ([Kubernetes connection guide](/docs/onboarding/kubernetes)). What it finds sits in one AI inventory next to cloud AI services on AWS, Azure and Google Cloud, with an AI bill of materials built from container-image SBOMs. AI Security does not read prompt or answer text. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** for self-hosted AI this is inventory and exposure only. Its configuration rules are written but not switched on, so the per-tool settings in the checklist above (master keys, tokens, Milvus authorization) are still yours to check by hand.
 
@@ -10263,7 +10263,7 @@ Published: November 28, 2026
 To find Model Context Protocol (MCP) code in your software, search your SBOMs for the official MCP SDK packages: `@modelcontextprotocol/*` on npm, `mcp` on PyPI, `io.modelcontextprotocol*` on Maven Central, `ModelContextProtocol*` on NuGet, `github.com/modelcontextprotocol/go-sdk` in Go, `rmcp` on crates.io, `mcp` on RubyGems, `mcp/*` on Packagist and `modelcontextprotocol/swift-sdk` in Swift. Every hit is a server or a client. For each one, record where it runs, which tools it exposes and which credentials it holds.
 :::
 
-*Package names were checked on 28 November 2026 against the [official SDK list](https://modelcontextprotocol.io/docs/sdk), each SDK's GitHub repository and its package registry. Onam sells a security platform that builds an AI bill of materials from SBOMs, and says so in its own labelled section below.*
+*Package names were checked on 28 November 2026 against the [official SDK list](https://modelcontextprotocol.io/docs/sdk), each SDK's GitHub repository and its package registry. Onam sells a security platform that builds an AI bill of materials from container-image SBOMs, and says so in its own labelled section below.*
 
 ## The Monday question
 

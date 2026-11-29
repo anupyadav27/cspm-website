@@ -463,7 +463,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Microsoft Azure", hint: "Azure OpenAI, Machine Learning" },
       { label: "Google Cloud", hint: "Vertex AI" },
       { label: "Kubernetes", hint: "Self-hosted AI" },
-      { label: "Your SBOMs", icon: "Package", hint: "For the AI BOM", accent: true },
+      { label: "Your SBOMs", icon: "Package", hint: "Container images", accent: true },
     ],
     engine: {
       name: "Onam AI Security",
@@ -534,7 +534,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Covers AWS, Azure, Google Cloud and Kubernetes; not Oracle, Alibaba or IBM Cloud. Prompt and answer text are not read.",
     caption:
-      "How Onam AI Security works: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam already builds go into Onam AI Security. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and joins each AI service to the identity it runs as and Bedrock knowledge bases to the data they read, read-only and with no agent. The example shows an AI service with a public endpoint, key-based sign-in and no guardrail, and the execution identity it runs as. The outputs are an AI inventory, an AI bill of materials, guardrail presence, exposed self-hosted AI, AI-to-data links and AI agents as identities.",
+      "How Onam AI Security works: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam builds for your container images go into Onam AI Security. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and joins each AI service to the identity it runs as and Bedrock knowledge bases to the data they read, read-only and with no agent. The example shows an AI service with a public endpoint, key-based sign-in and no guardrail, and the execution identity it runs as. The outputs are an AI inventory, an AI bill of materials, guardrail presence, exposed self-hosted AI, AI-to-data links and AI agents as identities.",
   },
 
   // ai-spm-inventory: sub, stats (3 clouds, 175 catalogue products), mechanism (cloud roles, SBOM filter,
@@ -542,7 +542,7 @@ export const flowsA: Record<string, FlowData> = {
   "ai-spm-inventory": {
     heading: "From your accounts and images to one AI inventory",
     intro:
-      "Onam reads the managed AI in your clouds, filters your SBOMs for AI software, and puts it with your cluster and SaaS AI in one inventory.",
+      "Onam reads the managed AI in your clouds, filters your container-image SBOMs for AI software, and puts it with your cluster and SaaS AI in one inventory.",
     stages: ["Where AI lives", "Find and group it", "One inventory", "What you get"],
     inputs: [
       { label: "AWS", hint: "SageMaker and Bedrock" },
@@ -550,18 +550,18 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Google Cloud", hint: "Vertex AI" },
       { label: "Kubernetes", hint: "Self-hosted AI" },
       { label: "Connected SaaS", icon: "AppWindow", hint: "AI apps" },
-      { label: "Your SBOMs", icon: "Package", hint: "For the AI BOM", accent: true },
+      { label: "Your SBOMs", icon: "Package", hint: "Container images", accent: true },
     ],
     engine: {
       name: "Onam AI Security",
       sub: "Finds the AI and lists it once",
       steps: [
         "Read managed AI",
-        "Filter SBOMs for AI",
+        "Filter image SBOMs for AI",
         "Add cluster and SaaS AI",
         "Show coverage per product",
       ],
-      footer: "Read-only roles and the SBOMs you have",
+      footer: "Read-only roles and image SBOMs",
     },
     visual: {
       kind: "hub",
@@ -621,7 +621,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Oracle Cloud, Alibaba Cloud and IBM Cloud AI are not covered. OpenAI API use shows up only as a library in the AI BOM.",
     caption:
-      "How Onam builds the AI inventory: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected SaaS and your SBOMs go into Onam AI Security. It reads managed AI, filters the SBOMs for AI software, adds cluster and SaaS AI and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, exports and a Coverage tab.",
+      "How Onam builds the AI inventory: SageMaker and Bedrock on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected SaaS and the SBOMs of your container images go into Onam AI Security. It reads managed AI, filters the SBOMs for AI software, adds cluster and SaaS AI and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, exports and a Coverage tab.",
   },
 
   // ai-spm-ai-in-saas: sub, mechanism (read-only SaaS connectors, AI apps such as Microsoft Copilot or Claude
@@ -801,7 +801,7 @@ export const flowsA: Record<string, FlowData> = {
     heading: "From one AI service to everything it can reach",
     intro:
       "Onam links each AI service to its identity and Bedrock knowledge bases to the data they read, flags over-powered AI agents, and checks guardrail presence.",
-    stages: ["Your AI", "Link identity and data", "See the risk", "What you get"],
+    stages: ["Your AI", "Link identity and data", "See the links", "What you get"],
     inputs: [
       { label: "AWS", hint: "Bedrock and SageMaker roles" },
       { label: "Microsoft Azure", hint: "Azure content filters" },
@@ -831,7 +831,7 @@ export const flowsA: Record<string, FlowData> = {
       ],
       chips: ["Example"],
     },
-    visualNote: { text: "Identity, knowledge base and its data", color: "#B42318" },
+    visualNote: { text: "Identity, knowledge base and its data", color: "#1D4ED8" },
     outputs: [
       {
         id: "agents",

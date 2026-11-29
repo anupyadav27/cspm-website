@@ -171,7 +171,7 @@ function Panel({ n, onClose, headingRef }: { n: EstateNode; onClose: () => void;
 }
 
 function inventoryMeaning(n: EstateNode) {
-  if (n.lane === "software") return "Its AI components are read from the SBOM Onam already holds for it.";
+  if (n.lane === "software") return "Its AI components are read from the SBOM Onam builds for this container image.";
   if (n.lane === "k8s") return "Recognised from the workload in a connected cluster, read-only.";
   return "Recorded by the posture scan through your read-only cloud role.";
 }
