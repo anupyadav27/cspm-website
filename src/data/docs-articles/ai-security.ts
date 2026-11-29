@@ -98,8 +98,7 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 + Shows which S3 buckets an Amazon Bedrock knowledge base reads from
 - Send prompts to your models, red-team them, or measure what a guardrail blocks
 - Detect prompt text: **prompt-text detection** is not available yet; its setting is off by default
-- Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor): not available yet
-- Raise findings for AI agents with admin or wide write access: not available yet
+- Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) or raise findings for AI agents with admin or wide write access: not available yet
 - Draw AI findings on attack paths (not switched on yet)
 - Cover AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud, or connect to the OpenAI platform
 - Make you compliant: a framework mapping is evidence, not full coverage
@@ -109,11 +108,11 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 ### How does Onam find AI we didn't list? | /docs/ai-security/discovery-and-bom
 Cloud roles, a read-only ServiceAccount, and the SBOMs of your container images.
 ### Is any of our self-hosted AI exposed? | /docs/ai-security/guardrails-and-exposure
-Exposure through a LoadBalancer, NodePort or Ingress with no login. Guardrail checks are not available yet.
+Exposure through a LoadBalancer, NodePort or Ingress with no login.
 ### What data can our AI read, and what identity does it run as? | /docs/ai-security/data-and-agents
 SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts link to the identity they run as; Bedrock knowledge bases to the S3 buckets they read from.
 ### Which AI frameworks does the Compliance tab list? | /docs/ai-security/compliance
-Few AI controls are mapped to automated checks today; the rest you attest.
+Only some AI controls are mapped to automated checks today; the rest you attest.
 ### Does it cover our clouds? | /docs/ai-security/coverage
 Pick a cloud and see exactly what is checked.
 ### Request a demo | /request-demo?product=security | cta
@@ -132,7 +131,7 @@ No extra component. It runs in the posture scan of the cloud accounts and Kubern
 ### Which clouds are covered?
 AWS, Azure and Google Cloud for managed AI services, plus self-hosted AI on any connected Kubernetes cluster. Oracle Cloud, Alibaba Cloud and IBM Cloud AI services are not covered. See [Coverage by cloud](/docs/ai-security/coverage).
 ### We already have a CNAPP with AI-SPM. Why look at Onam?
-Ask it three questions: does it find a model server someone runs on your own Kubernetes cluster; does it list the AI libraries and MCP SDKs in your container images; and does it show which S3 buckets your Bedrock knowledge bases read from? Onam does all three, read-only, in the posture scan you already run. Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet. Where it stops is written on every page.
+Ask it three questions: does it find a model server someone runs on your own Kubernetes cluster; does it list the AI libraries and MCP SDKs in your container images; and does it show which S3 buckets your Bedrock knowledge bases read from? Onam does all three, read-only, in the posture scan you already run. Where it stops is written on every page.
 ### Our clusters are private. Can Onam still see self-hosted AI?
 Only if Onam can reach the cluster's API server, for example a public endpoint restricted to Onam's egress IPs. Onam deploys no agent or scanner in the cluster. See [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Will Onam find staff using AI tools on their laptops?
@@ -140,7 +139,7 @@ No. Onam sees AI in the cloud accounts, clusters, code and SaaS platforms you co
 ### Where is our data hosted?
 In the region you choose, such as the US, Europe or India, to meet your compliance requirements.
 ### Does this make us compliant with the EU AI Act?
-No tool does that on its own. The Compliance tab lists the AI frameworks, including selected EU AI Act controls; few AI controls are mapped to automated checks today, and the rest you attest. Most of the Act is about how you build, document and govern AI, which you evidence yourself. See [AI compliance mappings](/docs/ai-security/compliance).
+No tool does that on its own. The Compliance tab lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest. Most of the Act is about how you build, document and govern AI, which you evidence yourself. See [AI compliance mappings](/docs/ai-security/compliance).
 :::
 `,
   },
@@ -268,16 +267,6 @@ The scan recognises the workload as AI (see [Discovery](/docs/ai-security/discov
 
 On the **Findings** tab of AI Security, grouped by category, with the configuration findings for your cloud AI services.
 
-:::screen /screens/ai-security/ais-findings.webp
-url: app.onamsecurity.com/ui/ai-security?tab=findings
-alt: The AI Security Findings tab: status tabs, four counters, and findings grouped by category with assets and regions.
-size: 1440x1004
-hidpi: yes
-caption: ${CAPTURED}
-1 @ 51.5,57.9: Each finding names the asset, its AI service and its region.
-2 @ 30,44.4: Views for **fix first**, **new this week** and **internet exposed**.
-:::
-
 :::ledger
 + Each self-hosted AI workload checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it
 + Configuration rules for self-hosted model servers, notebooks and vector databases are switched on
@@ -292,7 +281,7 @@ caption: ${CAPTURED}
 ### What data can our AI read, and what identity does it run as? | /docs/ai-security/data-and-agents
 SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts, and the identity they run as.
 ### Which AI frameworks does the Compliance tab list? | /docs/ai-security/compliance
-Few AI controls are mapped to automated checks today; the rest you attest.
+Only some AI controls are mapped to automated checks today; the rest you attest.
 :::
 
 ## Questions customers ask
@@ -342,15 +331,14 @@ hidpi: yes
 caption: Real console, Onam's internal test workspace, captured 27 Nov 2026. Account, tenant and resource IDs redacted.
 1 @ 41,91.7: Each link names the AI asset, how it uses the store, and the store. Here, an AI knowledge base **retrieves from** a data store.
 2 @ 78.2,72.8: Links come from each service's configuration. Data contents are not read.
-3 @ 93.5,91.7: The store's data classes come from DSPM. This one is not classified yet.
-4 @ 53.5,28: **AI in SaaS** (being verified) lists AI apps found in connected Google Workspace tenants, here Microsoft Copilot and Claude.
+3 @ 53.5,28: **AI in SaaS** (being verified) lists AI apps found in connected Google Workspace tenants, here Microsoft Copilot and Claude.
 :::
 
 ## What identity does each AI service run as?
 
 Because an AI service acts through a role, an over-powered role turns a prompt-injection problem into an account takeover. Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as. Identity risk is shown where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet.
 
-An agent with more tools than the limit set in **Settings** gets a finding. Right-sizing follows the normal [right-sizing workflow](/docs/ciem/right-sizing).
+Right-sizing follows the normal [right-sizing workflow](/docs/ciem/right-sizing).
 
 :::ledger
 + Which S3 buckets each Amazon Bedrock knowledge base reads from
@@ -365,7 +353,7 @@ An agent with more tools than the limit set in **Settings** gets a finding. Righ
 
 :::next Keep going
 ### Which AI frameworks does the Compliance tab list? | /docs/ai-security/compliance
-Few AI controls are mapped to automated checks today; the rest you attest.
+Only some AI controls are mapped to automated checks today; the rest you attest.
 ### Does it cover our clouds? | /docs/ai-security/coverage
 Pick a cloud and see exactly what is checked.
 :::
@@ -376,7 +364,7 @@ Pick a cloud and see exactly what is checked.
 ### Can Onam tell us which models were trained on customer data?
 Not directly. Onam shows which S3 buckets an Amazon Bedrock knowledge base reads from. It does not inspect the model itself.
 ### Does Onam read the data our AI uses?
-No. AI Security links a Bedrock knowledge base to a store from the knowledge base's configuration. Classification of the store itself is DSPM's job, on the stores you choose. See [DSPM classification](/docs/dspm/classification).
+AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration. Data Security classifies data only in the stores you choose to scan. See [DSPM classification](/docs/dspm/classification).
 :::
 `,
   },
@@ -390,7 +378,7 @@ No. AI Security links a Bedrock knowledge base to a store from the knowledge bas
 :::hero light
 eyebrow: Which AI frameworks do our findings map to, and what does "mapped" mean?
 title: A mapping is evidence for some controls, not a verdict on the framework.
-lead: The Compliance tab lists the AI frameworks; few AI controls are mapped to automated checks today, and the rest you attest.
+lead: The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest.
 chips: OWASP LLM · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls
 :::
 
@@ -402,13 +390,13 @@ The pass rate counts automated controls only. Controls you attest count once you
 
 :::switchboard AI frameworks in Onam
 ### OWASP Top 10 for LLM 2025 | info
-Few controls are mapped to automated checks today; the rest you attest.
+Only some controls are mapped to automated checks today; the rest you attest.
 ### NIST AI RMF | info
-Few controls are mapped to automated checks today. Most of the framework is about governance and risk processes, which you attest.
+Only some controls are mapped to automated checks today. Most of the framework is about governance and risk processes, which you attest.
 ### ISO/IEC 42001 | info
-Few controls are mapped to automated checks today. It is a management-system standard: most controls are your policies and records, which you attest. Onam does not certify you.
+Only some controls are mapped to automated checks today. It is a management-system standard: most controls are your policies and records, which you attest. Onam does not certify you.
 ### Selected EU AI Act controls | info
-Few controls are mapped to automated checks today. Most obligations (risk management, documentation, human oversight) are evidenced by your own processes.
+Only some controls are mapped to automated checks today. Most obligations (risk management, documentation, human oversight) are evidenced by your own processes.
 ### MITRE ATLAS | info
 **Used for the threat model.** ATLAS catalogues how AI systems are attacked. Onam uses it as a threat model, not as a pass/fail framework, so it has no pass rate.
 ### OWASP Agentic 2026 | no
@@ -455,7 +443,7 @@ No. It means the controls a configuration check can speak to show no failing fin
 ### Our auditor asked for ISO/IEC 42001 evidence. What can we hand over?
 The Compliance view for ISO/IEC 42001 with the linked findings and their status, your attestations, and the AI inventory as a record of which AI systems you run. Pair it with your own management-system documents.
 ### Why does a framework show 0%?
-The pass rate counts fully automated controls and the controls you have attested. Few AI controls are mapped to automated checks today, so the AI frameworks show 0% until you attest. Where a control is mapped to a check, read its result: it shows pass or fail from its linked rules.
+The pass rate counts fully automated controls and the controls you have attested. Only some AI controls are mapped to automated checks today, so the AI frameworks show 0% until you attest. Where a control is mapped to a check, read its result: it shows pass or fail from its linked rules.
 :::
 `,
   },

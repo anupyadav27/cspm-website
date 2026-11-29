@@ -474,7 +474,7 @@ One AI inventory across cloud AI services and self-hosted Kubernetes.
 Amazon Bedrock Guardrails, Azure AI content filters (now called guardrails in Microsoft Foundry) and Google Model Armor all screen prompts and responses for harmful content, prompt attacks and sensitive data. They differ most in where they attach. Azure puts a default content filter on every model deployment, except embedding and audio models. Bedrock and Model Armor apply only when a request names them or when you switch on central enforcement: account or organization enforcement on AWS, floor settings on Google Cloud. To prove coverage, check every deployment, agent and project with the CLI commands below.
 :::
 
-*We read each provider's own documentation and pricing pages on 28 November 2026 and link every claim to its source. Onam sells a cloud security platform that checks whether these guardrails are present; our section is labelled. Features marked preview were in preview on that date.*
+*We read each provider's own documentation and pricing pages on 28 November 2026 and link every claim to its source. Onam sells a cloud security platform; its guardrail checks are not available yet, and our section is labelled. Features marked preview were in preview on that date.*
 
 ## The three-way comparison
 
@@ -595,7 +595,7 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 ## Where Onam fits (that is us)
 
-Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Findings for AI agents with admin or wide write access are not available yet. The Compliance tab lists the AI frameworks; few AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Findings for AI agents with admin or wide write access are not available yet. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** guardrail checks in Onam are not available yet, and Onam does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
 
@@ -804,7 +804,7 @@ cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,expos
 
 ## Where Onam fits (that is us)
 
-Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Findings for AI agents with admin or wide write access are not available yet. AI apps found in connected Google Workspace tenants, such as Microsoft Copilot and Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Findings for AI agents with admin or wide write access are not available yet. AI apps found in connected Google Workspace tenants, such as Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 
 - **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
 

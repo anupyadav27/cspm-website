@@ -700,8 +700,8 @@ export const platformPages: Record<string, ProductPageData> = {
       "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints, notebooks, training jobs and model artifacts, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
       "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Clusters are read through a read-only ServiceAccount.",
       "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
-      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.",
-      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet.",
+      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet.",
+      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access.",
       "AI findings appear in an AI Security area of the console with Inventory, Findings, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet), and can be exported from the AI Security Findings tab (CSV, PDF). Onam checks configuration and does not attack-test models. Prompt-text detection is not available yet; its setting is off by default.",
     ],
     whatYouGet: [
@@ -737,7 +737,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Do AI security findings appear in compliance reports?",
-        a: "AI findings can be exported from the AI Security Findings tab (CSV, PDF). The Compliance tab lists the AI frameworks, including selected EU AI Act controls; few AI controls are mapped to automated checks today, and the rest you attest. MITRE ATLAS is used for the threat model, and OWASP Agentic 2026 is not scored yet. A mapping links findings to controls; it does not mean every control is checked automatically.",
+        a: "They appear on the AI Security Compliance tab, which lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest. AI findings can also be exported from the AI Security Findings tab (CSV, PDF). MITRE ATLAS is used for the threat model, and OWASP Agentic 2026 is not scored yet. A mapping links findings to controls; it does not mean every control is checked automatically.",
       },
     ],
     related: [
@@ -835,7 +835,7 @@ export const platformPages: Record<string, ProductPageData> = {
     mechanism: [
       "You connect your SaaS platforms once, through the same read-only connectors that SaaS security uses, with no agent or browser extension.",
       "Onam lists the AI apps it finds in connected Google Workspace tenants, such as Microsoft Copilot or Claude. This is being verified.",
-      "Being verified: they appear in AI Security under Inventory › AI in SaaS, in the same AI inventory as managed AI services, self-hosted AI and the AI bill of materials.",
+      "They appear in AI Security under Inventory › AI in SaaS, in the same AI inventory as managed AI services, self-hosted AI and the AI bill of materials.",
       "The platform's own settings, such as admin roles and sharing, stay in SaaS security. The AI apps found there belong to AI security posture (AI-SPM).",
     ],
     whatYouGet: [
@@ -847,7 +847,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which SaaS platforms does it look in?",
-        a: "Google Workspace tenants you have connected to Onam for SaaS security, through the read-only connector. This is being verified. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
+        a: "Google Workspace tenants you have connected to Onam for SaaS security, through the read-only connector. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
       },
       {
         q: "Does Onam read what people type into those AI apps?",
@@ -904,7 +904,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam check the configuration of our self-hosted AI?",
-        a: "Yes. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. Onam also finds self-hosted AI and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+        a: "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. Onam also finds self-hosted AI and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
       },
       {
         q: "Do I have to install anything in the cluster?",
@@ -943,10 +943,10 @@ export const platformPages: Record<string, ProductPageData> = {
     painPoint:
       "An AI agent gets a role with administrator access just for the demo, reads a bucket nobody has classified, and nothing filters its prompts. Each setting looks harmless on its own. Together they turn a prompt-injection problem into an account takeover.",
     mechanism: [
-      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as. Findings for AI agents with admin or wide write access are not available yet. An agent with more tools than the limit set in Settings gets a finding.",
+      "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as.",
       "Identity risk is shown where the IAM engine has recorded that identity's access.",
       "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration. Onam does not read the data.",
-      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Onam does not send prompts to your models.",
+      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Onam does not send prompts to your models.",
     ],
     whatYouGet: [
       "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as",
@@ -960,7 +960,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does Onam read the data our AI uses?",
-        a: "No. A link between a Bedrock knowledge base and a data store comes from the knowledge base's configuration. Classifying the store is DSPM's job, on the stores you choose.",
+        a: "AI Security links each Amazon Bedrock knowledge base to the S3 buckets it reads from, using the knowledge base's configuration. Data Security classifies data only in the stores you choose to scan.",
       },
       {
         q: "Are AI services shown on attack paths?",
@@ -1274,7 +1274,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Which frameworks are supported?",
-        a: "144 in total: 119 with automated checks and 25 attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, the Compliance tab lists the AI frameworks, including selected EU AI Act controls; few AI controls are mapped to automated checks today, and the rest you attest.",
+        a: "144 in total: 119 with automated checks and 25 attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, the Compliance tab lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest.",
       },
       {
         q: "What happens to exceptions in compliance reports?",

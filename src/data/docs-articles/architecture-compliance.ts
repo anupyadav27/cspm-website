@@ -146,7 +146,7 @@ The output serves three audiences: a **posture dashboard** for security engineer
 - **Security domains (parallel)** — IAM/CIEM, Network, Data Security, Database Security, Encryption, Container, API Security, Vulnerability, CDR, CWPP, CNAPP. These run simultaneously after inventory completes. AI Security runs after the posture check and DSPM steps when your plan includes it.
 - **Intelligence layer** — Compliance mapping, FAIR risk scoring, and AI-generated threat narratives from the Remediation/Fix engine.
 
-You don't enable domains individually. Once a cloud account is connected, every applicable domain runs on every scan.
+You don't enable domains individually. Once a cloud account is connected, every applicable domain runs on every scan; AI Security runs when your plan includes it.
 
 ![The security areas in the CNAPP score as the console names them: cloud posture, threat detection, workloads, data security, network, threats and attack paths, code security and AI security](/diagrams/arch-security-pillars.svg)
 
@@ -674,7 +674,7 @@ The platform tracks **144 frameworks**. **119 have automated checks**: at least 
 | **US federal** | NIST 800-53 · NIST 800-171 · FedRAMP Moderate · FedRAMP High · CISA CE |
 | **Standards and regulations** | ISO 27001:2022 · SOC 2 · PCI DSS · HIPAA · GDPR |
 | **Regional** | RBI (banks) · RBI (NBFCs) · Canada PBMM |
-| **AI** | OWASP Top 10 for LLM Applications 2025 · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls · MITRE ATLAS (threat model) · OWASP Agentic 2026 (not scored yet). Few AI controls are mapped to automated checks today; the rest you attest |
+| **AI** | OWASP Top 10 for LLM Applications 2025 · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls · MITRE ATLAS (threat model) · OWASP Agentic 2026 (not scored yet). Only some AI controls are mapped to automated checks today; the rest you attest |
 
 To request a framework, email hello@onamsecurity.com with the framework name and version.
 

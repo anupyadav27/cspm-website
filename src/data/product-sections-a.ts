@@ -808,7 +808,7 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Globe,
       },
       {
-        title: "Run the configuration rules",
+        title: "Configuration rules switched on",
         body: "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
         icon: ShieldAlert,
       },
@@ -859,8 +859,8 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Database,
       },
       {
-        title: "Say what is not yet",
-        body: "Findings for AI agents with admin or wide write access are not available yet. Guardrail checks are not available yet either.",
+        title: "List what is not available",
+        body: "Findings for AI agents with admin or wide write access, and guardrail checks, are not available yet.",
         proof: "No prompts sent to models",
         icon: ShieldAlert,
       },
