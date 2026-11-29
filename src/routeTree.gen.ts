@@ -16,6 +16,7 @@ import { Route as DisasterRecoveryRouteImport } from './routes/disaster-recovery
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as EstateRouteImport } from './routes/estate'
 import { Route as FinopsRouteImport } from './routes/finops'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RequestDemoRouteImport } from './routes/request-demo'
 import { Route as SecurityRouteImport } from './routes/security'
@@ -137,6 +138,11 @@ const EstateRoute = EstateRouteImport.update({
 const FinopsRoute = FinopsRouteImport.update({
   id: '/finops',
   path: '/finops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -594,6 +600,7 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/estate': typeof EstateRoute
   '/finops': typeof FinopsRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/request-demo': typeof RequestDemoRoute
   '/security': typeof SecurityRoute
@@ -689,6 +696,7 @@ export interface FileRoutesByTo {
   '/disaster-recovery': typeof DisasterRecoveryRoute
   '/estate': typeof EstateRoute
   '/finops': typeof FinopsRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/request-demo': typeof RequestDemoRoute
   '/security': typeof SecurityRoute
@@ -786,6 +794,7 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/estate': typeof EstateRoute
   '/finops': typeof FinopsRoute
+  '/partners': typeof PartnersRoute
   '/pricing': typeof PricingRoute
   '/request-demo': typeof RequestDemoRoute
   '/security': typeof SecurityRoute
@@ -884,6 +893,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/estate'
     | '/finops'
+    | '/partners'
     | '/pricing'
     | '/request-demo'
     | '/security'
@@ -979,6 +989,7 @@ export interface FileRouteTypes {
     | '/disaster-recovery'
     | '/estate'
     | '/finops'
+    | '/partners'
     | '/pricing'
     | '/request-demo'
     | '/security'
@@ -1075,6 +1086,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/estate'
     | '/finops'
+    | '/partners'
     | '/pricing'
     | '/request-demo'
     | '/security'
@@ -1172,6 +1184,7 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   EstateRoute: typeof EstateRoute
   FinopsRoute: typeof FinopsRoute
+  PartnersRoute: typeof PartnersRoute
   PricingRoute: typeof PricingRoute
   RequestDemoRoute: typeof RequestDemoRoute
   SecurityRoute: typeof SecurityRoute
@@ -1306,6 +1319,13 @@ declare module '@tanstack/react-router' {
       path: '/finops'
       fullPath: '/finops'
       preLoaderRoute: typeof FinopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -1964,6 +1984,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   EstateRoute: EstateRoute,
   FinopsRoute: FinopsRoute,
+  PartnersRoute: PartnersRoute,
   PricingRoute: PricingRoute,
   RequestDemoRoute: RequestDemoRoute,
   SecurityRoute: SecurityRoute,

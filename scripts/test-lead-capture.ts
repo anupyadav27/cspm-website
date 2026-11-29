@@ -36,6 +36,8 @@ eq("second opinion reason", routeTag({ kind: "contact", reason: "A second opinio
 eq("pricing reason", routeTag({ kind: "contact", reason: "Pre-sales & pricing" }), "demo");
 eq("press", routeTag({ kind: "contact", reason: "Press or analyst", message: "Article request" }), "other");
 eq("no false VC in word", routeTag({ kind: "contact", message: "Our svc mesh" }), "other");
+eq("partner form", routeTag({ kind: "partner", reason: "Reseller" }), "partner");
+eq("partner form wins over investor words", routeTag({ kind: "partner", message: "we also invest in startups as a VC" }), "partner");
 
 console.log("— Acknowledgement");
 eq("demo wants ack", wantsAck("demo"), true);
@@ -43,6 +45,12 @@ eq("audit wants ack", wantsAck("audit"), true);
 eq("contact wants ack", wantsAck("contact"), true);
 eq("subscribe gets none", wantsAck("subscribe"), false);
 eq("free plan wants ack", wantsAck("free"), true);
+eq("partner wants ack", wantsAck("partner"), true);
+const pr = ackEmail({ kind: "partner", name: "Kamal Singh" }, "");
+eq("partner subject", pr.subject, "Your partner request: we have it");
+eq("partner greets", pr.body.startsWith("Hello Kamal,"), true);
+eq("partner terms agreed directly", pr.body.includes("agreed with you directly"), true);
+eq("partner names no margin", /margin|discount|%/i.test(pr.body), false);
 const f = ackEmail({ kind: "free", name: "Ravi K" }, "");
 eq("free subject", f.subject, "Your Onam free plan: we are setting it up");
 eq("free says login by email", f.body.includes("email your login details"), true);
@@ -56,7 +64,7 @@ const b = ackEmail({ kind: "demo", name: "" }, "https://calendar.app.google/abc"
 eq("plain hello when no name", b.body.startsWith("Hello,"), true);
 eq("booking line when set", b.body.includes("If you would like to pick a time now: https://calendar.app.google/abc"), true);
 const banned = /within minutes|guarantee|risk-free|free trial|certified|our customers|nothing is installed/i;
-for (const k of ["demo", "audit", "contact", "free"] as const) {
+for (const k of ["demo", "audit", "contact", "free", "partner"] as const) {
   eq(`${k} ack has no banned claims`, banned.test(ackEmail({ kind: k, name: "A" }, "x").body), false);
 }
 

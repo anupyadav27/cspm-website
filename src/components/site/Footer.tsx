@@ -96,6 +96,7 @@ const siteCols: Col[] = [
     title: "Company",
     links: [
       { label: "About", to: "/company/about" },
+      { label: "Partners", to: "/partners" },
       { label: "Careers", to: "/company/careers" },
       { label: "Contact", to: "/company/contact" },
       { label: "Pricing", to: "/pricing" },

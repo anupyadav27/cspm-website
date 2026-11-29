@@ -53,6 +53,7 @@ const resourceGroups: { heading: string; items: MenuItem[] }[] = [
 const companyItems: MenuItem[] = [
   { title: "About", href: "/company/about", desc: "Who we are and why Onam exists" },
   { title: "Trust Center", href: "/trust", desc: "Security, data handling and what Onam stores" },
+  { title: "Partners", href: "/partners", desc: "MSPs, MSSPs, integrators and resellers" },
   { title: "Careers", href: "/company/careers", desc: "Build the platform with us" },
   { title: "Contact", href: "/company/contact", desc: "Talk to the team" },
 ];

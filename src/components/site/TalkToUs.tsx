@@ -250,6 +250,23 @@ export function TalkToUs() {
                 <ul className="mt-3 divide-y divide-[#EEF1F5] rounded-lg border border-[#E5E9F0]">
                   {TOPICS.map((t) => (
                     <li key={t.key}>
+                      {t.key === "partner" ? (
+                        // Partners get the full partner request form (owner, 29 Nov 2026).
+                        <Link
+                          to="/partners"
+                          onClick={() => setOpen(false)}
+                          className="group flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#F8FAFC]"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#EFF4FF] text-[#2563EB]">
+                            <t.icon className="h-4 w-4" />
+                          </span>
+                          <span className="flex-1">
+                            <span className="block text-sm font-semibold text-[#0B1220]">{t.title}</span>
+                            <span className="block text-xs text-[#5A6A80]">{t.detail}</span>
+                          </span>
+                          <ChevronRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB]" />
+                        </Link>
+                      ) : (
                       <button
                         type="button"
                         onClick={() => setTopic(t)}
@@ -264,6 +281,7 @@ export function TalkToUs() {
                         </span>
                         <ChevronRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB]" />
                       </button>
+                      )}
                     </li>
                   ))}
                 </ul>

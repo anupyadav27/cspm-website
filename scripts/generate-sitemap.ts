@@ -416,6 +416,7 @@ ${BLOG_POSTS.map((p) => `- [${p.title}](${SITE_URL}/resources/blog/${p.slug}): $
 - [Free audit scan](${SITE_URL}/audit-scan): a one-time scan of one cloud account through read-only cloud roles, at no charge, with a findings report and a 45-minute readout.
 - [About](${SITE_URL}/company/about)
 ${AUTHORS.map((a) => `- [${a.name}, ${a.role}](${SITE_URL}/company/team/${a.slug})`).join("\n")}
+- [Partners](${SITE_URL}/partners): partner request form for MSPs, MSSPs, system integrators, resellers and technology partners; the model and terms are agreed on a call.
 - [Contact](${SITE_URL}/company/contact)
 - [Trust Center](${SITE_URL}/trust): how Onam connects to your clouds, what it stores, encryption, sub-processors, vulnerability disclosure.
 `;

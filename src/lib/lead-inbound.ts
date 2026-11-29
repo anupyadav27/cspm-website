@@ -12,7 +12,7 @@
  *                  cannot be used to flood someone's inbox with our mail.
  */
 
-export type LeadKind = "demo" | "audit" | "contact" | "subscribe" | "free";
+export type LeadKind = "demo" | "audit" | "contact" | "subscribe" | "free" | "partner";
 export type RouteTag = "demo" | "audit" | "partner" | "investor" | "free" | "other";
 
 /** India Standard Time is UTC+5:30 all year (no daylight saving). */
@@ -49,6 +49,7 @@ const DEMO_RE = /\b(demo|walkthrough|walk-through)\b/i;
  */
 export function routeTag(input: { kind: LeadKind; reason?: string; message?: string; title?: string }): RouteTag {
   const text = `${input.reason ?? ""}\n${input.message ?? ""}`;
+  if (input.kind === "partner") return "partner";
   if (INVESTOR_RE.test(text)) return "investor";
   if (/partner/i.test(input.reason ?? "") || PARTNER_RE.test(input.message ?? "")) return "partner";
   if (input.kind === "free") return "free";
@@ -61,7 +62,7 @@ export function routeTag(input: { kind: LeadKind; reason?: string; message?: str
 
 /** Only these forms get an acknowledgement; a newsletter signup does not. */
 export function wantsAck(kind: LeadKind): boolean {
-  return kind === "demo" || kind === "audit" || kind === "contact" || kind === "free";
+  return kind === "demo" || kind === "audit" || kind === "contact" || kind === "free" || kind === "partner";
 }
 
 function firstName(name: string): string {
@@ -76,7 +77,9 @@ export function ackEmail(
 ): { subject: string; body: string } {
   const hello = firstName(input.name) ? `Hello ${firstName(input.name)},` : "Hello,";
   const asked =
-    input.kind === "free"
+    input.kind === "partner"
+      ? "getting in touch about a partnership"
+      : input.kind === "free"
       ? "signing up for Onam's free plan"
       : input.kind === "audit"
       ? "asking for a free audit scan"
@@ -85,7 +88,13 @@ export function ackEmail(
         : "getting in touch";
 
   const next: string[] =
-    input.kind === "free"
+    input.kind === "partner"
+      ? [
+          "- Anup replies by email to set up a call.",
+          "- On the call we talk about your clients, your services and how you would like to work together.",
+          "- The partnership model and terms are agreed with you directly. Nothing is decided by the form.",
+        ]
+      : input.kind === "free"
       ? [
           "- We create your Onam workspace on the free plan (up to 25 units of cloud security, scanned through your cloud's APIs) and email your login details to this address.",
           "- You connect a cloud account with a read-only role. You can read every permission before you deploy it. The free plan deploys no agent or scanner.",
@@ -127,7 +136,9 @@ export function ackEmail(
   ];
 
   const subject =
-    input.kind === "free"
+    input.kind === "partner"
+      ? "Your partner request: we have it"
+      : input.kind === "free"
       ? "Your Onam free plan: we are setting it up"
       : input.kind === "audit"
       ? "Your audit scan request: we have it"

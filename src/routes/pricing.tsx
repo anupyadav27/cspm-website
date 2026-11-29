@@ -752,7 +752,7 @@ const faqs = [
   },
   {
     q: "Can we buy through our existing security or cloud partner?",
-    a: "Often, yes. Onam works with security service providers and cloud partners who resell or run Onam for their clients, and Onam Security is available as a private offer on Microsoft Marketplace.",
+    a: "Often, yes. Onam works with security service providers and cloud partners who resell or run Onam for their clients, and Onam Security is available as a private offer on Microsoft Marketplace. Partners can send a request at onamsecurity.com/partners.",
   },
   {
     q: "Do you offer a nonprofit or academic discount?",

@@ -81,6 +81,8 @@ export type LeadInput = {
   utm?: string;
   /** First page of the visit and the external site that sent the visitor (see ./lead-source). */
   landing?: string;
+  /** Partner form: the partner company's own site (not the honeypot `website`). */
+  companyUrl?: string;
   /** Honeypot — real users never fill this. Bots do. */
   website?: string;
 };
@@ -95,6 +97,7 @@ const LABEL: Record<LeadKind, string> = {
   contact: "Contact",
   subscribe: "Resource library signup",
   free: "Free plan sign-up",
+  partner: "Partner request",
 };
 const SUBJECT: Record<LeadKind, string> = {
   demo: "Demo",
@@ -102,6 +105,7 @@ const SUBJECT: Record<LeadKind, string> = {
   contact: "Contact",
   subscribe: "Subscribe",
   free: "Free plan",
+  partner: "Partner",
 };
 
 /** Trim, cap length, and strip control characters before anything is stored. */
@@ -114,7 +118,9 @@ function clean(v: unknown, max = 2000): string {
 function validate(raw: unknown): LeadInput {
   const d = (raw ?? {}) as Record<string, unknown>;
   const kind: LeadKind =
-    d.kind === "contact" || d.kind === "subscribe" || d.kind === "audit" || d.kind === "free" ? d.kind : "demo";
+    d.kind === "contact" || d.kind === "subscribe" || d.kind === "audit" || d.kind === "free" || d.kind === "partner"
+      ? d.kind
+      : "demo";
   const email = clean(d.email, 254);
   const name = clean(d.name, 200);
 
@@ -142,6 +148,7 @@ function validate(raw: unknown): LeadInput {
     page: clean(d.page, 500),
     utm: clean(d.utm, 300),
     landing: clean(d.landing, 500),
+    companyUrl: clean(d.companyUrl, 300),
     website: clean(d.website, 200),
   };
 }
@@ -168,6 +175,7 @@ const submitLeadFn = createServerFn({ method: "POST" })
       name: data.name,
       email: data.email,
       company: data.company || null,
+      companyUrl: data.companyUrl || null,
       title: data.title || null,
       country: data.country || null,
       size: data.size || null,
@@ -208,11 +216,12 @@ const submitLeadFn = createServerFn({ method: "POST" })
         `Name:     ${data.name}`,
         `Email:    ${data.email}`,
         data.company ? `Company:  ${data.company}` : null,
+        data.companyUrl ? `Site:     ${data.companyUrl}` : null,
         data.title ? `Title:    ${data.title}` : null,
         data.country ? `Country:  ${data.country}` : null,
-        data.size ? `Estate:   ${data.size}` : null,
+        data.size ? `${data.kind === "partner" ? "Clients: " : "Estate:  "} ${data.size}` : null,
         data.environment ? `Env:      ${data.environment}` : null,
-        data.reason ? `Reason:   ${data.reason}` : null,
+        data.reason ? `${data.kind === "partner" ? "Type:    " : "Reason:  "} ${data.reason}` : null,
         data.products?.length ? `Products: ${data.products.join(", ")}` : null,
         data.clouds?.length ? `Clouds:   ${data.clouds.join(", ")}` : null,
         data.page ? `From:     ${data.page}` : null,

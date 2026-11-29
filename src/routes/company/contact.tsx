@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { CheckCircle2, Mail, ShieldAlert, Lock, MessageSquare } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -175,6 +175,15 @@ function ContactPage() {
                     {reasons.map((r) => <option key={r} value={r}>{r}</option>)}
                   </select>
                   {errors.reason && <p id="contact-reason-error" className="mt-1 text-xs text-[#C81E1E]">{errors.reason}</p>}
+                  {form.reason === "Partner or integration enquiry" && (
+                    <p className="mt-2 text-xs text-[#475569]">
+                      Partners: the{" "}
+                      <Link to="/partners" className="font-semibold text-[#2563EB] hover:underline">
+                        partner request form
+                      </Link>{" "}
+                      asks the questions we need for a first call.
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="contact-message" className="block text-sm font-semibold text-[#0B1220]">Message</label>
