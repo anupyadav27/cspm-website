@@ -630,7 +630,7 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Find cloud AI resources",
-        body: "Read-only APIs find SageMaker, Bedrock knowledge bases and model artifacts on AWS, Azure OpenAI and Azure Machine Learning, and Vertex AI endpoints, datasets and Workbench on Google Cloud.",
+        body: "Read-only APIs find SageMaker resources and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning, and Vertex AI endpoints, datasets and Workbench on Google Cloud.",
         proof: "AWS · Azure · Google Cloud",
         icon: Cloud,
       },
@@ -667,7 +667,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Self-hosted AI checked for exposure",
-        body: "Model servers, notebooks and vector databases on Kubernetes, checked for a LoadBalancer, NodePort or Ingress with no login in front.",
+        body: "Model servers, notebooks and vector databases on Kubernetes, checked for exposure without a login (shown live for NodePort).",
         icon: LockOpen,
       },
       {
@@ -804,7 +804,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Check for open access",
-        body: "Each AI workload is joined with the network exposure from the same scan: a LoadBalancer, NodePort or internet-facing Ingress with no login in front.",
+        body: "Each AI workload is joined with the network exposure from the same scan to check for exposure without a login (shown live for a NodePort Service).",
         icon: Globe,
       },
       {
@@ -823,7 +823,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Exposure checked",
-        body: "Each self-hosted AI workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front.",
+        body: "Each self-hosted AI workload is checked for exposure without a login in front (shown live for a NodePort Service).",
         icon: LockOpen,
       },
       {

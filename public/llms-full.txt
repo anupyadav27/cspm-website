@@ -4895,7 +4895,7 @@ visual: lensmap ai-estate
 
 ## What happens to the model server someone forgot?
 
-Onam finds it in the next posture scan, recognises it as AI, and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.
+Onam finds it in the next posture scan, recognises it as AI, and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).
 
 :::story A Friday test (illustrative)
 end: Read: exposure checks | /docs/ai-security/guardrails-and-exposure
@@ -4907,7 +4907,7 @@ frame: loophole
 **Loophole's doing:** anyone who finds the server can talk to it. There is no login in front.
 ### The next scan
 frame: stamp
-Onam recognises it as Ollama and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.
+Onam recognises it as Ollama and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).
 ### Monday
 frame: closed
 Close it the usual way. And the AI nobody listed is now in your inventory.
@@ -4947,7 +4947,7 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 
 :::ledger
 + Finds managed AI services on AWS, Azure and Google Cloud
-+ Finds self-hosted AI on your Kubernetes clusters, and checks each workload for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it
++ Finds self-hosted AI on your Kubernetes clusters, and checks each workload for exposure without a login in front of it (shown live for a NodePort Service)
 + Configuration rules for self-hosted model servers, notebooks and vector databases are switched on
 + Lists the AI components in your container images from their SBOMs: the **AI bill of materials**
 + **AI in SaaS** (being verified): AI apps found in connected Google Workspace tenants
@@ -4964,7 +4964,7 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 ### How does Onam find AI we didn't list? | /docs/ai-security/discovery-and-bom
 Cloud roles, a read-only ServiceAccount, and the SBOMs of your container images.
 ### Is any of our self-hosted AI exposed? | /docs/ai-security/guardrails-and-exposure
-Exposure through a LoadBalancer, NodePort or Ingress with no login.
+Exposure without a login, shown live for a NodePort Service.
 ### What data can our AI read, and what identity does it run as? | /docs/ai-security/data-and-agents
 SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts link to the identity they run as; Bedrock knowledge bases to the S3 buckets they read from.
 ### Which AI frameworks does the Compliance tab list? | /docs/ai-security/compliance
@@ -4979,7 +4979,7 @@ See AI Security on your own clouds, with someone who builds it.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-Bedrock Guardrails filters content on the models you attach it to. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Today Onam covers what guardrails do not: each self-hosted AI workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it; SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as; and Onam records which S3 buckets a Bedrock knowledge base reads from. Onam does not replace the guardrail or test its policy.
+Bedrock Guardrails filters content on the models you attach it to. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Today Onam covers what guardrails do not: each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service); SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as; and Onam records which S3 buckets a Bedrock knowledge base reads from. Onam does not replace the guardrail or test its policy.
 ### Does Onam read our prompts or model data?
 **Prompt-text detection** is not available yet; its setting is off by default. Data Security classifies data only in the stores you choose to scan.
 ### Do I need to deploy anything for AI Security?
@@ -4991,7 +4991,7 @@ Ask it three questions: does it find a model server someone runs on your own Kub
 ### Our clusters are private. Can Onam still see self-hosted AI?
 Only if Onam can reach the cluster's API server, for example a public endpoint restricted to Onam's egress IPs. Onam deploys no agent or scanner in the cluster. See [Connect Kubernetes clusters](/docs/onboarding/kubernetes).
 ### Will Onam find staff using AI tools on their laptops?
-No. Onam sees AI in the cloud accounts, clusters, code and SaaS platforms you connect. AI apps found in a connected Google Workspace tenant appear under **AI in SaaS** (being verified); a tool running only on a laptop does not.
+No. Onam sees AI in the cloud accounts, clusters and SaaS platforms you connect. AI apps found in a connected Google Workspace tenant appear under **AI in SaaS** (being verified); a tool running only on a laptop does not.
 ### Where is our data hosted?
 In the region you choose, such as the US, Europe or India, to meet your compliance requirements.
 ### Does this make us compliant with the EU AI Act?
@@ -5082,7 +5082,7 @@ Pick a cloud and see exactly what is discovered.
 
 :::faq
 ### A team runs Ollama on a GPU node in our cluster. Will Onam find it?
-Yes, if the cluster is connected. The classifier recognises Ollama from the workload itself, adds it to the AI inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.
+Yes, if the cluster is connected. The classifier recognises Ollama from the workload itself, adds it to the AI inventory and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).
 ### Do I have to install an agent in the cluster?
 No. Discovery uses the read-only ServiceAccount from [Connect Kubernetes clusters](/docs/onboarding/kubernetes). Onam deploys no agent or scanner in the cluster and changes no object.
 ### Where does the AI bill of materials come from?
@@ -5099,26 +5099,26 @@ URL: https://www.onamsecurity.com/docs/ai-security/guardrails-and-exposure
 :::hero light
 eyebrow: Is any of our self-hosted AI exposed with no login in front?
 title: Onam checks self-hosted AI for exposure.
-lead: Each self-hosted AI workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Guardrail checks are not available yet.
-chips: Self-hosted on Kubernetes · LoadBalancer · NodePort · Ingress
+lead: Each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service). Guardrail checks are not available yet.
+chips: Self-hosted on Kubernetes · No login in front · NodePort shown live
 :::
 
 ## What exactly does Onam see?
 
-Whether a self-hosted AI workload is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.
+Whether a self-hosted AI workload is exposed without a login in front of it (shown live for a NodePort Service). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.
 
 ## Why is an open model server a big deal?
 
 Because a server started for a test can be left running with no login in front of it. Behind a public load balancer or ingress, that is an open model API, an open notebook that can run code, or an open copy of your embeddings.
 
-The scan recognises the workload as AI (see [Discovery](/docs/ai-security/discovery-and-bom)), joins it with the network exposure found in the same scan, and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.
+The scan recognises the workload as AI (see [Discovery](/docs/ai-security/discovery-and-bom)), joins it with the network exposure found in the same scan, and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).
 
 ## Where do AI findings show up?
 
 On the **Findings** tab of AI Security, grouped by category, with the configuration findings for your cloud AI services.
 
 :::ledger
-+ Each self-hosted AI workload checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it
++ Each self-hosted AI workload checked for exposure without a login in front of it (shown live for a NodePort Service)
 + Configuration rules for self-hosted model servers, notebooks and vector databases are switched on
 + Configuration findings on cloud AI services, such as public network access and key-based sign-in
 - Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor): not available yet
@@ -5138,7 +5138,7 @@ Only some AI controls are mapped to automated checks today; the rest you attest.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Guardrails filter content; they do not tell you whether a self-hosted model server is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Onam checks that.
+Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Guardrails filter content; they do not tell you whether a self-hosted model server is exposed without a login in front of it (shown live for a NodePort Service). Onam checks that.
 ### Does Onam test whether our guardrail actually blocks prompt injection?
 No. That needs prompts sent to the model, and Onam does not call your models. Use the provider's own evaluation tools or a dedicated AI red-teaming tool for that.
 ### Will Onam stop an exposed model server?

@@ -54,7 +54,7 @@ export const LENSES: { id: Lens; label: string; hint: string }[] = [
   {
     id: "exposed",
     label: "What's exposed",
-    hint: "Self-hosted AI exposed through a LoadBalancer, NodePort or Ingress with no login.",
+    hint: "Self-hosted AI exposed without a login (shown live for NodePort).",
   },
   { id: "reaches", label: "What it reaches", hint: "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as and, for knowledge bases, the S3 buckets they read. One hop each." },
 ];
@@ -113,7 +113,7 @@ export const AI_ESTATE: EstateNode[] = [
     exposed: {
       status: "critical",
       label: "Exposed, no login",
-      meaning: "A self-hosted model server exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+      meaning: "A self-hosted model server exposed without a login in front of it (shown live for a NodePort Service).",
       fact: `${SPM}[0]`,
     },
     reachNote: "Reach is not drawn for self-hosted AI today.",

@@ -691,14 +691,14 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "AI security posture for the AI in your clouds, and the AI you run yourself on Kubernetes.",
     metaDescription:
       "AI security posture (AI-SPM): one AI inventory and AI bill of materials, self-hosted AI checked for exposure, Bedrock knowledge-base links to S3 buckets and the identity AI runs as, on AWS, Azure, Google Cloud and Kubernetes.",
-    sub: "SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model servers, notebooks and vector databases on your own Kubernetes clusters: AI has its own settings, identities and data paths. Onam finds the AI in your estate and checks how each piece is set up, read-only and with no agent.",
+    sub: "SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model servers, notebooks and vector databases on your own Kubernetes clusters: AI has its own settings, identities and data paths. Onam finds the AI in your estate and checks the setup of SageMaker, Azure AI and Vertex AI services, read-only and with no agent.",
     // Source: AWS SageMaker docs, "Connect a notebook instance in a VPC to external resources" — without a VPC,
     // direct internet access is enabled by default (accessed 27 Nov 2026).
     painPoint:
       "A data scientist starts a SageMaker notebook to test a model. Unless it is placed in a VPC, it has direct internet access by default; its execution role often holds far more rights than the test needs; and its training data comes from a bucket the security team has never reviewed. Multiply that by every experiment in your organisation.",
     mechanism: [
-      "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints, notebooks, training jobs and model artifacts, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
-      "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Clusters are read through a read-only ServiceAccount.",
+      "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints and notebooks, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
+      "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed without a login in front of it (shown live for a NodePort Service). Clusters are read through a read-only ServiceAccount.",
       "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
       "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet.",
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access.",
@@ -708,7 +708,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "One AI inventory across cloud AI services and self-hosted AI on Kubernetes",
       "An AI bill of materials: AI libraries and MCP SDKs from the SBOMs of your container images",
       "AI in SaaS (being verified): AI apps found in connected Google Workspace tenants",
-      "Self-hosted model servers, notebooks and vector databases, checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front",
+      "Self-hosted model servers, notebooks and vector databases, checked for exposure without a login in front (shown live for a NodePort Service)",
       "AI-to-data links: which S3 buckets each Amazon Bedrock knowledge base reads from",
       "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as, with identity risk where the IAM engine has recorded that identity's access",
       "SageMaker notebooks: direct internet access and encryption",
@@ -847,7 +847,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which SaaS platforms does it look in?",
-        a: "Google Workspace tenants you have connected to Onam for SaaS security, through the read-only connector. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
+        a: "Google Workspace tenants you have connected to Onam for SaaS security, through the read-only connector. This is being verified. The examples in today's console are Microsoft Copilot and Claude found in Google Workspace.",
       },
       {
         q: "Does Onam read what people type into those AI apps?",
@@ -882,29 +882,29 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "Find the AI your teams run themselves on Kubernetes, and the pieces exposed with no login in front.",
     metaDescription:
       "Self-hosted AI on Kubernetes: model servers, notebooks and vector databases found by a read-only classifier and checked for exposure without authentication.",
-    sub: "A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. Each one joins the AI inventory and is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
+    sub: "A classifier reads the images and custom resources in each connected cluster and recognises self-hosted AI: model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. Each one joins the AI inventory and is checked for exposure without a login in front of it (shown live for a NodePort Service). Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     painPoint:
       "A model server started for a test can stay running with no login in front of it. Behind a public load balancer or ingress, that is an open model API, a notebook that can run code, or an open copy of your embeddings.",
     mechanism: [
       "Clusters are read through the read-only ServiceAccount you create when you connect them. Onam deploys no agent or scanner in the cluster and changes no object; the cluster's API server must be reachable from Onam.",
       "A classifier reads the images and custom resources in each cluster and recognises model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant.",
-      "Each one is added to the AI inventory and joined with the network exposure found in the same scan, so each workload is checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+      "Each one is added to the AI inventory and joined with the network exposure found in the same scan, so each workload is checked for exposure without a login in front of it (shown live for a NodePort Service).",
       "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     ],
     whatYouGet: [
       "Self-hosted model servers, notebooks and vector databases in the AI inventory, such as Ollama, Jupyter and Qdrant",
-      "Each self-hosted AI workload checked for exposure through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it",
+      "Each self-hosted AI workload checked for exposure without a login in front of it (shown live for a NodePort Service)",
       "A read-only connection: no agent or scanner in the cluster, no object changed",
       "The same inventory as your managed AI, AI in SaaS (being verified) and AI bill of materials",
     ],
     faqs: [
       {
         q: "A team runs Ollama on a GPU node in our cluster. Will Onam find it?",
-        a: "Yes, if the cluster is connected. The classifier recognises Ollama from the workload itself, adds it to the AI inventory and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+        a: "Yes, if the cluster is connected. The classifier recognises Ollama from the workload itself, adds it to the AI inventory and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).",
       },
       {
         q: "Does Onam check the configuration of our self-hosted AI?",
-        a: "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. Onam also finds self-hosted AI and checks whether it is exposed through a LoadBalancer, NodePort or internet-facing Ingress with no login in front of it.",
+        a: "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. Onam also finds self-hosted AI and checks whether it is exposed without a login in front of it (shown live for a NodePort Service).",
       },
       {
         q: "Do I have to install anything in the cluster?",
