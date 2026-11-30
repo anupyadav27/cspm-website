@@ -383,6 +383,22 @@
       <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>SBOM vs SCA: what is the difference?</title>
+      <link>https://www.onamsecurity.com/learn/sbom-vs-sca</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/learn/sbom-vs-sca</guid>
+      <description>SCA (software composition analysis) is the process that finds the open-source and third-party components in an application and checks them for known vulnerabilities and licence problems. An SBOM (software bill of materials) is the document that lists those components and their versions in a standard format such as CycloneDX or SPDX. SCA is the analysis; the SBOM is the inventory.</description>
+      <category>Learn</category>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What is SAST (Static Application Security Testing)?</title>
+      <link>https://www.onamsecurity.com/learn/sast</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/learn/sast</guid>
+      <description>Static application security testing (SAST) analyses an application's source code, bytecode or binaries without running it, to find security flaws such as SQL injection, cross-site scripting, path traversal and hard-coded secrets. Because it reads the code directly, it can run early in development, often on every pull request, before the application is ever deployed.</description>
+      <category>Learn</category>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What is cloud secrets management?</title>
       <link>https://www.onamsecurity.com/learn/secrets-management</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/learn/secrets-management</guid>

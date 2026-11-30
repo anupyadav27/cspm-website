@@ -1621,7 +1621,260 @@ Onam's cleared figures in this area cover the platforms code lives on and the cl
       { label: "What is CIEM?", href: "/learn/ciem" },
       { label: "What is CSPM?", href: "/learn/cspm" },
       { label: "What is CNAPP?", href: "/learn/cnapp" },
+      { label: "SBOM vs SCA: what is the difference?", href: "/learn/sbom-vs-sca" },
+      { label: "What is SAST?", href: "/learn/sast" },
       { label: "Onam Code Security", href: "/platform/code-security" },
+      { label: "IaC security scanning: fix at source", href: "/resources/blog/iac-security-scanning-fix-at-source" },
+    ],
+  },
+  {
+    slug: "sbom-vs-sca",
+    author: "anup-yadav",
+    question: "SBOM vs SCA: what is the difference?",
+    title: "SBOM vs SCA: Differences, Formats and How They Work Together",
+    excerpt:
+      "SBOM vs SCA: SCA is the analysis that finds and checks your open-source components; an SBOM is the inventory it produces. Formats, NTIA fields and how to use both.",
+    term: "Software Bill of Materials vs Software Composition Analysis",
+    answer:
+      "SCA (software composition analysis) is the process that finds the open-source and third-party components in an application and checks them for known vulnerabilities and licence problems. An SBOM (software bill of materials) is the document that lists those components and their versions in a standard format such as CycloneDX or SPDX. SCA is the analysis; the SBOM is the inventory.",
+    readTime: "8 min",
+    body: `
+## SBOM vs SCA at a glance
+
+| | SBOM | SCA |
+| --- | --- | --- |
+| What it is | A document: an inventory of components | A process: analysis of those components |
+| Main question | What is in this software? | Which of these components put us at risk? |
+| Output | A CycloneDX or SPDX file, usually JSON | Findings: vulnerable packages, licence issues, upgrade advice |
+| Who asks for it | Customers, procurement, regulators, auditors | Developers and security teams |
+| Changes when | The software changes | The software changes **or** a new vulnerability is published |
+| Can exist without the other? | Yes, but it is just a list | Yes, but without an SBOM the result is hard to share or prove |
+
+The short version: **SCA produces an SBOM, and an SBOM is what you re-check with SCA.** They are two sides of the same job, not competing tools.
+
+## What is an SBOM?
+
+A software bill of materials is a machine-readable list of every component in a piece of software: each open-source library, its exact version, where it came from and how it relates to the others. It is the software equivalent of an ingredients list.
+
+The US NTIA defined the minimum elements an SBOM should carry in 2021:
+
+| NTIA minimum element | Example |
+| --- | --- |
+| Supplier name | The organisation that publishes the component |
+| Component name | \`lodash\` |
+| Version | \`4.17.21\` |
+| Other unique identifiers | A package URL (purl) such as \`pkg:npm/lodash@4.17.21\` |
+| Dependency relationship | Which component includes which |
+| Author of the SBOM data | Who or what generated the SBOM |
+| Timestamp | When it was generated |
+
+An SBOM on its own says nothing about risk. A list that includes a vulnerable version is still a correct SBOM.
+
+## What is SCA?
+
+Software composition analysis reads your manifests and lockfiles (for example \`package-lock.json\`, \`requirements.txt\`, \`pom.xml\` or \`go.mod\`), works out which components and versions you ship, and matches them against vulnerability databases such as OSV and the NVD. Most SCA tools also classify licences and flag those that break your policy, such as strong copyleft in a product you distribute.
+
+Good SCA ranks what it finds. A long list sorted only by CVSS sends the team after theoretical criticals while an actively exploited medium waits. Useful signals on top of CVSS are:
+
+- **EPSS**, the probability that a vulnerability will be exploited in the next 30 days.
+- **CISA KEV**, the US list of vulnerabilities known to be exploited.
+- **Fix availability**: whether an upgraded version exists.
+- **Reachability**: whether your code actually calls the vulnerable function.
+
+## How SBOM and SCA work together
+
+1. **Generate** the SBOM in the build, from the same lockfiles the SCA scan reads, so the two never disagree.
+2. **Scan** it with SCA and fix or accept what matters before release.
+3. **Publish** the SBOM to customers who ask for it, with VEX statements that say which listed vulnerabilities do not affect you and why.
+4. **Re-scan** stored SBOMs when new advisories are published. The software did not change, but its risk did. This is where an SBOM earns its keep: you can answer "are we affected?" for each stored release without rebuilding it.
+5. **Compare** SBOMs between releases to see what was added, removed or upgraded.
+
+## CycloneDX vs SPDX
+
+| | CycloneDX | SPDX |
+| --- | --- | --- |
+| Maintained by | OWASP | The Linux Foundation; published as ISO/IEC 5962:2021 |
+| Origins | Application security and supply chain risk | Open-source licence compliance |
+| Strengths | Vulnerabilities and VEX in the same document, services, hardware and AI models | Detailed licence and file-level information |
+| Common file types | JSON, XML | JSON, tag-value, RDF, YAML |
+
+Both satisfy the NTIA minimum elements. Pick the one your customers and tools already read; converters exist in both directions.
+
+## Why SBOMs are now required
+
+US Executive Order 14028 (May 2021) made providing an SBOM part of the secure-software expectations for suppliers to the US federal government, and the EU Cyber Resilience Act requires manufacturers of products with digital elements to draw up an SBOM as part of their technical documentation. Large buyers increasingly ask for one in security questionnaires as well.
+
+## Common mistakes
+
+- **Treating the SBOM as the security control.** It is an inventory. Without SCA on top, nobody is told when a listed component becomes dangerous.
+- **Generating it from the manifest only.** Without a lockfile, transitive dependencies are missing and versions are guesses.
+- **Generating it once.** An SBOM describes one build. Each release needs its own.
+- **Sending raw CVE lists to customers.** Add VEX so they can see which findings you have assessed as not affecting the product.
+
+## How Onam approaches SCA and SBOMs
+
+Onam Code Security parses manifests and lockfiles itself across Python, npm, Java, Go, Rust, Ruby, .NET and PHP, matches each component against OSV and the NVD, and ranks each matched vulnerability with EPSS and CISA KEV as well as CVSS. The same component list is written out as a CycloneDX 1.5 SBOM with package URLs. You can also upload a CycloneDX or SPDX JSON SBOM from another tool, compare two SBOMs, record VEX statements, and run licence-policy and NTIA minimum-elements checks. One honest limit: Onam does not check call-graph reachability, so a package is reported whenever it is present at an affected version.
+
+- [Onam dependency analysis (SCA) and SBOM](/platform/code-security/sca-sbom)
+- [Dependencies and SBOM documentation](/docs/code-security/sca-sbom)
+- [What is code security?](/learn/code-security)
+`,
+    faqs: [
+      {
+        q: "What is the difference between an SBOM and SCA?",
+        a: "SCA (software composition analysis) is the process of finding the third-party components in an application and checking them for known vulnerabilities and licence problems. An SBOM is the document that lists those components and versions in a standard format. SCA is the analysis; the SBOM is the inventory it produces and later re-checks.",
+      },
+      {
+        q: "Does SCA generate an SBOM?",
+        a: "Most SCA tools can, because they already build the component list an SBOM needs. Generate it from the lockfile in the build so the SBOM and the scan results describe exactly the same release.",
+      },
+      {
+        q: "Is an SBOM enough for supply chain security?",
+        a: "No. An SBOM is an inventory and says nothing about risk on its own. It becomes useful when it is scanned for vulnerabilities, re-checked when new advisories appear, and shared with VEX statements that explain which findings do not apply.",
+      },
+      {
+        q: "Should I use CycloneDX or SPDX?",
+        a: "Use the format your customers and tools already read. CycloneDX, maintained by OWASP, is strong on vulnerabilities and VEX. SPDX, from the Linux Foundation and published as ISO/IEC 5962:2021, is strong on licence detail. Both meet the NTIA minimum elements.",
+      },
+      {
+        q: "What are the NTIA minimum elements of an SBOM?",
+        a: "Supplier name, component name, version, other unique identifiers such as a package URL, the dependency relationship, the author of the SBOM data, and a timestamp.",
+      },
+      {
+        q: "What is VEX?",
+        a: "VEX (Vulnerability Exploitability eXchange) is a statement that says whether a product is affected by a specific vulnerability in one of its components: not affected, affected, fixed or under investigation, with a reason. It stops customers chasing CVEs you have already assessed.",
+      },
+    ],
+    related: [
+      { label: "What is SAST?", href: "/learn/sast" },
+      { label: "What is code security?", href: "/learn/code-security" },
+      { label: "What is CWPP?", href: "/learn/cwpp" },
+      { label: "Onam dependency analysis (SCA) and SBOM", href: "/platform/code-security/sca-sbom" },
+      { label: "How to find MCP servers and SDKs in your SBOM", href: "/resources/blog/find-mcp-sdks-in-your-sbom" },
+    ],
+  },
+  {
+    slug: "sast",
+    author: "anup-yadav",
+    question: "What is SAST (Static Application Security Testing)?",
+    title: "What is SAST? Static Application Security Testing Explained",
+    excerpt:
+      "What is SAST? Static application security testing reads source code without running it to find injection, XSS and other flaws. How it works, SAST vs DAST vs SCA, and false positives.",
+    term: "Static Application Security Testing",
+    answer:
+      "Static application security testing (SAST) analyses an application's source code, bytecode or binaries without running it, to find security flaws such as SQL injection, cross-site scripting, path traversal and hard-coded secrets. Because it reads the code directly, it can run early in development, often on every pull request, before the application is ever deployed.",
+    readTime: "9 min",
+    body: `
+## SAST at a glance
+
+| Question | Answer |
+| --- | --- |
+| What does it scan? | Your own source code (some tools also bytecode or binaries) |
+| Does it run the app? | No. It reads the code |
+| What does it find? | Injection, XSS, path traversal, unsafe deserialisation, weak cryptography, hard-coded secrets |
+| When does it run? | In the IDE, on pull requests and in the build |
+| Main weakness | False positives, and no view of runtime configuration |
+| Complements | [SCA](/learn/sbom-vs-sca) for dependencies and DAST for the running app |
+
+## How SAST works
+
+A SAST engine parses each file into a syntax tree and runs rules over it. Rules come in roughly three kinds, and the difference matters for how much you can trust a result:
+
+| Rule kind | What it checks | Example | How much it proves |
+| --- | --- | --- | --- |
+| Text pattern | A risky string or call appears | A call to \`eval\` or a string that looks like a password | Little: it needs a person to look |
+| Code structure | A risky construct in the syntax tree | A cookie created without the \`Secure\` flag | More: the construct is really there |
+| Data flow (taint) | Untrusted input reaches a dangerous call without being cleaned | A request parameter flows into a SQL query | Most: it shows the path |
+
+Data-flow analysis tracks **sources** (where untrusted input enters, such as request parameters), **sinks** (dangerous calls such as a database query or a shell command) and **sanitisers** (functions that make the input safe). A finding is raised when input can travel from a source to a sink without passing a sanitiser. Better engines follow that path from one function into another and across files.
+
+## What SAST finds
+
+Most SAST findings map to a CWE and to an OWASP Top 10 category:
+
+- **Injection** (SQL, command, LDAP, template): CWE-89, CWE-78
+- **Cross-site scripting**: CWE-79
+- **Path traversal**: CWE-22
+- **Unsafe deserialisation**: CWE-502
+- **Weak or misused cryptography**: CWE-327
+- **Hard-coded credentials and secrets**: CWE-798
+- **Server-side request forgery**: CWE-918
+
+## SAST vs DAST vs SCA
+
+| | SAST | DAST | SCA |
+| --- | --- | --- | --- |
+| Tests | Your own source code | The running application, from outside | Third-party dependencies |
+| Needs the app running? | No | Yes | No |
+| Sees | Every code path, including ones tests never reach | Only what it can reach and exercise | Which components and versions you ship |
+| Finds | Flaws in code you wrote | Exploitable behaviour and deployment problems | Known CVEs and licence issues |
+| Typical noise | False positives | False negatives on unexplored paths | Long lists without exploit context |
+
+They answer different questions, so mature teams run all three. See [SBOM vs SCA](/learn/sbom-vs-sca) for the dependency side.
+
+## Why SAST produces false positives
+
+A pattern rule cannot tell a safe use from an unsafe one, so it flags both. When every match is reported as high severity, developers learn to ignore the report, and the one real injection path gets closed with the noise. Three practices help:
+
+1. **Separate proven issues from things to review.** A data-flow finding with a source-to-sink path is a different thing from a pattern hit, and should be labelled differently.
+2. **Gate only on new findings.** Fail the pull request for issues it introduces; work the existing backlog separately.
+3. **Tune per repository.** Suppress a rule with a recorded reason instead of switching the scanner off.
+
+## SAST and programming languages
+
+Language support is where SAST tools differ most. A tool can "support" a language with a handful of text patterns or with full data-flow analysis, and the results are not comparable. When you evaluate a tool for Java, Kotlin, Scala, C#, PHP or any other language, ask:
+
+- Does it have **data-flow** rules for this language, or only patterns?
+- Does it understand the **frameworks** you use (for example Spring, Django, Express or Laravel), so it knows where input enters?
+- Does it follow data **across files**?
+
+## How to add SAST to a pipeline
+
+1. Run it on every pull request, scanning the changed code, and comment findings inline.
+2. Block merges only on new high-confidence issues.
+3. Run a full scan of the default branch on a schedule to catch rules added since.
+4. Scan for secrets in the same pass; a leaked key is often the fastest way in.
+5. Track mean time to fix, not the size of the backlog.
+
+## How Onam approaches SAST
+
+Onam Code Security runs Onam's own static analysis engine over C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Scala and Swift. Data-flow rules follow untrusted input across functions and files within a repository, and results are split into security issues the engine can show and hotspots a person should confirm, each with its CWE and OWASP category. Secret detection runs in the same pass. One honest limit: C and C++ get code-structure and pattern rules only, without data-flow analysis, and Rust is not analysed yet.
+
+- [Onam static analysis (SAST)](/platform/code-security/sast)
+- [SAST documentation](/docs/code-security/sast)
+- [What is code security?](/learn/code-security)
+`,
+    faqs: [
+      {
+        q: "What is SAST?",
+        a: "SAST (static application security testing) analyses source code, bytecode or binaries without running the application, to find security flaws such as SQL injection, cross-site scripting, path traversal and hard-coded secrets early in development.",
+      },
+      {
+        q: "What is the difference between SAST and DAST?",
+        a: "SAST reads the source code without running it and can see paths tests never reach, but it produces false positives. DAST attacks the running application from outside and finds what is really exploitable, but only on the paths it manages to exercise. They complement each other.",
+      },
+      {
+        q: "What is the difference between SAST and SCA?",
+        a: "SAST looks for flaws in the code your team wrote. SCA (software composition analysis) looks at the open-source and third-party components you depend on and matches them against known vulnerabilities and licence rules.",
+      },
+      {
+        q: "Why does SAST have so many false positives?",
+        a: "Pattern rules cannot tell a safe use of a risky call from an unsafe one, so they flag both. Tools that separate data-flow findings (with a source-to-sink path) from pattern matches, and pipelines that gate only on new issues, keep the noise manageable.",
+      },
+      {
+        q: "When should SAST run?",
+        a: "On every pull request for the changed code, with a scheduled full scan of the main branch. Running it in the IDE as well catches issues before they are committed.",
+      },
+      {
+        q: "What is taint analysis in SAST?",
+        a: "Taint analysis tracks untrusted input from where it enters the application (a source) to a dangerous operation (a sink), and raises a finding when the input arrives without passing through a sanitiser. It is the most reliable kind of SAST rule.",
+      },
+    ],
+    related: [
+      { label: "SBOM vs SCA: what is the difference?", href: "/learn/sbom-vs-sca" },
+      { label: "What is code security?", href: "/learn/code-security" },
+      { label: "What is cloud secrets management?", href: "/learn/secrets-management" },
+      { label: "Onam static analysis (SAST)", href: "/platform/code-security/sast" },
       { label: "IaC security scanning: fix at source", href: "/resources/blog/iac-security-scanning-fix-at-source" },
     ],
   },
