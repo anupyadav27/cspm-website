@@ -143,6 +143,14 @@
       <pubDate>Sun, 04 Oct 2026 18:30:00 GMT</pubDate>
     </item>
     <item>
+      <title>DSPM best practices: 10 habits that keep cloud data safe after rollout</title>
+      <link>https://www.onamsecurity.com/resources/blog/dspm-best-practices</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/dspm-best-practices</guid>
+      <description>DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to track.</description>
+      <category>Data Security</category>
+      <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Is every hop our customer data takes encrypted? Data lineage security in practice</title>
       <link>https://www.onamsecurity.com/resources/blog/data-lineage-security-unencrypted-hops</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/data-lineage-security-unencrypted-hops</guid>

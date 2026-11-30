@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.onamsecurity.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/audit-scan</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/contact</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/privacy</loc>
@@ -51,6 +51,10 @@
   <url>
     <loc>https://www.onamsecurity.com/onam-ai/architecture</loc>
     <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/partners</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/platform</loc>
@@ -190,7 +194,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/pricing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/request-demo</loc>
@@ -254,7 +258,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/start-free</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/start-free/thanks</loc>
@@ -330,11 +334,11 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/security/capability-matrix</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/security/features-by-capability</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/features/cnapp</loc>
@@ -446,27 +450,27 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/overview</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/discovery-and-bom</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/guardrails-and-exposure</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/data-and-agents</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/compliance</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/ai-security/coverage</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/code-security/overview</loc>
@@ -538,15 +542,15 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/compliance/frameworks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/architecture/overview</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/architecture/scanning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/docs/architecture/data-security</loc>
@@ -653,7 +657,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/dspm</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/sspm</loc>
@@ -741,27 +745,27 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/secure-ollama-on-kubernetes</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/self-hosted-ai-kubernetes-exposure-checklist</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/ai-inventory-aws-azure-google-cloud</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/find-ai-apps-google-workspace-microsoft-365</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist</loc>
@@ -785,7 +789,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/aws-security-hub-what-would-onam-add</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/cspm-tools-public-pricing</loc>
@@ -805,7 +809,11 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/dspm-implementation-checklist</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/resources/blog/dspm-best-practices</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/data-lineage-security-unencrypted-hops</loc>
