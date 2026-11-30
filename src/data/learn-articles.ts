@@ -264,7 +264,7 @@ No. CNAPP does not replace a SIEM, an EDR on employee laptops, or your identity 
     slug: "cwpp",
     author: "anup-yadav",
     question: "What is CWPP (Cloud Workload Protection Platform)?",
-    title: "What is CWPP? Cloud Workload Protection and CSPM vs CWPP",
+    title: "What is a Cloud Workload Protection Platform (CWPP)?",
     excerpt:
       "What is CWPP? A cloud workload protection platform secures VMs, containers and serverless from the inside. CSPM vs CWPP compared in one table, plus CNAPP.",
     term: "Cloud Workload Protection Platform",
