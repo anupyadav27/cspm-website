@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.onamsecurity.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/audit-scan</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/case-studies</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/about</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/careers</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/contact</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/platform/ai-code-fix</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/platform/ai-spm</loc>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/platform/remediation</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/platform/risk</loc>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/pricing</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/request-demo</loc>
@@ -649,7 +649,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/cwpp</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/ciem</loc>
@@ -685,7 +685,15 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/code-security</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/learn/sbom-vs-sca</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.onamsecurity.com/learn/sast</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/learn/secrets-management</loc>

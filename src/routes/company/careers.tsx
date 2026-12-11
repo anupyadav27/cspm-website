@@ -3,13 +3,14 @@ import { MapPin, ArrowRight, Rocket } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { seo } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/company/careers")({
   head: () =>
     seo({
-      title: "Careers — Onam",
+      title: "Careers at Onam Security",
       description:
-        "Open roles at Onam, a small company building cloud software for asset inventory, security, cost and disaster recovery.",
+        `Open roles at Onam, a small company building Onam Security (cloud, SaaS and code security) and ${AI_PRODUCT}, the AI security analyst.`,
       path: "/company/careers",
     }),
   component: CareersPage,
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/company/careers")({
 const roles = [
   { title: "Senior Security Researcher", team: "Research", location: "Remote", blurb: "Own new rule content across AWS, Azure, GCP, OCI, and Kubernetes. Publish research the community respects." },
   { title: "Cloud Detection Engineer", team: "Detection", location: "Remote", blurb: "Build MITRE-mapped detections against cloud-control-plane and identity telemetry at scale." },
-  { title: "Full-Stack Engineer — Platform", team: "Engineering", location: "Remote", blurb: "React 19, TypeScript, Postgres, and a graph engine that models the entire cloud." },
+  { title: "Full-Stack Engineer, Platform", team: "Engineering", location: "Remote", blurb: "React 19, TypeScript, Postgres, and a graph engine that models the entire cloud." },
   { title: "Developer Advocate", team: "DevRel", location: "Remote", blurb: "Write the docs, code the demos, ship the workshops. Be a bridge between practitioners and product." },
 ];
 
@@ -35,7 +36,7 @@ function CareersPage() {
           </h1>
           <p className="mt-6 text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">
             Onam is a small company led by its founder, Anup Yadav, with Poonam Yadav as Head of Engineering. We build
-            Onam Security (cloud, SaaS and code security) and Onam AI, our AI security analyst. Most of
+            Onam Security (cloud, SaaS and code security) and {AI_PRODUCT}, our AI security analyst. Most of
             the work is remote.
           </p>
         </div>

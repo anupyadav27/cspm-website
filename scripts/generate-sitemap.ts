@@ -295,9 +295,9 @@ const industries = [
 
 const llms = `# Onam
 
-> Onam (${SITE_URL}) is Onam Security — cloud security, SaaS security and code security on one
-> security graph — with Onam AI, an AI security analyst (early access). Onam Estate, Onam FinOps
-> and Onam DRM were retired as products on 17 Nov 2026; their old pages redirect to Onam Security.
+> Onam (${SITE_URL}) is Onam Security: cloud security, SaaS security and code security on one
+> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. Its AI
+> security analyst (early access) carries out a fix itself only after you approve that exact change.
 >
 > The company, Onam Security, is based in Noida, India (office: Sector-62,
 > Noida, Uttar Pradesh), founded by Anup Yadav. Its product, Onam Security, is priced per unit:

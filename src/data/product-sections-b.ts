@@ -1,4 +1,5 @@
 import type { ProductSections } from "./product-sections.types";
+import { AI_PRODUCT } from "./ai-product";
 import {
   AlertTriangle, BarChart3, BookOpenText, Boxes, Calculator, CalendarCheck, ClipboardCheck,
   ClipboardList, Clock, Cloud, Database, DollarSign, Download, Eye, FileCheck, FileCheck2,
@@ -679,15 +680,15 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "Draft the change with AI",
-        body: "Each finding carries an AI fix prompt naming the resource and your cloud's tooling. Paste it into an assistant to draft the change, then review before applying.",
+        body: "Each finding carries an AI fix prompt naming the resource and your cloud's tooling. Your own assistant drafts the change; you review before applying.",
         proof: "CLI · Terraform · console steps",
         icon: Wand2,
       },
       {
-        title: "Push code fixes to branches",
-        body: "For SAST findings in source code, AI Code Fix rewrites the affected file and pushes it to a separate fix branch for your team to review and merge.",
-        proof: "Nothing merges itself",
-        icon: GitBranch,
+        title: "Send code fixes as prompts",
+        body: "Code findings reach your developers' own AI assistant through the Onam MCP server and VS Code. Onam does not write code into your repository.",
+        proof: "Your assistant writes the change",
+        icon: Plug,
       },
       {
         title: "Name the fixed version",
@@ -695,9 +696,10 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: Package,
       },
       {
-        title: "Tell the attack-path story",
-        body: "Attack paths open as a step-by-step story, with each hop's MITRE ATT&CK technique and remediation step.",
-        icon: Route,
+        title: `Or ask ${AI_PRODUCT}`,
+        body: `${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change.`,
+        proof: "Early access",
+        icon: ShieldCheck,
       },
     ],
     outcomesHeading: "Findings that turn into reviewed changes",
@@ -709,9 +711,9 @@ export const sectionsB: Record<string, ProductSections> = {
         chips: ["CLI", "Terraform", "Console steps"],
       },
       {
-        title: "Code fixes as reviewable branches",
-        body: "Fix branches for SAST findings in source code; your normal review and CI process applies before anything merges.",
-        icon: GitPullRequest,
+        title: "Code fixes by prompt",
+        body: "Fix prompts for code findings, run by your developers' own AI assistant and reviewed through your normal process.",
+        icon: FileCheck2,
       },
       {
         title: "The exact upgrade to make",

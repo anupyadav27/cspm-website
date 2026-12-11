@@ -42,7 +42,6 @@ import {
   FREE_RESOURCES,
   MIN_UNITS,
   FREE_UNITS,
-  SAAS_BANDS,
   SAAS_PLATFORMS,
   volumePrice,
   num,
@@ -51,6 +50,7 @@ import {
   SIZES,
   sizeFor,
 } from "@/data/pricing";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 const COMPLETE = CLOUD_PLANS[0];
 const POSTURE = CLOUD_PLANS[1];
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/pricing")({
   head: () =>
     seo({
       title: "Pricing — Onam",
-      description: `Cloud security from ${usd(COMPLETE.unitPrice)} per unit a month with CIEM and DSPM included, code security per developer, SaaS per tenant. Work out your price.`,
+      description: `Cloud security from ${usd(COMPLETE.unitPrice)} per unit a month with CIEM and DSPM included, SaaS security included in the plan, code security per developer.`,
       path: "/pricing",
       image: "/og/pricing.png",
     }),
@@ -114,7 +114,6 @@ function Stepper({
 /* --------------------------------------------------------------- calculator */
 
 type CloudRow = { id: number; type: string; count: number };
-type SaasRow = { id: number; platform: string; band: string };
 let nextId = 1;
 const newId = () => nextId++;
 
@@ -181,7 +180,6 @@ function SectionTitle({
 function PriceCalculator() {
   const [plan, setPlan] = useState<CloudPlanKey>("complete");
   const [cloud, setCloud] = useState<CloudRow[]>(() => [{ id: newId(), type: "vm", count: 0 }]);
-  const [saas, setSaas] = useState<SaasRow[]>([]);
   const [devs, setDevs] = useState(0);
 
   const active = CLOUD_PLANS.find((p) => p.key === plan)!;
@@ -191,21 +189,13 @@ function PriceCalculator() {
 
   const est = useMemo(() => {
     const cloudUnits = cloud.reduce((s, r) => s + r.count * res(r.type).factor, 0);
-    let saasUnits = 0;
-    let saasQuote = false;
-    for (const r of saas) {
-      const band = SAAS_BANDS.find((b) => b.key === r.band)!;
-      if (band.units === null) saasQuote = true;
-      else saasUnits += band.units;
-    }
-    const units = cloudUnits + saasUnits;
+    // SaaS security is included in the plan (owner, 11 Dec 2026): it adds no units.
+    const units = cloudUnits;
     const billed = units > 0 ? Math.max(units, MIN_UNITS) : 0;
     const unitPrice = volumePrice(billed, active.unitPrice, UNIT_LEVELS);
     const code = volumePrice(devs, DEV_PRICE, DEV_LEVELS);
     return {
       cloudUnits,
-      saasUnits,
-      saasQuote,
       units,
       billed,
       size: sizeFor(units),
@@ -217,14 +207,12 @@ function PriceCalculator() {
       list: Math.round((unitPrice.list + code.list) * 100) / 100,
       discount: Math.round((unitPrice.discount + code.discount) * 100) / 100,
       monthly: unitPrice.total + code.total,
-      empty: units === 0 && devs === 0 && !saasQuote,
+      empty: units === 0 && devs === 0,
     };
-  }, [cloud, saas, devs, active.unitPrice]);
+  }, [cloud, devs, active.unitPrice]);
 
   const setRow = (id: number, patch: Partial<CloudRow>) =>
     setCloud((rows) => rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
-  const setSaasRow = (id: number, patch: Partial<SaasRow>) =>
-    setSaas((rows) => rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
@@ -329,79 +317,18 @@ function PriceCalculator() {
           </p>
         </div>
 
-        {/* SaaS rows */}
+        {/* SaaS: included in the plan (owner, 11 Dec 2026; facts company.list_price.saas_security) */}
         <div className="p-5 sm:p-6">
           <SectionTitle
             icon={Layers}
-            title="3. Add SaaS tenants (optional)"
-            meta={`${num(est.saasUnits)} units`}
-            hint="One row per tenant. Each counts as units by its number of licensed users and shares the cloud volume discount."
+            title="3. SaaS security"
+            meta="Included in the plan"
+            hint="SaaS tenants are not counted as units and add nothing to this estimate."
           />
-          {saas.length > 0 && (
-            <ul className="mt-4 space-y-2">
-              {saas.map((row) => {
-                const band = SAAS_BANDS.find((b) => b.key === row.band)!;
-                const platform = SAAS_PLATFORMS.find((p) => p.key === row.platform)!;
-                return (
-                  <li key={row.id} className="rounded-lg border border-[#EEF1F5] p-3">
-                    <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2">
-                      <select
-                        aria-label="SaaS platform"
-                        value={row.platform}
-                        onChange={(e) => setSaasRow(row.id, { platform: e.target.value })}
-                        className={selectCls}
-                      >
-                        {SAAS_PLATFORMS.map((p) => (
-                          <option key={p.key} value={p.key}>
-                            {p.label}
-                          </option>
-                        ))}
-                      </select>
-                      <div className="flex items-center gap-2">
-                        <select
-                          aria-label="Licensed users"
-                          value={row.band}
-                          onChange={(e) => setSaasRow(row.id, { band: e.target.value })}
-                          className={selectCls}
-                        >
-                          {SAAS_BANDS.filter((b) => b.key !== "none").map((b) => (
-                            <option key={b.key} value={b.key}>
-                              {b.label}
-                              {b.units ? ` (${b.units} units)` : " (quote)"}
-                            </option>
-                          ))}
-                        </select>
-                        <RemoveButton
-                          onClick={() => setSaas((rows) => rows.filter((x) => x.id !== row.id))}
-                          label={`Remove ${platform.label}`}
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-1.5 flex justify-between gap-3 text-xs text-[#5A6A80]">
-                      <span className="truncate">{platform.note}</span>
-                      <span className="shrink-0 tabular-nums">
-                        {band.units === null ? "quote" : `${band.units} units`}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          <AddButton
-            onClick={() =>
-              setSaas((rows) => [
-                ...rows,
-                {
-                  id: newId(),
-                  platform: SAAS_PLATFORMS[rows.length % SAAS_PLATFORMS.length].key,
-                  band: "b100",
-                },
-              ])
-            }
-          >
-            Add a SaaS tenant
-          </AddButton>
+          <p className="mt-3 text-xs text-[#475569] leading-relaxed">
+            <b className="text-[#0B1220]">Platforms include:</b>{" "}
+            {SAAS_PLATFORMS.map((p) => p.label).join(", ")}.
+          </p>
         </div>
 
         {/* Code */}
@@ -427,7 +354,7 @@ function PriceCalculator() {
           </div>
           <p className="mt-3 text-xs text-[#475569]">
             SAST, dependency checks with SBOM, secrets and infrastructure-as-code checks. App
-            testing (DAST) and AI Code Fix are priced on request.
+            testing (DAST) is priced on request.
           </p>
         </div>
 
@@ -467,7 +394,7 @@ function PriceCalculator() {
           <div className="text-xs text-[#94A3B8]">Total units</div>
           <div className="font-display font-bold text-3xl tabular-nums">{num(est.units)}</div>
           <div className="text-xs text-[#94A3B8] tabular-nums">
-            Cloud {num(est.cloudUnits)} + SaaS {num(est.saasUnits)}
+            Cloud {num(est.cloudUnits)} · SaaS security included
             {devs > 0 && ` · ${devs} developers`}
           </div>
         </div>
@@ -543,11 +470,6 @@ function PriceCalculator() {
           )}
         </div>
 
-        {est.saasQuote && (
-          <p className="mt-4 text-xs text-[#FCD34D]">
-            Plus a quote for tenants with more than 10,000 users.
-          </p>
-        )}
         {est.size.label === "Enterprise" && (
           <p className="mt-4 text-xs text-[#FCD34D]">
             At this size an Enterprise contract usually costs less. Ask us.
@@ -615,9 +537,9 @@ const included = [
   {
     icon: Layers,
     title: "SaaS security",
-    price: usd(5 * COMPLETE.unitPrice),
-    unit: "a month per tenant, up to 100 users",
-    sub: "Counted in units by licensed users; shares the cloud volume discount",
+    price: "Included",
+    unit: "in the plan",
+    sub: "Not counted as units; no separate SaaS price",
     items: [
       "Microsoft 365 with SharePoint, Dynamics 365, Google Workspace",
       "Okta, GitHub and GitLab organisation settings, Snowflake",
@@ -704,11 +626,15 @@ const comparison: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
   { label: "Workload and container protection (CWPP)", cells: [false, false, true, true] },
   { label: "MCP server for AI assistants, and the API", cells: [false, true, true, true] },
   {
-    label: "SaaS and code security",
+    label: "SaaS security",
+    cells: [false, "Included in the plan", "Included in the plan", "Included in the plan"],
+  },
+  {
+    label: "Code security",
     cells: [
       "Sold separately",
-      "Sold separately, per tenant or developer",
-      "Sold separately, per tenant or developer",
+      "Sold separately, per developer",
+      "Sold separately, per developer",
       "Included in contract",
     ],
   },
@@ -740,7 +666,7 @@ const faqs = [
   },
   {
     q: "Is there a minimum?",
-    a: `The smallest cloud and SaaS bill is ${MIN_UNITS} units a month (${usd(MIN_UNITS * COMPLETE.unitPrice)} on Complete). Before that, a free one-time audit scan of one cloud account lets you see the findings first.`,
+    a: `The smallest cloud bill is ${MIN_UNITS} units a month (${usd(MIN_UNITS * COMPLETE.unitPrice)} on Complete). Before that, a free one-time audit scan of one cloud account lets you see the findings first.`,
   },
   {
     q: "Is there a free plan?",
@@ -759,12 +685,12 @@ const faqs = [
     a: "Yes. Contact sales. Verified nonprofits and academic institutions receive a discount.",
   },
   {
-    q: "Can we buy SaaS security or code security without a cloud plan?",
-    a: "Yes. Cloud security, SaaS security and code security are sold separately, in any combination. You can buy code security alone for your developers, or SaaS security alone for your Microsoft 365 or Google Workspace tenants, with no cloud plan.",
+    q: "Is SaaS security priced separately?",
+    a: "No. SaaS security is included in the plan: your SaaS tenants are not counted as units. Code security is sold separately, per active developer, alone or with a cloud plan.",
   },
   {
-    q: "How do we get Onam AI?",
-    a: 'Onam AI, your AI security analyst, is in early access, by invitation. Onam enables it for your organisation, connects the agents to your Onam Security data, and sets the autonomy ceiling to "propose": agents answer and propose, and nothing changes your cloud. There is no published price; ask us for an invitation.',
+    q: `How do we get ${AI_PRODUCT}?`,
+    a: `${AI_PRODUCT}, your AI security analyst and agentic SOC, is in early access, by invitation. Onam enables it for your organisation and connects the agents to your Onam Security data. It investigates and routes findings, and carries out a fix only after your team approves that exact change; blocking goes through your own tools. There is no published price; ask us for an invitation.`,
   },
 ];
 
@@ -792,7 +718,7 @@ function PricingPage() {
             Prices you can work out before you call us
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[#475569] leading-relaxed">
-            Onam Security is priced per unit for cloud and SaaS, and per developer for code.
+            Onam Security is priced per unit for cloud, with SaaS security included in the plan, and per developer for code.
             Identity (CIEM) and data (DSPM) checks are in every cloud unit, with no add-ons. Enter
             your numbers below for a monthly estimate.
           </p>
@@ -826,9 +752,9 @@ function PricingPage() {
               },
               {
                 k: "SaaS",
-                v: usd(5 * COMPLETE.unitPrice),
-                u: "a month per tenant",
-                d: "Up to 100 users; larger tenants in bands",
+                v: "Included",
+                u: "in the plan",
+                d: "SaaS tenants are not counted as units",
               },
               {
                 k: "Code",
@@ -870,7 +796,7 @@ function PricingPage() {
             Price calculator
           </h2>
           <p className="mt-2 max-w-2xl text-[#475569]">
-            Choose a plan, add each type of resource you run, then any SaaS tenants and developers.
+            Choose a plan, add each type of resource you run, then any developers. SaaS security is included in the plan.
             Your size and price update as you go.
           </p>
           <div className="mt-8">
@@ -964,8 +890,8 @@ function PricingPage() {
             Compare plans
           </h2>
           <p className="mt-2 text-[#475569]">
-            Cloud security plans. SaaS security and code security are sold separately, alone or with
-            any plan.
+            Cloud security plans, with SaaS security included. Code security is sold separately, alone
+            or with any plan.
           </p>
           <div className="mt-8 overflow-x-auto rounded-lg border border-[#E5E9F0] bg-white">
             <table className="w-full text-sm min-w-[720px]">
@@ -1010,7 +936,7 @@ function PricingPage() {
               <div>
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 className="font-display font-bold text-[#0B1220] text-2xl tracking-tight">
-                    {aiops.name}
+                    {AI_PRODUCT}
                   </h2>
                   <StatusChip status="early" />
                 </div>
@@ -1022,7 +948,7 @@ function PricingPage() {
                   to="/onam-ai"
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#2563EB] hover:underline"
                 >
-                  What Onam AI does <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                  What {AI_PRODUCT} does <ArrowRight className="w-3.5 h-3.5" aria-hidden />
                 </Link>
               </div>
             </div>

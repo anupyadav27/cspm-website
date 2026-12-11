@@ -1,6 +1,6 @@
 // Scenario tests for the /pricing calculator maths. Run: npx tsx scripts/test-pricing.ts
 import {
-  CLOUD_PLANS, CLOUD_RESOURCES, DEV_LEVELS, DEV_PRICE, MIN_UNITS, SAAS_BANDS, UNIT_LEVELS,
+  CLOUD_PLANS, CLOUD_RESOURCES, DEV_LEVELS, DEV_PRICE, MIN_UNITS, UNIT_LEVELS,
   sizeFor, volumePrice,
 } from "../src/data/pricing";
 
@@ -12,12 +12,11 @@ const eq = (name: string, got: unknown, want: unknown) => {
 };
 
 const factor = (k: string) => CLOUD_RESOURCES.find((r) => r.key === k)!.factor;
-const saasUnits = (k: string) => SAAS_BANDS.find((b) => b.key === k)!.units ?? 0;
 
-/** Same steps the page runs. */
-function estimate(cloud: Record<string, number>, saas: string[], devs: number, plan: "complete" | "posture" = "complete") {
+/** Same steps the page runs. SaaS security is included in the plan (owner, 11 Dec 2026), so it adds no units. */
+function estimate(cloud: Record<string, number>, devs: number, plan: "complete" | "posture" = "complete") {
   const p = CLOUD_PLANS.find((x) => x.key === plan)!;
-  const units = Object.entries(cloud).reduce((s, [k, n]) => s + n * factor(k), 0) + saas.reduce((s, b) => s + saasUnits(b), 0);
+  const units = Object.entries(cloud).reduce((s, [k, n]) => s + n * factor(k), 0);
   const billed = units > 0 ? Math.max(units, MIN_UNITS) : 0;
   const u = volumePrice(billed, p.unitPrice, UNIT_LEVELS);
   const c = volumePrice(devs, DEV_PRICE, DEV_LEVELS);
@@ -49,17 +48,17 @@ const vm: [number, number, number, string][] = [
   [20000, 268000, 132000, "Enterprise"],
 ];
 for (const [n, total, disc, size] of vm) {
-  const e = estimate({ vm: n }, [], 0);
+  const e = estimate({ vm: n }, 0);
   eq(`${n} VMs total`, e.total, total);
   eq(`${n} VMs discount`, e.u.discount, disc);
   eq(`${n} VMs size`, e.size, size);
 }
 
 console.log("— Posture plan ($14)");
-eq("10 VMs (minimum 25 units)", estimate({ vm: 10 }, [], 0, "posture").total, 350);
-eq("100 VMs", estimate({ vm: 100 }, [], 0, "posture").total, 1400);
-eq("500 VMs (8.3% off: 14 -> 12.84)", estimate({ vm: 500 }, [], 0, "posture").total, 6420);
-eq("1,000 VMs (16.7% off: 14 -> 11.66)", estimate({ vm: 1000 }, [], 0, "posture").total, 11660);
+eq("10 VMs (minimum 25 units)", estimate({ vm: 10 }, 0, "posture").total, 350);
+eq("100 VMs", estimate({ vm: 100 }, 0, "posture").total, 1400);
+eq("500 VMs (8.3% off: 14 -> 12.84)", estimate({ vm: 500 }, 0, "posture").total, 6420);
+eq("1,000 VMs (16.7% off: 14 -> 11.66)", estimate({ vm: 1000 }, 0, "posture").total, 11660);
 
 console.log("— Code security ($39 per developer)");
 const dv: [number, number, number][] = [
@@ -67,28 +66,26 @@ const dv: [number, number, number][] = [
   [100, 3576, 324], [199, 6498, 1263], [200, 6498, 1302], [500, 16245, 3255],
 ];
 for (const [n, total, disc] of dv) {
-  const e = estimate({}, [], n);
+  const e = estimate({}, n);
   eq(`${n} developers total`, e.total, total);
   eq(`${n} developers discount`, e.c.discount, disc);
 }
 
 console.log("— Fractions, SaaS and mixed estates");
-eq("1 function = 0.02 units, billed at the 25-unit minimum", estimate({ function: 1 }, [], 0).total, 500);
-eq("50 functions = 1 unit", estimate({ function: 50 }, [], 0).units, 1);
-eq("10 buckets = 1 unit", estimate({ bucket: 10 }, [], 0).units, 1);
-eq("2 databases = 1 unit", estimate({ db: 2 }, [], 0).units, 1);
-eq("One M365 tenant up to 100 users = 5 units -> minimum $500", estimate({}, ["b100"], 0).total, 500);
-eq("Tenant over 10,000 users adds no units (quote)", estimate({}, ["over"], 0).units, 0);
-eq("Two tenants 101-500 + 2,001-10,000 = 115 units", estimate({}, ["b500", "b10000"], 0).units, 115);
-const mid = estimate({ vm: 120, function: 300, bucket: 150, db: 15 }, ["b500"], 25);
-eq("Mid-size mix units (120+6+15+7.5+15)", mid.units, 163.5);
-eq("Mid-size mix total (163.5 x 20 + 25 x 39)", mid.total, 4245);
+eq("1 function = 0.02 units, billed at the 25-unit minimum", estimate({ function: 1 }, 0).total, 500);
+eq("50 functions = 1 unit", estimate({ function: 50 }, 0).units, 1);
+eq("10 buckets = 1 unit", estimate({ bucket: 10 }, 0).units, 1);
+eq("2 databases = 1 unit", estimate({ db: 2 }, 0).units, 1);
+eq("SaaS security is included in the plan: no cloud, no developers = $0", estimate({}, 0).total, 0);
+const mid = estimate({ vm: 120, function: 300, bucket: 150, db: 15 }, 25);
+eq("Mid-size mix units (120+6+15+7.5)", mid.units, 148.5);
+eq("Mid-size mix total (148.5 x 20 + 25 x 39)", mid.total, 3945);
 eq("Mid-size mix size", mid.size, "Mid-size");
-const big = estimate({ vm: 450, node: 60, bucket: 400 }, ["b2000"], 120);
-// 450 + 60 + 40 + 40 = 590 units at 18.34 = 10,820.60; 120 devs at 35.76 = 4,291.20
-eq("Large mix units", big.units, 590);
-eq("Large mix total", big.total, 15111.8);
-eq("Large mix list price", big.u.list + big.c.list, 11800 + 4680);
+const big = estimate({ vm: 450, node: 60, bucket: 400 }, 120);
+// 450 + 60 + 40 = 550 units at 18.34 = 10,087.00; 120 devs at 35.76 = 4,291.20
+eq("Large mix units", big.units, 550);
+eq("Large mix total", big.total, 14378.2);
+eq("Large mix list price", big.u.list + big.c.list, 11000 + 4680);
 
 console.log("— Never drops as the customer grows; never above list");
 let prev = -1, bad = 0;

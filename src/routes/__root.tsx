@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_URL, GSC_VERIFICATION } from "../lib/seo";
+import { AI_PRODUCT } from "../data/ai-product";
 import { analyticsScripts } from "../lib/analytics";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { TalkToUs } from "../components/site/TalkToUs";
@@ -26,7 +27,7 @@ const STRUCTURED_DATA = [
     url: SITE_URL,
     logo: `${SITE_URL}/logo-512.png`,
     description:
-      "Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection, attack paths, CDR), SaaS security and code security across AWS, Azure, GCP, OCI, Alibaba, IBM and Kubernetes, with Onam AI, the AI security analyst, in early access. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Based in Noida, India. Priced per unit: $20 per unit a month on Complete, $14 per unit on Posture.",
+      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection, attack paths, CDR), SaaS security and code security across AWS, Azure, GCP, OCI, Alibaba, IBM and Kubernetes, with ${AI_PRODUCT}, the AI security analyst, in early access. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Based in Noida, India. Priced per unit: $20 per unit a month on Complete, $14 per unit on Posture.`,
     slogan: "Cloud, SaaS and code security, with an AI security analyst.",
     address: {
       "@type": "PostalAddress",
@@ -140,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph across AWS, Azure, GCP and more, with Onam AI, your AI security analyst.",
+          `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph across AWS, Azure, GCP and more, with ${AI_PRODUCT}, your AI security analyst.`,
       },
       { name: "author", content: "Onam Security" },
       { name: "theme-color", content: "#FFFFFF" },
@@ -151,12 +152,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         : []),
       {
         property: "og:title",
-        content: "Onam — from assets to a secure, optimised and resilient cloud",
+        content: "Onam Security: cloud, SaaS and code security with an AI security analyst",
       },
       {
         property: "og:description",
         content:
-          "One platform for cloud assets, security, cost and disaster recovery across AWS, Azure, GCP, OCI, Alibaba, IBM and Kubernetes.",
+          `Onam Security finds, ranks and gives you a fix prompt for cloud, SaaS and code risks across AWS, Azure, GCP, OCI, Alibaba, IBM and Kubernetes, with ${AI_PRODUCT} in early access.`,
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Onam" },

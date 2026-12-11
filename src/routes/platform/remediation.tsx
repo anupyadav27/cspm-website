@@ -8,9 +8,8 @@ const data = platformPages["remediation"];
 export const Route = createFileRoute("/platform/remediation")({
   head: () =>
     seo({
-      title: "Remediation & AI Fix — Onam Security",
-      description:
-        "Cloud security remediation: fix guidance per rule, an AI fix prompt on every finding, fix branches for source code, and verification on the next scan.",
+      title: "Remediation and AI fix prompts | Onam Security",
+      description: data.metaDescription ?? data.sub,
       path: "/platform/remediation",
     }),
   component: () => <ProductPageTemplate data={data} />,

@@ -26,7 +26,7 @@ const resourceGroups: { heading: string; items: MenuItem[] }[] = [
     items: [
       { title: "Learn — glossary", href: "/learn", desc: "Cloud security terms, explained" },
       { title: "Blog", href: "/resources/blog", desc: "Engineering and product writing" },
-      { title: "Scenarios", href: "/resources/scenarios", desc: "Real situations, step by step" },
+      { title: "Scenarios", href: "/resources/scenarios", desc: "Illustrative situations, step by step" },
     ],
   },
   {
@@ -42,7 +42,6 @@ const resourceGroups: { heading: string; items: MenuItem[] }[] = [
     items: [
       { title: "Whitepapers", href: "/whitepapers", desc: "Architecture, methodology and trust" },
       { title: "Tools & calculators", href: "/tools", desc: "Exposure and consolidation calculators" },
-      { title: "Case studies", href: "/case-studies", desc: "How teams use Onam" },
       { title: "Compare", href: "/compare", desc: "Onam Security side by side with others" },
       { title: "Plans & pricing", href: "/pricing", desc: "Cloud, SaaS and code security plans" },
       { title: "Cloud marketplaces", href: "/why-onam#marketplaces", desc: "Live on Microsoft Marketplace; AWS and Google Cloud next" },

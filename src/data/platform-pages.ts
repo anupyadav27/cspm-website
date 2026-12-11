@@ -4,6 +4,7 @@ import {
   Radar, Blocks, Server, Webhook, HardDrive, Lock, Bot, Wrench, Boxes, ShieldHalf, Wand2,
 } from "@/components/site/icons";
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 const brand400 = "#818CF8";
 const cyan = "#22D3EE";
@@ -1088,78 +1089,66 @@ export const platformPages: Record<string, ProductPageData> = {
   "ai-code-fix": {
     hideDemo: true,
     stats: [
-      { v: "1 pass", l: "per file" },
-      { v: "Branch", l: "never your main" },
-      { v: "None", l: "auto-merges" },
-      { v: "Never", l: "Git token stored" },
+      { v: "Prompt", l: "ready on every code finding" },
+      { v: "MCP", l: "server for your AI assistant" },
+      { v: "IDE", l: "Fix with your AI in VS Code" },
+      { v: "You", l: "review and merge the change" },
     ],
     risk: {
       title: "The cost of a backlog",
       body: "A finding that is known but not fixed is still exposed. Every week it waits is a week an attacker can use it, and a week an auditor can ask about.",
-      tagline: "Fixes proposed as code, reviewed by your team",
+      tagline: "The fix written once, in your own workflow",
     },
     ctaWhere: "on your code",
-    ctaLine: "We will run a scan and a fix on a repository you choose, and walk your team through the branch it produces.",
-    demoClips: ["scan", "dashboard"],
+    ctaLine:
+      "Point us at a repository. We will run a scan with you and show your developers the fix prompt for each finding, inside their own AI assistant.",
     icon: Wand2,
     iconColor: emerald400,
-    label: "AI Code Fix",
-    question: "Who rewrites the code once the scanner has flagged it?",
-    headline: "AI Code Fix rewrites flagged source files and puts the fix on a branch for your team to review.",
-    sub: "AI Code Fix takes the findings from a completed code scan, rewrites each affected source file with a large language model, and commits the result to a separate branch for your team to review, test and merge.",
+    label: "AI Code Fix by prompt",
+    question: "Who writes the fix once the scanner has flagged it?",
+    headline: "Fix code findings with a ready prompt for your own AI assistant.",
+    metaDescription:
+      "AI code fix by prompt: every code finding comes with a ready fix prompt for your own AI coding assistant, through the Onam MCP server and VS Code.",
+    sub: "Onam gives the developer a ready fix prompt for their own AI coding assistant (Claude Code, Cursor, Copilot) through the Onam MCP server and the IDE, so the fix is written once, in their own workflow. Onam Security does not write code into your repository.",
     painPoint:
-      "A code scan reports a hardcoded password on line 47 of a configuration file. The finding is correct, the rule explains the safe pattern, and the ticket still sits for weeks. Someone has to open the file, work out how this codebase reads its configuration, make the change without breaking the import next to it, and push it. Multiply that by every finding in the scan and the backlog is not a knowledge problem. It is a typing problem nobody has time for.",
+      "A code scan reports a hardcoded password on line 47 of a configuration file. The finding is correct, the rule explains the safe pattern, and the ticket still sits for weeks. Someone has to open the file, work out how this codebase reads its configuration, and turn the rule's advice into a change. The developer already has an AI assistant open in the editor. What is missing is a precise instruction for it.",
     mechanism: [
-      "Fixing runs on demand against a completed code scan. You choose which severities to include, and findings your team has already marked as false positives are left out.",
-      "The engine makes a shallow clone of the scanned repository using a Git token passed with that request only. The token is never written to the database or the logs, and is removed from the clone's configuration after the push.",
-      "Findings are grouped by file. For each file, a large language model receives the whole file, every finding in it, and the rule's guidance: what the issue is, how to fix it, and a safe example in the same language where the rule library has one. If a rule has no guidance on record, the scanner's own message is used instead.",
-      "The model is instructed to fix only the listed issues and to keep the rest of the file (indentation, names, imports and style) exactly as it was. It returns the complete corrected file, so several findings in one file are fixed in one coherent pass rather than as separate line edits.",
-      "Corrected files are written back only if they already exist inside the repository, then committed to a new fix branch and pushed. Nothing is merged and nothing is deployed: your normal pull-request review and CI run before any of it reaches your main branch.",
+      "A code scan finishes and each finding carries the file, line, rule, CWE and the rule's written guidance on how to fix it.",
+      "Onam turns each finding into a ready fix prompt: what the issue is, where it is, how the rule says to fix it, and what to leave unchanged.",
+      "The developer receives the prompt where they already work: in VS Code with Fix with your AI, or in an AI coding assistant such as Claude Code, Cursor or Copilot through the Onam MCP server.",
+      "Their own assistant writes the change in their own branch. Onam Security does not write code into the repository, open a branch or open a pull request.",
+      "Your normal review and CI run on the change, and the next scan confirms whether the finding closed.",
     ],
     whatYouGet: [
-      "Corrected files: the full rewritten file for each affected path",
-      "One pass per file: every finding in a file fixed together, with the surrounding code in view",
-      "Rule-guided fixes: the rule's recommendation and a language-matched safe example go to the model with each finding",
-      "A separate fix branch: your main branch is never written to",
-      "Per-finding status: fixed and committed, fix generated, failed or skipped, with the reason",
-      "Severity filter: fix the critical and high findings first and leave the rest for later",
-      "False positives respected: findings your team dismissed are not touched",
-      "Token handling: the Git token is used for one request and never stored or logged",
+      "A ready fix prompt on every code finding",
+      "Fix with your AI in VS Code, from the finding to your assistant in one step",
+      "The Onam MCP server, so your AI coding assistant can read findings and their fix prompts",
+      "Rule guidance with each prompt: what the issue is and how the rule says to fix it",
+      "Your repository untouched by Onam: the change is written by your developer's own assistant",
+      "Verification on the next scan that the finding closed",
     ],
     faqs: [
       {
-        q: "How do we start a fix run?",
-        a: "Today AI Code Fix is run with you on request: you choose a completed scan and the severities to include, supply a Git token for that run, and the fix branch appears in your repository. It is not yet a button in the console. In the console, every code finding already carries rule guidance and an AI fix prompt you can copy into your own assistant.",
+        q: "Does Onam write code into our repository?",
+        a: "No. Onam Security gives the developer a fix prompt; their own AI assistant writes the change in their own workflow. Onam does not push branches or open pull requests from the security product.",
       },
       {
-        q: "Does AI Code Fix merge or deploy anything?",
-        a: "No. It pushes a new branch and stops. It does not open or merge a pull request and does not trigger a deploy. A developer reviews the diff, runs the test suite and merges through your normal process.",
+        q: "Which AI assistants work with the fix prompt?",
+        a: "The prompt is plain text, so any assistant can run it. Onam delivers it directly to AI coding assistants such as Claude Code, Cursor and Copilot through the Onam MCP server, and in VS Code through Fix with your AI.",
       },
       {
-        q: "Which findings can it fix?",
-        a: "Source files flagged by static analysis (SAST). It does not write tests, does not generate infrastructure-as-code patches and does not fix findings from testing a running application (DAST), because those have no source file to rewrite.",
-      },
-      {
-        q: "Is my source code sent anywhere?",
-        a: "Yes, and it is worth knowing before you turn it on. To produce a fix, the full content of each affected file is sent to a large language model. Only files that have findings are sent, and the repository clone is deleted when the run finishes.",
-      },
-      {
-        q: "What access does it need to my repository?",
-        a: "A Git token that can read the repository and push a branch to it. The token travels in a request header for that run only; it is never part of the request body, never written to the database and never logged. Repository addresses must use HTTPS, and private network and cloud metadata addresses are refused.",
-      },
-      {
-        q: "Who can start a fix run?",
-        a: "Only users whose role allows them to start scans. Read-only roles cannot trigger it, and every request is written to an audit log with who asked, for which scan and which repository.",
+        q: "Can Onam carry out the fix itself?",
+        a: `That is the job of ${AI_PRODUCT}, in early access. Library and template fixes run as an ${AI_PRODUCT} action, and only after your team approves that exact change.`,
       },
       {
         q: "What if the generated fix is wrong?",
-        a: "Treat it as a proposed change from a fast colleague. Onam does not compile or test the rewritten file; your pipeline does that on the branch. The fix sits on its own branch, so a wrong fix costs a review comment and a deleted branch. The scan that runs after you merge confirms whether the finding closed.",
+        a: "Treat it as a proposed change from a fast colleague. Your assistant writes it, your developer reviews it and your pipeline tests it before it merges. The scan that runs after you merge confirms whether the finding closed.",
       },
     ],
     related: [
       { label: "Onam Code Security", href: "/platform/code-security" },
-      { label: "Remediation & AI Fix", href: "/platform/remediation" },
-      { label: "AI Assistant", href: "/platform/ai-assistant" },
+      { label: "Remediation and AI fix", href: "/platform/remediation" },
+      { label: AI_PRODUCT, href: "/onam-ai" },
       { label: "What is code security?", href: "/learn/code-security" },
     ],
   },
@@ -1744,7 +1733,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
     ],
     related: [
-      { label: "Remediation & AI Fix", href: "/platform/remediation" },
+      { label: "Remediation and AI fix", href: "/platform/remediation" },
       { label: "Attack Path Analysis", href: "/platform/attack-path" },
       { label: "Risk Quantification", href: "/platform/risk" },
     ],
@@ -1754,22 +1743,24 @@ export const platformPages: Record<string, ProductPageData> = {
     demoClips: ["dashboard", "scan"],
     icon: Wrench,
     iconColor: csmGreen,
-    label: "Remediation & AI Fix",
+    label: "Remediation and AI fix",
     question: "How do findings get fixed instead of just counted?",
-    headline: "Remediation guidance and an AI fix prompt on every finding, plus fix branches for source code.",
-    sub: "Every finding comes with fix guidance and an AI fix prompt that drafts the CLI command, Terraform change or console steps; for SAST findings in source code, AI Code Fix pushes a fix branch to your repository. Each fix is explained in language an engineer will act on.",
+    headline: "Fix guidance and an AI fix prompt on every finding.",
+    metaDescription:
+      "Cloud security remediation: fix guidance per rule and an AI fix prompt on every finding for your own AI assistant, verified on the next scan.",
+    sub: `Every finding comes with fix guidance and an AI fix prompt that names the resource; your own AI assistant drafts the CLI command, Terraform change, console steps or code change. ${AI_PRODUCT}, in early access, can carry out a fix itself once you approve that exact change.`,
     painPoint:
       "Security tools are very good at producing findings and very bad at producing outcomes. The queue grows, the dashboard turns red, and the engineering team receives a ticket saying 'S3 bucket policy is overly permissive' with a link back to the tool. Nobody disagrees that it should be fixed. It does not get fixed, because turning that sentence into a correct change against a specific bucket in a specific account is the actual work, and the tool left it undone.",
     mechanism: [
       "Every posture rule carries written remediation guidance, so each finding arrives with its own steps to fix it.",
-      "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into an assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
-      "SAST findings in source code are handled by AI Code Fix, which rewrites the affected file and pushes the change to a separate fix branch in the repository the finding came from, for your team to review and merge.",
+      "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into your own assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
+      "Code findings reach your developers' own AI coding assistant through the Onam MCP server and Fix with your AI in VS Code. Onam Security does not write code into your repository.",
       "Vulnerable dependencies show the fixed version from the advisory where one exists, so the upgrade to make is named rather than left for someone to research.",
-      "Attack paths open as a step-by-step story, with each hop's MITRE ATT&CK technique and remediation step, so prioritisation conversations are about impact rather than severity labels.",
+      `Where you want Onam to do the work, ${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change. Blocking always goes through your own tools.`,
     ],
     whatYouGet: [
       "Remediation guidance per rule, plus an AI fix prompt for CLI, Terraform or console steps",
-      "Fix branches for SAST findings in source code, for your team to review and merge",
+      "Fix prompts for code findings, delivered to your developers' own AI assistant",
       "Fixed versions from the advisory for vulnerable dependencies",
       "Attack-path stories with a remediation step on each hop",
       "Suppression for one finding or a whole rule, with reason, author and expiry",
@@ -1778,16 +1769,16 @@ export const platformPages: Record<string, ProductPageData> = {
     ],
     faqs: [
       {
-        q: "Does Onam apply fixes to my cloud automatically?",
-        a: "No. Onam generates remediation for you to review and apply through your own process. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Code fixes arrive as a branch in your repository, never as a change to your cloud.",
+        q: "Does Onam Security apply fixes to my cloud?",
+        a: "No. Onam Security gives you the fix guidance and an AI fix prompt for your own assistant and process. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account.",
       },
       {
-        q: "How do code fixes reach my repository?",
-        a: "For SAST findings in source code, AI Code Fix commits the corrected files to a separate fix branch and pushes it to the source repository; you open the pull request and your normal review and CI process applies. Nothing merges itself.",
+        q: "How do code fixes happen?",
+        a: "Each code finding carries a fix prompt. Your developer runs it in their own AI coding assistant (through the Onam MCP server or Fix with your AI in VS Code), and the change goes through your normal review and CI.",
       },
       {
-        q: "What if a fix would break something?",
-        a: "Remediation is a proposal, not an action. Every finding names the resource it affects, and AI Code Fix changes only the listed issues on a separate branch, so your team reviews the diff and runs its tests before anything merges.",
+        q: "Can Onam carry out the fix for us?",
+        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools, such as your EDR, admission controller or CI pipeline.`,
       },
       {
         q: "How do I know a fix worked?",
@@ -1796,7 +1787,8 @@ export const platformPages: Record<string, ProductPageData> = {
     ],
     related: [
       { label: "AI Assistant", href: "/platform/ai-assistant" },
-      { label: "AI Code Fix", href: "/platform/ai-code-fix" },
+      { label: "AI Code Fix by prompt", href: "/platform/ai-code-fix" },
+      { label: AI_PRODUCT, href: "/onam-ai" },
       { label: "Vulnerability Management", href: "/platform/vulnerability" },
     ],
   },

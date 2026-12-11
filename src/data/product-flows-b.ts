@@ -709,34 +709,35 @@ export const flowsB: Record<string, FlowData> = {
       "How the Onam AI Assistant works: your posture, identity, network, data, vulnerability and attack path findings, scoped by your own permissions, are what the assistant reads. An orchestrator routes each question to domain specialists, which query your live findings, combine results across domains and cite every claim. In an example, a question about production databases exposed to the internet and holding customer data gets an answer that links to the findings behind it and notes that applying a fix needs human approval. The outputs are plain-language answers, cited claims, cross-domain answers, attack paths explained, remediation guidance and tenant-scoped results.",
   },
 
-  // remediation: sub (guidance, AI fix prompt, fix branches for SAST), mechanism (rule guidance, prompt, AI Code Fix branch, advisory versions, attack-path hops), whatYouGet (tickets, verification), faqs (never applied automatically).
+  // remediation: fix by prompt (owner rule 11 Dec 2026): rule guidance, AI fix prompt, code prompts via MCP/IDE,
+  // advisory versions, and the AI product (early access) carrying out a fix after approval.
   remediation: {
     heading: "From a finding to a fix your team reviews",
     intro:
-      "Every finding comes with fix guidance and an AI fix prompt; source-code findings get a fix branch; the next scan checks that the fix landed.",
-    stages: ["Your findings", "Draft the fix", "Review and apply", "What you get"],
+      "Every finding comes with fix guidance and an AI fix prompt for your own assistant; the next scan checks that the fix landed.",
+    stages: ["Your findings", "Write the fix prompt", "Review and apply", "What you get"],
     inputs: [
       { label: "Posture findings", icon: "ShieldAlert", hint: "Each with written guidance" },
-      { label: "SAST findings", icon: "FileCode2", hint: "In your source code" },
+      { label: "Code findings", icon: "FileCode2", hint: "In your source code" },
       { label: "Vulnerable dependencies", icon: "Package", hint: "With advisory data" },
       { label: "Attack paths", icon: "Route", hint: "Hop by hop" },
       {
-        label: "Your repositories",
-        icon: "GitBranch",
-        hint: "Fix branches land here",
+        label: "Your AI assistant",
+        icon: "Plug",
+        hint: "Runs the fix prompt",
         accent: true,
       },
     ],
     engine: {
       name: "Onam Remediation",
-      sub: "Turns each finding into a reviewable fix",
+      sub: "Turns each finding into a fix prompt",
       steps: [
         "Attach rule guidance",
         "Write an AI fix prompt",
-        "Push SAST fix branches",
+        "Deliver to your assistant",
         "Re-check on next scan",
       ],
-      footer: "Proposals you review, never auto-applied",
+      footer: "Onam Security never applies a fix itself",
     },
     visual: {
       kind: "diff",
@@ -751,7 +752,7 @@ export const flowsB: Record<string, FlowData> = {
       ],
       badge: "Re-checked on the next scan",
     },
-    visualNote: { text: "A drafted change, reviewed before applying", color: "#047857" },
+    visualNote: { text: "Drafted by your assistant, reviewed by you", color: "#047857" },
     outputs: [
       {
         id: "guidance",
@@ -768,10 +769,10 @@ export const flowsB: Record<string, FlowData> = {
         color: "#7C3AED",
       },
       {
-        id: "branch",
-        icon: "GitPullRequest",
-        label: "Fix branches",
-        hint: "SAST fixes to review",
+        id: "code",
+        icon: "Plug",
+        label: "Code fix prompts",
+        hint: "Through MCP and VS Code",
         color: "#059669",
       },
       {
@@ -797,9 +798,9 @@ export const flowsB: Record<string, FlowData> = {
       },
     ],
     footnote:
-      "Onam does not apply fixes to your cloud. Your team reviews each change, and code fixes arrive as a branch you merge.",
+      "Onam Security does not apply fixes. Your own assistant drafts each change and your team reviews it; the AI product acts only after approval.",
     caption:
-      "How Onam Remediation works: posture findings, SAST findings in source code, vulnerable dependencies and attack paths go into Onam Remediation, which attaches each rule's written guidance, writes an AI fix prompt naming the resource, pushes fix branches for SAST findings to your repositories and re-checks the resource on the next scan. An example shows a Terraform change that blocks public access to a storage bucket. The outputs are fix guidance for CLI, Terraform or console, an AI fix prompt, fix branches, fixed versions from the advisory, tickets and alerts, and fixes verified on the next scan. Onam never applies a fix to your cloud itself.",
+      "How Onam Remediation works: posture findings, code findings, vulnerable dependencies and attack paths go into Onam Remediation, which attaches each rule's written guidance, writes an AI fix prompt naming the resource, delivers code fix prompts to your developers' own AI assistant through the Onam MCP server and VS Code, and re-checks the resource on the next scan. An example shows a Terraform change, drafted by your own assistant, that blocks public access to a storage bucket. The outputs are fix guidance for CLI, Terraform or console, an AI fix prompt, code fix prompts, fixed versions from the advisory, tickets and alerts, and fixes verified on the next scan. Onam Security never applies a fix itself.",
   },
 
   // inventory: sub (seven clouds, 672 services, graph), mechanism (read-only enumeration, normalised model, relationships, every scan, every engine reads it), whatYouGet, faqs (read-only, next scan, REST API).

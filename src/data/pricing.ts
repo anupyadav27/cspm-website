@@ -6,7 +6,7 @@
  * the calculator and the FAQ all follow. Do not hard-code a price anywhere else.
  */
 
-export const UNIT_PRICE = 20; // USD per unit per month, cloud (CNAPP) and SaaS
+export const UNIT_PRICE = 20; // USD per unit per month, cloud (CNAPP); SaaS security is included in the plan
 export const MIN_UNITS = 25; // smallest monthly bill, in units
 /** Free plan cap in units, cloud security only (owner, 27 Nov 2026: 25 units; facts company.free_plan). API-based scanning: CSPM, CIEM, DSPM (API), AI-SPM. */
 export const FREE_UNITS = 25;
@@ -223,16 +223,7 @@ export const CLOUD_RESOURCES: CloudResource[] = [
 export const FREE_RESOURCES =
   "Identities and roles, networks and subnets, security groups, load balancers, disks, snapshots, keys, policies, DNS and logs";
 
-export type SaasBand = { key: string; label: string; units: number | null };
-export const SAAS_BANDS: SaasBand[] = [
-  { key: "none", label: "Not connected", units: 0 },
-  { key: "b100", label: "Up to 100 users", units: 5 },
-  { key: "b500", label: "101 to 500 users", units: 15 },
-  { key: "b2000", label: "501 to 2,000 users", units: 40 },
-  { key: "b10000", label: "2,001 to 10,000 users", units: 100 },
-  { key: "over", label: "Over 10,000 users", units: null },
-];
-
+/** SaaS security is included in the plan (owner, 11 Dec 2026; facts company.list_price.saas_security): no per-tenant or per-user-band price. */
 export const SAAS_PLATFORMS = [
   {
     key: "m365",
@@ -260,7 +251,7 @@ export const usd = (n: number, cents = false) =>
   });
 export const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
-/** Customer size, worked out from the total cloud and SaaS units. */
+/** Customer size, worked out from the total cloud units. */
 export const SIZES = [
   { upTo: 100, label: "Small", note: "Up to 100 units" },
   { upTo: 499.99, label: "Mid-size", note: "101 to 499 units" },

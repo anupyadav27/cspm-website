@@ -8,9 +8,8 @@ const data = platformPages["ai-code-fix"];
 export const Route = createFileRoute("/platform/ai-code-fix")({
   head: () =>
     seo({
-      title: "AI Code Fix — Onam Security",
-      description:
-        "Onam Security AI Code Fix rewrites files flagged by a code scan and pushes the fix to a separate branch for review. Nothing merges or deploys itself.",
+      title: "AI code fix by prompt | Onam Security",
+      description: data.metaDescription ?? data.sub,
       path: "/platform/ai-code-fix",
     }),
   component: () => <ProductPageTemplate data={data} video="codeSecurity" />,
