@@ -851,8 +851,8 @@ function PricingPage() {
             </h2>
             <p className="mt-4 text-[#CBD5E1] leading-relaxed">
               For organisations above 10,000 units or 500 developers, regulated industries, and
-              security providers who run Onam for their own clients. Everything in Complete, plus
-              SaaS and code security in one contract, with the controls and terms your procurement
+              security providers who run Onam for their own clients. Everything in Complete,
+              including SaaS security, plus code security in one contract, with the controls and terms your procurement
               team expects.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

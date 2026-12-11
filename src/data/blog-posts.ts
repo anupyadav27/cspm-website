@@ -2894,7 +2894,7 @@ If you include us, these are our answers to the questions that decide most POCs,
 | 1, 3. What does onboarding grant, and what runs in my account? | Posture scanning connects through read-only cloud roles you can read before you run them; agentless workload scanning runs inside your account. On AWS, Onam stores no secret: it assumes your role. |
 | 6. Which clouds get the full engine? | Posture rules on seven clouds (AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud, Kubernetes): 12,912 rule definitions, published per cloud. Definitions, not working checks: some are switched off or have no check yet. |
 | 9. Identity: on which clouds? | Shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes. Unused-access analysis (granted compared with used) runs on AWS and Google Cloud and needs cloud audit logs flowing into Onam; other clouds show granted access. |
-| 10. Code to cloud? | Code findings link to the cloud workload or image built from them, with the method and confidence shown; IaC matches are labelled as suggestions. Terraform findings can open a fix pull request. |
+| 10. Code to cloud? | Code findings link to the cloud workload or image built from them, with the method and confidence shown; IaC matches are labelled as suggestions. Terraform findings are fixed by prompt, like all code findings. |
 | 16–19. What is first, and why? | One security graph across clouds, so a path can cross a provider boundary. Each finding carries a FAIR-style loss estimate with its inputs shown: an estimate for ranking, not a prediction. |
 | 26. Frameworks? | 144 compliance frameworks: 119 with automated checks, 25 attestation-only. Controls with no automated check are marked for manual review. |
 
@@ -3484,7 +3484,7 @@ The first full scan of a mature codebase is usually discouraging. Some practical
 
 [Onam's Code Security engine](/platform/code-security) checks Terraform in a repository as part of every scan, alongside static analysis in 13 languages, dependency analysis, secret detection and CI workflow files (GitHub Actions, GitLab CI, Bitbucket Pipelines and Azure Pipelines). The template checks use Code Security's own rules; the posture engine checks what is deployed.
 
-**New since 26 November 2026: the link back from runtime.** Code findings now link to the cloud workload or image built from them, with the method and confidence of the match shown. IaC matches are labelled as suggestions, because a template-to-resource match is an inference. Terraform findings can open a fix pull request for your team to review.
+**New since 26 November 2026: the link back from runtime.** Code findings now link to the cloud workload or image built from them, with the method and confidence of the match shown. IaC matches are labelled as suggestions, because a template-to-resource match is an inference. Terraform findings are fixed by prompt, like all code findings.
 
 What Onam does not do here yet: it cannot gate a build on new findings only (a pipeline can start a scan itself and decide), and it does not comment on pull requests. For static-analysis findings in application code, [AI Code Fix](/platform/ai-code-fix) can rewrite the affected file on a separate branch for review; nothing merges itself. See [CI usage](/docs/code-security/ci).
 

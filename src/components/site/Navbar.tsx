@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown } from "@/components/site/icons";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { SUITE, AIOPS_COLOR, type SuiteKey, type SuiteProduct } from "@/data/product-suite";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { StatusBadge } from "@/components/site/ops/OpsUi";
 
 export { Logo } from "./Logo";
@@ -32,7 +33,7 @@ const resourceGroups: { heading: string; items: MenuItem[] }[] = [
   {
     heading: "Build",
     items: [
-      { title: "Documentation", href: "/docs", desc: "Onam Security and Onam AI, from first connection" },
+      { title: "Documentation", href: "/docs", desc: `Onam Security and ${AI_PRODUCT}, from first connection` },
       { title: "Connect a cloud", href: "/docs/onboarding/aws", desc: "Onboarding guides for all seven clouds" },
       { title: "Release notes", href: "/docs/release-notes", desc: "What changed, and when" },
     ],

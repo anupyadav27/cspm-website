@@ -39,7 +39,7 @@ Static analysis, secret detection, IaC checks and dependency analysis run on eve
 - **Shared advisories.** Dependency findings are matched against the same OSV and NVD advisory store the [Vulnerability engine](/docs/features/vulnerability-management) uses.
 - **Findings store.** Static-analysis findings are also written to the platform-wide findings store, tagged as code, with the file path as the resource.
 
-- **Code to cloud.** A code finding links to the cloud workload or container image built from that repository, shown as a Source block on the finding and on attack-path nodes, with the method used and how confident the match is. Matches made from infrastructure-as-code are labelled as suggestions. For Terraform findings, Onam can open a fix pull request.
+- **Code to cloud.** A code finding links to the cloud workload or container image built from that repository, shown as a Source block on the finding and on attack-path nodes, with the method used and how confident the match is. Matches made from infrastructure-as-code are labelled as suggestions. Terraform findings are fixed by prompt, like all code findings; Onam Security writes nothing to your repository.
 
 What it does **not** do yet: tell you whether a vulnerable dependency function is actually called, or trace a runtime misconfiguration back to its template line. Plan around those gaps rather than assume them away.
 

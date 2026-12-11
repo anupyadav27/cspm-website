@@ -2,6 +2,7 @@ import { Bot, type LucideIcon } from "@/components/site/icons";
 import { SERVICES, FRAMEWORKS } from "@/lib/product-facts";
 import { PRODUCTS, type ProductSummary } from "@/data/products";
 import { OPS_STATUS, type OpsStatus } from "@/data/operations";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
  * What a buyer navigates: Onam Security, and Onam AI — its AI security analyst.
@@ -145,7 +146,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
         desc: "CVEs in context, not just CVSS",
       },
       { title: "Code Security", href: "/platform/code-security", desc: "SAST, DAST, SCA, IaC" },
-      { title: "AI Code Fix", href: "/platform/ai-code-fix", desc: "Fixes pushed to a branch" },
+      { title: "AI Code Fix by prompt", href: "/platform/ai-code-fix", desc: "A fix prompt for your own AI" },
     ],
   },
   {
@@ -225,17 +226,17 @@ export const SUITE: SuiteProduct[] = [
     docs: "/docs/security/overview",
     groups: SECURITY_GROUPS,
     agent: {
-      name: "Onam AI",
+      name: AI_PRODUCT,
       href: "/onam-ai",
       status: "early",
     },
   },
   {
     // Key stays "aiops" so demo-form leads and ?product= links keep their value; the
-    // name a visitor sees is "Onam AI".
+    // name a visitor sees is AI_PRODUCT (src/data/ai-product.ts).
     key: "aiops",
-    name: "Onam AI",
-    short: "Onam AI",
+    name: AI_PRODUCT,
+    short: AI_PRODUCT,
     stage: "Your AI security analyst",
     href: "/onam-ai",
     icon: Bot,
@@ -243,10 +244,10 @@ export const SUITE: SuiteProduct[] = [
     badge: OPS_STATUS.early.label,
     question: "Can I ask my security data a question and get an answer I can check?",
     blurb:
-      "Your AI security analyst for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It suggests fixes and never changes your cloud without a person's approval.",
+      "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It carries out a fix only after a person approves that exact change.",
     image: "/images/products/onam-ai.svg",
     imageAlt:
-      "Drawing of Onam AI's suggested fixes: each fix, the evidence behind it, and whether a person approved it.",
+      `Drawing of ${AI_PRODUCT}'s suggested fixes: each fix, the evidence behind it, and whether a person approved it.`,
     imageLabel: "Drawing, sample data",
     docs: "/docs/operations/overview",
     groups: [
