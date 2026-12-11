@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MarketplaceLine } from "@/components/site/MarketplaceStrip";
 import { Logo } from "./Logo";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { Youtube, Twitter, Linkedin, Github, type LucideIcon } from "@/components/site/icons";
 
 /** Official brand profiles. Mirrored in the Organization `sameAs` array. */
@@ -45,7 +46,7 @@ const productCols: Col[] = [
     ],
   },
   {
-    title: "Onam AI",
+    title: AI_PRODUCT,
     to: "/onam-ai",
     badge: "Early access",
     links: [

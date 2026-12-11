@@ -1142,6 +1142,10 @@ export const platformPages: Record<string, ProductPageData> = {
         a: `That is the job of ${AI_PRODUCT}, in early access. Library and template fixes run as an ${AI_PRODUCT} action, and only after your team approves that exact change.`,
       },
       {
+        q: "Is my source code sent to a language model?",
+        a: "Not for the fix prompt. The fix prompt for a code finding is built from a template on Onam's side; no language model is called to make it, and your own AI assistant makes the change. Separately, if a customer admin switches on AI for the tenant (it is off by default), optional AI features send code to a model: AI Code Fix and editor fix suggestions send the affected file (or the function around the finding for files over 300 lines), and AI review sends about 30 lines around each new finding with secrets masked. The model is Amazon Bedrock in Onam's AWS account, or a model you chose.",
+      },
+      {
         q: "What if the generated fix is wrong?",
         a: "Treat it as a proposed change from a fast colleague. Your assistant writes it, your developer reviews it and your pipeline tests it before it merges. The scan that runs after you merge confirms whether the finding closed.",
       },
@@ -1757,7 +1761,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into your own assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
       "Code findings reach your developers' own AI coding assistant through the Onam MCP server and Fix with your AI in VS Code. Onam Security does not write code into your repository.",
       "Vulnerable dependencies show the fixed version from the advisory where one exists, so the upgrade to make is named rather than left for someone to research.",
-      `Where you want Onam to do the work, ${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change. Blocking always goes through your own tools.`,
+      `Where you want Onam to do the work, ${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change. Blocking always goes through your own tools. Today only the Asset and Security agents work, on AWS first.`,
     ],
     whatYouGet: [
       "Remediation guidance per rule, plus an AI fix prompt for CLI, Terraform or console steps",
@@ -1779,7 +1783,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools.`,
+        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools. Today only the Asset agent and the Security agent work, on AWS first, over Onam Security data; others, such as Compliance and Data, are still in development.`,
       },
       {
         q: "How do I know a fix worked?",
