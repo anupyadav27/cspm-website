@@ -1,4 +1,5 @@
 import type { ProductSections } from "./product-sections.types";
+import { SERVICES, fmt } from "@/lib/product-facts";
 import { AI_PRODUCT } from "./ai-product";
 import {
   AlertTriangle, BarChart3, BookOpenText, Boxes, Calculator, CalendarCheck, ClipboardCheck,
@@ -745,7 +746,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Enumerate every resource",
         body: "Discovery enumerates resources across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes using read-only credentials.",
-        proof: "672 services, seven clouds",
+        proof: `${fmt(SERVICES)} services, seven clouds`,
         icon: ScanSearch,
       },
       {
@@ -773,7 +774,7 @@ export const sectionsB: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "One inventory across seven clouds",
-        body: "Resources across seven clouds and 672 services in one view, with multi-account and multi-subscription rollup.",
+        body: `Resources across seven clouds and ${fmt(SERVICES)} services in one view, with multi-account and multi-subscription rollup.`,
         icon: Boxes,
       },
       {

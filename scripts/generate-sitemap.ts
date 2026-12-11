@@ -8,6 +8,17 @@ import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { SITE_URL } from "../src/lib/seo";
+import {
+  CLOUDS,
+  CSPM_POSTURE_RULES,
+  ENGINES,
+  FRAMEWORKS,
+  RULE_CATALOG_TOTAL,
+  SAAS_PLATFORMS,
+  SERVICES,
+  fmt,
+} from "../src/lib/product-facts";
+import { AI_PRODUCT } from "../src/data/ai-product";
 import { allDocSlugs, DOC_SECTIONS, getDocArticle } from "../src/data/docs";
 import { BLOG_POSTS } from "../src/data/blog-posts";
 import { LEARN_ARTICLES } from "../src/data/learn-articles";
@@ -296,8 +307,8 @@ const industries = [
 const llms = `# Onam
 
 > Onam (${SITE_URL}) is Onam Security: cloud security, SaaS security and code security on one
-> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. Its AI
-> security analyst (early access) carries out a fix itself only after you approve that exact change.
+> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. ${AI_PRODUCT},
+> its AI security analyst and agentic SOC (early access), carries out the fix after you approve that exact change.
 >
 > The company, Onam Security, is based in Noida, India (office: Sector-62,
 > Noida, Uttar Pradesh), founded by Anup Yadav. Its product, Onam Security, is priced per unit:
@@ -319,22 +330,22 @@ Full site content (docs + blog, one file): ${SITE_URL}/llms-full.txt
 
 ## Products
 
-- [Onam Security](${SITE_URL}/platform): cloud, SaaS and code security — posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, SaaS per unit, code per developer, or an Enterprise contract; prices at ${SITE_URL}/pricing. A free one-time audit scan of one cloud account is available: ${SITE_URL}/audit-scan
-- [Onam AI](${SITE_URL}/onam-ai) (early access, by invitation): your AI security analyst for Onam Security. Ask about findings, attack paths and data security; answers cite their evidence and mask sensitive values. It suggests fixes and never changes a customer cloud without a named person's approval. Executing approved changes is on the roadmap. Design: ${SITE_URL}/onam-ai/architecture
+- [Onam Security](${SITE_URL}/platform): cloud, SaaS and code security — posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at ${SITE_URL}/pricing. A free one-time audit scan of one cloud account is available: ${SITE_URL}/audit-scan
+- [${AI_PRODUCT}](${SITE_URL}/onam-ai) (early access, by invitation): your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; answers cite their evidence and mask sensitive values. ${AI_PRODUCT} carries out the fix after you approve that exact change (early access); blocking goes through your own tools. Design: ${SITE_URL}/onam-ai/architecture
 
 Key facts:
-- 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
-- 30 detection and analysis engines; 12,912 cloud posture rule definitions across the 7 clouds (11,856 of them CSPM posture rule definitions), published per cloud: AWS 2,983, Azure 2,306, OCI 2,275, Google Cloud 1,826, Alibaba Cloud 1,785, Kubernetes 1,072, IBM Cloud 665. These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
-- 672 cloud services in the rule catalogue: 147 AWS, 121 Azure, 99 GCP, 91 Alibaba Cloud, 77 Kubernetes, 69 OCI, 68 IBM Cloud
-- 144 compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security (SSPM) posture checks for 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, Okta
+- ${CLOUDS} cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
+- ${ENGINES} detection and analysis engines; ${fmt(RULE_CATALOG_TOTAL)} cloud posture rule definitions across the ${CLOUDS} clouds (${fmt(CSPM_POSTURE_RULES)} of them CSPM posture rule definitions). These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
+- ${SERVICES} cloud services in the rule catalogue across the ${CLOUDS} clouds
+- ${FRAMEWORKS} compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
+- SaaS security (SSPM) posture checks for ${SAAS_PLATFORMS} platforms, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta; SaaS security is included in the plan
 - 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment
 - All clouds, SaaS platforms, and engines write into one graph: attack paths can cross clouds, and only edges confirmed by evidence are walked
 - Unified CNAPP posture score across 7 pillars: CSPM, CDR and identity, CWPP, DSPM, network, threat, AppSec
 - FAIR-style loss estimate per finding (minimum, likely, maximum) from EPSS, exposure, records, data sensitivity, asset value and regulation, raised for findings on attack paths
-- Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; for static-analysis code findings, AI Code Fix pushes corrected files to a separate branch for review
+- Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; code findings get a ready fix prompt for the developer's own AI coding assistant through the Onam MCP server and VS Code
 - Code security in the same console: SAST (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring, and DAST — see ${SITE_URL}/platform/code-security
 - AI assistant with 13 domain specialists answers posture questions from live findings, read-only and tenant-scoped
 

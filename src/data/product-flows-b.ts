@@ -1,4 +1,5 @@
 import type { FlowData } from "./product-flows.types";
+import { SERVICES, fmt } from "@/lib/product-facts";
 
 /** Dataflow diagrams, batch b. See product-flows.types.ts for the rules. */
 export const flowsB: Record<string, FlowData> = {
@@ -803,7 +804,7 @@ export const flowsB: Record<string, FlowData> = {
       "How Onam Remediation works: posture findings, code findings, vulnerable dependencies and attack paths go into Onam Remediation, which attaches each rule's written guidance, writes an AI fix prompt naming the resource, delivers code fix prompts to your developers' own AI assistant through the Onam MCP server and VS Code, and re-checks the resource on the next scan. An example shows a Terraform change, drafted by your own assistant, that blocks public access to a storage bucket. The outputs are fix guidance for CLI, Terraform or console, an AI fix prompt, code fix prompts, fixed versions from the advisory, tickets and alerts, and fixes verified on the next scan. Onam Security never applies a fix itself.",
   },
 
-  // inventory: sub (seven clouds, 672 services, graph), mechanism (read-only enumeration, normalised model, relationships, every scan, every engine reads it), whatYouGet, faqs (read-only, next scan, REST API).
+  // inventory: sub (seven clouds, all services, graph), mechanism (read-only enumeration, normalised model, relationships, every scan, every engine reads it), whatYouGet, faqs (read-only, next scan, REST API).
   inventory: {
     heading: "From every cloud account to one connected inventory",
     intro:
@@ -833,7 +834,7 @@ export const flowsB: Record<string, FlowData> = {
         "Map relationships",
         "Refresh every scan",
       ],
-      footer: "672 services across seven clouds",
+      footer: `${fmt(SERVICES)} services across seven clouds`,
     },
     visual: {
       kind: "hub",
@@ -894,7 +895,7 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "New resources appear at the next scan, not instantly. Discovery runs as the first stage of every scan.",
     caption:
-      "How Onam Discovery works: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes are enumerated with read-only roles, service principals or service accounts, covering 672 services. Onam normalises each resource into a shared model, maps the relationships between resources and refreshes the inventory on every scan. An example resource sits in a subnet, has an assumed role and an attached volume, and has no owner tag. The outputs are a unified inventory, a relationship graph that attack paths walk, untagged and orphaned resource reports, resource history, coverage reporting and access through the REST API.",
+      `How Onam Discovery works: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes are enumerated with read-only roles, service principals or service accounts, covering ${fmt(SERVICES)} services. Onam normalises each resource into a shared model, maps the relationships between resources and refreshes the inventory on every scan. An example resource sits in a subnet, has an assumed role and an attached volume, and has no owner tag. The outputs are a unified inventory, a relationship graph that attack paths walk, untagged and orphaned resource reports, resource history, coverage reporting and access through the REST API.`,
   },
 
   // cnapp: sub (seven pillars, one score), mechanism (0–100 pillars, fixed weights, risk band, rebalancing, trend, one findings model with context-raised severity and fix-by date), whatYouGet, faqs (CIEM is not a pillar).

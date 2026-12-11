@@ -11,6 +11,27 @@ import {
 } from "@/data/product-suite";
 import { OPS_USE_CASES } from "@/data/operations";
 import { StatusBadge } from "@/components/site/ops/OpsUi";
+import { AI_PRODUCT } from "@/data/ai-product";
+
+/**
+ * The AI product's visible name comes from AI_PRODUCT (owner, 11 Dec 2026: the AI security analyst
+ * and agentic SOC are ONE product). The shared suite data still carries the older name, so every
+ * component in this file renders through this view and shows one name on every page that uses it.
+ */
+const renameAi = (t: string) => t.replace(/Onam AI(?! Security| Assistant)/g, AI_PRODUCT);
+const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
+  ...p,
+  name: p.key === "aiops" ? AI_PRODUCT : p.name,
+  short: p.key === "aiops" ? AI_PRODUCT : p.short,
+  imageAlt: renameAi(p.imageAlt),
+  blurb:
+    p.key === "aiops"
+      ? "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It carries out a fix only after a person approves that exact change."
+      : renameAi(p.blurb),
+  agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
+}));
+const suite = (k: SuiteKey) => SUITE_VIEW.find((x) => x.key === k)!;
+
 
 /**
  * Homepage sections built on src/data/product-suite.ts, plus SuiteStrip, which the
@@ -46,7 +67,7 @@ function IconTile({ p, size = "md" }: { p: SuiteProduct; size?: "sm" | "md" }) {
   );
 }
 
-/* ============================ PRODUCT SUITE (tabs) ============================
+/* ============================ PRODUCT SUITE_VIEW (tabs) ============================
  * One panel each for Onam Security and Onam AI. Tabs keep both names in view while
  * one is open. All panels render (hidden ones with `hidden`) so every product's copy
  * is in the HTML for search engines and for no-JS readers.
@@ -62,7 +83,7 @@ export function ProductSuite() {
             What you get
           </div>
           <h2 className="mt-3 font-display font-black text-[#0B1220] text-3xl md:text-[44px] tracking-tight leading-[1.08] text-balance">
-            Onam Security finds the risk. Onam AI helps you work through it.
+            Onam Security finds the risk. {AI_PRODUCT} helps you work through it.
           </h2>
           <p className="mt-4 text-lg text-[#475569] leading-relaxed">
             Cloud, SaaS and code security on one security graph, and an AI security analyst that
@@ -75,7 +96,7 @@ export function ProductSuite() {
           aria-label="Onam products"
           className="mt-10 grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F1F5FB] border border-[#E5E9F0]"
         >
-          {SUITE.map((p) => {
+          {SUITE_VIEW.map((p) => {
             const on = p.key === active;
             return (
               <button
@@ -88,17 +109,17 @@ export function ProductSuite() {
                 onClick={() => setActive(p.key)}
                 onKeyDown={(e) => {
                   // WAI-ARIA tabs: arrows move between tabs, Home/End jump to the ends.
-                  const i = SUITE.findIndex((x) => x.key === p.key);
+                  const i = SUITE_VIEW.findIndex((x) => x.key === p.key);
                   const next =
-                    e.key === "ArrowRight" ? (i + 1) % SUITE.length
-                    : e.key === "ArrowLeft" ? (i - 1 + SUITE.length) % SUITE.length
+                    e.key === "ArrowRight" ? (i + 1) % SUITE_VIEW.length
+                    : e.key === "ArrowLeft" ? (i - 1 + SUITE_VIEW.length) % SUITE_VIEW.length
                     : e.key === "Home" ? 0
-                    : e.key === "End" ? SUITE.length - 1
+                    : e.key === "End" ? SUITE_VIEW.length - 1
                     : -1;
                   if (next < 0) return;
                   e.preventDefault();
-                  setActive(SUITE[next].key);
-                  document.getElementById(`tab-${SUITE[next].key}`)?.focus();
+                  setActive(SUITE_VIEW[next].key);
+                  document.getElementById(`tab-${SUITE_VIEW[next].key}`)?.focus();
                 }}
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3 py-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
@@ -124,7 +145,7 @@ export function ProductSuite() {
           })}
         </div>
 
-        {SUITE.map((p) => (
+        {SUITE_VIEW.map((p) => (
           <SuitePanel key={p.key} p={p} hidden={p.key !== active} />
         ))}
       </div>
@@ -251,7 +272,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
  * every line; saying what is not ready yet is what makes the rest believable.
  */
 export function OnamAiSpotlight() {
-  const ai = getSuite("aiops");
+  const ai = suite("aiops");
   const cases = OPS_USE_CASES.filter((u) => u.status === "early").slice(0, 3);
 
   return (
@@ -261,7 +282,7 @@ export function OnamAiSpotlight() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12px] font-bold uppercase tracking-widest text-[#A5B4FC]">
-                Onam AI
+                {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
             </div>
@@ -281,7 +302,7 @@ export function OnamAiSpotlight() {
                   ["Numbers come with evidence.", "Each one links to the query and scan behind it."],
                   ["Sensitive values stay masked.", "Secrets, keys and data values are not shown in answers."],
                   [
-                    "It suggests; a person approves.",
+                    "It acts only after a person approves.",
                     "You see the diff and the rollback first, and the approval covers only that change.",
                   ],
                   [
@@ -301,7 +322,7 @@ export function OnamAiSpotlight() {
                 to="/onam-ai"
                 className="inline-flex items-center gap-2 rounded-[10px] bg-[#4F46E5] px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-[#4338CA]"
               >
-                Meet Onam AI <ArrowRight className="h-4 w-4" />
+                Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/request-demo"
@@ -359,7 +380,7 @@ export function OneFoundation() {
     },
     {
       t: "One console, one login",
-      b: "Cloud, SaaS and code security and the Onam AI workspace run in the same console, behind the same login.",
+      b: `Cloud, SaaS and code security and the ${AI_PRODUCT} workspace run in the same console, behind the same login.`,
     },
     {
       t: "Read-only by default",
@@ -395,7 +416,7 @@ export function OneFoundation() {
   );
 }
 
-/* ============================ SUITE STRIP ============================
+/* ============================ SUITE_VIEW STRIP ============================
  * The closing band on the Onam Security and Onam AI pages: both cards, with the
  * current one marked.
  */
@@ -408,15 +429,16 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
             Onam
           </div>
           <h2 className="mt-3 font-display font-extrabold text-[#0B1220] text-3xl tracking-tight">
-            {getSuite(current).name} works with {getSuite(current === "aiops" ? "security" : "aiops").name}.
+            {suite(current).name} works with {suite(current === "aiops" ? "security" : "aiops").name}.
           </h2>
           <p className="mt-3 text-[#475569]">
-            Onam Security finds and ranks risk across cloud, SaaS and code. Onam AI, your AI
-            security analyst, answers questions about those findings and suggests fixes.
+            Onam Security finds and ranks risk across cloud, SaaS and code. {AI_PRODUCT}, your AI
+            security analyst, investigates those findings and carries out a fix only after you
+            approve that exact change (early access).
           </p>
         </div>
         <div className="mt-10 grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
-          {SUITE.map((p) => {
+          {SUITE_VIEW.map((p) => {
             const here = p.key === current;
             return (
               <Link

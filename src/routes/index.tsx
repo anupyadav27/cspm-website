@@ -17,8 +17,8 @@ import { ComicFaq } from "@/components/site/ComicFaq";
  * the AI security analyst and agentic SOC (name in src/data/ai-product.ts). Old product
  * addresses 301, see src/data/retired-pages.ts.
  *
- * Order: what Onam is (hero + layers, which name the clouds) -> Security and Onam AI
- * (tabs) -> Onam AI highlighted -> what they share -> FAQ -> CTA. The security
+ * Order: what Onam is (hero + layers, which name the clouds) -> Security and the AI product
+ * (tabs) -> the AI product highlighted -> what they share -> FAQ -> CTA. The security
  * spotlight (attack path) lives on /platform only.
  */
 export const Route = createFileRoute("/")({
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Onam Security — cloud, SaaS and code security with an AI security analyst",
       description:
-        "Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with Onam AI, your AI security analyst, in early access.",
+        `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with ${AI_PRODUCT}, your AI security analyst, in early access.`,
       path: "/",
       image: "/og/home.png",
     }),
@@ -59,14 +59,14 @@ function HomePage() {
 const PLATFORM_FAQ = [
   {
     q: "What is Onam?",
-    a: "Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, Onam AI, your AI security analyst, works through the findings with you. Onam AI is in early access.",
+    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, ${AI_PRODUCT}, your AI security analyst, works through the findings with you. ${AI_PRODUCT} is in early access.`,
   },
   {
-    q: "What does Onam AI do with all those alerts?",
-    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), routes each finding to the team that owns it, flags likely false positives for your team to confirm, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It suggests; a person approves every change.",
+    q: `What does ${AI_PRODUCT} do with all those alerts?`,
+    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), routes each finding to the team that owns it, flags likely false positives for your team to confirm, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change.",
   },
   {
-    q: "How do my developers fix what Onam AI hands over?",
+    q: `How do my developers fix what ${AI_PRODUCT} hands over?`,
     a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding agent in VS Code can read the ticket through the Jira or ServiceNow MCP server and draft the fix in your code. Your team reviews and merges as usual, and the next scan re-checks the resource and confirms the fix.",
   },
   {
@@ -97,12 +97,12 @@ const HOME_JSONLD = [
     operatingSystem: "Cloud (SaaS)",
     url: SITE_URL,
     description:
-      "Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with Onam AI, the AI security analyst, in early access.",
+      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with ${AI_PRODUCT}, the AI security analyst, in early access.`,
     featureList: [
       "Cloud security: CSPM, CIEM, DSPM, CWPP, vulnerability management, AI security, attack paths, threat detection and compliance",
       "SaaS security (SSPM): Microsoft 365, Google Workspace, GitHub, Snowflake and more",
       "Code security: SAST, secrets, IaC, SCA with SBOM, and DAST",
-      "Onam AI (early access): an AI security analyst that answers questions about findings, attack paths and data security, masks sensitive values and suggests fixes for human approval",
+      `${AI_PRODUCT} (early access): an AI security analyst and agentic SOC that answers questions about findings, attack paths and data security, masks sensitive values and carries out a fix after a person approves that exact change`,
     ],
     publisher: { "@type": "Organization", name: "Onam", url: SITE_URL },
   },

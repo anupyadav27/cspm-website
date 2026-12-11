@@ -1,4 +1,5 @@
 import type { ProductSections } from "./product-sections.types";
+import { SERVICES, fmt } from "@/lib/product-facts";
 import {
   Activity, AlertTriangle, BarChart3, BookOpen, Box, Boxes, Bug, Calculator, CheckCircle2, CheckSquare,
   ClipboardCheck, ClipboardList, Clock, Cloud, Container, Crosshair, Database, Eye, FileCheck2, FileCode2,
@@ -91,8 +92,8 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Connect through read-only roles",
-        body: "Onam discovers each connected account's resources across 672 services, with region and account recorded. Posture scanning uses read-only IAM roles, service principals or service accounts.",
-        proof: "Resources across 672 services",
+        body: `Onam discovers each connected account's resources across ${fmt(SERVICES)} services, with region and account recorded. Posture scanning uses read-only IAM roles, service principals or service accounts.`,
+        proof: `Resources across ${fmt(SERVICES)} services`,
         icon: Plug,
       },
       {

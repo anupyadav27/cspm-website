@@ -1093,7 +1093,7 @@ export const flowsA: Record<string, FlowData> = {
       ],
       badge: "Written by your own assistant",
     },
-    visualNote: { text: "Only the flagged line changes", color: "#047857" },
+    visualNote: { text: "Example: the prompt targets the flagged line", color: "#047857" },
     outputs: [
       {
         id: "prompt",

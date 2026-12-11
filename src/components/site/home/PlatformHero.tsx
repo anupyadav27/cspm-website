@@ -3,6 +3,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { Backdrop } from "@/components/site/system";
 import { CLOUDS } from "@/lib/product-facts";
 import { cn } from "@/lib/utils";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
  * Homepage top: the hero and the Onam Security spotlight (the priced attack path, used
@@ -25,7 +26,7 @@ const HERO_LINES = [
   { label: "Cloud security", Icon: Cloud, color: "#2563EB" },
   { label: "SaaS security", Icon: AppWindow, color: "#8B5CF6" },
   { label: "Code security", Icon: FileCode2, color: "#0891B2" },
-  { label: "Onam AI", Icon: Bot, color: "#4F46E5" },
+  { label: AI_PRODUCT, Icon: Bot, color: "#4F46E5" },
 ];
 
 export function Hero() {
@@ -54,7 +55,7 @@ export function Hero() {
 
         <p className="mt-6 text-lg text-[#9FB0CC] leading-relaxed max-w-2xl mx-auto text-pretty">
           For teams on AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud or IBM Cloud. Onam ranks
-          what an attacker could actually use and shows the fix. Onam AI, your AI security analyst, answers
+          what an attacker could actually use and shows the fix. {AI_PRODUCT}, your AI security analyst, answers
           questions about your findings.
         </p>
 

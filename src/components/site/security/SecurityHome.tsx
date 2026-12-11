@@ -1056,7 +1056,7 @@ export function PlatformPillars() {
         { title: "CSPM", q: "What's misconfigured, cloud by cloud?", metric: "11,856 posture rule definitions", to: "/platform/cspm" },
         { title: "CIEM", q: "Which identities are quietly over-privileged?", metric: "30-day behavioral baselines", to: "/platform/ciem" },
         { title: "IAM Security", q: "Who has access to what?", metric: "Policies · users · roles", to: "/platform/iam" },
-        { title: "Asset Inventory", q: "What do we run, and where?", metric: "672 services · 7 clouds", to: "/platform/inventory" },
+        { title: "Asset Inventory", q: "What do we run, and where?", metric: `${fmt(SERVICES)} services · 7 clouds`, to: "/platform/inventory" },
         { title: "Network Security", q: "Where is the network open to the internet?", metric: "7-layer topology analysis", to: "/platform/network-security" },
         { title: "API Security", q: "Which APIs are open to the world?", metric: "241 API posture rules", to: "/platform/api-security" },
       ],

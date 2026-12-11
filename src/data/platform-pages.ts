@@ -3,6 +3,7 @@ import {
   Cpu, Box, Bug, Terminal, TrendingUp, CheckSquare, Layers,
   Radar, Blocks, Server, Webhook, HardDrive, Lock, Bot, Wrench, Boxes, ShieldHalf, Wand2,
 } from "@/components/site/icons";
+import { SERVICES, fmt } from "@/lib/product-facts";
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
 import { AI_PRODUCT } from "@/data/ai-product";
 
@@ -115,7 +116,7 @@ export const platformPages: Record<string, ProductPageData> = {
     painPoint:
       "Your DevOps team ships new resources every week. By Friday a few of them are misconfigured: a security group open to the internet, an S3 bucket with public read, an RDS instance with no encryption. Nobody meant it. They are defaults nobody changed, and manual audits can't keep pace with how fast the cloud changes.",
     mechanism: [
-      "When you connect a cloud account, Onam discovers its resources across 672 services, with region and account recorded for each. Posture scanning connects through read-only cloud roles: IAM roles, service principals or service accounts.",
+      `When you connect a cloud account, Onam discovers its resources across ${fmt(SERVICES)} services, with region and account recorded for each. Posture scanning connects through read-only cloud roles: IAM roles, service principals or service accounts.`,
       "Each resource is evaluated by one cloud-agnostic engine that records PASS, FAIL or ERROR for every rule and resource. The catalogue holds 11,856 posture rule definitions (AWS 2,633, Azure 2,173, OCI 2,163, Alibaba 1,735, GCP 1,558, Kubernetes 1,023, IBM 571); a definition that is switched off or has no check yet is still counted, so not every one runs as a working check today.",
       "Every rule carries its severity, rationale, references, remediation guidance, compliance mappings and MITRE ATT&CK tactics and techniques, so each finding arrives with the why and the how-to-fix.",
       "Severity is raised when context makes a finding worse: the resource is exposed and sits on an attack path, it is one of your most valuable assets, or an active threat touches it. Each finding also gets a fix-by date.",
@@ -1778,7 +1779,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools, such as your EDR, admission controller or CI pipeline.`,
+        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools, such as your firewall or identity provider.`,
       },
       {
         q: "How do I know a fix worked?",
@@ -1799,19 +1800,19 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: blue400,
     label: "Asset Inventory & Discovery",
     question: "What do you run across every cloud, in one list?",
-    headline: "Cloud asset inventory across seven clouds and 672 services, with the links between resources mapped.",
-    sub: "The discovery engine is the foundation every other engine reads from: continuous, read-only enumeration of every resource across seven clouds and 672 services, with the relationships between them modelled as a graph.",
+    headline: `Cloud asset inventory across seven clouds and ${fmt(SERVICES)} services, with the links between resources mapped.`,
+    sub: `The discovery engine is the foundation every other engine reads from: continuous, read-only enumeration of every resource across seven clouds and ${fmt(SERVICES)} services, with the relationships between them modelled as a graph.`,
     painPoint:
       "Ask three teams how many cloud accounts the company has and you will get three numbers. The spreadsheet is a year old, the tagging standard was adopted by two of nine teams, and the account someone opened for a proof of concept in 2022 is still running, still billed, and still has a production database in it. Every security control you own applies only to the resources you know about.",
     mechanism: [
-      "Discovery enumerates every resource across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes (672 services in total) using read-only credentials.",
+      `Discovery enumerates every resource across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes (${fmt(SERVICES)} services in total) using read-only credentials.`,
       "Each resource is normalised into a shared model, so an AWS security group and an Azure network security group are comparable objects rather than two vendor formats.",
       "Relationships are modelled explicitly: which instance sits in which subnet, which role is assumed by which function, which volume is attached where. Together they form the graph that attack-path analysis walks.",
       "Discovery runs on every scan, so new resources appear in inventory at the next scan and deleted resources are retired rather than lingering.",
       "Every other engine reads from this inventory, which is why a resource cannot be evaluated by one engine and invisible to another.",
     ],
     whatYouGet: [
-      "Unified inventory across seven clouds and 672 services",
+      `Unified inventory across seven clouds and ${fmt(SERVICES)} services`,
       "Normalised resource model: comparable objects across providers",
       "Relationship graph: the dependency map attack paths are computed on",
       "Refreshed on every scan, with new resources picked up at the next scan",
@@ -1823,7 +1824,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "How many services does discovery cover?",
-        a: "672 services across seven providers: 147 on AWS, 121 on Azure, 99 on GCP, 91 on Alibaba Cloud, 77 on Kubernetes, 69 on OCI and 68 on IBM Cloud. Coverage expands with each rule-catalogue release.",
+        a: `${fmt(SERVICES)} services across seven providers: 148 on AWS, 123 on Azure, 102 on GCP, 91 on Alibaba Cloud, 78 on Kubernetes, 69 on OCI and 68 on IBM Cloud. Coverage expands with each rule-catalogue release.`,
       },
       {
         q: "Does discovery need write access?",

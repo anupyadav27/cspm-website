@@ -37,6 +37,7 @@ import { CloudLogo } from "@/components/site/CloudLogo";
 import { CompassMark } from "@/components/site/Logo";
 import { useReducedMotion } from "@/components/site/product/DataFlow";
 import { CODE_HOSTS, SAAS_APPS, type SliderItem } from "./SourceSlider";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
  * How Onam Security fits together: the homepage's first visual.
@@ -456,7 +457,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
           aria-hidden
         />
         <span className="truncate">
-          <b className="font-semibold text-ink">Onam AI:</b>{" "}
+          <b className="font-semibold text-ink">{AI_PRODUCT}:</b>{" "}
           {still ? "Done. The real threats are handed to you." : `${STEPS[step].doing}…`}
         </span>
       </p>
@@ -533,7 +534,7 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
           <CompassMark size={20} />
         </span>
         <div className="leading-tight">
-          <div className="font-display text-[17px] font-semibold">Onam AI</div>
+          <div className="font-display text-[17px] font-semibold">{AI_PRODUCT}</div>
           <div className="text-[13px] text-on-night-muted">Your AI security analyst</div>
         </div>
       </div>
@@ -630,7 +631,7 @@ function LaptopIde({ t }: { t: number }) {
           </div>
           <div className="grid grid-cols-1 sm:h-[124px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="border-b border-white/10 p-2 sm:border-b-0 sm:border-r">
-              <div className="mb-1 px-1 text-[12px] text-[#9CA3AF]">Tickets from Onam AI</div>
+              <div className="mb-1 px-1 text-[12px] text-[#9CA3AF]">Tickets from {AI_PRODUCT}</div>
               <ul className="space-y-0.5">
                 {FIXES.map((f, k) => {
                   const fixed = k < ticket;
@@ -756,7 +757,7 @@ export function PlatformLayers() {
           <figcaption className="sr-only">
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
             SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
-            shared inventory and security graph. 3, Onam AI works the queue: it ranks alerts by real
+            shared inventory and security graph. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
             risk, routes each finding to its owner, flags likely false positives for your team to
             confirm, cuts the queue to what needs you, and raises a Jira or ServiceNow ticket with
             an AI fix prompt. Your coding agent in VS Code reads the ticket through MCP and drafts
@@ -924,7 +925,7 @@ export function PlatformLayers() {
             {/* 3 · Onam AI */}
             <ColHead
               n="03"
-              title="Onam AI"
+              title={AI_PRODUCT}
               sub="Decides what to fix first, and who fixes it"
               className="mt-5 lg:col-start-3 lg:row-start-1 lg:mt-0"
             >
