@@ -330,7 +330,7 @@ Full site content (docs + blog, one file): ${SITE_URL}/llms-full.txt
 
 ## Products
 
-- [Onam Security](${SITE_URL}/platform): cloud, SaaS and code security — posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at ${SITE_URL}/pricing. A free one-time audit scan of one cloud account is available: ${SITE_URL}/audit-scan
+- [Onam Security](${SITE_URL}/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at ${SITE_URL}/pricing. A free one-time audit scan of one cloud account is available: ${SITE_URL}/audit-scan
 - [${AI_PRODUCT}](${SITE_URL}/onam-ai) (early access, by invitation): your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; answers cite their evidence and mask sensitive values. ${AI_PRODUCT} carries out the fix after you approve that exact change (early access); blocking goes through your own tools. Design: ${SITE_URL}/onam-ai/architecture
 
 Key facts:
@@ -338,7 +338,7 @@ Key facts:
 - ${ENGINES} detection and analysis engines; ${fmt(RULE_CATALOG_TOTAL)} cloud posture rule definitions across the ${CLOUDS} clouds (${fmt(CSPM_POSTURE_RULES)} of them CSPM posture rule definitions). These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
 - ${SERVICES} cloud services in the rule catalogue across the ${CLOUDS} clouds
 - ${FRAMEWORKS} compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security (SSPM) posture checks for ${SAAS_PLATFORMS} platforms, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta; SaaS security is included in the plan
+- SaaS security covering ${SAAS_PLATFORMS} SaaS platforms, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta; SaaS security is included in the plan
 - 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment

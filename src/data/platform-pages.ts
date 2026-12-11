@@ -1779,7 +1779,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools, such as your firewall or identity provider.`,
+        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools.`,
       },
       {
         q: "How do I know a fix worked?",
