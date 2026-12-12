@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { CompassMark } from "@/components/site/Logo";
 import { faqJsonLd } from "@/lib/seo";
 
 /**
@@ -52,6 +51,17 @@ function YouAvatar() {
   );
 }
 
+/** The AI's avatar: the "agent" field mark (a node inside a bracket pair). Never the Onam logo. */
+function AgentMark() {
+  return (
+    <svg width={28} height={28} viewBox="0 0 24 24" aria-hidden>
+      <path d="M8 5H5v14h3" fill="none" stroke={INK} strokeWidth="1.5" strokeLinecap="square" />
+      <path d="M16 5h3v14h-3" fill="none" stroke={INK} strokeWidth="1.5" strokeLinecap="square" />
+      <rect x="10.5" y="10.5" width="3" height="3" fill={INK} />
+    </svg>
+  );
+}
+
 function Avatar({ who }: { who: "you" | "onam" }) {
   return (
     <div className="flex w-12 shrink-0 flex-col items-center gap-1 sm:w-14" aria-hidden>
@@ -60,7 +70,7 @@ function Avatar({ who }: { who: "you" | "onam" }) {
           who === "onam" ? "bg-white" : ""
         }`}
       >
-        {who === "you" ? <YouAvatar /> : <CompassMark size={28} />}
+        {who === "you" ? <YouAvatar /> : <AgentMark />}
       </div>
       <span className="font-display text-[12px] font-extrabold uppercase tracking-wide text-ink">
         {who === "you" ? "You" : "Onam"}

@@ -35,20 +35,30 @@ const MARKS: Record<MarkId, { regular: MarkEl[]; small: MarkEl[] }> = {
       ],
       [
         "line",
-        "tick-e",
-        { x1: "29", y1: "16", x2: "26", y2: "16", stroke: "M", "stroke-width": "2" },
+        "tick-ne",
+        { x1: "25.19", y1: "6.81", x2: "23.78", y2: "8.22", stroke: "M", "stroke-width": "2" },
       ],
       [
         "line",
-        "tick-w",
-        { x1: "3", y1: "16", x2: "6", y2: "16", stroke: "M", "stroke-width": "2" },
+        "tick-se",
+        { x1: "25.19", y1: "25.19", x2: "23.78", y2: "23.78", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-sw",
+        { x1: "6.81", y1: "25.19", x2: "8.22", y2: "23.78", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-nw",
+        { x1: "6.81", y1: "6.81", x2: "8.22", y2: "8.22", stroke: "M", "stroke-width": "2" },
       ],
       [
         "polygon",
         "needle",
-        { points: "16,7.25 20,16 16,24.75 12,16", fill: "none", stroke: "M", "stroke-width": "2" },
+        { points: "16,7.5 19,16 16,24.5 13,16", fill: "none", stroke: "M", "stroke-width": "2" },
       ],
-      ["polygon", "needle-north", { points: "16,7.25 20,16 12,16", fill: "M" }],
+      ["polygon", "needle-north", { points: "16,7.5 19,16 13,16", fill: "M" }],
     ],
     small: [
       [
@@ -57,26 +67,11 @@ const MARKS: Record<MarkId, { regular: MarkEl[]; small: MarkEl[] }> = {
         { cx: "16", cy: "16", r: "12.5", fill: "none", stroke: "M", "stroke-width": "3" },
       ],
       [
-        "line",
-        "tick-e",
-        { x1: "28.5", y1: "16", x2: "27.5", y2: "16", stroke: "M", "stroke-width": "3" },
-      ],
-      [
-        "line",
-        "tick-w",
-        { x1: "3.5", y1: "16", x2: "4.5", y2: "16", stroke: "M", "stroke-width": "3" },
-      ],
-      [
         "polygon",
         "needle",
-        {
-          points: "16,8.5 20.5,16 16,23.5 11.5,16",
-          fill: "none",
-          stroke: "M",
-          "stroke-width": "3",
-        },
+        { points: "16,8 20,16 16,24 12,16", fill: "none", stroke: "M", "stroke-width": "2.5" },
       ],
-      ["polygon", "needle-north", { points: "16,8.5 20.5,16 11.5,16", fill: "M" }],
+      ["polygon", "needle-north", { points: "16,8 20,16 12,16", fill: "M" }],
     ],
   },
   bearing: {
