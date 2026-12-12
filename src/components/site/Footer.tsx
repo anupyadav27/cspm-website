@@ -15,7 +15,7 @@ const SOCIALS: { label: string; href: string; icon: LucideIcon }[] = [
 type FootLink = { label: string; to?: string; href?: string };
 type Col = { title: string; to?: string; badge?: string; links: FootLink[] };
 
-/** Onam Security's three priced lines (src/data/pricing.ts), then Onam AI. The column title links to its page. */
+/** Onam Security's three priced lines (src/data/pricing.ts), then the AI product (AI_PRODUCT). The column title links to its page. */
 const productCols: Col[] = [
   {
     title: "Cloud security",
@@ -48,7 +48,7 @@ const productCols: Col[] = [
   {
     title: AI_PRODUCT,
     to: "/onam-ai",
-    badge: "Early access",
+    badge: "Live",
     links: [
       { label: "Your AI security analyst", to: "/onam-ai" },
       { label: "Agents", to: "/docs/operations/agents" },
@@ -171,7 +171,7 @@ export function Footer() {
         <div className="mt-6 pt-8 border-t border-[#E5E9F0] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6">
             <Logo />
-            <span className="text-xs text-[#5A6A80]">© 2026 Onam Security, Inc.</span>
+            <span className="text-xs text-[#5A6A80]">© 2026 Onam Security</span>
             {/* Keep in sync with the Organization `sameAs` array in __root.tsx. */}
             <div className="flex items-center gap-2">
               {SOCIALS.map((s) => (
