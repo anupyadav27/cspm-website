@@ -109,16 +109,15 @@ const HOME_JSONLD = [
 ];
 
 /**
- * Closing offer band (phase 2 SPEC 9). The free-scan request becomes the tertiary link: decision 1 folds the audit
- * scan into Start free, which is now the primary.
+ * Closing offer band (phase 2 SPEC 9). Owner decision 1: two offers only. The free-scan intent goes to Start free
+ * (the band's primary); the separate audit-scan link is gone from the home page.
  */
 function PlatformCTA() {
   return (
     <OfferBand
       label="Where to start"
       title="Start with a free scan of one cloud account."
-      line="The scan is a one-time audit. We go through the results with you, and then you decide whether Onam is right for you."
-      tertiary={{ label: "Request the free scan", to: "/audit-scan" }}
+      line="The free plan scans through read-only cloud roles. It installs no agent or scanner and needs no card. If you would rather see it with our team first, book a demo."
     />
   );
 }

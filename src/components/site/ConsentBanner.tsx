@@ -123,11 +123,11 @@ export function ConsentBanner() {
       data-consent-banner=""
       className="fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-paper print:hidden"
     >
-      {/* Below 768 px (plan B1: at most 100 px at 375): one short line, then Details, Privacy policy, Decline and
+      {/* Below 768 px (plan B1: at most 100 px at 375): the SME's short line (two lines at 375), then Details, Privacy policy, Decline and
           Accept on one row. Details opens the SME's full sentence in one tap. From 768 px the full sentence shows. */}
-      <div className="mx-auto flex max-w-[75rem] flex-col gap-1 px-4 pb-2 pt-2 md:flex-row md:items-center md:justify-between md:gap-6 md:py-[9.5px]">
-        <p className="text-sm text-body md:hidden">
-          {details ? full : "We use Google Analytics only if you accept."}
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-1 px-4 pb-1.5 pt-1.5 md:flex-row md:items-center md:justify-between md:gap-6 md:py-[9.5px]">
+        <p id="consent-text-short" className="text-sm leading-[1.125rem] text-body md:hidden">
+          {details ? full : "We use Google Analytics to count visits, only if you accept."}
           {currentNote}
         </p>
         <p className="hidden text-sm text-body md:block">
@@ -142,6 +142,7 @@ export function ConsentBanner() {
             <button
               type="button"
               aria-expanded={details}
+              aria-controls="consent-text-short"
               onClick={() => setDetails((d) => !d)}
               className="ledger-link inline-flex min-h-11 items-center text-sm"
             >

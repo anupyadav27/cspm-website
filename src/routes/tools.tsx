@@ -142,7 +142,7 @@ function Page() {
       {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
       <OfferBand
         title="Why these aren&rsquo;t gated"
-        line="A calculator behind an email form is worth less to you and less to us. These are useful on their own, they are free to share, and you can send the link to a colleague without signing them up for anything. If the numbers make you curious about your real environment, posture scanning connects through read-only cloud roles and agentless workload scanning runs inside your account — but that is your call to make, not a toll on the way in."
+        line="A calculator behind an email form is worth less to you and less to us. These are useful on their own, they are free to share, and you can send the link to a colleague without signing them up for anything. If the numbers make you curious about your real environment, posture scanning connects through read-only cloud roles and agentless workload scanning runs inside your account. Whether to try it is your call, not a toll on the way in."
         tertiary={{ label: "How the platform works", to: "/platform/cspm" }}
       />
     </SiteLayout>

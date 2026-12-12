@@ -50,7 +50,7 @@ function CareersPage() {
               <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">Roles we hire for</h2>
               <p className="mt-3 text-body max-w-2xl">We hire a few people at a time. If one of these fits you, write to us and say what you would want to work on.</p>
             </div>
-            <p className="text-sm text-caption">Don't see your role? Email <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.</p>
+            <p className="text-sm text-caption">Don't see your role? Email <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
           </div>
           <div className="mt-10 space-y-3">
             {roles.map((r) => (

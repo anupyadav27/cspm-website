@@ -37,7 +37,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           <li><strong className="text-ink">Account data.</strong> Name, work email, company, and role you provide when creating an account or requesting a demo.</li>
           <li><strong className="text-ink">Cloud configuration metadata.</strong> Onam reads configuration metadata from the cloud accounts you connect — for example, IAM policy documents, resource tags, security-group rules, and encryption settings. Onam does not read data-plane content (the objects inside your S3 buckets, the rows in your databases, or the payloads in your queues), except where you adopt Onam's data security posture management (DSPM) content scanning by deploying the DSPM scanner in your own cloud account or the on-premises collector; only then does DSPM read data contents. Everything else Onam does is read-only and does not read data contents.</li>
           <li><strong className="text-ink">Product usage data.</strong> Basic telemetry about how the Onam UI is used — page views, feature interactions, error events — used to improve the product.</li>
-          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used — pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="text-brand font-semibold hover:underline">Cookies and website analytics</a>.</li>
+          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used — pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="ledger-link font-semibold">Cookies and website analytics</a>.</li>
         </ul>
       </>
     ),
@@ -83,7 +83,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           When you connect a cloud account to Onam, we store the identifiers required to authenticate to that account — for example, role ARNs and service-principal IDs. For AWS we store no secret: Onam assumes a role you create. Where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, encrypted with AWS KMS.
         </p>
         <p className="mt-2">
-          Posture scanning uses read-only permissions. If you enable agentless workload scanning, the onboarding template creates scan resources inside your own account, and those resources can create and delete short-lived snapshots and scan machines; Onam&rsquo;s own role can only start that workflow. Details are on our <a href="/trust#cloud-access" className="text-brand font-semibold hover:underline">Trust Center</a>.
+          Posture scanning uses read-only permissions. If you enable agentless workload scanning, the onboarding template creates scan resources inside your own account, and those resources can create and delete short-lived snapshots and scan machines; Onam&rsquo;s own role can only start that workflow. Details are on our <a href="/trust#cloud-access" className="ledger-link font-semibold">Trust Center</a>.
         </p>
       </>
     ),
@@ -93,7 +93,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Sub-processors",
     body: (
       <>
-        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and — for visitors to this website who consent to analytics — Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.</p>
+        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and — for visitors to this website who consent to analytics — Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
       </>
     ),
   },
@@ -113,7 +113,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
       <>
         {/* TODO(owner): add the grievance officer's name and contact required under India's Digital Personal Data
             Protection Act, 2023. Left blank on purpose: the address must come from the owner, not be invented. */}
-        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
+        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
       </>
     ),
   },
@@ -121,7 +121,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     id: "security",
     title: "Security",
     body: (
-      <p>We implement administrative, technical, and physical safeguards designed to protect the data we hold. See our <a href="/trust" className="text-brand font-semibold hover:underline">Trust Center</a> for details on encryption, access, sub-processors and vulnerability disclosure.</p>
+      <p>We implement administrative, technical, and physical safeguards designed to protect the data we hold. See our <a href="/trust" className="ledger-link font-semibold">Trust Center</a> for details on encryption, access, sub-processors and vulnerability disclosure.</p>
     ),
   },
   {
@@ -135,7 +135,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about this policy or your data can be sent to{" "}
-        <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.
+        <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.
       </p>
     ),
   },

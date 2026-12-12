@@ -388,7 +388,7 @@ export function OneFoundation() {
     },
     {
       t: "Published prices",
-      b: "Priced per unit for cloud, with SaaS security included in the plan, and per developer for code. A free one-time audit scan comes first.",
+      b: "Priced per unit for cloud, with SaaS security included in the plan, and per developer for code. You can start on the free plan.",
     },
   ];
   return (

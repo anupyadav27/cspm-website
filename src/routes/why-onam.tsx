@@ -171,7 +171,7 @@ function WhyOnam() {
           </div>
           <p className="mt-6 text-sm text-caption">
             Comparisons cover Onam Security. {AI_PRODUCT} is best compared in a demo, on your own cloud.{" "}
-            <Link to="/pricing" className="font-semibold text-brand hover:text-brand-hover">
+            <Link to="/pricing" className="ledger-link font-semibold">
               Plans and pricing →
             </Link>
           </p>

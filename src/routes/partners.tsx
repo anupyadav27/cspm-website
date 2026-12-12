@@ -143,11 +143,11 @@ function PartnersPage() {
             </ul>
             <p className="mt-5 text-sm text-body">
               See{" "}
-              <Link to="/pricing" className="text-brand font-semibold hover:underline">
+              <Link to="/pricing" className="ledger-link font-semibold">
                 pricing
               </Link>{" "}
               and the{" "}
-              <Link to="/platform" className="text-brand font-semibold hover:underline">
+              <Link to="/platform" className="ledger-link font-semibold">
                 platform
               </Link>
               .

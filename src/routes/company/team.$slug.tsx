@@ -133,7 +133,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {explainers.map((a) => (
                   <li key={a.slug}>
-                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {a.question}
                     </Link>
                     <div className="text-sm text-caption">{a.readTime} read</div>
@@ -148,7 +148,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {wrote.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {p.title}
                     </Link>
                     <div className="text-sm text-caption">{p.date} • {p.readTime}</div>
@@ -163,7 +163,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {reviewed.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {p.title}
                     </Link>
                     <div className="text-sm text-caption">{p.date}</div>

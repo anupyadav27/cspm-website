@@ -264,7 +264,7 @@ function TodaySection() {
       </div>
       <p className="mt-6 text-sm text-caption">
         Looking for the assistant you can use right now?{" "}
-        <Link to="/platform/ai-assistant" className="font-semibold text-brand hover:underline">
+        <Link to="/platform/ai-assistant" className="ledger-link font-semibold">
           AI Assistant in Onam Security
         </Link>
         .
@@ -479,7 +479,7 @@ function AgentsSection() {
         <Link
           to="/docs/$"
           params={{ _splat: "operations/agents" }}
-          className="font-semibold text-brand hover:underline"
+          className="ledger-link font-semibold"
         >
           agent reference
         </Link>

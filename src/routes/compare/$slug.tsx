@@ -88,8 +88,8 @@ function Page() {
                     We do not make claims about {c.shortName}&rsquo;s product here. Products change
                     monthly and a page full of second-hand assertions about someone else ages into a
                     lie. What follows is {n} questions worth asking any cloud security platform,
-                    answered for <strong className="font-semibold text-ink">Onam only</strong> — then, plainly,
-                    where we are not the right choice. Ask {c.shortName} the same {n}.
+                    answered for <strong className="font-semibold text-ink">Onam only</strong>, and
+                    plainly where we are not the right choice. Ask {c.shortName} the same {n}.
                   </>
                 )}
               </p>

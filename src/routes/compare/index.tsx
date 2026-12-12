@@ -171,7 +171,7 @@ function Page() {
           <>
             We have no public reference customers. Rather than ask you to believe a comparison
             table, run a scan against a single account and tell us whether the attack paths are
-            real. If they are noise, say so — that is worth more to us than a signature.
+            real. If they are noise, say so. That is worth more to us than a signature.
             <span className="mt-6 block text-xs italic text-caption">
               Last reviewed {VERIFIED_ON}.
             </span>

@@ -62,7 +62,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "5. Customer data",
     body: (
       <p>
-        As between the parties, Customer retains all right, title, and interest in Customer Data. Customer grants Onam a limited licence to process Customer Data solely to provide, secure, and improve the Service. Onam's data handling is further described in our <a href="/company/privacy" className="text-brand font-semibold hover:underline">Privacy Policy</a>.
+        As between the parties, Customer retains all right, title, and interest in Customer Data. Customer grants Onam a limited licence to process Customer Data solely to provide, secure, and improve the Service. Onam's data handling is further described in our <a href="/company/privacy" className="ledger-link font-semibold">Privacy Policy</a>.
       </p>
     ),
   },
@@ -116,7 +116,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about these Terms can be sent to{" "}
-        <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.
+        <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.
       </p>
     ),
   },

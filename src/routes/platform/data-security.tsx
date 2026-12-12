@@ -175,7 +175,7 @@ function DspmDeepDive() {
           <p className="mt-8 max-w-3xl mx-auto text-center text-sm text-caption leading-relaxed">
             What it does not do today: compute, for every store, the complete list of identities
             whose effective permissions allow a read. Identity-by-identity permissions are in{" "}
-            <Link to="/platform/ciem" className="text-brand font-semibold hover:underline">
+            <Link to="/platform/ciem" className="ledger-link font-semibold">
               CIEM
             </Link>
             , on the same graph.
@@ -283,7 +283,7 @@ function DspmDeepDive() {
             <Link
               to="/docs/$"
               params={{ _splat: "dspm/lineage" }}
-              className="text-brand font-semibold hover:underline"
+              className="ledger-link font-semibold"
             >
               How chains are built
             </Link>

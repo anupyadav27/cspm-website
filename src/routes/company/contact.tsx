@@ -181,7 +181,7 @@ function ContactPage() {
                   {form.reason === "Partner or integration enquiry" && (
                     <p className="mt-2 text-xs text-body">
                       Partners: the{" "}
-                      <Link to="/partners" className="font-semibold text-brand hover:underline">
+                      <Link to="/partners" className="ledger-link font-semibold">
                         partner request form
                       </Link>{" "}
                       asks the questions we need for a first call.

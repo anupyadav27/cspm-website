@@ -174,7 +174,7 @@ function RequestDemo() {
             </p>
             <p className="mt-4 text-sm text-body leading-relaxed">
               Would you rather try it yourself first?{" "}
-              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="text-brand font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="ledger-link font-semibold">
                 Start free
               </Link>{" "}
               on up to 25 units, with no meeting and no card.

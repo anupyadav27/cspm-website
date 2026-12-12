@@ -71,7 +71,7 @@ export function Hero() {
         </div>
         <p className="order-4 mt-4 sm:order-none text-sm text-on-night-muted">
           Free for up to 25 units, with read-only scanning. No card.{" "}
-          <a href="/pricing" className="font-semibold text-white underline-offset-4 hover:underline">
+          <a href="/pricing" className="font-semibold text-white underline underline-offset-4 hover:decoration-2">
             See pricing
           </a>{" "}
           ·{" "}

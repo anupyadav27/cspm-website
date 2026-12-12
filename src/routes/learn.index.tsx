@@ -99,7 +99,7 @@ function LearnIndex() {
                       <Link
                         to="/learn/$slug"
                         params={{ slug: r.slug }}
-                        className="font-display font-semibold text-brand hover:underline"
+                        className="font-display ledger-link font-semibold"
                       >
                         {r.acronym}
                       </Link>

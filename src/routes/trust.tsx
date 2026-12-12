@@ -264,7 +264,7 @@ function TrustPage() {
                       {p.name}
                     </Link>
                   </h3>
-                  <Link to={p.docs} className="text-sm font-semibold text-brand hover:underline">
+                  <Link to={p.docs} className="text-sm ledger-link font-semibold">
                     Read the docs
                   </Link>
                 </div>

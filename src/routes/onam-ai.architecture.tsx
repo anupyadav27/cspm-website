@@ -173,7 +173,7 @@ function ArchitecturePage() {
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 md:pt-20">
           <Link
             to="/onam-ai"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm ledger-link font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {AI_PRODUCT}
           </Link>

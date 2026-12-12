@@ -316,7 +316,7 @@ export function TalkToUs() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-6 text-sm font-semibold text-brand hover:underline"
+                  className="mt-6 text-sm ledger-link font-semibold"
                 >
                   Send another message
                 </button>

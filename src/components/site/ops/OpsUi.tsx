@@ -95,7 +95,10 @@ const NAV: { section: string; items: { label: string; count?: number; active?: b
 export function WorkspaceMock() {
   return (
     <div className="grid min-w-[340px] text-[12.5px] md:grid-cols-[150px_1fr] lg:grid-cols-[150px_1fr_220px]">
-      <aside className="hidden border-r border-line bg-surface p-3 md:block">
+      <aside
+        aria-label="Example workspace navigation"
+        className="hidden border-r border-line bg-surface p-3 md:block"
+      >
         <div className="mb-3 text-[11px] font-semibold text-ink">{AI_PRODUCT}</div>
         {NAV.map((g) => (
           <div key={g.section} className="mb-3">
@@ -173,7 +176,10 @@ export function WorkspaceMock() {
         </div>
       </div>
 
-      <aside className="hidden border-l border-line bg-surface p-3 lg:block">
+      <aside
+        aria-label="Example context panel"
+        className="hidden border-l border-line bg-surface p-3 lg:block"
+      >
         <div className="mb-2 flex flex-wrap gap-1 text-[10.5px] font-semibold">
           {["Context", "Assets", "Tasks", "Evidence"].map((t, i) => (
             <span

@@ -243,7 +243,7 @@ function CtaAndRelated({ data }: { data: ProductPageData }) {
   return (
     <OfferBand
       title={`See ${data.label} ${data.ctaWhere ?? "on your own cloud"}`}
-      line={data.ctaLine ?? "Book a 30-minute demo. We walk through it on sample data, or on one of your accounts if you want to connect it."}
+      line={data.ctaLine ?? "Book a demo. We walk through it on sample data, or on one of your accounts if you want to connect it."}
       lead={isSoc ? "demo" : "start"}
       product={ctx.demoSearch?.product}
       tertiary={{ label: "See pricing", to: "/pricing" }}

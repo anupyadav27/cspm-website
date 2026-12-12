@@ -93,7 +93,7 @@ const RECEIVE = [
 
 const STEPS = [
   { title: "Send the form", body: "Tell us which cloud and roughly how big the account is. Anup, our founder, replies within one working day." },
-  { title: "30-minute scoping call", body: "We agree the account, what is in scope, the frameworks to map to and who sees the results. We can sign a mutual NDA first." },
+  { title: "Scoping call", body: "We agree the account, what is in scope, the frameworks to map to and who sees the results. We can sign a mutual NDA first." },
   { title: "You run our template", body: "You deploy a template in your own account. You can read every permission before you deploy it. We confirm the connection works." },
   { title: "The scan runs once", body: "How long it takes depends on how much runs in the account, so we do not promise a time. We tell you when it has finished." },
   { title: "45-minute readout", body: "We go through the top items, the attack paths and the framework mapping with your team. The report and a short summary follow." },
@@ -137,7 +137,7 @@ function AuditScanPage() {
             </p>
             <div className="order-2 mt-6 rounded-sm border border-line bg-surface px-4 py-3 text-sm sm:order-none text-body leading-relaxed">
               <strong className="text-ink">Under 25 units?</strong>{" "}
-              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="text-brand font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="ledger-link font-semibold">
                 Start free
               </Link>{" "}
               and see your own results without a meeting. No card.
@@ -256,7 +256,7 @@ function AuditScanPage() {
             </ul>
             <p className="mt-4 text-sm text-body">
               More detail in the{" "}
-              <Link to="/trust" className="text-brand font-semibold hover:underline">
+              <Link to="/trust" className="ledger-link font-semibold">
                 Trust Center
               </Link>
               .
@@ -282,11 +282,11 @@ function AuditScanPage() {
               </p>
               <p className="mt-3 text-sm text-body">
                 Prefer a conversation first?{" "}
-                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="text-brand font-semibold hover:underline">
+                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="ledger-link font-semibold">
                   Book a demo
                 </Link>{" "}
                 or see{" "}
-                <Link to="/pricing" className="text-brand font-semibold hover:underline">
+                <Link to="/pricing" className="ledger-link font-semibold">
                   pricing
                 </Link>
                 .

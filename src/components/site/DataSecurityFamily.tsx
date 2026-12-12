@@ -128,7 +128,7 @@ export function DataSecurityFamily({ current }: { current: Key }) {
           <Link
             to="/docs/$"
             params={{ _splat: "dspm/overview" }}
-            className="text-brand font-semibold hover:underline"
+            className="ledger-link font-semibold"
           >
             DSPM documentation
           </Link>
