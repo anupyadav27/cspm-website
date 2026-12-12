@@ -1,555 +1,593 @@
+/**
+ * Header (phase 2 SPEC section 2).
+ *
+ * Logo · Products · Solutions · Pricing · Resources · Company, then Log in · Book a demo · Start free (primary).
+ * Menu data lives in src/data/site-nav.ts, shared with the footer.
+ *
+ * Pattern: disclosure navigation (buttons with aria-expanded and aria-controls), not an ARIA menu.
+ * - Enter or Space on a trigger toggles its panel; Down arrow opens it and moves focus to the first link.
+ * - Tab past the last link closes the panel (focus moves on to the next trigger); Shift+Tab from the first link
+ *   returns to the trigger with the panel still open. Escape closes and returns focus to the trigger.
+ * - A click outside the header closes it; a route change closes any panel and the drawer; one panel at a time.
+ * - Pointer: hover intent (open at once when none is open, switch after 200 ms of rest, close 250 ms after leaving).
+ * - Closed panels are `hidden` (out of the tab order and the accessibility tree).
+ * Landmarks: desktop nav "Primary", mobile drawer nav "Primary, mobile" (C-4).
+ * Mobile drawer: Escape closes it and returns focus to the menu button; the page does not scroll while it is open;
+ * `data-nav-drawer-open` on <html> keeps the chat launcher away (TalkToUs).
+ */
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown } from "@/components/site/icons";
+import {
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { CheckGlyph, ChevronDownGlyph, CloseGlyph, MenuGlyph } from "@/components/site/icons";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
-import { SUITE, AIOPS_COLOR, type SuiteKey, type SuiteProduct } from "@/data/product-suite";
-import { AI_PRODUCT } from "@/data/ai-product";
-import { StatusBadge } from "@/components/site/ops/OpsUi";
-import { OPS_STATUS } from "@/data/operations";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/site/ledger/OfferBand";
+import {
+  COMPANY_MENU,
+  LOGIN_URL,
+  PRODUCTS_MENU,
+  RESOURCES_MENU,
+  SOLUTIONS_MENU,
+  type MenuKey,
+  type NavGroup,
+  type NavItem,
+} from "@/data/site-nav";
 
 export { Logo } from "./Logo";
 
-type MenuItem = { title: string; href: string; desc: string };
-
-type MenuKey = "products" | "solutions" | "resources" | "company";
-
-/**
- * Top bar (owner decision 2026-10-07): Products · Solutions · Why Onam · Resources ·
- * Company, with Docs, Log in and Request demo on the right. Pricing was under
- * Resources › Evaluate; since the free plan (27 Nov 2026) it is also a top-level item after
- * Why Onam, desktop and mobile, because small buyers look for the price first. Learn, Docs and the
- * resource library used to be three separate top-level links; they are one
- * Resources menu now, grouped by what the visitor is doing.
- */
-const resourceGroups: { heading: string; items: MenuItem[] }[] = [
-  {
-    heading: "Learn",
-    items: [
-      { title: "Learn: glossary", href: "/learn", desc: "Cloud security terms, explained" },
-      { title: "Blog", href: "/resources/blog", desc: "Engineering and product writing" },
-      { title: "Scenarios", href: "/resources/scenarios", desc: "Illustrative situations, step by step" },
-    ],
-  },
-  {
-    heading: "Build",
-    items: [
-      { title: "Documentation", href: "/docs", desc: `Onam Security and ${AI_PRODUCT}, from first connection` },
-      { title: "Connect a cloud", href: "/docs/onboarding/aws", desc: "Onboarding guides for all seven clouds" },
-      { title: "Release notes", href: "/docs/release-notes", desc: "What changed, and when" },
-    ],
-  },
-  {
-    heading: "Evaluate",
-    items: [
-      { title: "Whitepapers", href: "/whitepapers", desc: "Architecture, methodology and trust" },
-      { title: "Tools & calculators", href: "/tools", desc: "Exposure and consolidation calculators" },
-      { title: "Compare", href: "/compare", desc: "Onam Security side by side with others" },
-      { title: "Plans & pricing", href: "/pricing", desc: "Cloud, SaaS and code security plans" },
-      { title: "Cloud marketplaces", href: "/why-onam#marketplaces", desc: "Live on Microsoft Marketplace; AWS and Google Cloud next" },
-    ],
-  },
+const MENUS: { key: MenuKey; label: string }[] = [
+  { key: "products", label: "Products" },
+  { key: "solutions", label: "Solutions" },
+  { key: "resources", label: "Resources" },
+  { key: "company", label: "Company" },
 ];
 
-const companyItems: MenuItem[] = [
-  { title: "About", href: "/company/about", desc: "Who we are and why Onam exists" },
-  { title: "Trust Center", href: "/trust", desc: "Security, data handling and what Onam stores" },
-  { title: "Partners", href: "/partners", desc: "MSPs, MSSPs, integrators and resellers" },
-  { title: "Careers", href: "/company/careers", desc: "Build the platform with us" },
-  { title: "Contact", href: "/company/contact", desc: "Talk to the team" },
-];
+const GROUP_HEADING = "mb-2 font-mono text-xs uppercase tracking-[0.04em] text-caption";
+const FOCUS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
-const solutionsClouds: MenuItem[] = [
-  { title: "AWS", href: "/solutions/aws", desc: "Amazon Web Services" },
-  { title: "Azure", href: "/solutions/azure", desc: "Microsoft Azure" },
-  { title: "Google Cloud", href: "/solutions/gcp", desc: "GCP posture & threats" },
-  { title: "Oracle Cloud (OCI)", href: "/solutions/oci", desc: "OCI security" },
-  { title: "Alibaba Cloud", href: "/solutions/alicloud", desc: "AliCloud coverage" },
-  { title: "IBM Cloud", href: "/solutions/ibm", desc: "Enterprise workloads" },
-  { title: "Kubernetes / EKS", href: "/solutions/kubernetes", desc: "Cluster hardening" },
-];
-
-const solutionsIndustries: MenuItem[] = [
-  { title: "Financial Services", href: "/solutions/financial", desc: "PCI DSS and RBI mappings" },
-  { title: "Healthcare", href: "/solutions/healthcare", desc: "HIPAA-first controls" },
-  { title: "Government", href: "/solutions/government", desc: "FedRAMP control mapping" },
-];
-
-/**
- * `wide` centres the panel on the VIEWPORT rather than on its trigger.
- * The products panel is 1180px and its trigger sits left of centre, so
- * trigger-centring pushed roughly a hundred pixels of it off the left edge at
- * 1440 — the first column was unreadable and the first product card was clipped.
- * The header is fixed and h-16, so `fixed top-16` lands the panel directly under it.
- */
-function MegaWrap({ id, open, wide, children }: { id: string; open: boolean; wide?: boolean; children: React.ReactNode }) {
-  // `invisible` when closed: opacity alone leaves every link in the tab order.
+/** Square "Live" status tag: drawn check plus the word. */
+export function LiveTag({ label = "Live" }: { label?: string }) {
   return (
-    <div
-      id={id}
-      className={cn(
-        "left-1/2 -translate-x-1/2 pt-3 z-50 transition-all duration-200",
-        wide ? "fixed top-16" : "absolute top-full",
-        open ? "opacity-100 translate-y-0 pointer-events-auto visible" : "opacity-0 -translate-y-1 pointer-events-none invisible",
-      )}
-    >
-      <div className="bg-white rounded-sm border border-line p-6">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function TriggerBtn({
-  label,
-  open,
-  controls,
-  onToggle,
-}: {
-  label: string;
-  open: boolean;
-  controls: string;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-expanded={open}
-      aria-controls={controls}
-      onClick={onToggle}
-      className={cn(
-        "flex items-center gap-1 text-sm font-medium transition-colors py-2",
-        open ? "text-brand" : "text-ink hover:text-brand",
-      )}
-    >
+    <span className="inline-flex items-center gap-1 rounded-sm border border-pass px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.04em] text-pass">
+      {/* A word break for text readers, so the product name and the tag are not read as one word. */}
+      <span className="sr-only"> </span>
+      <CheckGlyph aria-hidden className="h-3 w-3" />
       {label}
-      <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
-    </button>
+    </span>
   );
 }
 
-/**
- * Products menu: Onam Security and Onam AI across the top, and the modules of whichever
- * one is pointed at underneath. (Estate, FinOps and DRM retired 17 Nov 2026.)
- */
-function SuiteTab({ p, active, onActivate }: { p: SuiteProduct; active: boolean; onActivate: () => void }) {
-  const Icon = p.icon;
+function useCurrentPath() {
+  return useRouterState({ select: (s) => s.location.pathname });
+}
+
+function PanelLink({ item, withDesc = true }: { item: NavItem; withDesc?: boolean }) {
+  const path = useCurrentPath();
+  const current = path === item.href;
   return (
     <Link
-      to={p.href}
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
-      aria-current={active ? "true" : undefined}
+      to={item.href as never}
+      search={item.search as never}
+      aria-current={current ? "page" : undefined}
       className={cn(
-        "relative flex items-start gap-3 p-3 rounded-xl border transition",
-        active ? "bg-brand-tint border-line" : "border-line hover:border-line",
+        "group block border-l-2 py-1.5 pl-3 -ml-3",
+        current ? "border-brand" : "border-transparent",
+        FOCUS,
       )}
     >
-      <span
-        aria-hidden
-        className="absolute inset-x-3 -top-px h-[3px] rounded-b-full transition-opacity"
-        style={{ backgroundColor: p.color, opacity: active ? 1 : 0 }}
-      />
-      <span
-        className="w-9 h-9 shrink-0 rounded-lg grid place-items-center"
-        style={{
-          backgroundColor: `color-mix(in srgb, ${p.color} 12%, #FFFFFF)`,
-          boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${p.color} 22%, transparent)`,
-        }}
-      >
-        <Icon className="w-[18px] h-[18px]" style={{ color: p.color }} />
+      <span className="block text-base font-semibold text-ink group-hover:text-brand group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[3px]">
+        {item.title}
       </span>
-      <span className="min-w-0">
-        <span className="block text-[12px] uppercase tracking-wider font-semibold text-caption">{p.stage}</span>
-        <span className="flex items-center gap-1.5 text-sm font-bold text-ink">
-          {p.name}
-          {p.badge && (
-            <span
-              className="text-[12px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded"
-              style={{ color: AIOPS_COLOR, backgroundColor: "#E3EFEE" }}
-            >
-              {OPS_STATUS.early.label}
-            </span>
-          )}
-        </span>
-      </span>
+      {withDesc && item.desc && <span className="block text-sm text-caption">{item.desc}</span>}
     </Link>
   );
 }
 
-function SuitePanel({ p }: { p: SuiteProduct }) {
-  const cols = p.groups.length >= 6 ? "grid-cols-6" : p.groups.length === 5 ? "grid-cols-5" : p.groups.length === 2 ? "grid-cols-2" : "grid-cols-1";
+function GroupList({ group, withDesc = true }: { group: NavGroup; withDesc?: boolean }) {
   return (
-    <div className="mt-4 grid grid-cols-[250px_1fr] gap-6 pt-5 border-t border-line">
-      <div className="pr-6 border-r border-line">
-        <div className="text-sm font-semibold text-ink leading-snug">{p.question}</div>
-        <p className="mt-2 text-xs text-caption leading-relaxed">{p.blurb}</p>
-        <div className="mt-4 flex flex-col gap-2">
-          <Link to={p.href} className="text-sm font-semibold text-brand hover:text-brand-hover">
-            Explore {p.name} →
+    <div>
+      <p className={GROUP_HEADING}>{group.heading}</p>
+      <ul className="space-y-1">
+        {group.items.map((i) => (
+          <li key={i.title + i.href}>
+            <PanelLink item={i} withDesc={withDesc} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ProductsPanel() {
+  const sec = PRODUCTS_MENU.security;
+  const soc = PRODUCTS_MENU.agenticSoc;
+  return (
+    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] divide-x divide-line">
+      <div className="pr-8">
+        <Link
+          to={sec.href as never}
+          className={cn("text-base font-semibold text-ink hover:text-brand", FOCUS)}
+        >
+          {sec.name}
+        </Link>
+        <p className="mt-1 text-sm text-caption">{sec.line}</p>
+        <div className="mt-5 grid grid-cols-3 gap-x-6 gap-y-5">
+          {sec.groups.map((g) => (
+            <GroupList key={g.heading} group={g} withDesc={false} />
+          ))}
+        </div>
+        <div className="mt-5 flex gap-6 border-t border-line pt-4 text-sm font-semibold">
+          <Link to={sec.href as never} className={cn("ledger-link", FOCUS)}>
+            {sec.allLabel} &gt;
           </Link>
-          <Link to={p.docs} className="text-sm font-medium text-ink hover:text-brand">
-            Documentation →
+          <Link to={sec.docs.href as never} className={cn("ledger-link", FOCUS)}>
+            {sec.docs.title} &gt;
           </Link>
         </div>
-        {p.agent && (
-          <Link to={p.agent.href} className="mt-4 block rounded-lg border border-line bg-surface p-2.5 hover:border-line transition">
-            <span className="block text-[12px] uppercase tracking-wider font-bold" style={{ color: AIOPS_COLOR }}>
-              Ask it with
-            </span>
-            <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink">
-              {p.agent.name} <StatusBadge status={p.agent.status} />
-            </span>
-          </Link>
-        )}
       </div>
-      <div className={cn("grid gap-5", cols)}>
-        {p.groups.map((g) => (
-          <div key={g.heading}>
-            <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">{g.heading}</div>
-            <div className={cn("gap-x-6", p.groups.length === 1 ? "grid grid-cols-2 gap-y-1" : "space-y-1")}>
-              {g.items.map((i) => (
-                <MenuLink key={i.title + i.href} item={i} status={i.status} />
-              ))}
-            </div>
-          </div>
-        ))}
+      <div className="pl-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={soc.href as never}
+            className={cn("text-base font-semibold text-ink hover:text-brand", FOCUS)}
+          >
+            {soc.name}
+          </Link>
+          <LiveTag label={soc.status} />
+        </div>
+        <p className="mt-1 text-sm text-caption">{soc.line}</p>
+        <ul className="mt-5 space-y-1">
+          {soc.items.map((i) => (
+            <li key={i.title + i.href}>
+              <PanelLink item={i} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 border-t border-line pt-4 text-sm font-semibold">
+          <Link
+            to={soc.demo.href as never}
+            search={soc.demo.search as never}
+            className={cn("ledger-link", FOCUS)}
+          >
+            {soc.demo.title} &gt;
+          </Link>
+        </p>
       </div>
     </div>
   );
 }
 
-function MenuLink({ item, status }: { item: MenuItem; status?: SuiteProduct["groups"][number]["items"][number]["status"] }) {
-  return (
-    <Link to={item.href} className="block p-2 -mx-2 rounded-lg hover:bg-brand-tint transition group">
-      <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-brand transition">
-        {item.title}
-        {status && status !== "early" && <StatusBadge status={status} />}
+function PanelBody({ k }: { k: MenuKey }) {
+  if (k === "products") return <ProductsPanel />;
+  if (k === "solutions")
+    return (
+      <div className="grid grid-cols-4 gap-8">
+        {SOLUTIONS_MENU.map((g) => (
+          <GroupList key={g.heading} group={g} />
+        ))}
       </div>
-      <div className="text-xs text-caption mt-0.5">{item.desc}</div>
+    );
+  if (k === "resources")
+    return (
+      <div className="grid grid-cols-3 gap-8">
+        {RESOURCES_MENU.map((g) => (
+          <GroupList key={g.heading} group={g} />
+        ))}
+      </div>
+    );
+  return (
+    <ul className="space-y-1">
+      {COMPANY_MENU.map((i) => (
+        <li key={i.href}>
+          <PanelLink item={i} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const PANEL_WIDTH: Record<MenuKey, string> = {
+  products: "w-[min(1180px,calc(100vw-3rem))]",
+  solutions: "w-[min(1100px,calc(100vw-3rem))]",
+  resources: "w-[min(840px,calc(100vw-3rem))]",
+  company: "w-80",
+};
+
+/** The free-plan CTA, carrying the page it was clicked on so sign-ups show their source. */
+function StartFreeLink({
+  className,
+  onClick,
+  children = "Start free",
+}: {
+  className: string;
+  onClick?: () => void;
+  children?: ReactNode;
+}) {
+  const pathname = useCurrentPath();
+  return (
+    <Link
+      to="/start-free"
+      search={{ from: pathname } as never}
+      onClick={onClick}
+      className={className}
+    >
+      {children}
     </Link>
   );
 }
 
 export function Navbar() {
+  const pathname = useCurrentPath();
   const [open, setOpen] = useState<MenuKey | null>(null);
-  // Hover intent: the pointer crosses a strip of header between the trigger and the
-  // panel, and diagonal moves clip the trigger's box. Closing after a short delay —
-  // cancelled the moment the pointer re-enters — keeps the menu open on the way.
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  //
-  // Switching is delayed too: a diagonal move from "Products" down into its panel
-  // crosses the "Solutions" trigger, and switching on contact closed Products under
-  // the pointer. Another menu takes over only if the pointer rests on its trigger.
-  const openRef = useRef(open);
-  openRef.current = open;
-  const hoverOpen = (k: MenuKey) => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    const cur = openRef.current;
-    if (cur === null || cur === k) setOpen(k);
-    else closeTimer.current = setTimeout(() => setOpen(k), 200);
-  };
-  const hoverClose = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpen(null), 250);
-  };
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [tab, setTab] = useState<SuiteKey>("security");
-  const [mobileProduct, setMobileProduct] = useState<SuiteKey | null>(null);
-  const activeProduct = SUITE.find((p) => p.key === tab)!;
+  const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverOpenedAt = useRef(0);
+  const triggers = useRef<Partial<Record<MenuKey, HTMLButtonElement | null>>>({});
+  const panels = useRef<Partial<Record<MenuKey, HTMLDivElement | null>>>({});
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Hover intent (as before): open at once when nothing is open, switch after 200 ms of rest, close after 250 ms.
+  const hoverOpen = (k: MenuKey) => {
+    if (timer.current) clearTimeout(timer.current);
+    const cur = openRef.current;
+    if (cur === null) {
+      hoverOpenedAt.current = Date.now();
+      setOpen(k);
+    } else if (cur !== k) {
+      timer.current = setTimeout(() => {
+        hoverOpenedAt.current = Date.now();
+        setOpen(k);
+      }, 200);
+    }
+  };
+  const hoverClose = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(null), 250);
+  };
+
+  // A click that lands just after hover opened the panel keeps it open instead of toggling it shut.
+  const onTriggerClick = (k: MenuKey) => {
+    if (open === k && Date.now() - hoverOpenedAt.current < 400) return;
+    setOpen((cur) => (cur === k ? null : k));
+  };
+
+  const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>, k: MenuKey) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(k);
+      requestAnimationFrame(() =>
+        panels.current[k]?.querySelector<HTMLElement>("a[href], button")?.focus(),
+      );
+    }
+  };
+
+  // Tab past the last link (or anywhere outside the trigger and its panel) closes it.
+  const onGroupBlur = (e: FocusEvent<HTMLDivElement>, k: MenuKey) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && e.currentTarget.contains(next)) return;
+    if (openRef.current === k && next) setOpen(null);
+  };
 
   useEffect(() => {
-    // A click on "Products" only ever opens the menu: hovering opens it a moment
-    // before the click lands, so a toggle closed it under the pointer. It closes on
-    // Escape, on a click anywhere outside the header, or when the pointer leaves.
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const cur = openRef.current;
+      if (cur) {
+        setOpen(null);
+        triggers.current[cur]?.focus();
+      }
     };
     const onDown = (e: MouseEvent) => {
       if (!(e.target as Element | null)?.closest?.("header")) setOpen(null);
     };
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
+  // A route change closes any panel and the drawer.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    setOpen(null);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Drawer: lock page scroll, tell the launcher, Escape closes and returns focus to the menu button.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!mobileOpen) {
+      root.removeAttribute("data-nav-drawer-open");
+      return;
+    }
+    root.setAttribute("data-nav-drawer-open", "");
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      root.removeAttribute("data-nav-drawer-open");
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+
+  const triggerCls = (isOpen: boolean) =>
+    cn(
+      "flex h-16 items-center gap-1 px-3 text-base font-medium",
+      isOpen ? "text-brand" : "text-ink hover:text-brand",
+      FOCUS,
+    );
 
   return (
     <header
       className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white border-b",
-        scrolled ? "border-line " : "border-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b bg-white",
+        scrolled || open || mobileOpen ? "border-line" : "border-transparent",
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between gap-4 px-4 md:px-8 xl:px-0">
         <Logo />
 
-        <nav className="hidden lg:flex items-center gap-1">
-          <div
-            className="relative h-16 flex items-center"
-            onMouseEnter={() => hoverOpen("products")}
-            onMouseLeave={hoverClose}
-          >
-            <div className="px-3">
-              <TriggerBtn label="Products" open={open === "products"} controls="menu-products" onToggle={() => setOpen("products")} />
-            </div>
-            <MegaWrap id="menu-products" open={open === "products"} wide>
-              <div className="w-[1180px] max-w-[calc(100vw-3rem)]" onClick={() => setOpen(null)}>
-                <div className="grid grid-cols-2 gap-3">
-                  {SUITE.map((p) => (
-                    <SuiteTab key={p.key} p={p} active={p.key === tab} onActivate={() => setTab(p.key)} />
-                  ))}
-                </div>
-                <SuitePanel p={activeProduct} />
-              </div>
-            </MegaWrap>
-          </div>
-
-          <div
-            className="relative h-16 flex items-center"
-            onMouseEnter={() => hoverOpen("solutions")}
-            onMouseLeave={hoverClose}
-          >
-            <div className="px-3">
-              <TriggerBtn label="Solutions" open={open === "solutions"} controls="menu-solutions" onToggle={() => setOpen("solutions")} />
-            </div>
-            <MegaWrap id="menu-solutions" open={open === "solutions"}>
-              <div className="grid grid-cols-2 gap-8 w-[640px]" onClick={() => setOpen(null)}>
-                <div>
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">
-                    By cloud
-                  </div>
-                  <div className="space-y-1">
-                    {solutionsClouds.map((i) => <MenuLink key={i.href} item={i} />)}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">
-                    By industry
-                  </div>
-                  <div className="space-y-1">
-                    {solutionsIndustries.map((i) => <MenuLink key={i.href} item={i} />)}
-                  </div>
-                </div>
-              </div>
-            </MegaWrap>
-          </div>
-
-          <Link to="/why-onam" className="px-3 py-2 text-sm font-medium text-ink hover:text-brand transition">
-            Why Onam
-          </Link>
-
-          {/* Top-level since the free plan (owner: act on the conversion audit, 27 Nov 2026, F8):
-              SMB buyers look for the price before they book anything. */}
-          <Link
-            to="/pricing"
-            className="px-3 py-2 text-sm font-medium text-ink hover:text-brand transition"
-            activeProps={{ className: "text-brand" }}
-          >
-            Pricing
-          </Link>
-
-          <div
-            className="relative h-16 flex items-center"
-            onMouseEnter={() => hoverOpen("resources")}
-            onMouseLeave={hoverClose}
-          >
-            <div className="px-3">
-              <TriggerBtn label="Resources" open={open === "resources"} controls="menu-resources" onToggle={() => setOpen("resources")} />
-            </div>
-            <MegaWrap id="menu-resources" open={open === "resources"}>
-              <div className="grid grid-cols-3 gap-8 w-[840px] max-w-[calc(100vw-3rem)]" onClick={() => setOpen(null)}>
-                {resourceGroups.map((g) => (
-                  <div key={g.heading}>
-                    <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">{g.heading}</div>
-                    <div className="space-y-1">
-                      {g.items.map((i) => <MenuLink key={i.href} item={i} />)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </MegaWrap>
-          </div>
-
-          <div
-            className="relative h-16 flex items-center"
-            onMouseEnter={() => hoverOpen("company")}
-            onMouseLeave={hoverClose}
-          >
-            <div className="px-3">
-              <TriggerBtn label="Company" open={open === "company"} controls="menu-company" onToggle={() => setOpen("company")} />
-            </div>
-            <MegaWrap id="menu-company" open={open === "company"}>
-              <div className="w-[320px] space-y-1" onClick={() => setOpen(null)}>
-                {companyItems.map((i) => <MenuLink key={i.href} item={i} />)}
-              </div>
-            </MegaWrap>
-          </div>
-
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center">
+            {MENUS.slice(0, 2).map(renderMenuGroup)}
+            <li>
+              <Link
+                to="/pricing"
+                aria-current={pathname === "/pricing" ? "page" : undefined}
+                className={cn(
+                  "relative flex h-16 items-center px-3 text-base font-medium",
+                  pathname === "/pricing" ? "text-brand" : "text-ink hover:text-brand",
+                  FOCUS,
+                )}
+              >
+                Pricing
+              </Link>
+            </li>
+            {MENUS.slice(2).map(renderMenuGroup)}
+          </ul>
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
-          <Link to="/docs" className="text-sm font-medium text-ink hover:text-brand transition">
-            Docs
-          </Link>
+        <div className="hidden items-center gap-3 lg:flex">
           <a
-            href="https://app.onamsecurity.com/ui/dashboard"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-ink hover:text-brand transition"
+            href={LOGIN_URL}
+            className={cn("px-2 py-2 text-base font-medium text-ink hover:underline", FOCUS)}
           >
             Log in
           </a>
-          <Link
-            to="/request-demo"
-            className="text-sm font-semibold px-4 py-2 rounded-sm border border-line text-ink hover:border-brand hover:text-brand transition"
-          >
+          <Link to="/request-demo" search={{ from: pathname } as never} className={BTN_SECONDARY}>
             Book a demo
           </Link>
-          <StartFreeLink className="text-sm font-semibold px-4 py-2 rounded-sm bg-brand text-white hover:bg-brand-hover transition" />
+          <StartFreeLink className={BTN_PRIMARY} />
         </div>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 text-ink"
-          aria-label="Menu"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <StartFreeLink className={cn(BTN_PRIMARY, "px-4 text-sm")} />
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-drawer"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className={cn(
+              "grid h-11 w-11 place-items-center rounded-sm text-ink hover:bg-paper-2",
+              FOCUS,
+            )}
+          >
+            {mobileOpen ? (
+              <CloseGlyph aria-hidden className="h-6 w-6" />
+            ) : (
+              <MenuGlyph aria-hidden className="h-6 w-6" />
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-line max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <div className="p-6 space-y-6">
-            <Link
-              to="/pricing"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-sm border border-line px-4 py-3 text-sm font-bold text-ink"
-            >
-              Pricing <span className="text-xs font-medium text-caption">Public prices · free plan</span>
-            </Link>
-            <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">Products</div>
-              <div className="divide-y divide-line border-y border-line">
-                {SUITE.map((p) => {
-                  const open = mobileProduct === p.key;
-                  const Icon = p.icon;
-                  return (
-                    <div key={p.key}>
-                      <button
-                        onClick={() => setMobileProduct(open ? null : p.key)}
-                        aria-expanded={open}
-                        className="w-full flex items-center gap-3 py-3 text-left"
-                      >
-                        <Icon className="w-5 h-5 shrink-0" style={{ color: p.color }} />
-                        <span className="flex-1 min-w-0">
-                          <span className="block text-sm font-bold text-ink">{p.name}</span>
-                          <span className="block text-xs text-caption">{p.stage}</span>
-                        </span>
-                        {p.badge && <StatusBadge status="early" />}
-                        <ChevronDown className={cn("w-4 h-4 text-caption transition-transform", open && "rotate-180")} />
-                      </button>
-                      {open && (
-                        <div className="pb-4 pl-8 space-y-3">
-                          <Link to={p.href} onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-brand">
-                            Explore {p.name} →
-                          </Link>
-                          {p.groups.map((g) => (
-                            <div key={g.heading}>
-                              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-1">{g.heading}</div>
-                              {g.items.map((i) => (
-                                <Link
-                                  key={i.title + i.href}
-                                  to={i.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  className="flex flex-wrap items-center gap-2 text-sm text-ink py-1.5"
-                                >
-                                  {i.title}
-                                  {i.status && i.status !== "early" && <StatusBadge status={i.status} />}
-                                </Link>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">By cloud</div>
-              <div className="grid grid-cols-2 gap-1">
-                {solutionsClouds.map((i) => (
-                  <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="text-sm text-ink py-1.5">
-                    {i.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">By industry</div>
-              {solutionsIndustries.map((i) => (
-                <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-ink py-1.5">
-                  {i.title}
-                </Link>
-              ))}
-            </div>
-            <div className="pt-4 border-t border-line space-y-2">
-              {[...resourceGroups, { heading: "Company", items: companyItems }].map((g) => (
-                <div key={g.heading} className="pb-2">
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-1">{g.heading}</div>
-                  {g.items.map((i) => (
-                    <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-ink py-1.5">
-                      {i.title}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-              <Link to="/why-onam" onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-ink py-1.5">Why Onam</Link>
-              <a
-                href="https://app.onamsecurity.com/ui/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-sm text-ink py-1.5"
-              >
-                Log in
-              </a>
-              <StartFreeLink
-                onClick={() => setMobileOpen(false)}
-                className="block text-center text-sm font-semibold px-4 py-3 rounded-sm bg-brand text-white mt-3"
-              />
+        <nav
+          id="mobile-drawer"
+          aria-label="Primary, mobile"
+          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-white lg:hidden"
+          style={{ paddingBottom: "var(--consent-h, 0px)" }}
+        >
+          <ul className="divide-y divide-line border-b border-line px-4">
+            {MENUS.slice(0, 2).map(renderMobileSection)}
+            <li>
               <Link
-                to="/request-demo"
-                onClick={() => setMobileOpen(false)}
-                className="block text-center text-sm font-semibold px-4 py-3 rounded-sm border border-line text-ink mt-2"
+                to="/pricing"
+                aria-current={pathname === "/pricing" ? "page" : undefined}
+                className={cn("flex min-h-12 items-center text-base font-semibold text-ink", FOCUS)}
               >
-                Book a demo
+                Pricing
               </Link>
-            </div>
+            </li>
+            {MENUS.slice(2).map(renderMobileSection)}
+          </ul>
+          <div className="space-y-3 px-4 py-6">
+            <a
+              href={LOGIN_URL}
+              className={cn("flex min-h-11 items-center text-base font-medium text-ink", FOCUS)}
+            >
+              Log in
+            </a>
+            <Link
+              to="/request-demo"
+              search={{ from: pathname } as never}
+              className={cn(BTN_SECONDARY, "w-full")}
+            >
+              Book a demo
+            </Link>
+            <StartFreeLink className={cn(BTN_PRIMARY, "w-full")} />
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
-}
 
-/** The free-plan CTA, carrying the page it was clicked on so sign-ups show their source. */
-function StartFreeLink({ className, onClick }: { className: string; onClick?: () => void }) {
-  const pathname = useRouterState({ select: (st) => st.location.pathname });
-  return (
-    <Link to="/start-free" search={{ from: pathname } as never} onClick={onClick} className={className}>
-      Start free
-    </Link>
-  );
+  // Render functions, not nested components: a nested component gets a new identity on every render, which would
+  // remount the focused trigger and drop keyboard focus.
+  function renderMenuGroup(m: { key: MenuKey; label: string }) {
+    const isOpen = open === m.key;
+    const id = `menu-${m.key}`;
+    return (
+      <li
+        key={m.key}
+        className="relative"
+        onMouseEnter={() => hoverOpen(m.key)}
+        onMouseLeave={hoverClose}
+      >
+        <div onBlur={(e) => onGroupBlur(e, m.key)}>
+          <button
+            ref={(el) => {
+              triggers.current[m.key] = el;
+            }}
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={id}
+            onClick={() => onTriggerClick(m.key)}
+            onKeyDown={(e) => onTriggerKey(e, m.key)}
+            className={triggerCls(isOpen)}
+          >
+            {m.label}
+            <ChevronDownGlyph aria-hidden className={cn("h-4 w-4", isOpen && "rotate-180")} />
+          </button>
+          {isOpen && <span aria-hidden className="absolute inset-x-3 bottom-0 h-0.5 bg-brand" />}
+          <div
+            id={id}
+            ref={(el) => {
+              panels.current[m.key] = el;
+            }}
+            hidden={!isOpen}
+            className={cn(
+              "z-50",
+              m.key === "products" || m.key === "solutions"
+                ? "fixed left-1/2 top-16 -translate-x-1/2"
+                : "absolute left-0 top-full",
+            )}
+          >
+            <div
+              className={cn(
+                "rounded-sm border border-line bg-white p-6 shadow-overlay",
+                PANEL_WIDTH[m.key],
+              )}
+            >
+              <PanelBody k={m.key} />
+            </div>
+          </div>
+        </div>
+      </li>
+    );
+  }
+
+  function renderMobileSection(m: { key: MenuKey; label: string }) {
+    const isOpen = mobileSection === m.key;
+    const id = `mobile-${m.key}`;
+    const groups: NavGroup[] =
+      m.key === "products"
+        ? [
+            ...PRODUCTS_MENU.security.groups,
+            {
+              heading: PRODUCTS_MENU.agenticSoc.name,
+              items: [...PRODUCTS_MENU.agenticSoc.items, PRODUCTS_MENU.agenticSoc.demo],
+            },
+          ]
+        : m.key === "solutions"
+          ? SOLUTIONS_MENU
+          : m.key === "resources"
+            ? RESOURCES_MENU
+            : [{ heading: "Company", items: COMPANY_MENU }];
+    return (
+      <li key={m.key}>
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={id}
+          onClick={() => setMobileSection(isOpen ? null : m.key)}
+          className={cn(
+            "flex min-h-12 w-full items-center justify-between text-left text-base font-semibold text-ink",
+            FOCUS,
+          )}
+        >
+          {m.label}
+          <span aria-hidden className="font-mono text-base text-caption">
+            {isOpen ? "-" : "+"}
+          </span>
+        </button>
+        <div id={id} hidden={!isOpen} className="pb-4">
+          {m.key === "products" && (
+            <div className="mb-3 flex flex-wrap gap-x-4">
+              <Link
+                to={PRODUCTS_MENU.security.href as never}
+                className={cn(
+                  "flex min-h-10 items-center text-base font-semibold text-brand",
+                  FOCUS,
+                )}
+              >
+                {PRODUCTS_MENU.security.name}
+              </Link>
+              <span className="flex min-h-10 items-center gap-2">
+                <Link
+                  to={PRODUCTS_MENU.agenticSoc.href as never}
+                  className={cn("text-base font-semibold text-brand", FOCUS)}
+                >
+                  {PRODUCTS_MENU.agenticSoc.name}
+                </Link>
+                <LiveTag label={PRODUCTS_MENU.agenticSoc.status} />
+              </span>
+            </div>
+          )}
+          {groups.map((g) => (
+            <div key={g.heading} className="mb-3">
+              <p className={GROUP_HEADING}>{g.heading}</p>
+              <ul>
+                {g.items.map((i) => (
+                  <li key={i.title + i.href}>
+                    <Link
+                      to={i.href as never}
+                      search={i.search as never}
+                      aria-current={pathname === i.href ? "page" : undefined}
+                      className={cn("flex min-h-10 items-center text-base text-ink", FOCUS)}
+                    >
+                      {i.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {m.key === "products" && (
+            <Link
+              to={PRODUCTS_MENU.security.docs.href as never}
+              className={cn("flex min-h-10 items-center text-base text-ink", FOCUS)}
+            >
+              {PRODUCTS_MENU.security.docs.title}
+            </Link>
+          )}
+        </div>
+      </li>
+    );
+  }
 }

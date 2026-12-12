@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { DiagramFigure, OpsSection, StatusBadge } from "@/components/site/ops/OpsUi";
 import { OPS_LEVELS } from "@/data/operations";
 import { seo } from "@/lib/seo";
@@ -172,17 +173,17 @@ function ArchitecturePage() {
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 md:pt-20">
           <Link
             to="/onam-ai"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {AI_PRODUCT}
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-sm border border-line bg-brand-tint px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest text-brand-hover">
+            <span className="inline-flex items-center rounded-sm border border-line bg-brand-tint px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-brand-hover">
               How it is designed
             </span>
             <StatusBadge status="early" />
           </div>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.06] tracking-tight text-ink md:text-[56px]">
+          <h1 className="mt-5 max-w-4xl font-display text-h1-sm font-medium leading-[1.08] tracking-tight text-ink md:text-4xl xl:text-6xl">
             Where a person approves, and <span className="">where the agents stop</span>.
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-body">
@@ -191,7 +192,7 @@ function ArchitecturePage() {
             through one controlled path, and a person sits between any recommendation and the fix
             it carries out. This page walks through the design, block by block.
           </p>
-          <ol className="mt-8 flex flex-wrap items-center gap-2 text-[13px]">
+          <ol className="mt-8 flex flex-wrap items-center gap-2 text-sm">
             {SPINE.map((s, i) => (
               <li key={s} className="flex items-center gap-2">
                 <span
@@ -203,7 +204,7 @@ function ArchitecturePage() {
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-[13px] text-caption">
+          <p className="mt-3 text-sm text-caption">
             Each step can refuse. Nothing reaches your cloud without passing back through a person.
           </p>
         </div>
@@ -232,9 +233,9 @@ function ArchitecturePage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
           <ScrollRegion
             label="Blocks on the request path"
-            className="rounded-xl border border-line bg-white"
+            className="rounded-sm border border-line bg-white"
           >
-            <table className="w-full min-w-[560px] text-left text-[13.5px]">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Block</th>
@@ -258,17 +259,17 @@ function ArchitecturePage() {
           </ScrollRegion>
           <div className="space-y-3">
             {CONTROL.map((c) => (
-              <div key={c.name} className="rounded-xl border border-line bg-white p-4">
+              <div key={c.name} className="rounded-sm border border-line bg-white p-4">
                 <div className="font-semibold text-ink">{c.name}</div>
-                <div className="mt-1 text-[13.5px] text-body">{c.does}</div>
-                <div className="mt-1 text-[13px] text-critical">
+                <div className="mt-1 text-sm text-body">{c.does}</div>
+                <div className="mt-1 text-sm text-critical">
                   Must never: {c.never.charAt(0).toLowerCase() + c.never.slice(1)}.
                 </div>
               </div>
             ))}
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-body">
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-body">
           The “must never” column is the useful one. A diagram that only says what each block does
           cannot be enforced; one that says what each block is forbidden to do becomes a review
           checklist and a set of automated build checks.
@@ -309,16 +310,16 @@ function ArchitecturePage() {
             ],
           ].map(([t, b]) => (
             <div key={t} className="rounded-sm border border-line bg-white p-5">
-              <div className="font-display text-[16px] font-bold text-ink">{t}</div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-body">{b}</p>
+              <div className="font-display text-base font-semibold text-ink">{t}</div>
+              <p className="mt-1.5 text-sm leading-relaxed text-body">{b}</p>
             </div>
           ))}
         </div>
         <ScrollRegion
           label="Data sources agents see"
-          className="mt-6 rounded-xl border border-line bg-white"
+          className="mt-6 rounded-sm border border-line bg-white"
         >
-          <table className="w-full min-w-[520px] text-left text-[13.5px]">
+          <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="bg-surface text-ink">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Data source</th>
@@ -389,8 +390,8 @@ function ArchitecturePage() {
             ],
           ].map(([t, b]) => (
             <div key={t} className="rounded-sm border border-line bg-white p-5">
-              <div className="font-display text-[16px] font-bold text-ink">{t}</div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-body">{b}</p>
+              <div className="font-display text-base font-semibold text-ink">{t}</div>
+              <p className="mt-1.5 text-sm leading-relaxed text-body">{b}</p>
             </div>
           ))}
         </div>
@@ -409,9 +410,9 @@ function ArchitecturePage() {
       >
         <dl className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
           {VOCAB.map(([k, v]) => (
-            <div key={k} className="rounded-xl border border-line bg-white p-4">
+            <div key={k} className="rounded-sm border border-line bg-white p-4">
               <dt className="font-semibold text-ink">{k}</dt>
-              <dd className="mt-1 text-[13.5px] leading-relaxed text-body">{v}</dd>
+              <dd className="mt-1 text-sm leading-relaxed text-body">{v}</dd>
             </div>
           ))}
         </dl>
@@ -432,8 +433,8 @@ function ArchitecturePage() {
         tint
       >
         <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-          <ScrollRegion label="Autonomy levels" className="rounded-xl border border-line bg-white">
-            <table className="w-full min-w-[440px] text-left text-[13.5px]">
+          <ScrollRegion label="Autonomy levels" className="rounded-sm border border-line bg-white">
+            <table className="w-full min-w-[440px] text-left text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Level</th>
@@ -454,8 +455,8 @@ function ArchitecturePage() {
               </tbody>
             </table>
           </ScrollRegion>
-          <ScrollRegion label="Action words" className="rounded-xl border border-line bg-white">
-            <table className="w-full min-w-[440px] text-left text-[13.5px]">
+          <ScrollRegion label="Action words" className="rounded-sm border border-line bg-white">
+            <table className="w-full min-w-[440px] text-left text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Action</th>
@@ -466,7 +467,7 @@ function ArchitecturePage() {
               <tbody className="divide-y divide-line">
                 {ACTIONS.map(([a, m, w]) => (
                   <tr key={a} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12.5px] text-ink">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-ink">
                       {a}
                     </td>
                     <td className="px-3 py-2.5 text-body">{m}</td>
@@ -481,7 +482,7 @@ function ArchitecturePage() {
             </table>
           </ScrollRegion>
         </div>
-        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-body">
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-body">
           An agent’s level is fixed in its definition. Promotion is a governance event that needs
           re-certification: scope review, security review including the prompt-injection test
           corpus, an evaluation suite, and documentation of its limits. It is never a runtime decision.
@@ -515,15 +516,15 @@ function ArchitecturePage() {
         </div>
         <div className="mt-8 rounded-sm border border-line bg-white p-6">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-display text-xl font-bold text-ink">Carrying out an approved fix</h3>
+            <h3 className="font-display text-xl font-semibold text-ink">Carrying out an approved fix</h3>
             <StatusBadge status="early" />
           </div>
-          <p className="mt-2 max-w-3xl text-[14px] text-body">
+          <p className="mt-2 max-w-3xl text-sm text-body">
             Live. A fix runs here only after a named person approves that exact change, and only that
             change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes
             is off by default.
           </p>
-          <ul className="mt-4 grid gap-2 text-[14px] text-ink md:grid-cols-2 [&>*]:min-w-0">
+          <ul className="mt-4 grid gap-2 text-sm text-ink md:grid-cols-2 [&>*]:min-w-0">
             {[
               "A named person approves that exact change first",
               "Runs only the change you approved; its undo plan is shown before you approve",
@@ -531,7 +532,7 @@ function ArchitecturePage() {
               "Auto-run of safe fixes is off by default",
             ].map((t) => (
               <li key={t} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-critical" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-none bg-critical" />
                 {t}
               </li>
             ))}
@@ -562,20 +563,27 @@ function ArchitecturePage() {
             "Agent records live alongside the platform’s own, under the same naming and tenancy rules",
           ].map((t, i) => (
             <div key={t} className="rounded-sm border border-line bg-white p-4">
-              <div className="font-mono text-[12px] font-bold text-brand">
+              <div className="font-mono text-xs font-semibold text-brand">
                 Commitment {i + 1}
               </div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink">{t}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink">{t}</p>
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <BrandButton to="/onam-ai">Back to {AI_PRODUCT}</BrandButton>
-          <BrandButton href="/docs/operations/governance" variant="secondary">
-            Governance and safety docs <ArrowRight className="h-4 w-4" />
-          </BrandButton>
-        </div>
       </OpsSection>
+
+      {/* Closing offer (SPEC 9.2): Agentic SOC pages lead with Book a demo; the old "Back to" and governance
+          buttons are kept as related links with their labels. */}
+      <OfferBand
+        lead="demo"
+        product="aiops"
+        title={`See ${AI_PRODUCT} on your own cloud`}
+        line="Book a demo to walk through approval, evidence and the agents with the team."
+        related={[
+          { label: `Back to ${AI_PRODUCT}`, to: "/onam-ai" },
+          { label: "Governance and safety docs", to: "/docs/operations/governance" },
+        ]}
+      />
     </SiteLayout>
   );
 }

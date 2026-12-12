@@ -1,0 +1,2592 @@
+[
+ {
+  "path": "/",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 40,
+   "22px": 2,
+   "14px": 147,
+   "34px": 2,
+   "18px": 17,
+   "12px": 76,
+   "28px": 8
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 56,
+   "22px": 6,
+   "14px": 186,
+   "12px": 98,
+   "34px": 2,
+   "28px": 15,
+   "40px": 8,
+   "18px": 8
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/platform/cspm",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 32,
+   "22px": 3,
+   "14px": 100,
+   "12px": 47,
+   "34px": 1,
+   "28px": 11,
+   "18px": 22
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/cnapp",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 32,
+   "22px": 3,
+   "14px": 106,
+   "12px": 55,
+   "34px": 1,
+   "28px": 12,
+   "18px": 19
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/platform/ai-spm",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 27,
+   "22px": 2,
+   "14px": 98,
+   "12px": 49,
+   "34px": 1,
+   "28px": 10,
+   "18px": 19
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/ai-spm/agents",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 25,
+   "22px": 2,
+   "14px": 93,
+   "12px": 42,
+   "34px": 1,
+   "28px": 10,
+   "18px": 15
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/code-security/sast",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 40,
+   "22px": 2,
+   "14px": 81,
+   "12px": 27,
+   "34px": 1,
+   "28px": 11,
+   "18px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/attack-path",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 31,
+   "22px": 2,
+   "14px": 108,
+   "12px": 52,
+   "34px": 1,
+   "28px": 12,
+   "18px": 27
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/data-security",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 58,
+   "22px": 3,
+   "14px": 167,
+   "12px": 55,
+   "34px": 1,
+   "28px": 17,
+   "18px": 22
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/compliance",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 5,
+   "14px": 99,
+   "12px": 48,
+   "34px": 1,
+   "28px": 11,
+   "18px": 21
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/remediation",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 33,
+   "22px": 3,
+   "14px": 100,
+   "12px": 51,
+   "34px": 1,
+   "28px": 11,
+   "18px": 20
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/platform/technology",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 32,
+   "22px": 5,
+   "14px": 104,
+   "12px": 53,
+   "34px": 1,
+   "28px": 11,
+   "18px": 20
+  },
+  "countWithMockups": 10
+ },
+ {
+  "path": "/solutions",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 7,
+   "22px": 2,
+   "14px": 83,
+   "12px": 18,
+   "34px": 1,
+   "18px": 11,
+   "28px": 3
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/solutions/aws",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 59,
+   "22px": 5,
+   "14px": 104,
+   "12px": 35,
+   "34px": 1,
+   "28px": 13,
+   "18px": 8,
+   "40px": 1
+  },
+  "countWithMockups": 11
+ },
+ {
+  "path": "/solutions/kubernetes",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 56,
+   "22px": 5,
+   "14px": 98,
+   "12px": 34,
+   "34px": 1,
+   "28px": 13,
+   "18px": 8,
+   "40px": 1
+  },
+  "countWithMockups": 11
+ },
+ {
+  "path": "/solutions/financial",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 42,
+   "22px": 5,
+   "14px": 93,
+   "12px": 31,
+   "34px": 1,
+   "28px": 11,
+   "40px": 1,
+   "18px": 3
+  },
+  "countWithMockups": 12
+ },
+ {
+  "path": "/pricing",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 36,
+   "22px": 2,
+   "14px": 166,
+   "12px": 63,
+   "34px": 1,
+   "28px": 15,
+   "40px": 1,
+   "18px": 3
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/onam-ai",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 53,
+   "22px": 2,
+   "14px": 259,
+   "12px": 118,
+   "40px": 2,
+   "18px": 24,
+   "28px": 13
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/onam-ai/architecture",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 36,
+   "22px": 3,
+   "14px": 185,
+   "12px": 43,
+   "34px": 2,
+   "18px": 1,
+   "28px": 8
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 11,
+   "22px": 3,
+   "14px": 79,
+   "12px": 19,
+   "40px": 1,
+   "18px": 5,
+   "28px": 2
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/getting-started/introduction",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 2,
+   "14px": 91,
+   "12px": 16,
+   "34px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/onboarding/aws",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 91,
+   "22px": 2,
+   "14px": 116,
+   "12px": 37,
+   "34px": 1,
+   "28px": 8,
+   "13.6px": 7,
+   "18px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/security/overview",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 55,
+   "22px": 2,
+   "14px": 141,
+   "12px": 21,
+   "34px": 1,
+   "28px": 7,
+   "13.6px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/features/cnapp",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 22,
+   "22px": 2,
+   "14px": 77,
+   "12px": 17,
+   "34px": 1,
+   "28px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/dspm/overview",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 32,
+   "22px": 2,
+   "14px": 121,
+   "12px": 43,
+   "34px": 1,
+   "28px": 4,
+   "13.6px": 1,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/ai-security/overview",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 48,
+   "22px": 7,
+   "14px": 111,
+   "12px": 37,
+   "34px": 1,
+   "28px": 5,
+   "18px": 18
+  },
+  "countWithMockups": 9
+ },
+ {
+  "path": "/docs/code-security/overview",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 2,
+   "14px": 80,
+   "12px": 17,
+   "34px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/ciem/overview",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 43,
+   "22px": 2,
+   "14px": 110,
+   "12px": 38,
+   "34px": 1,
+   "28px": 6,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/compliance/frameworks",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 54,
+   "22px": 2,
+   "14px": 114,
+   "12px": 21,
+   "34px": 1,
+   "28px": 7,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 15,
+   "22px": 7,
+   "14px": 113,
+   "12px": 23,
+   "40px": 1,
+   "18px": 4,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 5,
+   "22px": 2,
+   "14px": 96,
+   "12px": 133,
+   "40px": 1,
+   "18px": 35,
+   "28px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/resources/blog/wiz-alternatives",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 125,
+   "22px": 3,
+   "14px": 160,
+   "12px": 21,
+   "34px": 1,
+   "28px": 13,
+   "18px": 19
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/epss-over-cvss",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 35,
+   "22px": 3,
+   "14px": 76,
+   "12px": 21,
+   "34px": 1,
+   "28px": 10,
+   "18px": 6
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/secure-ollama-on-kubernetes",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 66,
+   "22px": 3,
+   "14px": 112,
+   "12px": 30,
+   "34px": 1,
+   "28px": 11,
+   "13.6px": 25,
+   "18px": 18
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/resources/scenarios",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 9,
+   "22px": 2,
+   "14px": 105,
+   "12px": 51,
+   "40px": 1,
+   "18px": 1,
+   "28px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 14,
+   "22px": 3,
+   "14px": 94,
+   "40px": 2,
+   "18px": 19,
+   "28px": 4,
+   "12px": 34
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn/cspm",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 76,
+   "22px": 2,
+   "14px": 87,
+   "12px": 18,
+   "34px": 1,
+   "18px": 10,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn/sbom-vs-sca",
+  "width": 375,
+  "count": 8,
+  "sizes": {
+   "16px": 49,
+   "22px": 2,
+   "14px": 119,
+   "12px": 21,
+   "34px": 1,
+   "18px": 10,
+   "28px": 11,
+   "13.6px": 4
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/learn/rto-vs-rpo",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 47,
+   "22px": 2,
+   "14px": 76,
+   "12px": 18,
+   "34px": 1,
+   "18px": 10,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 28,
+   "22px": 9,
+   "14px": 75,
+   "12px": 18,
+   "40px": 1,
+   "18px": 2,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-wiz",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 34,
+   "22px": 2,
+   "14px": 69,
+   "12px": 26,
+   "34px": 1,
+   "28px": 5,
+   "18px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-snyk",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 33,
+   "22px": 2,
+   "14px": 71,
+   "12px": 27,
+   "34px": 1,
+   "28px": 5,
+   "18px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/trust",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 67,
+   "22px": 3,
+   "14px": 108,
+   "12px": 16,
+   "34px": 1,
+   "18px": 3,
+   "28px": 12
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/about",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 18,
+   "22px": 2,
+   "14px": 70,
+   "12px": 26,
+   "40px": 1,
+   "18px": 7,
+   "28px": 9
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/contact",
+  "width": 375,
+  "count": 6,
+  "sizes": {
+   "16px": 7,
+   "22px": 2,
+   "14px": 71,
+   "12px": 19,
+   "40px": 1,
+   "18px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/careers",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 6,
+   "22px": 2,
+   "14px": 74,
+   "12px": 22,
+   "40px": 1,
+   "18px": 6,
+   "28px": 3
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/privacy",
+  "width": 375,
+  "count": 6,
+  "sizes": {
+   "16px": 33,
+   "22px": 2,
+   "14px": 62,
+   "12px": 14,
+   "40px": 1,
+   "28px": 11
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/team/anup-yadav",
+  "width": 375,
+  "count": 5,
+  "sizes": {
+   "16px": 50,
+   "22px": 3,
+   "14px": 103,
+   "12px": 23,
+   "28px": 4
+  },
+  "countWithMockups": 5
+ },
+ {
+  "path": "/start-free",
+  "width": 375,
+  "count": 6,
+  "sizes": {
+   "16px": 13,
+   "22px": 2,
+   "14px": 93,
+   "12px": 22,
+   "34px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/start-free/thanks",
+  "width": 375,
+  "count": 6,
+  "sizes": {
+   "16px": 13,
+   "22px": 2,
+   "14px": 93,
+   "12px": 22,
+   "34px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/request-demo",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 11,
+   "22px": 3,
+   "14px": 88,
+   "12px": 31,
+   "40px": 1,
+   "18px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/why-onam",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 22,
+   "22px": 2,
+   "14px": 122,
+   "12px": 39,
+   "34px": 2,
+   "28px": 8,
+   "18px": 8
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/partners",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 18,
+   "22px": 3,
+   "14px": 105,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/case-studies",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 17,
+   "22px": 7,
+   "14px": 73,
+   "12px": 24,
+   "40px": 1,
+   "18px": 3,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/audit-scan",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 15,
+   "22px": 5,
+   "14px": 145,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/tools",
+  "width": 375,
+  "count": 7,
+  "sizes": {
+   "16px": 13,
+   "22px": 4,
+   "14px": 67,
+   "12px": 18,
+   "40px": 1,
+   "18px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/whitepapers",
+  "width": 375,
+  "count": 6,
+  "sizes": {
+   "16px": 21,
+   "22px": 6,
+   "14px": 79,
+   "12px": 24,
+   "34px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 37,
+   "22px": 2,
+   "14px": 148,
+   "56px": 2,
+   "18px": 20,
+   "12px": 76,
+   "40px": 4,
+   "28px": 4
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 47,
+   "22px": 6,
+   "14px": 191,
+   "12px": 95,
+   "40px": 9,
+   "18px": 17,
+   "28px": 10,
+   "56px": 6
+  },
+  "countWithMockups": 15
+ },
+ {
+  "path": "/platform/cspm",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 28,
+   "22px": 3,
+   "14px": 101,
+   "12px": 47,
+   "40px": 2,
+   "18px": 26,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/cnapp",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 27,
+   "22px": 3,
+   "14px": 107,
+   "12px": 55,
+   "40px": 2,
+   "18px": 24,
+   "28px": 11
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/platform/ai-spm",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 23,
+   "22px": 2,
+   "14px": 99,
+   "12px": 49,
+   "40px": 2,
+   "18px": 23,
+   "28px": 9
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/ai-spm/agents",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 21,
+   "22px": 2,
+   "14px": 94,
+   "12px": 42,
+   "40px": 2,
+   "18px": 19,
+   "28px": 9
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/code-security/sast",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 37,
+   "22px": 2,
+   "14px": 82,
+   "12px": 27,
+   "40px": 3,
+   "18px": 8,
+   "28px": 9
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/attack-path",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 27,
+   "22px": 2,
+   "14px": 109,
+   "12px": 52,
+   "40px": 2,
+   "18px": 31,
+   "28px": 11
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/data-security",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 54,
+   "22px": 3,
+   "14px": 168,
+   "12px": 55,
+   "40px": 8,
+   "18px": 26,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/compliance",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 26,
+   "22px": 5,
+   "14px": 100,
+   "12px": 48,
+   "40px": 2,
+   "18px": 25,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/platform/remediation",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 28,
+   "22px": 3,
+   "14px": 101,
+   "12px": 51,
+   "40px": 2,
+   "18px": 25,
+   "28px": 10
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/platform/technology",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 27,
+   "22px": 5,
+   "14px": 105,
+   "12px": 53,
+   "40px": 2,
+   "18px": 25,
+   "28px": 10
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/solutions",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 6,
+   "22px": 2,
+   "14px": 83,
+   "12px": 18,
+   "40px": 3,
+   "18px": 12,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/solutions/aws",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 53,
+   "22px": 5,
+   "14px": 105,
+   "12px": 35,
+   "40px": 4,
+   "18px": 14,
+   "28px": 11
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/solutions/kubernetes",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 50,
+   "22px": 5,
+   "14px": 99,
+   "12px": 34,
+   "40px": 4,
+   "18px": 14,
+   "28px": 11
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/solutions/financial",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 38,
+   "22px": 5,
+   "14px": 94,
+   "12px": 31,
+   "40px": 3,
+   "18px": 7,
+   "28px": 10
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/pricing",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 34,
+   "22px": 2,
+   "14px": 167,
+   "12px": 63,
+   "40px": 3,
+   "18px": 5,
+   "28px": 14
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/onam-ai",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 53,
+   "22px": 2,
+   "14px": 260,
+   "12px": 118,
+   "40px": 14,
+   "18px": 24,
+   "28px": 1
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/onam-ai/architecture",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 35,
+   "22px": 3,
+   "14px": 186,
+   "12px": 43,
+   "40px": 9,
+   "18px": 2,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 11,
+   "22px": 3,
+   "14px": 80,
+   "12px": 19,
+   "40px": 1,
+   "18px": 5,
+   "28px": 2
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/getting-started/introduction",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 2,
+   "14px": 91,
+   "12px": 16,
+   "40px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/onboarding/aws",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 91,
+   "22px": 2,
+   "14px": 117,
+   "12px": 37,
+   "40px": 1,
+   "28px": 8,
+   "13.6px": 7,
+   "18px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/security/overview",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 55,
+   "22px": 2,
+   "14px": 141,
+   "12px": 21,
+   "40px": 1,
+   "28px": 7,
+   "13.6px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/features/cnapp",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 22,
+   "22px": 2,
+   "14px": 78,
+   "12px": 17,
+   "40px": 1,
+   "28px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/dspm/overview",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 32,
+   "22px": 2,
+   "14px": 122,
+   "12px": 43,
+   "40px": 1,
+   "28px": 4,
+   "13.6px": 1,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/ai-security/overview",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 46,
+   "22px": 7,
+   "14px": 112,
+   "12px": 37,
+   "40px": 1,
+   "18px": 20,
+   "28px": 5
+  },
+  "countWithMockups": 9
+ },
+ {
+  "path": "/docs/code-security/overview",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 2,
+   "14px": 81,
+   "12px": 17,
+   "40px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/ciem/overview",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 43,
+   "22px": 2,
+   "14px": 111,
+   "12px": 38,
+   "40px": 1,
+   "28px": 6,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/compliance/frameworks",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 54,
+   "22px": 2,
+   "14px": 114,
+   "12px": 21,
+   "40px": 1,
+   "28px": 7,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 15,
+   "22px": 7,
+   "14px": 114,
+   "12px": 23,
+   "40px": 1,
+   "18px": 4,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog",
+  "width": 768,
+  "count": 6,
+  "sizes": {
+   "16px": 5,
+   "22px": 2,
+   "14px": 96,
+   "12px": 133,
+   "40px": 2,
+   "18px": 35
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/wiz-alternatives",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 124,
+   "22px": 3,
+   "14px": 161,
+   "12px": 21,
+   "40px": 1,
+   "28px": 13,
+   "18px": 20
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/epss-over-cvss",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 34,
+   "22px": 3,
+   "14px": 77,
+   "12px": 21,
+   "40px": 1,
+   "28px": 10,
+   "18px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/secure-ollama-on-kubernetes",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 65,
+   "22px": 3,
+   "14px": 113,
+   "12px": 30,
+   "40px": 1,
+   "28px": 11,
+   "13.6px": 25,
+   "18px": 19
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/resources/scenarios",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 9,
+   "22px": 2,
+   "14px": 105,
+   "12px": 51,
+   "40px": 3,
+   "18px": 1,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 14,
+   "22px": 3,
+   "14px": 94,
+   "56px": 2,
+   "18px": 19,
+   "28px": 2,
+   "12px": 34,
+   "40px": 2
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/learn/cspm",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 75,
+   "22px": 2,
+   "14px": 88,
+   "12px": 18,
+   "40px": 1,
+   "18px": 11,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn/sbom-vs-sca",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 48,
+   "22px": 2,
+   "14px": 119,
+   "12px": 21,
+   "40px": 1,
+   "18px": 11,
+   "28px": 11,
+   "13.6px": 4
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/learn/rto-vs-rpo",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 46,
+   "22px": 2,
+   "14px": 77,
+   "12px": 18,
+   "40px": 1,
+   "18px": 11,
+   "28px": 10
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 28,
+   "22px": 9,
+   "14px": 76,
+   "12px": 18,
+   "40px": 1,
+   "18px": 2,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-wiz",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 29,
+   "22px": 2,
+   "14px": 70,
+   "12px": 26,
+   "40px": 1,
+   "18px": 12,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-snyk",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 28,
+   "22px": 2,
+   "14px": 72,
+   "12px": 27,
+   "40px": 1,
+   "18px": 12,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/trust",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 66,
+   "22px": 3,
+   "14px": 109,
+   "12px": 16,
+   "40px": 1,
+   "18px": 4,
+   "28px": 12
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/about",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 17,
+   "22px": 2,
+   "14px": 71,
+   "12px": 26,
+   "40px": 9,
+   "18px": 8,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/contact",
+  "width": 768,
+  "count": 6,
+  "sizes": {
+   "16px": 7,
+   "22px": 2,
+   "14px": 71,
+   "12px": 19,
+   "40px": 1,
+   "18px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/careers",
+  "width": 768,
+  "count": 6,
+  "sizes": {
+   "16px": 6,
+   "22px": 2,
+   "14px": 75,
+   "12px": 22,
+   "40px": 4,
+   "18px": 6
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/privacy",
+  "width": 768,
+  "count": 6,
+  "sizes": {
+   "16px": 33,
+   "22px": 2,
+   "14px": 63,
+   "12px": 14,
+   "40px": 1,
+   "28px": 11
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/team/anup-yadav",
+  "width": 768,
+  "count": 6,
+  "sizes": {
+   "16px": 50,
+   "22px": 3,
+   "14px": 104,
+   "12px": 23,
+   "28px": 3,
+   "40px": 1
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/start-free",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 11,
+   "22px": 2,
+   "14px": 93,
+   "12px": 22,
+   "40px": 1,
+   "18px": 2,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/start-free/thanks",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 11,
+   "22px": 2,
+   "14px": 93,
+   "12px": 22,
+   "40px": 1,
+   "18px": 2,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/request-demo",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 10,
+   "22px": 3,
+   "14px": 88,
+   "12px": 31,
+   "40px": 1,
+   "18px": 2,
+   "28px": 1
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/why-onam",
+  "width": 768,
+  "count": 8,
+  "sizes": {
+   "16px": 15,
+   "22px": 2,
+   "14px": 123,
+   "12px": 39,
+   "56px": 2,
+   "18px": 15,
+   "28px": 6,
+   "40px": 2
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/partners",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 18,
+   "22px": 3,
+   "14px": 105,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "28px": 4
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/case-studies",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 17,
+   "22px": 7,
+   "14px": 74,
+   "12px": 24,
+   "40px": 1,
+   "18px": 3,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/audit-scan",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 15,
+   "22px": 5,
+   "14px": 145,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/tools",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 13,
+   "22px": 4,
+   "14px": 68,
+   "12px": 18,
+   "40px": 1,
+   "18px": 1,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/whitepapers",
+  "width": 768,
+  "count": 7,
+  "sizes": {
+   "16px": 19,
+   "22px": 6,
+   "14px": 80,
+   "12px": 24,
+   "40px": 1,
+   "18px": 2,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 45,
+   "22px": 2,
+   "14px": 147,
+   "56px": 2,
+   "18px": 20,
+   "12px": 76,
+   "40px": 7,
+   "28px": 1
+  },
+  "countWithMockups": 9
+ },
+ {
+  "path": "/platform",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 55,
+   "22px": 6,
+   "12px": 95,
+   "40px": 17,
+   "18px": 17,
+   "14px": 190,
+   "28px": 2,
+   "56px": 6
+  },
+  "countWithMockups": 15
+ },
+ {
+  "path": "/platform/cspm",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 36,
+   "22px": 3,
+   "14px": 101,
+   "12px": 47,
+   "56px": 1,
+   "18px": 26,
+   "28px": 4,
+   "40px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/cnapp",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 35,
+   "22px": 3,
+   "14px": 107,
+   "12px": 55,
+   "56px": 1,
+   "18px": 24,
+   "28px": 4,
+   "40px": 8
+  },
+  "countWithMockups": 15
+ },
+ {
+  "path": "/platform/ai-spm",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 31,
+   "22px": 2,
+   "14px": 99,
+   "12px": 49,
+   "56px": 1,
+   "18px": 23,
+   "28px": 4,
+   "40px": 6
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/ai-spm/agents",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 29,
+   "22px": 2,
+   "14px": 94,
+   "12px": 42,
+   "56px": 1,
+   "18px": 19,
+   "28px": 4,
+   "40px": 6
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/code-security/sast",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 45,
+   "22px": 2,
+   "14px": 81,
+   "12px": 27,
+   "56px": 1,
+   "18px": 8,
+   "28px": 4,
+   "40px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/attack-path",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 35,
+   "22px": 2,
+   "14px": 109,
+   "12px": 52,
+   "56px": 1,
+   "18px": 31,
+   "28px": 4,
+   "40px": 8
+  },
+  "countWithMockups": 9
+ },
+ {
+  "path": "/platform/data-security",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 62,
+   "22px": 3,
+   "14px": 168,
+   "12px": 55,
+   "56px": 1,
+   "18px": 26,
+   "28px": 4,
+   "40px": 13
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/compliance",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 34,
+   "22px": 5,
+   "14px": 100,
+   "12px": 48,
+   "56px": 1,
+   "18px": 25,
+   "28px": 4,
+   "40px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/platform/remediation",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 36,
+   "22px": 3,
+   "14px": 101,
+   "12px": 51,
+   "56px": 1,
+   "18px": 25,
+   "28px": 4,
+   "40px": 7
+  },
+  "countWithMockups": 15
+ },
+ {
+  "path": "/platform/technology",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 35,
+   "22px": 5,
+   "14px": 105,
+   "12px": 53,
+   "56px": 1,
+   "18px": 25,
+   "28px": 4,
+   "40px": 7
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/solutions",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 14,
+   "22px": 2,
+   "12px": 18,
+   "56px": 1,
+   "18px": 12,
+   "14px": 82,
+   "40px": 3
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/solutions/aws",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 61,
+   "22px": 5,
+   "12px": 35,
+   "56px": 1,
+   "18px": 14,
+   "14px": 104,
+   "28px": 4,
+   "40px": 10
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/solutions/kubernetes",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 58,
+   "22px": 5,
+   "12px": 34,
+   "56px": 1,
+   "18px": 14,
+   "14px": 98,
+   "28px": 4,
+   "40px": 10
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/solutions/financial",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 46,
+   "22px": 5,
+   "12px": 31,
+   "56px": 1,
+   "18px": 7,
+   "14px": 93,
+   "28px": 4,
+   "40px": 8
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/pricing",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 42,
+   "22px": 2,
+   "12px": 63,
+   "40px": 4,
+   "18px": 5,
+   "14px": 166,
+   "28px": 13
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/onam-ai",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 61,
+   "22px": 2,
+   "12px": 118,
+   "56px": 2,
+   "18px": 24,
+   "14px": 259,
+   "40px": 12,
+   "28px": 1
+  },
+  "countWithMockups": 14
+ },
+ {
+  "path": "/onam-ai/architecture",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 43,
+   "22px": 3,
+   "14px": 185,
+   "12px": 43,
+   "56px": 2,
+   "18px": 2,
+   "40px": 8
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 19,
+   "22px": 3,
+   "14px": 172,
+   "12px": 31,
+   "40px": 1,
+   "18px": 5,
+   "28px": 2
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/getting-started/introduction",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 38,
+   "22px": 2,
+   "14px": 188,
+   "12px": 29,
+   "40px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/onboarding/aws",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 99,
+   "22px": 2,
+   "14px": 217,
+   "12px": 50,
+   "40px": 1,
+   "28px": 8,
+   "13.6px": 7,
+   "18px": 7
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/security/overview",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 63,
+   "22px": 2,
+   "14px": 241,
+   "12px": 34,
+   "40px": 1,
+   "28px": 7,
+   "13.6px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/features/cnapp",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 30,
+   "22px": 2,
+   "14px": 173,
+   "12px": 30,
+   "40px": 1,
+   "28px": 3,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/dspm/overview",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 40,
+   "22px": 2,
+   "14px": 218,
+   "12px": 56,
+   "40px": 1,
+   "28px": 4,
+   "13.6px": 1,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/ai-security/overview",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 54,
+   "22px": 7,
+   "14px": 204,
+   "12px": 49,
+   "40px": 1,
+   "18px": 20,
+   "28px": 5
+  },
+  "countWithMockups": 9
+ },
+ {
+  "path": "/docs/code-security/overview",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 38,
+   "22px": 2,
+   "14px": 177,
+   "12px": 30,
+   "40px": 1,
+   "28px": 4,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/docs/ciem/overview",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 51,
+   "22px": 2,
+   "14px": 209,
+   "12px": 51,
+   "40px": 1,
+   "28px": 6,
+   "18px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/docs/compliance/frameworks",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 62,
+   "22px": 2,
+   "14px": 214,
+   "12px": 34,
+   "40px": 1,
+   "28px": 7,
+   "18px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 23,
+   "22px": 7,
+   "12px": 23,
+   "40px": 1,
+   "18px": 4,
+   "28px": 4,
+   "14px": 113
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog",
+  "width": 1440,
+  "count": 6,
+  "sizes": {
+   "16px": 13,
+   "22px": 2,
+   "12px": 133,
+   "40px": 2,
+   "18px": 35,
+   "14px": 95
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/wiz-alternatives",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 132,
+   "22px": 3,
+   "12px": 21,
+   "40px": 3,
+   "14px": 160,
+   "28px": 11,
+   "18px": 20
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/epss-over-cvss",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 42,
+   "22px": 3,
+   "12px": 21,
+   "40px": 3,
+   "14px": 76,
+   "28px": 8,
+   "18px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/resources/blog/secure-ollama-on-kubernetes",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 73,
+   "22px": 3,
+   "12px": 30,
+   "40px": 3,
+   "14px": 112,
+   "28px": 9,
+   "13.6px": 25,
+   "18px": 19
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/resources/scenarios",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 17,
+   "22px": 2,
+   "12px": 51,
+   "40px": 3,
+   "18px": 1,
+   "14px": 105,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 22,
+   "22px": 3,
+   "14px": 94,
+   "56px": 2,
+   "18px": 19,
+   "28px": 2,
+   "12px": 34,
+   "40px": 2
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/learn/cspm",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 83,
+   "22px": 2,
+   "12px": 18,
+   "40px": 4,
+   "18px": 11,
+   "14px": 87,
+   "28px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/learn/sbom-vs-sca",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 56,
+   "22px": 2,
+   "12px": 21,
+   "40px": 4,
+   "18px": 11,
+   "14px": 119,
+   "28px": 8,
+   "13.6px": 4
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/learn/rto-vs-rpo",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 54,
+   "22px": 2,
+   "12px": 18,
+   "40px": 4,
+   "18px": 11,
+   "14px": 76,
+   "28px": 7
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 36,
+   "22px": 9,
+   "12px": 18,
+   "40px": 1,
+   "18px": 2,
+   "28px": 4,
+   "14px": 75
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-wiz",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 37,
+   "22px": 2,
+   "14px": 69,
+   "12px": 26,
+   "56px": 1,
+   "18px": 12,
+   "40px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/compare/onam-vs-snyk",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 36,
+   "22px": 2,
+   "14px": 71,
+   "12px": 27,
+   "56px": 1,
+   "18px": 12,
+   "40px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/trust",
+  "width": 1440,
+  "count": 8,
+  "sizes": {
+   "16px": 74,
+   "22px": 3,
+   "12px": 16,
+   "56px": 1,
+   "18px": 4,
+   "14px": 108,
+   "28px": 11,
+   "40px": 1
+  },
+  "countWithMockups": 8
+ },
+ {
+  "path": "/company/about",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 25,
+   "22px": 2,
+   "12px": 26,
+   "56px": 1,
+   "18px": 8,
+   "40px": 9,
+   "14px": 70
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/contact",
+  "width": 1440,
+  "count": 6,
+  "sizes": {
+   "16px": 15,
+   "22px": 2,
+   "12px": 19,
+   "40px": 1,
+   "18px": 1,
+   "14px": 70
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/careers",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 14,
+   "22px": 2,
+   "12px": 22,
+   "56px": 1,
+   "18px": 6,
+   "40px": 3,
+   "14px": 74
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/company/privacy",
+  "width": 1440,
+  "count": 6,
+  "sizes": {
+   "16px": 41,
+   "22px": 2,
+   "12px": 15,
+   "40px": 1,
+   "14px": 73,
+   "28px": 11
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/company/team/anup-yadav",
+  "width": 1440,
+  "count": 6,
+  "sizes": {
+   "16px": 58,
+   "22px": 3,
+   "12px": 23,
+   "28px": 3,
+   "40px": 1,
+   "14px": 103
+  },
+  "countWithMockups": 6
+ },
+ {
+  "path": "/start-free",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 19,
+   "22px": 2,
+   "12px": 22,
+   "40px": 1,
+   "18px": 2,
+   "14px": 91,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/start-free/thanks",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 19,
+   "22px": 2,
+   "12px": 22,
+   "40px": 1,
+   "18px": 2,
+   "14px": 91,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/request-demo",
+  "width": 1440,
+  "count": 6,
+  "sizes": {
+   "16px": 18,
+   "22px": 3,
+   "12px": 31,
+   "40px": 2,
+   "18px": 2,
+   "14px": 87
+  },
+  "countWithMockups": 13
+ },
+ {
+  "path": "/why-onam",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 23,
+   "22px": 2,
+   "12px": 39,
+   "56px": 2,
+   "18px": 15,
+   "40px": 8,
+   "14px": 122
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/partners",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 26,
+   "22px": 3,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "28px": 4,
+   "14px": 104
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/case-studies",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 25,
+   "22px": 7,
+   "12px": 24,
+   "40px": 1,
+   "18px": 3,
+   "14px": 73,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/audit-scan",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 23,
+   "22px": 5,
+   "12px": 22,
+   "40px": 1,
+   "18px": 1,
+   "14px": 144,
+   "28px": 5
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/tools",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 21,
+   "22px": 4,
+   "12px": 18,
+   "40px": 1,
+   "18px": 1,
+   "14px": 67,
+   "28px": 1
+  },
+  "countWithMockups": 7
+ },
+ {
+  "path": "/whitepapers",
+  "width": 1440,
+  "count": 7,
+  "sizes": {
+   "16px": 27,
+   "22px": 6,
+   "12px": 24,
+   "56px": 1,
+   "18px": 2,
+   "14px": 79,
+   "40px": 1
+  },
+  "countWithMockups": 7
+ }
+]

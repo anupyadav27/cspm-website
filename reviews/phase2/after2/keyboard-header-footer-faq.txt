@@ -1,0 +1,22 @@
+PASS  desktop: 5 menus (4 disclosure triggers plus the plain Pricing link) (Products | Solutions | Resources | Company | Pricing link 1)
+PASS  desktop: Log in, Book a demo, Start free in header (Log in, Book a demo, Start free, Start free)
+PASS  desktop: Enter opens the first panel
+PASS  desktop: panel visible
+PASS  desktop: Tab moves into the open panel
+PASS  desktop: Escape closes
+PASS  desktop: focus back on trigger
+PASS  desktop: an Agentic SOC column marked Live
+PASS  footer: offer pair present
+PASS  footer: Cookie settings control
+PASS  mobile: drawer opens
+PASS  mobile: html data-nav-drawer-open set
+PASS  mobile: Escape closes drawer
+PASS  mobile: focus back on menu button
+PASS  faq: questions are h3 > button (7)
+PASS  faq: first question open by default
+PASS  faq: Enter expands a closed question
+PASS  faq: ArrowDown moves to next question
+PASS  faq: End moves to last
+PASS  faq: Home moves to first
+PASS  faq: FAQPage JSON-LD present
+PASS  faq: closed answers use hidden="until-found" (5)

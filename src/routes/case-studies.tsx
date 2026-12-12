@@ -86,14 +86,14 @@ function Page() {
       <section className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#084A50" pattern="graph" icon={Briefcase} />
         <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-10 md:pt-24 md:pb-14">
-        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-medium-tint px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-medium">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-medium-tint px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-medium">
           <Info className="h-3.5 w-3.5" />
           Illustrative scenarios, not customer results
         </div>
-        <h1 className="mt-4 text-[40px] font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-[46px]">
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-4xl">
           Five illustrative security scenarios, not customer stories
         </h1>
-        <p className="mt-4 max-w-[720px] text-[17px] leading-relaxed text-body">
+        <p className="mt-4 max-w-[720px] text-lg leading-relaxed text-body">
           What an attack path looks like in five different estates: the chain, the choke point, and
           the question the security team is actually being asked. Each one is a worked example
           against an industry archetype, not a real organisation. These scenarios cover{" "}
@@ -102,10 +102,10 @@ function Page() {
         </p>
 
         <div className="mt-7 rounded-sm border border-line bg-medium-tint p-6">
-          <h2 className="text-[16px] font-bold text-high">
+          <h2 className="text-base font-semibold text-high">
             Read this before you quote anything on this page
           </h2>
-          <p className="mt-2.5 max-w-[760px] text-[14.5px] leading-relaxed text-high">
+          <p className="mt-2.5 max-w-[760px] text-sm leading-relaxed text-high">
             <strong>Onam has no public reference customers.</strong> Every scenario below is an
             illustration built against an industry archetype. It is not a real or named customer,
             and not an outcome we have delivered. The paths and figures show how the method works, not
@@ -129,24 +129,24 @@ function Page() {
               >
                 <s.Icon className="h-5 w-5" style={{ color: s.color }} />
               </div>
-              <span className="rounded-md border border-line bg-medium-tint px-2 py-0.5 text-xs font-bold uppercase tracking-[1.2px] text-medium">
+              <span className="rounded-md border border-line bg-medium-tint px-2 py-0.5 text-xs font-semibold uppercase tracking-[1.2px] text-medium">
                 Illustrative scenario
               </span>
             </div>
 
-            <h2 className="mt-5 text-[21px] font-bold leading-snug tracking-[-0.3px] text-ink">
+            <h2 className="mt-5 text-xl font-semibold leading-snug tracking-[-0.3px] text-ink">
               {s.title}
             </h2>
-            <p className="mt-1.5 text-[13px] text-caption">{s.sector}</p>
+            <p className="mt-1.5 text-sm text-caption">{s.sector}</p>
 
             <div className="mt-4 rounded-xl bg-surface px-4 py-3">
-              <div className="text-xs font-bold uppercase tracking-[1.5px] text-caption">
+              <div className="text-xs font-semibold uppercase tracking-[1.5px] text-caption">
                 The path
               </div>
-              <div className="mt-1 text-[14px] font-semibold text-ink">{s.path}</div>
+              <div className="mt-1 text-sm font-semibold text-ink">{s.path}</div>
             </div>
 
-            <p className="mt-4 text-[15px] leading-relaxed text-body">{s.question}</p>
+            <p className="mt-4 text-base leading-relaxed text-body">{s.question}</p>
 
             <div className="mt-6">
               <BrandButton href={`/resources/scenarios#${s.slug}`} size="lg">
@@ -160,10 +160,10 @@ function Page() {
 
       <section className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-[26px] font-bold tracking-[-0.5px] text-ink">
+          <h2 className="text-2xl font-semibold tracking-[-0.5px] text-ink">
             We would rather have your estate than an archetype
           </h2>
-          <p className="mt-3 max-w-[760px] text-[15.5px] leading-relaxed text-body">
+          <p className="mt-3 max-w-[760px] text-base leading-relaxed text-body">
             These scenarios exist because we have not earned real ones yet. If you run cloud
             infrastructure and want to know whether the paths we surface are real, run a read-only
             scan against a single account and tell us what you find, including if the answer is

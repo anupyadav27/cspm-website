@@ -101,7 +101,7 @@ function AuthorPage() {
               {author.bio && <p className="mt-4 text-body leading-relaxed">{author.bio}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 {author.topics.map((t) => (
-                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
+                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {t}
                   </span>
                 ))}
@@ -181,7 +181,7 @@ function AuthorPage() {
                   {a.initials}
                 </div>
                 <div>
-                  <div className="font-display font-bold text-ink group-hover:text-brand">{a.name}</div>
+                  <div className="font-display font-semibold text-ink group-hover:text-brand">{a.name}</div>
                   <div className="text-xs font-semibold text-brand">{a.role}</div>
                 </div>
               </Link>

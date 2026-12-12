@@ -37,7 +37,7 @@ function Thanks() {
         <ol className="mt-8 space-y-4 text-left">
           {steps.map((t, i) => (
             <li key={i} className="flex gap-4 rounded-xl bg-white ring-1 ring-line p-4">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{i + 1}</span>
               <span className="text-sm text-body leading-relaxed">{t}</span>
             </li>
           ))}

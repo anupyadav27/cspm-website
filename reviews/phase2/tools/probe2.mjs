@@ -52,10 +52,15 @@ async function run([sec, p, vp]) {
       const onTopIgnoringBanner = e => { const b = e.getBoundingClientRect(); const stack = document.elementsFromPoint(b.x + b.width / 2, Math.min(b.y + b.height / 2, vh - 1)); const first = stack.find(x => !(banner && banner.contains(x))); return first && (e === first || e.contains(first)); };
       const controls = [...main.querySelectorAll('a, button')].filter(e => vis(e) && onTopIgnoringBanner(e));
       // A CTA = a styled button-like link or button (filled background or visible border), not an inline text link.
-      const isCta = e => { const cs = getComputedStyle(e); const bg = cs.backgroundColor; const filled = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg); const bordered = parseFloat(cs.borderTopWidth) > 0 && parseFloat(cs.borderBottomWidth) > 0; return /flex|block|inline-block|inline-flex/.test(cs.display) && (filled || bordered) && (e.textContent || '').trim().length > 1 && e.getBoundingClientRect().height >= 28; };
+      const isCta = e => { const cs = getComputedStyle(e); const bg = cs.backgroundColor; const filled = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg); const bordered = parseFloat(cs.borderTopWidth) > 0 && parseFloat(cs.borderBottomWidth) > 0; return /flex|block|inline-block|inline-flex/.test(cs.display) && (filled || bordered) && (e.textContent || '').trim().length > 1 && (e.textContent || '').trim().length <= 40 && e.getBoundingClientRect().height >= 28 && e.getBoundingClientRect().height <= 60; };
       const allCtas = [...main.querySelectorAll('a, button')].filter(e => isCta(e) && e.getBoundingClientRect().height > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
       const controlsUnderBanner = br ? controls.filter(e => ov(rect(e), br) > 0).map(e => (e.textContent || '').trim().slice(0, 40)) : [];
-      const ctasUnderBanner = br ? allCtas.filter(e => vis(e) && ov(rect(e), br) > 0).map(e => (e.textContent || '').trim().slice(0, 40)) : [];
+      // A CTA counts as covered when its vertical centre is inside the viewport and it overlaps the strip. Form fields,
+      // form submits and toggle/filter buttons (aria-pressed) are reported as controls, not CTAs.
+      const inView = e => { const b = e.getBoundingClientRect(); const c = b.top + b.height / 2; return c >= 0 && c < vh; };
+      const isFormish = e => !!e.closest('form') || e.hasAttribute('aria-pressed');
+      const ctasUnderBanner = br ? allCtas.filter(e => vis(e) && inView(e) && !isFormish(e) && ov(rect(e), br) > 0).map(e => (e.textContent || '').trim().slice(0, 40)) : [];
+      const formControlsUnderBanner = br ? allCtas.filter(e => vis(e) && inView(e) && isFormish(e) && ov(rect(e), br) > 0).map(e => (e.textContent || '').trim().slice(0, 40)) : [];
       const hero = allCtas[0];
       const hr = rect(hero);
       const limit = br ? br.y : vh;
@@ -69,7 +74,7 @@ async function run([sec, p, vp]) {
         vw, vh, scrollWidth: document.documentElement.scrollWidth, docHeight: document.documentElement.scrollHeight,
         banner: br, bannerPctOfViewport: br ? Math.round(100 * br.w * Math.min(br.h, vh) / (vw * vh)) : 0,
         chat: cr, chatRendered: !!chatBtn, chatBannerOverlapPx: ov(br, cr), chatTopAtCenter, chatOverBannerControl,
-        controlsUnderBanner, ctasUnderBanner, heroCta: hero ? (hero.textContent || '').trim().slice(0, 40) : null, heroCtaRect: hr, heroCtaAboveBanner,
+        controlsUnderBanner, ctasUnderBanner, formControlsUnderBanner, heroCta: hero ? (hero.textContent || '').trim().slice(0, 40) : null, heroCtaRect: hr, heroCtaAboveBanner,
         skip, mainCount: document.querySelectorAll('main').length,
       };
     }, INTERACTIVE);

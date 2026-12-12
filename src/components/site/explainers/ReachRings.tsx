@@ -40,24 +40,24 @@ export function ReachRings() {
               role="radio"
               aria-checked={i === k}
               onClick={() => setK(i)}
-              className={`min-h-11 rounded-full px-4 font-mono text-[13px] font-medium transition ${i === k ? "bg-ink text-white" : "bg-surface text-body ring-1 ring-line hover:ring-brand"}`}
+              className={`min-h-11 rounded-full px-4 font-mono text-sm font-medium transition ${i === k ? "bg-ink text-white" : "bg-surface text-body ring-1 ring-line hover:ring-brand"}`}
             >
               {x.id}
             </button>
           ))}
         </div>
-        <span className="rounded-sm bg-paper-2 px-2 py-0.5 text-[12px] font-semibold text-caption">Illustrative</span>
+        <span className="rounded-sm bg-paper-2 px-2 py-0.5 text-xs font-semibold text-caption">Illustrative</span>
       </div>
 
       <div className="ex-fade mt-5 grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]" key={a.id}>
         <div className="rounded-xl bg-surface p-4 md:order-1">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-body">
+          <div className="flex items-center gap-2 text-sm font-semibold text-body">
             <KeyRound className="h-4 w-4" aria-hidden /> Runs as
           </div>
-          <div className="mt-1 font-mono text-[14px] font-semibold text-ink">{a.role}</div>
+          <div className="mt-1 font-mono text-sm font-semibold text-ink">{a.role}</div>
           <ul className="mt-2 space-y-1">
             {a.rights.map((r) => (
-              <li key={r.t} className={`text-[14px] ${r.bad ? "font-semibold text-medium" : "text-body"}`}>
+              <li key={r.t} className={`text-sm ${r.bad ? "font-semibold text-medium" : "text-body"}`}>
                 {r.bad ? "⚠ Finding: " : ""}
                 {r.t}
               </li>
@@ -68,29 +68,29 @@ export function ReachRings() {
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-night text-white ring-4 ring-brand-tint">
             <Bot className="h-7 w-7" aria-hidden />
           </span>
-          <span className="font-mono text-[13px] font-semibold text-ink">{a.id}</span>
-          <span className="text-[12px] text-caption">{a.type}</span>
+          <span className="font-mono text-sm font-semibold text-ink">{a.id}</span>
+          <span className="text-xs text-caption">{a.type}</span>
         </div>
         <div className="rounded-xl bg-surface p-4 md:order-3">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-body">
+          <div className="flex items-center gap-2 text-sm font-semibold text-body">
             <Database className="h-4 w-4 text-brand" aria-hidden /> Reads
           </div>
           {a.reads.length === 0 && (
-            <p className="mt-1 text-[14px] text-body">
+            <p className="mt-1 text-sm text-body">
               No data link shown: links are drawn for Bedrock knowledge bases only.
             </p>
           )}
           <ul className="mt-1 space-y-1">
             {a.reads.map((r) => (
               <li key={r.t}>
-                <div className="font-mono text-[14px] font-semibold text-ink">{r.t}</div>
-                <div className={`text-[14px] ${r.bad ? "font-semibold text-medium" : "text-body"}`}>{r.s}</div>
+                <div className="font-mono text-sm font-semibold text-ink">{r.t}</div>
+                <div className={`text-sm ${r.bad ? "font-semibold text-medium" : "text-body"}`}>{r.s}</div>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <figcaption className="mt-4 text-[13px] text-caption">
+      <figcaption className="mt-4 text-sm text-caption">
         One hop each: the identity it runs as and, for Bedrock knowledge bases, the S3 buckets it reads from. AI is not drawn on attack paths yet.
       </figcaption>
     </figure>

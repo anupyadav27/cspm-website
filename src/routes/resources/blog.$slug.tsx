@@ -6,8 +6,10 @@ import { relatedPosts, type BlogPost } from "@/data/blog-posts";
 import { retiredTarget } from "@/data/retired-pages";
 import { seo, SITE_URL } from "@/lib/seo";
 import { getAuthor, personJsonLd } from "@/data/authors";
-import { ArrowRight, ChevronRight, Newspaper } from "@/components/site/icons";
+import { ChevronRight, Newspaper } from "@/components/site/icons";
 import { Backdrop } from "@/components/site/system";
+import { Band } from "@/components/site/ledger/Band";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /** "November 27, 2026" -> "2026-11-27", from the local calendar date (toISOString would shift it a day in UTC+ zones). */
 const isoDate = (d: string) => {
@@ -140,22 +142,22 @@ function Article() {
         <section className="relative overflow-hidden border-b border-line bg-white">
           <Backdrop tone="light" color="#084A50" pattern="dots" icon={Newspaper} className="opacity-80" />
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
-            <nav className="flex items-center gap-1.5 text-xs text-caption mb-6">
-              <Link to="/resources" className="hover:text-brand">Resources</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link to="/resources/blog" className="hover:text-brand">Blog</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
+              <Link to="/resources" className="inline-flex min-h-6 items-center hover:text-brand">Resources</Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden />
+              <Link to="/resources/blog" className="inline-flex min-h-6 items-center hover:text-brand">Blog</Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden />
               <span className="text-ink">{post.category}</span>
             </nav>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
               {post.category}
             </span>
-            <h1 className="mt-4 font-display font-semibold text-ink text-3xl md:text-[44px] tracking-tight leading-[1.1]">
+            <h1 className="mt-4 font-display font-medium text-ink text-h1-sm md:text-4xl tracking-tight leading-[1.08]">
               {post.title}
             </h1>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-caption">
               {author ? (
-                <Link to="/company/team/$slug" params={{ slug: author.slug }} className="font-medium text-ink hover:text-brand">
+                <Link to="/company/team/$slug" params={{ slug: author.slug }} className="inline-flex min-h-6 items-center font-medium text-ink hover:text-brand">
                   By {author.name}, {author.role}
                 </Link>
               ) : (
@@ -164,7 +166,7 @@ function Article() {
               {reviewer && (
                 <>
                   <span>•</span>
-                  <Link to="/company/team/$slug" params={{ slug: reviewer.slug }} className="hover:text-brand">
+                  <Link to="/company/team/$slug" params={{ slug: reviewer.slug }} className="inline-flex min-h-6 items-center hover:text-brand">
                     Reviewed by {reviewer.name}
                   </Link>
                 </>
@@ -187,14 +189,16 @@ function Article() {
         </section>
 
         <section className="max-w-3xl mx-auto px-6 pt-8">
-          <div className="bg-surface border border-line rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Ruled note (SPEC 9.2, decision 1): the audit scan folds into Start free, so the button became a
+              Start free text link; the sentence is unchanged. */}
+          <div className="border-y border-line py-4">
             <p className="text-sm text-body">
               <span className="font-semibold text-ink">Would rather we looked for you?</span>{" "}
-              We run a free one-time audit scan of one cloud account and go through the results with you. No charge, no commitment.
+              We run a free one-time audit scan of one cloud account and go through the results with you. No charge, no commitment.{" "}
+              <Link to="/start-free" search={{ from: ctaFrom } as never} className="ledger-link font-semibold">
+                Start free
+              </Link>
             </p>
-            <BrandButton to="/audit-scan" variant="secondary">
-              Free audit scan
-            </BrandButton>
           </div>
         </section>
 
@@ -204,47 +208,29 @@ function Article() {
         </section>
       </article>
 
-      <section className="bg-surface border-y border-line">
-        <div className="max-w-7xl mx-auto px-6 py-14">
-          <h2 className="font-display font-semibold text-2xl text-ink mb-6">Related posts</h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {related.map((p) => (
+      {/* Related posts as a ruled list (band 2), then the offer band (band 7) (SPEC 1.4, 9.2). */}
+      <Band type={2} title="Related posts">
+        <ul className="border-t border-line">
+          {related.map((p) => (
+            <li key={p.slug} className="border-b border-line">
               <Link
-                key={p.slug}
                 to="/resources/blog/$slug"
                 params={{ slug: p.slug }}
-                className="group bg-white border border-line rounded-sm p-6 transition"
+                className="group grid gap-1 py-4 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
               >
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
-                  {p.category}
-                </span>
-                <h3 className="mt-3 font-display font-bold text-[17px] text-ink leading-snug group-hover:text-brand">
-                  {p.title}
-                </h3>
-                <div className="mt-4 text-xs text-caption">{p.date} • {p.readTime}</div>
+                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{p.category}</span>
+                <span className="text-lg font-semibold text-ink group-hover:text-brand group-hover:underline">{p.title}</span>
+                <span className="text-sm text-caption">{p.date} • {p.readTime}</span>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h3 className="font-display font-semibold text-2xl text-ink">See this on your own cloud, free</h3>
-            <p className="mt-2 text-body max-w-2xl">
-              The free plan covers up to 25 units of cloud security with read-only cloud API scanning. It deploys no agent or
-              scanner and needs no card. Register, and the team emails you the login.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <BrandButton to="/start-free" search={{ from: ctaFrom }}>
-              Start free <ArrowRight className="w-4 h-4" />
-            </BrandButton>
-            <BrandButton to="/request-demo" variant="secondary">Book a demo</BrandButton>
-          </div>
-        </div>
-      </section>
+      <OfferBand
+        title="See this on your own cloud, free"
+        line="The free plan covers up to 25 units of cloud security with read-only cloud API scanning. It deploys no agent or scanner and needs no card. Register, and the team emails you the login."
+      />
     </SiteLayout>
   );
 }
@@ -252,8 +238,8 @@ function Article() {
 /** The short answer at the top of a customer-question post (`:::answer`). */
 function AnswerBox({ source }: { source: string }) {
   return (
-    <aside aria-label="Short answer" className="mb-10 rounded-xl border border-line bg-brand-tint px-5 pt-4 pb-1">
-      <div className="text-[12px] font-semibold uppercase tracking-widest text-brand-hover mb-2">The short answer</div>
+    <aside aria-label="Short answer" className="mb-10 border-y border-line border-l-2 border-l-brand bg-white px-5 pt-4 pb-1">
+      <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-2">The short answer</div>
       <Prose source={source} />
     </aside>
   );

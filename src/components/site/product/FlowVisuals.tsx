@@ -196,24 +196,24 @@ export function SeverityRaise() {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="rounded-xl bg-surface p-3 ring-1 ring-line">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-bold uppercase tracking-wide text-caption">
+          <span className="text-xs font-semibold uppercase tracking-wide text-caption">
             Example finding
           </span>
           <span
             key={sev.label}
-            className={`cf-pop rounded-md px-2 py-0.5 text-[12px] font-bold ring-1 ${sev.cls}`}
+            className={`cf-pop rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ${sev.cls}`}
           >
             {sev.label}
           </span>
         </div>
-        <div className="mt-2 text-[14px] font-bold text-ink">Storage bucket allows public read</div>
-        <div className="mt-0.5 font-mono text-[12px] text-caption">FAIL · rule and resource</div>
+        <div className="mt-2 text-sm font-semibold text-ink">Storage bucket allows public read</div>
+        <div className="mt-0.5 font-mono text-xs text-caption">FAIL · rule and resource</div>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {CONTEXT.map((c, k) => (
           <li
             key={c}
-            className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 transition-all duration-300 ${
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 transition-all duration-300 ${
               step > k
                 ? "bg-critical-tint text-critical ring-line"
                 : "bg-white text-caption ring-line"
@@ -226,11 +226,11 @@ export function SeverityRaise() {
       <div
         className={`flex flex-wrap gap-1.5 transition-opacity duration-500 ${step >= 4 ? "opacity-100" : "opacity-0"}`}
       >
-        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-hover">
           <Check className="h-3.5 w-3.5" /> Fix-by date set
         </span>
         <span
-          className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover transition-opacity duration-500 ${step >= 5 ? "opacity-100" : "opacity-0"}`}
+          className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-hover transition-opacity duration-500 ${step >= 5 ? "opacity-100" : "opacity-0"}`}
         >
           <Sparkles className="h-3.5 w-3.5" /> AI fix prompt
         </span>
@@ -296,7 +296,7 @@ export function DataStoreRisk() {
           {["PII", "PCI"].map((l, k) => (
             <span
               key={l}
-              className="cf-pop rounded-md bg-critical-tint px-1.5 py-0.5 text-[12px] font-bold text-critical ring-1 ring-line"
+              className="cf-pop rounded-md bg-critical-tint px-1.5 py-0.5 text-xs font-semibold text-critical ring-1 ring-line"
               style={{ animationDelay: `${0.6 + k * 0.25}s` }}
             >
               {l}
@@ -308,7 +308,7 @@ export function DataStoreRisk() {
           return (
             <span
               key={s.label}
-              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${"top" in s && s.top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.red ? "text-critical" : "text-ink"}`}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${"top" in s && s.top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-xs font-semibold ${s.red ? "text-critical" : "text-ink"}`}
               style={{ left: `${(s.x / 320) * 100}%`, top: `${(s.y / 235) * 100}%` }}
             >
               <span

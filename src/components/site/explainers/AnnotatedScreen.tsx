@@ -60,7 +60,7 @@ export function AnnotatedScreen({
             <button
               type="button"
               onClick={() => setActive(null)}
-              className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-[12px] font-semibold text-brand-hover hover:bg-white"
+              className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs font-semibold text-brand-hover hover:bg-white"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden /> Show whole screen
             </button>
@@ -82,7 +82,7 @@ export function AnnotatedScreen({
                 onClick={() => setActive(active === p.n ? null : p.n)}
                 aria-pressed={active === p.n}
                 aria-label={`Callout ${p.n}: ${p.text}`}
-                className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[13px] font-semibold text-white  ring-2 ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-hover ${
+                className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold text-white  ring-2 ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-hover ${
                   active === p.n ? "bg-critical" : "bg-brand hover:bg-brand-hover"
                 }`}
                 style={{ left: `${p.x}%`, top: `${p.y}%`, ...(active !== null ? { scale: `${1 / scale}` } : {}) }}
@@ -101,13 +101,13 @@ export function AnnotatedScreen({
               onClick={() => setActive(active === p.n ? null : p.n)}
               className={`flex w-full items-start gap-3 rounded-xl px-3 py-2 text-left transition ${active === p.n ? "bg-brand-tint" : "hover:bg-surface"}`}
             >
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[12px] font-semibold text-white">{p.n}</span>
-              <span className="text-[15px] leading-[24px] text-body">{renderInline(p.text)}</span>
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">{p.n}</span>
+              <span className="text-base leading-[24px] text-body">{renderInline(p.text)}</span>
             </button>
           </li>
         ))}
       </ol>
-      {caption && <figcaption className="mt-3 text-[13px] text-caption">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-sm text-caption">{caption}</figcaption>}
     </figure>
   );
 }

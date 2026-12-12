@@ -102,7 +102,7 @@ export function FAQSection({
         <div className="mt-12 space-y-3">
           {items.map((f) => (
             <details key={f.q} className="group bg-white rounded-sm border border-line">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <ArrowRight className="w-4 h-4 shrink-0 text-caption transition-transform group-open:rotate-90" />
               </summary>
@@ -202,7 +202,7 @@ export function HowItWorks() {
           {steps.map((s, i) => (
             <li key={s.title}>
               <div className="font-mono text-sm text-caption">Step {i + 1}</div>
-              <h3 className="mt-2 font-display font-bold text-xl text-ink tracking-tight">{s.title}</h3>
+              <h3 className="mt-2 font-display font-semibold text-xl text-ink tracking-tight">{s.title}</h3>
               <p className="mt-3 text-body leading-relaxed">{s.body}</p>
             </li>
           ))}
@@ -241,7 +241,7 @@ function SevChip({ sev, children }: { sev: Sev; children?: ReactNode }) {
   const s = sevStyle[sev];
   return (
     <span
-      className="inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+      className="inline-flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
       style={{ color: s.text, backgroundColor: s.tint }}
     >
       {children ?? s.label}
@@ -350,7 +350,7 @@ export function ProductDemo() {
         <div className="mt-10 grid lg:grid-cols-[240px_1fr] gap-6">
           {/* Tab rail */}
           <div className="min-w-0 rounded-sm border border-line bg-white p-2">
-            <div className="text-[12px] uppercase tracking-widest text-caption font-bold px-3 pt-2 pb-1">
+            <div className="text-[12px] uppercase tracking-widest text-caption font-semibold px-3 pt-2 pb-1">
               Product tour
             </div>
             <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 p-1">
@@ -504,8 +504,8 @@ function ViewOverview() {
             <div key={e.n} className="flex items-center justify-between">
               <span className="text-ink">{e.n}</span>
               {e.ok
-                ? <span className="text-[11px] font-bold uppercase text-pass flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-pass" />running</span>
-                : <span className="text-[11px] font-bold uppercase text-medium flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-medium" />syncing</span>}
+                ? <span className="text-[11px] font-semibold uppercase text-pass flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-pass" />running</span>
+                : <span className="text-[11px] font-semibold uppercase text-medium flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-medium" />syncing</span>}
             </div>
           ))}
         </div>
@@ -548,7 +548,7 @@ function ViewOnboarding() {
           {steps.map((s) => (
             <li key={s.n} className="flex items-start gap-3">
               <div className={cn(
-                "w-8 h-8 rounded-full grid place-items-center text-xs font-bold shrink-0",
+                "w-8 h-8 rounded-full grid place-items-center text-xs font-semibold shrink-0",
                 s.done ? "bg-pass text-white" : "bg-brand-tint text-brand border border-line",
               )}>
                 {s.done ? <Check className="w-4 h-4" /> : s.n}
@@ -612,9 +612,9 @@ function ViewFindings() {
   return (
     <Panel title="847 findings, prioritised by real risk"
            right={<div className="flex gap-1 text-[11px]">
-             <span className="px-2 py-1 rounded bg-critical-tint text-critical font-bold">12 CRIT</span>
-             <span className="px-2 py-1 rounded bg-medium-tint text-medium font-bold">84 HIGH</span>
-             <span className="px-2 py-1 rounded bg-brand-tint text-brand font-bold">319 MED</span>
+             <span className="px-2 py-1 rounded bg-critical-tint text-critical font-semibold">12 CRIT</span>
+             <span className="px-2 py-1 rounded bg-medium-tint text-medium font-semibold">84 HIGH</span>
+             <span className="px-2 py-1 rounded bg-brand-tint text-brand font-semibold">319 MED</span>
            </div>}>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -687,7 +687,7 @@ function ViewAttackPath() {
           );
         })}
         <div className="absolute bottom-3 right-3 bg-white rounded-lg px-3 py-2 text-xs text-ink border border-line shadow-sm">
-          <span className="text-critical font-bold">3 attack paths</span> reach prod-postgres
+          <span className="text-critical font-semibold">3 attack paths</span> reach prod-postgres
         </div>
       </div>
     </Panel>
@@ -754,19 +754,19 @@ function ViewNetwork() {
     <div className="grid md:grid-cols-2 gap-4">
       <Panel title="VPC topology: us-east-1">
         <div className="relative h-[300px] rounded-lg bg-surface border border-line p-4">
-          <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-caption font-bold">Internet</div>
+          <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-caption font-semibold">Internet</div>
           <div className="absolute inset-6 rounded-md border-2 border-dashed border-line p-3">
-            <div className="text-[10px] uppercase tracking-widest text-caption font-bold">VPC prod / 10.0.0.0/16</div>
+            <div className="text-[10px] uppercase tracking-widest text-caption font-semibold">VPC prod / 10.0.0.0/16</div>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="rounded-lg bg-white border border-line p-3">
-                <div className="text-[10px] uppercase text-caption font-bold">public subnet</div>
+                <div className="text-[10px] uppercase text-caption font-semibold">public subnet</div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-critical-tint text-critical">bastion</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-tint text-brand">alb</span>
                 </div>
               </div>
               <div className="rounded-lg bg-white border border-line p-3">
-                <div className="text-[10px] uppercase text-caption font-bold">private subnet</div>
+                <div className="text-[10px] uppercase text-caption font-semibold">private subnet</div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-paper-2 text-ink">web x4</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-critical-tint text-critical">mysql</span>
@@ -775,7 +775,7 @@ function ViewNetwork() {
               </div>
             </div>
           </div>
-          <div className="absolute bottom-3 right-3 text-[11px] text-critical font-bold flex items-center gap-1">
+          <div className="absolute bottom-3 right-3 text-[11px] text-critical font-semibold flex items-center gap-1">
             <AlertTriangle className="w-3 h-3" /> 7 internet-exposed
           </div>
         </div>
@@ -880,8 +880,8 @@ function ViewContainer() {
                     </td>
                     <td className="px-3 py-2.5">
                       {c.exploit
-                        ? <span className="text-[10px] font-bold uppercase text-critical bg-critical-tint px-2 py-0.5 rounded">Active</span>
-                        : <span className="text-[10px] font-bold uppercase text-caption bg-paper-2 px-2 py-0.5 rounded">None</span>}
+                        ? <span className="text-[10px] font-semibold uppercase text-critical bg-critical-tint px-2 py-0.5 rounded">Active</span>
+                        : <span className="text-[10px] font-semibold uppercase text-caption bg-paper-2 px-2 py-0.5 rounded">None</span>}
                     </td>
                     <td className="px-3 py-2.5"><SevChip sev={c.sev} /></td>
                   </tr>
@@ -1028,7 +1028,7 @@ function ViewRisk() {
       </div>
 
       <Panel title="Portfolio ALE">
-        <div className="text-[11px] uppercase tracking-widest text-caption font-bold">Total 12-mo exposure</div>
+        <div className="text-[11px] uppercase tracking-widest text-caption font-semibold">Total 12-mo exposure</div>
         <div className="mt-2 text-4xl font-display font-semibold text-ink">$14.7M</div>
         <div className="text-xs text-caption mt-1">Range $4.3M – $28.9M · 90% CI</div>
 
@@ -1040,7 +1040,7 @@ function ViewRisk() {
         </div>
 
         <div className="mt-5 pt-5 border-t border-line rounded-lg bg-pass-tint p-3">
-          <div className="text-[11px] uppercase tracking-widest text-pass font-bold">If top 4 fixed</div>
+          <div className="text-[11px] uppercase tracking-widest text-pass font-semibold">If top 4 fixed</div>
           <div className="text-lg font-display font-semibold text-pass mt-1">−$5.4M ALE</div>
         </div>
       </Panel>
@@ -1117,7 +1117,7 @@ export function PlatformPillars() {
         <div className="mt-14 grid md:grid-cols-2 gap-x-10 gap-y-10">
           {groups.map((g) => (
             <div key={g.heading} className="min-w-0">
-              <h3 className="text-[12px] uppercase tracking-widest font-bold text-caption">{g.heading}</h3>
+              <h3 className="text-[12px] uppercase tracking-widest font-semibold text-caption">{g.heading}</h3>
               <ul className="mt-3 divide-y divide-line border-y border-line">
                 {g.items.map((p) => (
                   <li key={p.title}>
@@ -1230,11 +1230,11 @@ export function Differentiator() {
         <ScrollRegion label="Onam Security vs. the alternatives" className="mt-14">
           <div className="min-w-[860px] bg-white rounded-sm border border-line overflow-hidden">
             <div className="grid grid-cols-5 bg-surface border-b border-line">
-              <div className="px-5 py-4 text-[12px] uppercase tracking-widest text-caption font-bold">Capability</div>
+              <div className="px-5 py-4 text-[12px] uppercase tracking-widest text-caption font-semibold">Capability</div>
               <div className="px-5 py-4 text-sm font-semibold text-ink">Native cloud tools</div>
               <div className="px-5 py-4 text-sm font-semibold text-ink">Single-layer point tools</div>
               <div className="px-5 py-4 text-sm font-semibold text-ink">Manual audits / pen tests</div>
-              <div className="px-5 py-4 text-sm font-bold text-brand bg-brand-tint">Onam</div>
+              <div className="px-5 py-4 text-sm font-semibold text-brand bg-brand-tint">Onam</div>
             </div>
             {rows.map((r) => (
               <div key={r.area} className="grid grid-cols-5 border-b border-line last:border-0">

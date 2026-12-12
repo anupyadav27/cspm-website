@@ -1,15 +1,20 @@
-import { ComicFaq } from "@/components/site/ComicFaq";
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Cloud, Container as ContainerIcon, ShieldCheck, type LucideIcon } from "@/components/site/icons";
+import { ArrowRight, type LucideIcon } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { BrandButton } from "@/components/site/BrandButton";
 import { ProductDemo } from "@/components/site/DemoVideos";
-import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
+import { StatusChip } from "@/components/site/system";
 import { getSuite, type SuiteKey } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
-import { CloudLogo, cloudLogoKey } from "@/components/site/CloudLogo";
+import { CloudLogo } from "@/components/site/CloudLogo";
 import { CompassMark } from "@/components/site/Logo";
 import { CoverageMap, FrameworkWall } from "@/components/site/solutions/CoverageAndCompliance";
+import { Band, type BandType } from "@/components/site/ledger/Band";
+import { StatementCapture } from "@/components/site/ledger/StatementCapture";
+import { StepsRule } from "@/components/site/ledger/StepsRule";
+import { RuledList } from "@/components/site/ledger/LedgerTable";
+import { RuledFaq } from "@/components/site/ledger/RuledFaq";
+import { OfferBand, BTN_PRIMARY, BTN_SECONDARY } from "@/components/site/ledger/OfferBand";
 
 export type CloudFeature = { icon: LucideIcon; iconColor: string; title: string; body: string };
 export type CloudStep = { title: string; body: string };
@@ -45,200 +50,135 @@ export type CloudSolutionData = {
   platform?: Partial<PlatformNotes>;
 };
 
-/** Each provider's own brand colour, used only as the banner tint. */
-const CLOUD_ACCENT: Record<string, string> = {
-  AWS: "#FF9900",
-  Azure: "#0078D4",
-  "Google Cloud": "#4285F4",
-  OCI: "#C74634",
-  "Alibaba Cloud": "#FF6A00",
-  "IBM Cloud": "#0F62FE",
-  Kubernetes: "#326CE5",
-};
-
-function Hero({ data }: { data: CloudSolutionData }) {
-  return (
-    <section className="relative overflow-hidden border-b border-line bg-white">
-      <Backdrop
-        tone="light"
-        color={CLOUD_ACCENT[data.cloudName] ?? "#084A50"}
-        pattern="grid"
-        icon={data.cloudName === "Kubernetes" ? ContainerIcon : Cloud}
-      />
-      <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="mb-6 flex justify-center">
-          <span className="inline-flex items-center gap-3 rounded-sm border border-line bg-white px-5 py-3">
-            <CloudLogo name={data.cloudName} height={32} maxWidth={170} nameClassName="text-[16px] font-semibold text-ink" />
-            <span aria-hidden className="h-6 w-px bg-line" />
-            <span className="inline-flex items-center gap-1.5 font-display text-[16px] font-semibold text-brand">
-              <CompassMark size={18} /> Onam
-            </span>
-          </span>
-        </div>
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{data.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
-          {data.headline}
-        </h1>
-        <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <BrandButton to="/request-demo" size="lg">Book a live demo <ArrowRight className="w-4 h-4" /></BrandButton>
-          <BrandButton href={data.docsHref} size="lg" variant="secondary">How to connect {data.cloudName}</BrandButton>
-        </div>
-      </div>
-    </section>
-  );
+/** A section component that renders its own <section>, tagged with its band type for the standard checker. */
+export function Tagged({ type, children }: { type: BandType; children: ReactNode }) {
+  return <div data-band={type}>{children}</div>;
 }
 
-function StatStrip({ stats }: { stats: CloudStat[] }) {
+/**
+ * Band 1, hero (SPEC 1.3). Left-aligned; the breadcrumb label moves to the rail; the stats move into the figures row;
+ * the cloud and Onam lockup sits under the buttons so nothing tall is above the H1 (CTA block above the consent strip
+ * at 375 x 667). The watermark backdrop goes (no abstract art).
+ */
+function Hero({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="bg-white border-b border-line">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-line">
-        {stats.map((s, i) => (
-          <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-            <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <StatementCapture
+      hero
+      ground="white"
+      label={data.breadcrumb}
+      title={data.headline}
+      lead={data.sub}
+      actions={
+        <div className="flex flex-wrap gap-3">
+          <Link to="/request-demo" className={`${BTN_PRIMARY} gap-2`}>
+            Book a live demo <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <a href={data.docsHref} className={BTN_SECONDARY}>
+            How to connect {data.cloudName}
+          </a>
+        </div>
+      }
+      after={
+        <span className="inline-flex items-center gap-3 rounded-sm border border-line bg-white px-4 py-2">
+          <CloudLogo name={data.cloudName} height={24} maxWidth={140} nameClassName="text-base font-semibold text-ink" />
+          <span aria-hidden className="h-5 w-px bg-line" />
+          <span className="inline-flex items-center gap-1.5 font-display text-base font-semibold text-brand">
+            <CompassMark size={18} /> Onam
+          </span>
+        </span>
+      }
+      figures={data.stats.map((st) => ({ value: st.value, label: st.label }))}
+    />
   );
 }
 
 function Services({ data }: { data: CloudSolutionData }) {
   return (
-    <CoverageMap
-      heading={data.servicesHeading ?? `Services we monitor on ${data.cloudName}`}
-      cloudName={data.cloudName}
-      services={data.services}
-      plusNote={data.servicesPlusNote}
-    />
+    <Tagged type={2}>
+      <CoverageMap
+        heading={data.servicesHeading ?? `Services we monitor on ${data.cloudName}`}
+        cloudName={data.cloudName}
+        services={data.services}
+        plusNote={data.servicesPlusNote}
+      />
+    </Tagged>
   );
 }
 
 function Frameworks({ data }: { data: CloudSolutionData }) {
   return (
-    <FrameworkWall
-      heading="Evidence for the frameworks your auditors ask about"
-      lead={`Onam maps every ${data.cloudName} finding to the controls it affects and scores each framework from the latest scan.`}
-      frameworks={data.frameworks.map((name) => ({ name }))}
-    />
+    <Tagged type={5}>
+      <FrameworkWall
+        heading="Evidence for the frameworks your auditors ask about"
+        lead={`Onam maps every ${data.cloudName} finding to the controls it affects and scores each framework from the latest scan.`}
+        frameworks={data.frameworks.map((name) => ({ name }))}
+      />
+    </Tagged>
   );
 }
 
+/** Band 4: setup steps on a single rule (the numbered circle cards go). */
 function SetupSteps({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="bg-surface border-b border-line py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-3 text-sm font-semibold text-brand-hover">
-            <CloudLogo name={data.cloudName} height={22} maxWidth={110} nameClassName="text-sm font-semibold text-ink" />
-            <span aria-hidden className="h-4 w-px bg-line" />
-            Onboarding
-          </div>
-          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">Connect {data.cloudName} in 3 steps</h2>
-          <p className="mt-3 text-body">From consent to your first findings, with no agents to install for posture scanning.</p>
-        </div>
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {data.setupSteps.map((s, i) => (
-            <div key={i} className="bg-white border border-line rounded-sm p-6">
-              <div className="w-10 h-10 rounded-full bg-brand text-white grid place-items-center font-display font-semibold">{i + 1}</div>
-              <h3 className="mt-5 font-display font-bold text-ink text-lg">{s.title}</h3>
-              <p className="mt-2 text-sm text-body leading-relaxed">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Band
+      type={4}
+      label="Onboarding"
+      title={`Connect ${data.cloudName} in 3 steps`}
+      lead="From consent to your first findings, with no agents to install for posture scanning."
+    >
+      <StepsRule steps={data.setupSteps.map((st) => ({ title: st.title, body: st.body }))} />
+    </Band>
   );
 }
 
+/** Band 2: differentiators as a ruled list (the 3-card icon grid goes). */
 function Features({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="bg-white border-b border-line py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
-            Differentiators
-          </div>
-          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-            {data.featuresHeading}
-          </h2>
-        </div>
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {data.features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.title} className="bg-white border border-line rounded-sm p-6 transition-all">
-                <div
-                  className="w-12 h-12 rounded-xl grid place-items-center"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${f.iconColor} 12%, #FFFFFF)`,
-                    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${f.iconColor} 22%, transparent)`,
-                  }}
-                >
-                  <Icon className="w-5 h-5" style={{ color: f.iconColor }} />
-                </div>
-                <h3 className="mt-5 font-display font-bold text-ink text-lg">{f.title}</h3>
-                <p className="mt-2 text-sm text-body leading-relaxed">{f.body}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <Band type={2} ground="white" label="Differentiators" title={data.featuresHeading}>
+      <RuledList items={data.features.map((f) => ({ term: f.title, detail: f.body }))} />
+    </Band>
   );
 }
 
-function CTA({ data }: { data: CloudSolutionData }) {
-  return (
-    <section className="bg-white py-20">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-brand text-white items-center justify-center">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-            See Onam on your {data.cloudName} environment
-          </h2>
-          <p className="mt-4 text-body max-w-xl mx-auto">
-            Connect once with read-only access. Every Onam product you use works from the same discovery, so your
-            accounts are connected once.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
-            <BrandButton to="/pricing" size="lg" variant="secondary">See pricing</BrandButton>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/**
+ * Related reading as a ruled list (band type 2). Kept as its own band so its heading, intro and each link's blurb
+ * stay on the page (SEO no-regression); only the em-dash in the heading goes (SPEC 10).
+ */
 function RelatedReading({ items, cloudName }: { items: CloudRelated[]; cloudName: string }) {
   if (!items.length) return null;
   return (
-    <section className="py-20 bg-white border-t border-line">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
-          {cloudName} security — related reading
-        </h2>
-        <p className="mt-3 text-body max-w-2xl">
-          How the engines behind {cloudName} coverage work, and what the categories actually mean.
-        </p>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((r) => (
-            <Link key={r.href} to={r.href} className="group">
-              <div className="h-full bg-white border border-line rounded-sm p-5 transition-all">
-                <div className="font-display font-bold text-ink text-[15px] group-hover:text-brand">
-                  {r.label}
-                </div>
-                <p className="mt-1.5 text-sm text-body leading-relaxed">{r.blurb}</p>
-              </div>
+    <Band
+      type={2}
+      ground="white"
+      label="Related reading"
+      title={`${cloudName} security: related reading`}
+      lead={`How the engines behind ${cloudName} coverage work, and what the categories actually mean.`}
+    >
+      <RuledList
+        items={items.map((r) => ({
+          term: (
+            <Link to={r.href} className="ledger-link">
+              {r.label}
             </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+          ),
+          detail: r.blurb,
+        }))}
+      />
+    </Band>
+  );
+}
+
+/**
+ * Band 7 (SPEC 9.2): replaces CTA. "How to connect {cloud}" is its tertiary link; "See pricing" sits in the link row.
+ */
+function CTA({ data }: { data: CloudSolutionData }) {
+  return (
+    <OfferBand
+      title={`See Onam on your ${data.cloudName} environment`}
+      line="Connect once with read-only access. Every Onam product you use works from the same discovery, so your accounts are connected once."
+      tertiary={{ label: `How to connect ${data.cloudName}`, to: data.docsHref }}
+      related={[{ label: "See pricing", to: "/pricing" }]}
+    />
   );
 }
 
@@ -272,6 +212,10 @@ export function industryPlatformNotes(industryName: string): PlatformNotes {
 
 const PLATFORM_ORDER: SuiteKey[] = ["security", "aiops"];
 
+/**
+ * Band 2: the two products side by side as ruled columns (no icon tiles or cards, SPEC 1.4). Also used by
+ * IndustrySolutionTemplate and /solutions/government.
+ */
 export function AcrossThePlatform({
   title,
   lead,
@@ -282,74 +226,69 @@ export function AcrossThePlatform({
   notes: PlatformNotes;
 }) {
   return (
-    <Section id="platform" tone="surface">
-      <Container>
-        <SectionHeading eyebrow={`Onam Security and ${AI_PRODUCT}`} title={title} lead={lead} />
-        <div className="mt-12 grid md:grid-cols-2 gap-5">
-          {PLATFORM_ORDER.map((key) => {
-            const p = getSuite(key);
-            return (
-              <Card key={key} className="p-6 flex flex-col">
-                <div className="flex items-start gap-4">
-                  <IconTile icon={p.icon} color={p.color} />
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-caption">{p.stage}</div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2">
-                      <h3 className="font-display font-bold text-ink text-lg">
-                        <Link to={p.href} className="hover:text-brand">
-                          {p.name}
-                        </Link>
-                      </h3>
-                      {key === "aiops" && <StatusChip status="early" />}
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm text-body leading-relaxed flex-1">{notes[key]}</p>
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                  <Link to={p.href} className="inline-flex items-center gap-1 text-brand hover:underline">
-                    {key === "security" ? "All security engines" : `About ${p.name}`}
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+    <Band type={2} id="platform" label={`Onam Security and ${AI_PRODUCT}`} title={title} lead={lead}>
+      <div className="grid border-t border-line md:grid-cols-2 md:gap-6">
+        {PLATFORM_ORDER.map((key) => {
+          const p = getSuite(key);
+          return (
+            <div key={key} className="flex flex-col border-b border-line py-6">
+              <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{p.stage}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <h3 className="font-display text-xl font-medium text-ink">
+                  <Link to={p.href} className="hover:text-brand">
+                    {p.name}
                   </Link>
-                  <Link to={p.docs} className="text-body hover:text-brand">
-                    Docs
-                  </Link>
-                  <Link to="/request-demo" search={{ product: key }} className="text-body hover:text-brand">
-                    Book a demo
-                  </Link>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
-      </Container>
-    </Section>
+                </h3>
+                {key === "aiops" && <StatusChip status="early" />}
+              </div>
+              <p className="mt-3 flex-1 text-base text-body">{notes[key]}</p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+                <Link to={p.href} className="inline-flex min-h-8 items-center gap-1 text-brand underline decoration-1 underline-offset-[3px] hover:decoration-2">
+                  {key === "security" ? "All security engines" : `About ${p.name}`}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+                <Link to={p.docs} className="inline-flex min-h-8 items-center text-body hover:text-brand">
+                  Docs
+                </Link>
+                <Link to="/request-demo" search={{ product: key }} className="inline-flex min-h-8 items-center text-body hover:text-brand">
+                  Book a demo
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Band>
   );
 }
 
 export function CloudSolutionTemplate({ data }: { data: CloudSolutionData }) {
+  // Band sequence (SPEC 1.4): 1 hero, 2 across the platform, 4 setup, 2 services, type-5 band for the framework list, 3 console,
+  // 2 differentiators, 6 FAQ, 7 offer.
   return (
     <SiteLayout>
       <Hero data={data} />
-      <StatStrip stats={data.stats} />
       <AcrossThePlatform
         title={`Onam on ${data.cloudName}`}
         lead={`Connect ${data.cloudName} once. Onam Security is covered in detail below; ${AI_PRODUCT} works from the same findings.`}
         notes={{ ...cloudPlatformNotes(data.cloudName), ...data.platform }}
       />
+      <SetupSteps data={data} />
       <Services data={data} />
       <Frameworks data={data} />
-      <SetupSteps data={data} />
-      <ProductDemo
-        compact
-        tone="white"
-        clips={["onboard", "assets", "dashboard"]}
-        eyebrow="Recreation with sample data"
-        title={`${data.cloudName} in the Onam Security console.`}
-        gradientWords="Onam Security console."
-        subtitle="A recreation of the Onam console with sample data: connect, inventory and posture in one view."
-      />
+      <Tagged type={3}>
+        <ProductDemo
+          compact
+          tone="white"
+          clips={["onboard", "assets", "dashboard"]}
+          eyebrow="Recreation with sample data"
+          title={`${data.cloudName} in the Onam Security console.`}
+          gradientWords="Onam Security console."
+          subtitle="A recreation of the Onam console with sample data: connect, inventory and posture in one view."
+        />
+      </Tagged>
       <Features data={data} />
-      <ComicFaq faqs={data.faqs} />
+      <RuledFaq faqs={data.faqs} />
       <RelatedReading items={data.related ?? []} cloudName={data.cloudName} />
       <CTA data={data} />
     </SiteLayout>

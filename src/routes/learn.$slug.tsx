@@ -5,6 +5,9 @@ import { Backdrop } from "@/components/site/system";
 import { getSuite } from "@/data/product-suite";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
+import { Band } from "@/components/site/ledger/Band";
+import { OfferBand, type DemoProduct } from "@/components/site/ledger/OfferBand";
+import { RuledFaq } from "@/components/site/ledger/RuledFaq";
 import { Prose } from "@/components/site/Prose";
 import { VideoSection } from "@/components/site/VideoEmbed";
 import { LEARN_ARTICLES, learnProduct, type LearnArticle, type LearnProduct } from "@/data/learn-articles";
@@ -177,22 +180,22 @@ function LearnPage() {
             return <Backdrop tone="light" color={suite?.color ?? "#084A50"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
-            <nav className="flex items-center gap-1.5 text-xs text-caption mb-6">
-              <Link to="/learn" className="hover:text-brand">Learn</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
+              <Link to="/learn" className="inline-flex min-h-6 items-center hover:text-brand">Learn</Link>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden />
               <span className="text-ink">{article.term}</span>
             </nav>
 
-            <h1 className="font-display font-semibold text-ink text-3xl md:text-[44px] tracking-tight leading-[1.1]">
+            <h1 className="font-display font-medium text-ink text-h1-sm md:text-4xl tracking-tight leading-[1.08]">
               {article.question}
             </h1>
 
             {/* Snippet target: first content on the page, quotable standalone. */}
-            <div className="mt-7 rounded-sm border border-line bg-brand-tint p-6">
-              <div className="text-[12px] font-bold uppercase tracking-widest text-brand-hover mb-2">
+            <div className="mt-7 border-y border-line border-l-2 border-l-brand bg-white p-6">
+              <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-2">
                 In short
               </div>
-              <p className="text-[17px] text-ink leading-relaxed font-medium">{article.answer}</p>
+              <p className="text-lg text-ink font-medium">{article.answer}</p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-caption">
@@ -221,74 +224,49 @@ function LearnPage() {
         <section className="max-w-3xl mx-auto px-6 py-14">
           <Prose source={article.body} />
 
-          <div className="mt-14 pt-10 border-t border-line">
-            <h2 className="font-display font-semibold text-2xl text-ink">
-              Frequently asked questions
-            </h2>
-            <div className="mt-6 space-y-5">
-              {article.faqs.map((f) => (
-                <div key={f.q} className="bg-white border border-line rounded-sm p-6">
-                  <h3 className="font-display font-bold text-[17px] text-ink leading-snug">{f.q}</h3>
-                  <p className="mt-2.5 text-body leading-relaxed">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
       </article>
 
-      <section className="bg-surface border-y border-line">
-        <div className="max-w-7xl mx-auto px-6 py-14">
-          <h2 className="font-display font-semibold text-2xl text-ink mb-6">Keep reading</h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {others.map((a) => (
-              <Link
-                key={a.slug}
-                to="/learn/$slug"
-                params={{ slug: a.slug }}
-                className="group bg-white border border-line rounded-sm p-6 transition"
-              >
-                <h3 className="font-display font-bold text-[17px] text-ink leading-snug group-hover:text-brand">
+      {/* SPEC 1.4: body, FAQ (band 6; the head already emits FAQPage, so no schema here), keep reading
+          (band 2, ruled list), offer (band 7, Start free first, the article's own link as tertiary). */}
+      <RuledFaq title="Frequently asked questions" faqs={article.faqs} schema={false} />
+
+      <Band type={2} title="Keep reading">
+        <ul className="border-t border-line">
+          {others.map((a) => (
+            <li key={a.slug} className="border-b border-line">
+              <Link to="/learn/$slug" params={{ slug: a.slug }} className="group block py-4">
+                <h3 className="text-lg font-semibold text-ink group-hover:text-brand group-hover:underline">
                   {a.question}
                 </h3>
-                <p className="mt-2 text-sm text-body line-clamp-3">{a.excerpt}</p>
+                <p className="mt-1 text-sm text-body line-clamp-3">{a.excerpt}</p>
               </Link>
-            ))}
-          </div>
+            </li>
+          ))}
+        </ul>
 
-          {relatedDeeper.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-line">
-              <h3 className="font-display font-bold text-[15px] text-ink mb-3">
-                See how Onam does it
-              </h3>
-              <div className="flex flex-wrap gap-x-6 gap-y-2">
-                {relatedDeeper.map((r) => (
-                  <a
-                    key={r.href}
-                    href={r.href}
-                    className="text-sm text-brand hover:text-ink underline underline-offset-4"
-                  >
-                    {r.label}
-                  </a>
-                ))}
-              </div>
+        {relatedDeeper.length > 0 && (
+          <div className="mt-8">
+            <h3 className="text-base font-semibold text-ink mb-3">
+              See how Onam does it
+            </h3>
+            <div className="flex flex-wrap gap-x-6 gap-y-1">
+              {relatedDeeper.map((r) => (
+                <a key={r.href} href={r.href} className="ledger-link inline-flex min-h-8 items-center text-sm">
+                  {r.label}
+                </a>
+              ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        )}
+      </Band>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="font-display font-semibold text-2xl text-ink">See it on your own cloud</h2>
-            <p className="mt-2 text-body max-w-2xl">{cta.line}</p>
-          </div>
-          <div className="flex gap-3 shrink-0">
-            <BrandButton to="/request-demo" search={{ product: cta.demo }}>Book a demo</BrandButton>
-            <BrandButton to={cta.to} variant="secondary">{cta.label}</BrandButton>
-          </div>
-        </div>
-      </section>
+      <OfferBand
+        title="See it on your own cloud"
+        line={cta.line}
+        product={cta.demo as DemoProduct}
+        tertiary={{ label: cta.label, to: cta.to }}
+      />
     </SiteLayout>
   );
 }

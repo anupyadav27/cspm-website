@@ -79,18 +79,21 @@ export function Eyebrow({
   return (
     <div
       className={cn(
-        "text-sm font-semibold",
-        onNight ? "text-on-night-muted" : "text-brand",
+        // Field Ledger (phase 2 SPEC 1.1): the section label is mono 12 caps in caption colour, not a coloured eyebrow.
+        "font-mono text-xs uppercase tracking-[0.04em]",
+        onNight ? "text-on-night-muted" : "text-caption",
         className,
       )}
-      style={color ? { color } : undefined}
     >
       {children}
     </div>
   );
 }
 
-/** Eyebrow + h2 + lead, left or centred. */
+/**
+ * Eyebrow + h2 + lead. `align="center"` is deprecated (phase 2 SPEC 1.2: only the closing offer band is centred)
+ * and renders left-aligned. Sizes are scale tokens: H2 28/34 below 1024, 40/46 above; lead 18/28.
+ */
 export function SectionHeading({
   eyebrow,
   title,
@@ -112,7 +115,8 @@ export function SectionHeading({
 }) {
   return (
     <div
-      className={cn(align === "center" ? "mx-auto text-center max-w-3xl" : "max-w-3xl", className)}
+      data-align-requested={align === "center" ? "center" : undefined}
+      className={cn("max-w-3xl", className)}
     >
       {eyebrow && (
         <Eyebrow onNight={onNight} color={eyebrowColor}>
@@ -121,7 +125,7 @@ export function SectionHeading({
       )}
       <Tag
         className={cn(
-          "mt-2 font-display font-bold tracking-tight text-balance text-3xl md:text-[38px] leading-[1.15]",
+          "mt-2 font-display font-medium tracking-tight text-balance text-2xl lg:text-4xl",
           onNight ? "text-white" : "text-ink",
         )}
       >
@@ -130,7 +134,7 @@ export function SectionHeading({
       {lead && (
         <p
           className={cn(
-            "mt-4 text-lg leading-relaxed text-pretty",
+            "mt-4 max-w-[64ch] text-base md:text-lg text-pretty",
             onNight ? "text-on-night-muted" : "text-body",
           )}
         >

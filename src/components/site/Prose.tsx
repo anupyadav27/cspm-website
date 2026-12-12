@@ -364,14 +364,14 @@ export function Prose({ source }: { source: string }) {
             return renderDirective(b, i);
           case "h2":
             return (
-              <h2 key={i} id={slugifyHeading(b.text)} className="font-display font-semibold text-2xl md:text-[28px] tracking-tight text-ink mt-12 mb-4 scroll-mt-24">
+              <h2 key={i} id={slugifyHeading(b.text)} className="font-display font-semibold text-2xl md:text-2xl tracking-tight text-ink mt-12 mb-4 scroll-mt-24">
                 {b.text}
               </h2>
             );
           case "h3":
-            return <h3 key={i} className="font-display font-bold text-lg text-ink mt-8 mb-3">{b.text}</h3>;
+            return <h3 key={i} className="font-display font-semibold text-lg text-ink mt-8 mb-3">{b.text}</h3>;
           case "p":
-            return <p key={i} className="text-[16px] leading-[1.75] text-ink mb-5">{renderInline(b.text)}</p>;
+            return <p key={i} className="text-base leading-[1.75] text-ink mb-5">{renderInline(b.text)}</p>;
           case "ul":
             return (
               <ul key={i} className="list-disc pl-6 mb-6 space-y-2 text-ink">
@@ -395,7 +395,7 @@ export function Prose({ source }: { source: string }) {
                   loading="lazy"
                   className="w-full rounded-xl border border-line bg-white"
                 />
-                {b.alt && <figcaption className="mt-2.5 text-center text-[13px] text-caption">{b.alt}</figcaption>}
+                {b.alt && <figcaption className="mt-2.5 text-center text-sm text-caption">{b.alt}</figcaption>}
               </figure>
             );
           case "quote":
@@ -409,7 +409,7 @@ export function Prose({ source }: { source: string }) {
               <pre
                 key={i}
                 {...scrollRegion(regionName(b))}
-                className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-[13px] leading-[1.6] font-mono"
+                className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-sm leading-[1.6] font-mono"
               >
                 <code>{b.text}</code>
               </pre>

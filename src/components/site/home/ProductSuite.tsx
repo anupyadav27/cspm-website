@@ -82,7 +82,7 @@ export function ProductSuite() {
           <div className="text-sm font-semibold text-brand-hover">
             What you get
           </div>
-          <h2 className="mt-3 font-display font-semibold text-ink text-3xl md:text-[44px] tracking-tight leading-[1.08] text-balance">
+          <h2 className="mt-3 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight leading-[1.08] text-balance">
             Onam Security finds the risk. {AI_PRODUCT} helps you work through it.
           </h2>
           <p className="mt-4 text-lg text-body leading-relaxed">
@@ -128,12 +128,12 @@ export function ProductSuite() {
               >
                 <IconTile p={p} size="sm" />
                 <span className="min-w-0">
-                  <span className="block text-[12px] uppercase tracking-wider font-semibold text-caption">
+                  <span className="block text-xs uppercase tracking-wider font-semibold text-caption">
                     {p.stage}
                   </span>
                   <span
                     className={cn(
-                      "block text-sm font-bold truncate",
+                      "block text-sm font-semibold truncate",
                       on ? "text-ink" : "text-ink",
                     )}
                   >
@@ -172,14 +172,14 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
         <div className="p-6 sm:p-10 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="text-[12px] uppercase tracking-widest font-bold"
+              className="text-xs uppercase tracking-widest font-semibold"
               style={{ color: p.color }}
             >
               {p.name}
             </span>
             {p.badge && <StatusBadge status="early" />}
           </div>
-          <h3 className="mt-3 font-display font-semibold text-ink text-2xl md:text-[30px] tracking-tight leading-tight text-balance">
+          <h3 className="mt-3 font-display font-semibold text-ink text-2xl md:text-2xl tracking-tight leading-tight text-balance">
             {p.question}
           </h3>
           <p className="mt-4 text-body leading-relaxed">{p.blurb}</p>
@@ -189,7 +189,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
           >
             {groups.map((g) => (
               <div key={g.heading} className="min-w-0">
-                <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">
+                <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-2">
                   {g.heading}
                 </div>
                 <ul
@@ -207,7 +207,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
                             {m.title}
                             {m.status && m.status !== "early" && <StatusBadge status={m.status} />}
                           </span>
-                          <span className="block text-[13px] text-caption leading-snug">
+                          <span className="block text-sm text-caption leading-snug">
                             {m.desc}
                           </span>
                         </span>
@@ -235,13 +235,13 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               to={p.href}
-              className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
             >
               Explore {p.name} <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to={p.docs}
-              className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-5 py-3 text-[15px] font-semibold text-ink transition hover:border-line-strong"
+              className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-5 py-3 text-base font-semibold text-ink transition hover:border-line-strong"
             >
               <BookOpen className="h-4 w-4" /> Documentation
             </Link>
@@ -258,7 +258,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
             loading="lazy"
             className={cn("w-full h-full", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
           />
-          <p className="absolute bottom-3 left-4 right-4 rounded bg-white/90 px-1.5 py-0.5 text-[12px] leading-snug text-caption sm:left-auto sm:max-w-[340px]">
+          <p className="absolute bottom-3 left-4 right-4 rounded bg-white/90 px-1.5 py-0.5 text-xs leading-snug text-caption sm:left-auto sm:max-w-[340px]">
             {p.imageLabel}
           </p>
         </div>
@@ -281,7 +281,7 @@ export function OnamAiSpotlight() {
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12px] font-bold uppercase tracking-widest text-brand-on-dark">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-on-dark">
                 {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
@@ -292,7 +292,7 @@ export function OnamAiSpotlight() {
             </h2>
             <p className="mt-5 text-lg text-on-night-muted leading-relaxed max-w-xl">{ai.blurb}</p>
 
-            <ol className="mt-8 space-y-3 list-decimal pl-5 marker:text-brand-on-dark marker:font-semibold text-[15px] text-on-night-muted leading-relaxed max-w-xl">
+            <ol className="mt-8 space-y-3 list-decimal pl-5 marker:text-brand-on-dark marker:font-semibold text-base text-on-night-muted leading-relaxed max-w-xl">
               {(
                 [
                   [
@@ -320,14 +320,14 @@ export function OnamAiSpotlight() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/onam-ai"
-                className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-brand-hover"
+                className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
               >
                 Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/request-demo"
                 search={{ product: "aiops" }}
-                className="inline-flex items-center gap-2 rounded-sm border border-line-strong px-5 py-3 text-[15px] font-semibold text-white transition hover:border-line-strong"
+                className="inline-flex items-center gap-2 rounded-sm border border-line-strong px-5 py-3 text-base font-semibold text-white transition hover:border-line-strong"
               >
                 Book a demo
               </Link>
@@ -349,15 +349,15 @@ export function OnamAiSpotlight() {
         </div>
 
         <div className="mt-14">
-          <div className="text-[12px] uppercase tracking-widest font-semibold text-on-night-muted">
+          <div className="text-xs uppercase tracking-widest font-semibold text-on-night-muted">
             What teams ask it today
           </div>
           <div className="mt-4 grid md:grid-cols-3 gap-4">
             {cases.map((u) => (
               <div key={u.title} className="rounded-sm border border-night-line bg-night p-5">
-                <div className="text-[15px] font-semibold text-white">{u.title}</div>
+                <div className="text-base font-semibold text-white">{u.title}</div>
                 <p className="mt-2 text-sm text-on-night-muted italic">“{u.ask}”</p>
-                <p className="mt-3 text-[13px] text-on-night-muted leading-relaxed">{u.outcome}</p>
+                <p className="mt-3 text-sm text-on-night-muted leading-relaxed">{u.outcome}</p>
                 <div className="mt-4 pt-3 border-t border-night-line flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-brand-on-dark font-mono">{u.agents}</span>
                   <span className="text-on-night-muted">{u.approval}</span>
@@ -398,7 +398,7 @@ export function OneFoundation() {
           <div className="text-sm font-semibold text-brand-hover">
             One platform
           </div>
-          <h2 className="mt-3 font-display font-semibold text-ink text-3xl md:text-[44px] tracking-tight leading-[1.08] text-balance">
+          <h2 className="mt-3 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight leading-[1.08] text-balance">
             What every part of Onam shares.
           </h2>
         </div>
@@ -406,7 +406,7 @@ export function OneFoundation() {
           {items.map((i, n) => (
             <div key={i.t} className="rounded-sm bg-white border border-line p-6">
               <div className="font-mono text-xs text-brand">0{n + 1}</div>
-              <div className="mt-3 font-display font-bold text-lg text-ink">{i.t}</div>
+              <div className="mt-3 font-display font-semibold text-lg text-ink">{i.t}</div>
               <p className="mt-2 text-sm text-body leading-relaxed">{i.b}</p>
             </div>
           ))}
@@ -425,7 +425,7 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
     <section className="py-20 bg-surface border-y border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <div className="text-[12px] uppercase tracking-widest text-caption font-semibold">
+          <div className="text-xs uppercase tracking-widest text-caption font-semibold">
             Onam
           </div>
           <h2 className="mt-3 font-display font-semibold text-ink text-3xl tracking-tight">
@@ -466,21 +466,21 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
                   />
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] uppercase tracking-wider font-semibold text-caption">
+                      <span className="text-xs uppercase tracking-wider font-semibold text-caption">
                         {p.stage}
                       </span>
                       {here ? (
-                        <span className="text-[12px] uppercase tracking-widest font-bold text-brand-hover">
+                        <span className="text-xs uppercase tracking-widest font-semibold text-brand-hover">
                           You are here
                         </span>
                       ) : (
                         p.badge && <StatusBadge status="early" />
                       )}
                     </div>
-                    <div className="mt-1.5 font-display font-bold text-ink group-hover:text-brand transition">
+                    <div className="mt-1.5 font-display font-semibold text-ink group-hover:text-brand transition">
                       {p.name}
                     </div>
-                    <p className="mt-2 text-[13px] text-caption leading-snug">{p.question}</p>
+                    <p className="mt-2 text-sm text-caption leading-snug">{p.question}</p>
                   </div>
                 </div>
               </Link>

@@ -128,7 +128,7 @@ function TermsPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#63676A" pattern="dots" icon={FileText} className="opacity-70" />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-24 md:pb-16">
-          <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-caption">Legal</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Legal</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Terms of Service
           </h1>
@@ -140,7 +140,7 @@ function TermsPage() {
         <div className="max-w-4xl mx-auto px-6 grid lg:grid-cols-[220px_1fr] gap-10">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <div className="text-[12px] uppercase tracking-widest font-bold text-caption mb-3">On this page</div>
+              <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-3">On this page</div>
               <nav className="space-y-1.5">
                 {sections.map((s) => (
                   <a key={s.id} href={`#${s.id}`} className="block text-sm text-body hover:text-brand transition">

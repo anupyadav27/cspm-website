@@ -90,10 +90,32 @@ export function StatementCapture({
         {hasRail && <BandRail number={number} label={label} onNight={onNight} />}
         <div className="min-w-0">
           <div className={cn(capture ? "lg:grid lg:grid-cols-12 lg:items-start lg:gap-6" : "")}>
-            <div className={cn(capture ? "lg:col-span-5" : "max-w-3xl")}>
-              <BandHeading id={headingId} as={hero ? "h1" : "h2"} title={title} lead={lead} onNight={onNight} />
-              {actions && <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">{actions}</div>}
-              {after && <div className="mt-6">{after}</div>}
+            {/* Hero below 768: H1, then the buttons, then the lead (layout only, the words do not change), so the
+                CTA block ends above the consent strip on a 375 x 667 first visit (SPEC 1.3, 5.2). */}
+            <div className={cn("flex flex-col", capture ? "lg:col-span-5" : "max-w-3xl")}>
+              <BandHeading
+                id={headingId}
+                as={hero ? "h1" : "h2"}
+                title={title}
+                lead={hero ? undefined : lead}
+                onNight={onNight}
+              />
+              {hero && lead && (
+                <div
+                  className={cn(
+                    "order-3 mt-6 max-w-[64ch] text-base md:order-none md:mt-4 md:text-lg",
+                    onNight ? "text-on-night-muted" : "text-body",
+                  )}
+                >
+                  {lead}
+                </div>
+              )}
+              {actions && (
+                <div className="order-2 mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:order-none md:mt-8">
+                  {actions}
+                </div>
+              )}
+              {after && <div className="order-4 mt-6 md:order-none">{after}</div>}
             </div>
             {capture && (
               <figure className="mt-10 min-w-0 lg:col-span-7 lg:mt-0">

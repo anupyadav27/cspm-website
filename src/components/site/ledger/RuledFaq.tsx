@@ -39,8 +39,14 @@ function AnswerRegion({
     el.addEventListener("beforematch", onFound);
     return () => el.removeEventListener("beforematch", onFound);
   }, [onFound]);
-  // `hidden="until-found"` keeps closed answers searchable; React passes the string through.
-  const hiddenProp = open ? {} : ({ hidden: "until-found" } as unknown as Record<string, string>);
+  // `hidden="until-found"` keeps closed answers searchable (find-in-page opens them via `beforematch`). React 19
+  // renders `hidden` as a boolean, so the server HTML carries `hidden=""` (text still in the HTML) and the value is
+  // upgraded to "until-found" after hydration and on every close.
+  useEffect(() => {
+    const el = ref.current;
+    if (el && !open) el.setAttribute("hidden", "until-found");
+  }, [open]);
+  const hiddenProp = open ? {} : { hidden: true };
   return (
     <div
       ref={ref}

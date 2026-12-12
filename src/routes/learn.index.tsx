@@ -86,9 +86,9 @@ function LearnIndex() {
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-surface">
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Acronym</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Stands for</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Question it answers</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Acronym</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Stands for</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Question it answers</th>
                 </tr>
               </thead>
               <tbody>
@@ -98,7 +98,7 @@ function LearnIndex() {
                       <Link
                         to="/learn/$slug"
                         params={{ slug: r.slug }}
-                        className="font-display font-bold text-brand hover:underline"
+                        className="font-display font-semibold text-brand hover:underline"
                       >
                         {r.acronym}
                       </Link>
@@ -125,7 +125,7 @@ function LearnIndex() {
               <div key={g.product} id={g.product} className="mt-12 scroll-mt-24">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3 mb-6">
                   <div>
-                    <h3 className="font-display font-bold text-ink text-xl">{LEARN_PRODUCT_LABEL[g.product]}</h3>
+                    <h3 className="font-display font-semibold text-ink text-xl">{LEARN_PRODUCT_LABEL[g.product]}</h3>
                     <p className="mt-1 text-sm text-body">{g.lead}</p>
                   </div>
                   <a href={g.href} className="text-sm font-semibold text-brand-hover hover:text-ink">
@@ -136,7 +136,7 @@ function LearnIndex() {
                   {articles.map((a) => (
                     <Link key={a.slug} to="/learn/$slug" params={{ slug: a.slug }} className="group">
                       <div className="h-full bg-white border border-line rounded-sm p-6 transition-all flex flex-col">
-                        <h4 className="font-display font-bold text-ink text-lg leading-snug group-hover:text-brand">
+                        <h4 className="font-display font-semibold text-ink text-lg leading-snug group-hover:text-brand">
                           {a.question}
                         </h4>
                         <p className="mt-2.5 text-sm text-body leading-relaxed flex-1">{a.excerpt}</p>

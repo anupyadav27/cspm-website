@@ -75,7 +75,7 @@ function RankedQueue({ play }: { play: boolean }) {
             }
           >
             <span className="h-4 w-1 rounded-full" style={{ background: st.bar }} />
-            <span className={`rounded px-1.5 text-[12px] font-bold ${st.chip}`}>{st.label}</span>
+            <span className={`rounded px-1.5 text-xs font-semibold ${st.chip}`}>{st.label}</span>
             <span className="h-1.5 flex-1 rounded-full bg-paper-2" />
           </div>
         );
@@ -101,7 +101,7 @@ function TagBurst({ o, play }: { o: Outcome; play: boolean }) {
         {chips.map((c, k) => (
           <li
             key={c}
-            className="wyg-pop rounded-sm bg-white px-2.5 py-1 text-[12px] font-semibold text-ink ring-1 ring-line"
+            className="wyg-pop rounded-sm bg-white px-2.5 py-1 text-xs font-semibold text-ink ring-1 ring-line"
             style={
               {
                 animationDelay: `${400 + k * 110}ms, ${1400 + k * 700}ms`,
@@ -185,8 +185,8 @@ function OutcomeCard({ o, i, play }: { o: Outcome; i: number; play: boolean }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-[19px] font-bold leading-snug text-ink">{o.title}</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-body">{o.body}</p>
+        <h3 className="font-display text-lg font-semibold leading-snug text-ink">{o.title}</h3>
+        <p className="mt-2 text-base leading-relaxed text-body">{o.body}</p>
         {/* The tags as text for screen readers and search; the picture above shows them visually. */}
         {o.chips?.length ? <p className="sr-only">Includes: {o.chips.join(", ")}.</p> : null}
       </div>
@@ -211,10 +211,10 @@ function LiveScreen({
           <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden />
-          <span className="ml-2 truncate text-[12px] font-semibold text-body">
+          <span className="ml-2 truncate text-xs font-semibold text-body">
             Onam console · {label}
           </span>
-          <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-pass-tint px-2 py-0.5 text-[12px] font-bold text-pass">
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-pass-tint px-2 py-0.5 text-xs font-semibold text-pass">
             <span className="relative flex h-2 w-2" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-sm bg-pass opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-pass" />
@@ -236,7 +236,7 @@ function LiveScreen({
           />
         </div>
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[13px] leading-relaxed text-caption">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-sm leading-relaxed text-caption">
         <span>{screen.caption}</span>
         <a
           href={big}
@@ -270,11 +270,9 @@ export function WhatYouGetGrid({
       className="relative overflow-hidden border-b border-line bg-surface py-20 md:py-28"
     >
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-1 text-[13px] font-semibold text-brand-hover ring-1 ring-line">
-            <Check className="h-3.5 w-3.5" aria-hidden /> What you get
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink md:text-[44px] md:leading-[1.1]">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">What you get</p>
+          <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink lg:text-4xl">
             {sections.outcomesHeading}
           </h2>
         </div>

@@ -17,7 +17,7 @@ type Props = {
 export function BrandButton({ to, href, search, children, variant = "primary", size = "md", className }: Props) {
   const base =
     "inline-flex items-center justify-center gap-2 font-semibold rounded-sm transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand/40";
-  const sizes = { md: "px-4 py-2.5 text-sm", lg: "px-5 py-3 text-[15px]" };
+  const sizes = { md: "px-4 py-2.5 text-sm", lg: "px-5 py-3 text-base" };
   const variants = {
     primary:
       "bg-brand text-white  hover:bg-brand-hover",

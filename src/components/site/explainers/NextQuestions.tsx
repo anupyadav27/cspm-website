@@ -17,7 +17,7 @@ export type NextCard = { q: string; href: string; cta: boolean; preview: string 
 export function NextQuestions({ title, cards, renderInline }: { title?: string; cards: NextCard[]; renderInline: (s: string) => ReactNode }) {
   return (
     <section aria-label={title || "Next questions"} className="relative -mx-4 my-12 bg-night px-5 py-8 sm:mx-0 sm:rounded-sm sm:px-8 md:py-10">
-      {title && <h2 className="font-display text-[26px] font-bold leading-[32px] text-white md:text-[32px] md:leading-[38px]">{title}</h2>}
+      {title && <h2 className="font-display text-2xl font-semibold leading-[32px] text-white md:text-2xl md:leading-[38px]">{title}</h2>}
       <ul className="mt-6 grid gap-3 md:grid-cols-2">
         {cards.map((c) => (
           <li key={c.href + c.q}>
@@ -28,8 +28,8 @@ export function NextQuestions({ title, cards, renderInline }: { title?: string; 
               }`}
             >
               <span>
-                <span className="block font-display text-[17px] font-bold leading-[24px] text-white">{c.q}</span>
-                {c.preview && <span className={`mt-1 block text-[14px] leading-[22px] ${c.cta ? "text-white/85" : "text-on-night-muted"}`}>{renderInline(c.preview)}</span>}
+                <span className="block font-display text-lg font-semibold leading-[24px] text-white">{c.q}</span>
+                {c.preview && <span className={`mt-1 block text-sm leading-[22px] ${c.cta ? "text-white/85" : "text-on-night-muted"}`}>{renderInline(c.preview)}</span>}
               </span>
               <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-white transition group-hover:translate-x-0.5" aria-hidden />
             </a>

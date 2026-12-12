@@ -29,8 +29,8 @@ export function GuardrailXray() {
   return (
     <figure className="my-8 overflow-hidden rounded-sm bg-night p-4 text-white sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[13px] font-bold">Guardrail X-ray</span>
-        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
+        <span className="text-sm font-semibold">Guardrail X-ray</span>
+        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-xs font-semibold text-on-night-muted">Illustrative</span>
       </div>
       <div className="relative mt-4" aria-hidden>
         {/* Plain view */}
@@ -39,8 +39,8 @@ export function GuardrailXray() {
             <li key={m.name} className="flex min-h-[72px] items-center gap-3 rounded-xl bg-night-2 px-3 py-2 ring-1 ring-white/10">
               {m.type.includes("Ollama") ? <Server className="h-5 w-5 text-brand-on-dark" /> : <Cpu className="h-5 w-5 text-brand-on-dark" />}
               <span>
-                <span className="block font-mono text-[13px]">{m.name}</span>
-                <span className="block text-[12px] text-on-night-muted">{m.type}</span>
+                <span className="block font-mono text-sm">{m.name}</span>
+                <span className="block text-xs text-on-night-muted">{m.type}</span>
               </span>
             </li>
           ))}
@@ -53,8 +53,8 @@ export function GuardrailXray() {
               <li key={m.name} className={`flex min-h-[72px] items-center gap-3 rounded-xl bg-night px-3 py-2 ring-2 ${L.ring}`}>
                 <L.Icon className={`h-5 w-5 ${L.cls}`} />
                 <span>
-                  <span className="block font-mono text-[13px]">{m.name}</span>
-                  <span className={`block text-[12px] font-semibold ${L.cls}`}>{m.seen}</span>
+                  <span className="block font-mono text-sm">{m.name}</span>
+                  <span className={`block text-xs font-semibold ${L.cls}`}>{m.seen}</span>
                 </span>
               </li>
             );
@@ -62,7 +62,7 @@ export function GuardrailXray() {
         </ul>
         <div className="pointer-events-none absolute inset-y-[-6px] w-0.5 bg-brand" style={{ left: `${pct}%` }} />
       </div>
-      <label htmlFor={id} className="mt-4 block text-[13px] font-semibold text-on-night-muted">
+      <label htmlFor={id} className="mt-4 block text-sm font-semibold text-on-night-muted">
         Drag to see what Onam sees
       </label>
       <input
@@ -81,7 +81,7 @@ export function GuardrailXray() {
           </li>
         ))}
       </ul>
-      <figcaption className="mt-2 text-[13px] text-on-night-muted">
+      <figcaption className="mt-2 text-sm text-on-night-muted">
         Onam checks whether the provider guardrails are in place on your AI services. Onam also checks whether a self-hosted server is exposed with no login in front.
       </figcaption>
     </figure>

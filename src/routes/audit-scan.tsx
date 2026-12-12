@@ -120,9 +120,9 @@ function AuditScanPage() {
         <Backdrop tone="light" color="#084A50" pattern="grid" icon={ScanSearch} />
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bigger estate or regulated? We'll run the scan with you.
             </h1>
@@ -145,7 +145,7 @@ function AuditScanPage() {
             <AuditForm />
           </div>
           <div className="lg:col-start-1 lg:row-start-2">
-            <h2 className="font-display font-bold text-ink text-xl">What the scan covers</h2>
+            <h2 className="font-display font-semibold text-ink text-xl">What the scan covers</h2>
             <ul className="mt-4 space-y-2.5">
               {COVERS.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
@@ -155,7 +155,7 @@ function AuditScanPage() {
               ))}
             </ul>
 
-            <h2 className="mt-10 font-display font-bold text-ink text-xl">What it does not cover</h2>
+            <h2 className="mt-10 font-display font-semibold text-ink text-xl">What it does not cover</h2>
             <ul className="mt-4 space-y-2.5">
               {NOT_COVERED.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
@@ -176,7 +176,7 @@ function AuditScanPage() {
             {RECEIVE.map((r) => (
               <div key={r.title} className="bg-white border border-line rounded-sm p-5">
                 <IconTile icon={r.icon} color={r.color} />
-                <div className="mt-4 font-display font-bold text-ink">{r.title}</div>
+                <div className="mt-4 font-display font-semibold text-ink">{r.title}</div>
                 <p className="mt-1.5 text-sm text-body leading-relaxed">{r.body}</p>
               </div>
             ))}
@@ -229,11 +229,11 @@ function AuditScanPage() {
             <ol className="mt-8 space-y-5">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold">
+                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-semibold">
                     {i + 1}
                   </span>
                   <div>
-                    <div className="font-display font-bold text-ink">{s.title}</div>
+                    <div className="font-display font-semibold text-ink">{s.title}</div>
                     <p className="mt-1 text-sm text-body leading-relaxed">{s.body}</p>
                   </div>
                 </li>
@@ -267,7 +267,7 @@ function AuditScanPage() {
           <div className="border border-line rounded-sm p-6 sm:p-8 flex gap-5 items-start">
             <IconTile icon={Handshake} color="#084A50" />
             <div>
-              <h2 className="font-display font-bold text-ink text-xl">After the readout</h2>
+              <h2 className="font-display font-semibold text-ink text-xl">After the readout</h2>
               <p className="mt-2 text-sm text-body leading-relaxed">
                 If both sides want to continue, the next step can be a 60-day pilot on the accounts you choose,
                 measured against success criteria you write before it starts. If not, you remove the role and

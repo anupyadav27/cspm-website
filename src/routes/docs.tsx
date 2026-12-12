@@ -52,24 +52,31 @@ function DocsLayout() {
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search docs"
                   aria-label="Search docs"
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-brand"
+                  className="w-full pl-9 pr-3 py-2 text-base bg-white border border-line-strong rounded-sm focus:outline-none focus:border-brand"
                 />
               </div>
-              <nav aria-label="Documentation" className="max-h-[calc(100vh-10rem)] overflow-y-auto pr-2">
+              {/* The nav is its own vertical scroller (SPEC 2.5, 7.3): focusable so keyboard users can scroll it, and one
+                  landmark named "Documentation" (no second region with the same name). */}
+              <nav
+                aria-label="Documentation"
+                tabIndex={0}
+                data-scroll-region=""
+                className="max-h-[calc(100vh-10rem)] overflow-y-auto pr-2"
+              >
                 {groups.length === 0 && <p className="px-2 text-sm text-caption">No pages match “{q}”.</p>}
                 {groups.map((g) => {
                   const color = docProductColor(g.product);
                   return (
                     <div key={g.product} className="mb-6">
                       <div className="flex items-center gap-2 px-2 mb-2">
-                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} aria-hidden />
-                        <span className="text-[13px] font-display font-bold text-ink">{g.label}</span>
+                        <span className="w-2 h-2 shrink-0" style={{ backgroundColor: color }} aria-hidden />
+                        <span className="text-sm font-semibold text-ink">{g.label}</span>
                       </div>
                       {g.sections.map((sec) => (
                         <div key={sec.heading} className="mb-3">
                           {/* A single-section product repeats its name; show the heading only when it adds something. */}
                           {sec.heading !== g.label && (
-                            <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-1 px-2">
+                            <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-1 px-2">
                               {sec.heading}
                             </div>
                           )}
@@ -82,7 +89,7 @@ function DocsLayout() {
                                     to="/docs/$"
                                     params={{ _splat: it.slug }}
                                     aria-current={active ? "page" : undefined}
-                                    className={`block px-2 py-1.5 text-sm rounded-md transition ${
+                                    className={`block px-2 py-1.5 text-sm rounded-sm transition ${
                                       active
                                         ? "bg-brand-tint text-brand-hover font-semibold"
                                         : "text-body hover:bg-surface hover:text-ink"

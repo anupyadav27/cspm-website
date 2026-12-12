@@ -24,8 +24,8 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
     <section aria-label={title || "Walkthrough"} className="my-8 overflow-hidden rounded-sm border border-line bg-white">
       <div className="border-b border-line bg-surface px-5 pt-4 pb-3">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">{title || "Walkthrough"}</span>
-          <span className="text-[12px] font-semibold text-caption" aria-live="polite">
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-hover">{title || "Walkthrough"}</span>
+          <span className="text-xs font-semibold text-caption" aria-live="polite">
             Step {active + 1} of {n}
           </span>
         </div>
@@ -47,7 +47,7 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
                 onClick={() => setActive(i)}
                 aria-current={i === active ? "step" : undefined}
                 aria-controls={`${id}-step-${i}`}
-                className={`h-7 min-w-7 rounded-full px-2 text-[12px] font-bold transition ${
+                className={`h-7 min-w-7 rounded-full px-2 text-xs font-semibold transition ${
                   i === active
                     ? "bg-brand text-white"
                     : i < active
@@ -71,8 +71,8 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
             className={i === active ? "" : "sr-only"}
             data-step={i + 1}
           >
-            <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-bold text-ink">
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-night text-[13px] font-semibold text-white">
+            <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-semibold text-ink">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-night text-sm font-semibold text-white">
                 {i + 1}
               </span>
               {s.title}

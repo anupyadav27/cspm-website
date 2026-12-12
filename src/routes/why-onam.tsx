@@ -66,18 +66,18 @@ function WhyOnam() {
     <SiteLayout>
       <section className="relative overflow-hidden bg-night">
         <Backdrop tone="night" color="#0B5C63" pattern="graph" />
-        <Container className="relative py-20 md:py-28 text-center">
+        <Container className="relative flex flex-col items-center pb-20 pt-10 md:py-28 text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.12em] text-on-night-muted">Why Onam</div>
-          <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white text-balance md:text-6xl">
+          <h1 className="mx-auto mt-5 max-w-4xl font-display text-h1-sm font-semibold leading-[1.08] tracking-tight text-white text-balance md:text-6xl">
             Cloud, SaaS and code security on one graph,{" "}
             <span className="text-brand-on-dark">with an AI analyst you can audit.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-on-night-muted">
+          <p className="order-3 mx-auto mt-6 max-w-2xl text-base sm:order-none sm:text-lg leading-relaxed text-on-night-muted">
             Most teams stitch this together from separate tools across {CLOUDS} clouds. Onam does it on one
             security graph, in one console, with an AI security analyst that never changes your cloud without a
             person's approval.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="order-2 mt-6 sm:order-none sm:mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button to="/request-demo" size="lg">
               Book a demo <ArrowRight className="h-4 w-4" />
             </Button>
@@ -99,7 +99,7 @@ function WhyOnam() {
             {PROBLEMS.map((p) => (
               <Card key={p.pain} className="flex flex-col p-6">
                 <IconTile icon={p.icon} color="#0B5C63" />
-                <h3 className="mt-4 font-display text-lg font-bold text-ink">{p.pain}</h3>
+                <h3 className="mt-4 font-display text-lg font-semibold text-ink">{p.pain}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-body">{p.detail}</p>
                 <div className="mt-5 flex gap-2 border-t border-line pt-4 text-sm font-medium text-ink">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-pass" aria-hidden />
@@ -182,7 +182,7 @@ function WhyOnam() {
 
       <Section bordered={false}>
         <Container narrow className="text-center">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-[40px]">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
             See it on your own cloud.
           </h2>
           <p className="mt-4 text-lg text-body">

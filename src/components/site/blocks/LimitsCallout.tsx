@@ -20,7 +20,7 @@ export function LimitsCallout({ title, children }: { title: string; children: Re
           <path d="M10 8v4" stroke="#8A5A00" strokeWidth="1.8" strokeLinecap="round" />
           <circle cx="10" cy="14.4" r="1" fill="#8A5A00" />
         </svg>
-        <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-medium">{title}</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-medium">{title}</span>
       </div>
       {children}
     </aside>

@@ -332,14 +332,6 @@
 @keyframes cf-down { to { background-position: 0 24px; } }
 @media (prefers-reduced-motion: reduce) { .cf-dash, .cf-edge, .cf-out, .cf-down, .cf-pop, .cf-tag { animation: none !important; } .cf-hot { animation: none !important; opacity: 1; } .cf-alarm { display: none; } }
 
-/* Questions we get a lot (ComicFaq.tsx): bubbles pop in, Onam types before it answers. */
-.comic-pop { animation: comic-pop .5s cubic-bezier(.3,1.5,.5,1) both; }
-@keyframes comic-pop { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: none; } }
-.comic-grow { animation: comic-grow .45s cubic-bezier(.3,1.4,.5,1) both; transform-origin: top right; }
-@keyframes comic-grow { from { opacity: .4; transform: scale(.85); } to { opacity: 1; transform: none; } }
-.comic-dot { animation: comic-dot 1s ease-in-out infinite; }
-@keyframes comic-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .comic-pop, .comic-grow, .comic-dot { animation: none !important; } }
 
 /* Product pages, What you get (ProductSections.tsx): cards fly in from the centre, small pictures play. */
 .wyg-fly { --dx-on: 0%; animation: wyg-fly .7s cubic-bezier(.2,.8,.2,1) both; }

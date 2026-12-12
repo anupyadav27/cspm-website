@@ -36,7 +36,7 @@ function BlogIndex() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="flow" icon={Newspaper} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-[12px] uppercase tracking-widest font-semibold text-brand-hover mb-3">Blog</div>
+          <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-3">Blog</div>
           <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">
             The Onam blog
           </h1>
@@ -50,7 +50,8 @@ function BlogIndex() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActive(null)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+            aria-pressed={active === null}
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
               active === null
                 ? "bg-brand text-white border-brand"
                 : "bg-white text-ink border-line hover:border-line-strong"
@@ -62,7 +63,8 @@ function BlogIndex() {
             <button
               key={c}
               onClick={() => setActive(c)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+              aria-pressed={active === c}
+              className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
                 active === c
                   ? "bg-brand text-white border-brand"
                   : "bg-white text-ink border-line hover:border-line-strong"
@@ -84,10 +86,10 @@ function BlogIndex() {
             <div className="grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {featured.category}
                   </span>
-                  <span className="text-[12px] uppercase tracking-widest font-semibold text-caption">Featured</span>
+                  <span className="text-xs uppercase tracking-widest font-semibold text-caption">Featured</span>
                 </div>
                 <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl leading-tight tracking-tight group-hover:text-brand">
                   {featured.title}
@@ -120,10 +122,10 @@ function BlogIndex() {
               params={{ slug: p.slug }}
               className="group bg-white border border-line rounded-sm p-6 transition flex flex-col"
             >
-              <span className="inline-flex self-start items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
+              <span className="inline-flex self-start items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                 {p.category}
               </span>
-              <h3 className="mt-3 font-display font-bold text-[18px] text-ink leading-snug group-hover:text-brand">
+              <h3 className="mt-3 font-display font-semibold text-lg text-ink leading-snug group-hover:text-brand">
                 {p.title}
               </h3>
               <p className="mt-2 text-sm text-body line-clamp-3 flex-1">{p.excerpt}</p>

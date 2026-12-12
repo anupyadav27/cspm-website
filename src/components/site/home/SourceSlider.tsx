@@ -117,8 +117,8 @@ export function SourceSlider({
         </div>
       </div>
       <div className="text-center leading-tight" aria-hidden>
-        <div className="text-[12px] font-semibold text-ink">{shown.name}</div>
-        <div className="mt-0.5 text-[12px] font-medium text-caption">{label}</div>
+        <div className="text-xs font-semibold text-ink">{shown.name}</div>
+        <div className="mt-0.5 text-xs font-medium text-caption">{label}</div>
       </div>
     </div>
   );

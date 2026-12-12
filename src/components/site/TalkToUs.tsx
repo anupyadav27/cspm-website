@@ -259,7 +259,7 @@ export function TalkToUs() {
 
   const field =
     "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-on-night-muted focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand";
-  const label = "block text-[13px] font-medium text-ink";
+  const label = "block text-sm font-medium text-ink";
 
   if (hidden) return null;
 
@@ -297,7 +297,7 @@ export function TalkToUs() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <h2 className="mt-5 font-display text-[22px] font-semibold leading-tight tracking-tight !text-white">
+            <h2 className="mt-5 font-display text-xl font-semibold leading-tight tracking-tight !text-white">
               {state === "sent" ? "Thank you" : topic ? topic.title : "How can we help?"}
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-white/75">
@@ -446,7 +446,7 @@ export function TalkToUs() {
                   {state === "sending" ? "Sending…" : "Send to our team"}
                   {state !== "sending" && <ArrowRight className="h-4 w-4" />}
                 </button>
-                <p className="text-[12px] leading-relaxed text-caption">
+                <p className="text-xs leading-relaxed text-caption">
                   We use these details only to reply to you. See our{" "}
                   <Link to="/company/privacy" className="underline hover:text-ink" onClick={() => setOpen(false)}>
                     privacy policy
