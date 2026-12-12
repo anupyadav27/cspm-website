@@ -1,5 +1,5 @@
 import type { ProductSections } from "./product-sections.types";
-import { SERVICES, fmt } from "@/lib/product-facts";
+import { SERVICES, CSPM_POSTURE_RULES, SAST_LANGUAGES, SAST_SECURITY_RULES_TOTAL, fmt } from "@/lib/product-facts";
 import {
   Activity, AlertTriangle, BarChart3, BookOpen, Box, Boxes, Bug, Calculator, CheckCircle2, CheckSquare,
   ClipboardCheck, ClipboardList, Clock, Cloud, Container, Crosshair, Database, Eye, FileCheck2, FileCode2,
@@ -26,7 +26,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Analyse code with Onam rules",
         body: "Onam's own engine runs data-flow, code-structure and reviewed pattern rules. No third-party rule packs are used.",
-        proof: "835 SAST security rules",
+        proof: `${fmt(SAST_SECURITY_RULES_TOTAL)} code rules and secret detectors`,
         icon: ScanSearch,
       },
       {
@@ -57,8 +57,8 @@ export const sectionsA: Record<string, ProductSections> = {
         chips: ["CWE", "OWASP", "File and line"],
       },
       {
-        title: "Coverage across 13 languages",
-        body: "Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift and Scala. Depth varies by language.",
+        title: `Coverage across ${SAST_LANGUAGES} languages`,
+        body: "Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C. Depth varies by language.",
         icon: FileCode2,
       },
       {
@@ -99,7 +99,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Evaluate every rule and resource",
         body: "One cloud-agnostic engine records PASS, FAIL or ERROR per rule and resource. Definitions switched off or without a check are counted, so not all run today.",
-        proof: "11,856 posture rule definitions",
+        proof: `${fmt(CSPM_POSTURE_RULES)} posture rule definitions`,
         icon: ListChecks,
       },
       {
@@ -648,7 +648,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Check AI configuration",
-        body: "AI-native rules check settings such as notebook internet access, placement in a VPC, encryption keys and key-based sign-in. Guardrail checks are not available yet.",
+        body: "AI-native rules check settings such as notebook internet access, placement in a VPC, encryption keys and key-based sign-in. Guardrail checks show whether a provider guardrail is in place.",
         icon: ShieldCheck,
       },
       {
@@ -861,7 +861,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "List what is not available",
-        body: "Findings for AI agents with admin or wide write access, and guardrail checks, are not available yet.",
+        body: "Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Guardrail checks show whether a provider guardrail is in place.",
         proof: "Doesn't prompt or call your models",
         icon: ShieldAlert,
       },
@@ -880,7 +880,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Guardrail and agent findings",
-        body: "Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet.",
+        body: "Shows whether a provider guardrail is in place, and raises findings for AI agents with admin or wide write access.",
         icon: ShieldCheck,
       },
       {

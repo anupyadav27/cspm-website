@@ -508,9 +508,9 @@ See also the [AI Code Fix product page](/platform/ai-code-fix).
     title: "Use it from CI",
     breadcrumb: "Code Security / CI usage",
     body: `
-Onam does not ship a CI plugin, GitHub Action, command-line tool or pull-request check today, and it does not post comments on pull requests. A scan **reports**; it does not fail anything on its own.
+Onam runs pull-request checks and posts comments on pull requests on GitHub, GitLab and Bitbucket, and can gate a merge on new findings only, so existing findings do not block a build.
 
-If you want a pipeline step that scans and decides, call the same API the console uses.
+If you want your own pipeline step that scans and decides, call the same API the console uses.
 
 ## The pattern
 
@@ -574,7 +574,7 @@ The full documentation now lives in the **Code Security** section:
 
 ## In one paragraph
 
-Static analysis runs on Onam's own engine with Onam's data-flow, code-structure and reviewed pattern rules, and keeps proven **security issues** apart from **hotspots to review**, which are capped at medium. Dependency analysis parses manifests and lockfiles natively, matches OSV and NVD advisories, and scores each one 0–10 from CVSS, EPSS, CISA KEV and fix availability. Dynamic testing discovers and attacks the endpoints of a running app you are authorised to test. AI Code Fix rewrites files flagged by static analysis onto a separate branch; nothing merges itself. There is no CI plugin today — pipelines call the API.
+Static analysis runs on Onam's own engine with Onam's data-flow, code-structure and reviewed pattern rules, and keeps proven **security issues** apart from **hotspots to review**, which are capped at medium. Dependency analysis parses manifests and lockfiles natively, matches OSV and NVD advisories, and scores each one 0–10 from CVSS, EPSS, CISA KEV and fix availability. Dynamic testing discovers and attacks the endpoints of a running app you are authorised to test. AI Code Fix rewrites files flagged by static analysis onto a separate branch; nothing merges itself. Pull-request checks, comments and a merge gate on new findings run on GitHub, GitLab and Bitbucket, and pipelines can also call the API.
 
 ![How a code scan flows, from repository to reviewed fix](/diagrams/code-sec-pipeline.svg)
 `,
@@ -593,7 +593,7 @@ Full detail, including what is not supported, is on [IaC and Dockerfile checks](
 - **Formats:** Terraform, Kubernetes YAML, CloudFormation (YAML or JSON) and Dockerfiles.
 - **Not supported:** rendered Helm charts (templates are read as files), Bicep, Pulumi programs and Kustomize builds.
 - **Separate rules from posture.** IaC checks use their own rule set, distinct from the rules the [CSPM engine](/docs/features/cspm) evaluates against running resources.
-- **No CI plugin.** Scans run from the console or the API; see [CI usage](/docs/code-security/ci).
+- **Pull-request checks.** Scans also run from the console or the API; see [CI usage](/docs/code-security/ci).
 
 For running Kubernetes clusters rather than manifests, see [Container Security](/docs/features/container-security).
 

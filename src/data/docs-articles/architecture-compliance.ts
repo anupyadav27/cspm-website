@@ -1,4 +1,5 @@
 import type { DocArticle } from "./types";
+import { CSPM_POSTURE_RULES, SAST_LANGUAGES, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -50,7 +51,7 @@ The platform runs **30 engines**, each a dedicated microservice responsible for 
 | CDR / Behavioral Analysis | Domain | Audit-log threat detection across all 7 providers (L1 / L2 / L3 tiers) |
 | CWPP | Domain | Cloud workload protection posture |
 | CNAPP | Domain | Unified CNAPP posture aggregation |
-| SecOps / AppSec | Code | SAST across 13 languages on Onam's own engine, DAST, SCA / SBOM |
+| SecOps / AppSec | Code | SAST across ${SAST_LANGUAGES} languages on Onam's own engine, DAST, SCA / SBOM |
 | Technology Engine | Technology | 34 self-hosted technologies in 9 categories (databases, OS, network devices, web servers, and more) |
 | Remediation / Fix | Intelligence | AI-generated source-code fixes, SAST fixes, threat narratives |
 | Chat | Intelligence | The AI assistant built into the Onam console |
@@ -131,7 +132,7 @@ A connected cloud account flows through a value pipeline that turns raw cloud co
 | Stage | What happens | Time (40-service AWS account) |
 | --- | --- | --- |
 | **1. Discover all resources** | DI enumerates every resource across the provider's covered services and captures configuration | 3–5 min |
-| **2. Evaluate security rules** | Check evaluates the posture rules in the registry (11,856 definitions) that apply to the discovered resources; each is marked PASS or FAIL | 4–6 min |
+| **2. Evaluate security rules** | Check evaluates the posture rules in the registry (${fmt(CSPM_POSTURE_RULES)} definitions) that apply to the discovered resources; each is marked PASS or FAIL | 4–6 min |
 | **3. Build the attack graph** | FAIL findings and asset relationships become nodes and edges in the Neo4j attack-path graph, with MITRE ATT&CK techniques per hop | 1–2 min |
 | **4. Map to frameworks** | Each finding is mapped to the controls it violates across 144 compliance frameworks | Under 1 min |
 | **5. Score risk** | The FAIR model computes dollar-denominated exposure and the 0–100 posture score | Under 1 min |
@@ -154,7 +155,7 @@ You don't enable domains individually. Once a cloud account is connected, every 
 
 | Pillar | Question it answers | Scale |
 | --- | --- | --- |
-| **CSPM** | Are my cloud configurations compliant with my baselines? | 11,856 posture rule definitions across 7 providers |
+| **CSPM** | Are my cloud configurations compliant with my baselines? | ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across 7 providers |
 | **CIEM** | Which identities have more access than they actually use? | Effective-permission analysis incl. SCPs and permission boundaries; per-cloud CIEM rule packs |
 | **DSPM** | Where is my sensitive data and is it exposed? | PII · PCI · PHI classification across object stores, databases, and warehouses |
 | **Network Security** | Which paths from the internet to my crown jewels are still reachable? | 7-layer network posture model |
@@ -162,7 +163,7 @@ You don't enable domains individually. Once a cloud account is connected, every 
 | **Vulnerability Management** | Which CVEs are exploitable in my live workloads? | NVD · EPSS · CISA KEV · OSV · SBOM · DAST |
 | **AI Security** | Are my AI/ML services safe? | SageMaker · Bedrock knowledge bases · Azure OpenAI · Vertex |
 | **Attack Path & CDR** | How would an attacker move through my environment? Are there active threats? | Neo4j graph traversal · per-hop MITRE ATT&CK · L1/L2/L3 detection |
-| **SecOps (SAST/DAST/SCA/IaC)** | Are vulnerabilities entering my code before deploy? | SAST in 13 languages · DAST · SCA/SBOM · IaC scanning |
+| **SecOps (SAST/DAST/SCA/IaC)** | Are vulnerabilities entering my code before deploy? | SAST in ${SAST_LANGUAGES} languages · DAST · SCA/SBOM · IaC scanning |
 | **Compliance** | What's my pass rate against my framework obligations? | 144 frameworks (119 with automated checks) incl. CIS, NIST, PCI-DSS, HIPAA, ISO 27001, SOC 2, GDPR, FedRAMP |
 
 **The unified posture score** is a weighted roll-up across all pillars, normalized to 0–100. Each pillar contributes proportionally to its severity-weighted findings — fixing a single Critical finding moves the score more than fixing ten Low findings.
@@ -192,7 +193,7 @@ The ten pillars above are the scoring backbone. Several further engines run on t
 | **Encryption & Key Management** | Who can decrypt our data? | AWS KMS · Azure Key Vault · GCP Cloud KMS · OCI Vault — key policy, rotation, and certificate expiry |
 | **Technology Engine** | What software is running on our hosts? | 34 technologies under CIS benchmarks — Linux, databases, web servers, virtualization, network devices |
 | **Remediation (Fix)** | How does a finding actually get resolved? | Per-resource CLI and Terraform remediation, dependency upgrade paths, and an AI fix prompt for your own assistant |
-| **AI Assistant** | Can I ask about posture in plain language? | Orchestrator plus 13 domain specialists querying live findings, read-only and tenant-scoped |
+| **AI Assistant** | Can I ask about posture in plain language? | Orchestrator plus domain specialists querying live findings, read-only and tenant-scoped |
 
 For the stage-by-stage walkthrough of a scan — triggers, DI phases, engine fan-out, graph build, and monitoring — see [The scan pipeline](/docs/architecture/scanning).
 
@@ -399,7 +400,7 @@ Schedules are managed in the console under **Scans → Schedules** or via \`/api
 | --- | --- | --- | --- |
 | 1 | Credential validation | Onboarding | Verified credential reference; \`scan_run_id\` issued |
 | 2 | Enumeration & enrichment | Discovery & Inventory (DI) | \`asset_inventory\` records and \`asset_relationships\` edges |
-| 3 | Rule evaluation | Check + Check Engine API | PASS/FAIL per rule per resource across the posture catalog (11,856 rule definitions) |
+| 3 | Rule evaluation | Check + Check Engine API | PASS/FAIL per rule per resource across the posture catalog (${fmt(CSPM_POSTURE_RULES)} rule definitions) |
 | 4 | Domain fan-out (parallel) | IAM/CIEM, Data Security, Network, Container, Encryption, Database, API Security, Vulnerability, Agentless Scanner, CDR, CWPP, CNAPP (AI Security runs after the posture check and DSPM steps when your plan includes it) | Per-domain findings in \`security_findings\` |
 | 5 | Attack-path graph build | Attack Path v2 | Neo4j graph, confirmed paths, choke-point ranking |
 | 6 | Compliance mapping | Compliance | Per-control results and scores across 144 frameworks |

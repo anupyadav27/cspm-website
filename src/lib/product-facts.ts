@@ -35,5 +35,53 @@ export const CSPM_POSTURE_RULES = 11968;
 /** all posture rule definitions across 7 clouds */
 export const RULE_CATALOG_TOTAL = 13023;
 
+/** CIEM (identity and entitlement) rules across the 7 clouds */
+export const CIEM_RULES = 1493;
+
+/** programming languages analysed by Onam Code Security static analysis (SAST) */
+export const SAST_LANGUAGES = 17;
+
+/** code security rules: code rules plus secret detectors (public wording: "781 code rules and 310 secret detectors") */
+export const SAST_SECURITY_RULES_TOTAL = 1091;
+
+/** package ecosystems covered by dependency analysis (SCA) */
+export const DEPENDENCY_ECOSYSTEMS = 16;
+
+/** CSPM posture rule definitions per cloud (rules.cspm_posture.per_cloud) */
+export const CSPM_POSTURE_RULES_BY_CLOUD = {
+  aws: 2653,
+  oci: 2167,
+  azure: 2191,
+  gcp: 1601,
+  alicloud: 1735,
+  k8s: 1050,
+  ibm: 571,
+} as const;
+
+/** all posture rule definitions per cloud (rules.catalog_total.per_cloud) */
+export const RULE_CATALOG_BY_CLOUD = {
+  aws: 3000,
+  azure: 2324,
+  oci: 2279,
+  gcp: 1869,
+  alicloud: 1785,
+  k8s: 1101,
+  ibm: 665,
+} as const;
+
+/** cloud services per cloud (services.per_cloud) */
+export const SERVICES_BY_CLOUD = {
+  aws: 148,
+  azure: 123,
+  gcp: 102,
+  alicloud: 91,
+  k8s: 78,
+  oci: 69,
+  ibm: 68,
+} as const;
+
+/** Date the facts file was last verified (product.yaml meta.last_verified), ISO yyyy-mm-dd. */
+export const FACTS_LAST_VERIFIED = "2026-12-11";
+
 /** Thousands-separated, for display. */
 export const fmt = (n: number): string => n.toLocaleString("en-US");

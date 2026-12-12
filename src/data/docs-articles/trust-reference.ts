@@ -1,4 +1,5 @@
 import type { DocArticle } from "./types";
+import { CSPM_POSTURE_RULES, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -64,8 +65,7 @@ The third parties that process customer data on our behalf today:
 
 | Sub-processor | Purpose | Location |
 | --- | --- | --- |
-| Amazon Web Services | Hosting, databases, key management, and the model behind the AI assistant (Amazon Bedrock) | The region agreed with each customer — US, Europe, India or other regions |
-| Mistral AI | AI Code Fix only, and only when you run it: the content of each source file that has findings is sent to the model to generate the fix | Mistral AI's hosted API |
+| Amazon Web Services | Hosting, databases, key management, and the model behind the AI assistant and the optional AI features (Amazon Bedrock, in Onam's AWS account). Optional AI features that send code to a model are off by default; a customer admin switches them on | The region agreed with each customer: US, Europe, India or other regions |
 | Google Workspace | Email and collaboration | Google's standard hosting regions |
 
 We will update this list before adding a new sub-processor.
@@ -616,7 +616,7 @@ Three container shapes wrap findings in list and aggregate responses.
 ## Next steps
 
 - [API Reference](/docs/reference/api) — authentication, pagination, and the endpoint map these schemas travel through
-- [CSPM](/docs/features/cspm) — how the Check engine evaluates its 11,856 posture rule definitions to produce configuration findings
+- [CSPM](/docs/features/cspm): how the Check engine evaluates its ${fmt(CSPM_POSTURE_RULES)} posture rule definitions to produce configuration findings
 - [Integration Catalog](/docs/reference/integration-catalog) — push these finding payloads to Jira, Slack, Splunk, or any webhook
 - [Data Retention](/docs/trust/data-retention) — how long findings are stored and when they are deleted
 `,

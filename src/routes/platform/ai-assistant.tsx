@@ -10,7 +10,7 @@ export const Route = createFileRoute("/platform/ai-assistant")({
     seo({
       title: "AI Security Assistant | Onam Security",
       description:
-        "AI security assistant: ask cloud security questions in plain language. Thirteen domain specialists query your real findings and cite every answer.",
+        "AI security assistant: ask cloud security questions in plain language. Domain specialists query your real findings and cite every answer.",
       path: "/platform/ai-assistant",
     }),
   component: () => <ProductPageTemplate data={data} />,

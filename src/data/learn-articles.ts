@@ -14,6 +14,7 @@
 export type LearnFaq = { q: string; a: string };
 
 import type { AuthorSlug } from "./authors";
+import { CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
 
 /**
  * The product an explainer belongs to; groups /learn. Omitted means Security.
@@ -128,7 +129,7 @@ Buying these as four products from four vendors reproduces the problem they were
 
 ## Next steps
 
-- [How Onam implements CSPM](/platform/cspm): 11,856 posture rule definitions across seven clouds
+- [How Onam implements CSPM](/platform/cspm): ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across seven clouds
 - [What is CNAPP?](/learn/cnapp): the umbrella category
 - [What is a cloud attack path?](/learn/cloud-attack-path): why a list of findings is not a priority order
 `,
@@ -692,7 +693,7 @@ DSPM is sold as a standalone product and as part of a CNAPP. When you compare op
 
 ## How Onam approaches data security posture
 
-Onam evaluates data stores in the same platform as its cloud posture and identity checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. In its rule catalogue, 1,321 rule definitions are tagged to the data protection domain, 310 to storage and databases, and 502 to secrets and key management; Snowflake is one of its eight SaaS connectors, with 39 CIS SaaS rules. One honest limit: configuration rules tell you how a store is protected, not how many sensitive records sit inside it.
+Onam evaluates data stores in the same platform as its cloud posture and identity checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. In its rule catalogue, 1,321 rule definitions are tagged to the data protection domain, 310 to storage and databases, and 502 to secrets and key management; Snowflake is one of the ${SAAS_PLATFORMS} SaaS platforms it covers, with 39 CIS SaaS rules. One honest limit: configuration rules tell you how a store is protected, not how many sensitive records sit inside it.
 
 - [Onam Data Security (DSPM)](/platform/data-security)
 - [Onam Database Security](/platform/database-security)
@@ -804,7 +805,7 @@ They meet at the identity provider. A SaaS compromise becomes a cloud compromise
 
 ## Next steps
 
-- [How Onam implements SSPM](/platform/saas-security): 9 platforms, 433 CIS SaaS rules
+- [How Onam implements SSPM](/platform/saas-security): ${SAAS_PLATFORMS} SaaS platforms, 433 CIS SaaS rules
 - [What is CIEM?](/learn/ciem)
 - [What is CNAPP?](/learn/cnapp)
 `,
@@ -948,7 +949,7 @@ The terms look alike and are unrelated. An **on-path attack** (the newer name fo
 
 ## How Onam approaches attack path analysis
 
-Onam keeps the signals attack path analysis joins in one platform across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes: 11,856 CSPM posture rule definitions, and in its rule catalogue 1,459 rule definitions tagged to IAM, 1,166 to network and 1,321 to data protection. One honest limit: a path computed from configuration shows that a route is possible; it is not evidence that anyone has used it.
+Onam keeps the signals attack path analysis joins in one platform across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes: ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions, and in its rule catalogue 1,459 rule definitions tagged to IAM, 1,166 to network and 1,321 to data protection. One honest limit: a path computed from configuration shows that a route is possible; it is not evidence that anyone has used it.
 
 - [Onam Attack Path](/platform/attack-path)
 - [What is CNAPP?](/learn/cnapp)
@@ -1405,7 +1406,7 @@ Commercial KSPM is usually delivered as part of a CNAPP. When you compare option
 
 ## How Onam approaches Kubernetes posture
 
-Onam treats Kubernetes as one of the seven environments its posture engine covers, alongside AWS, Azure, GCP, OCI, Alibaba Cloud and IBM Cloud. Its catalogue of 11,856 CSPM posture rule definitions includes 1,023 for Kubernetes; those are definitions, not working checks, and many are not switched on yet, so fewer checks run on a cluster. They use the same finding format as the cloud rules, so a cluster finding and the cloud finding it connects to are read in one place. One honest limit: posture rules evaluate configuration. They do not, on their own, detect an attack in progress inside a pod.
+Onam treats Kubernetes as one of the seven environments its posture engine covers, alongside AWS, Azure, GCP, OCI, Alibaba Cloud and IBM Cloud. Its catalogue of ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions includes ${fmt(CSPM_POSTURE_RULES_BY_CLOUD.k8s)} for Kubernetes; those are definitions, not working checks, and many are not switched on yet, so fewer checks run on a cluster. They use the same finding format as the cloud rules, so a cluster finding and the cloud finding it connects to are read in one place. One honest limit: posture rules evaluate configuration. They do not, on their own, detect an attack in progress inside a pod.
 
 - [Onam Container & Kubernetes Security](/platform/container-security)
 - [Onam on Kubernetes](/solutions/kubernetes)
@@ -1575,7 +1576,7 @@ The rule that keeps this survivable: **gate on the delta, not the backlog.** A p
 
 ## How Onam approaches code security
 
-Onam's cleared figures in this area cover the platforms code lives on and the cloud it deploys to. GitHub, GitLab and Bitbucket Cloud are three of its nine SaaS posture connectors, with 122 CIS rules for GitLab; in its cloud rule catalogue, 502 rule definitions are tagged to secrets and key management and 241 to application and API. One honest limit: GitHub and Bitbucket Cloud have posture checks but no CIS rule pack yet.
+Onam's cleared figures in this area cover the platforms code lives on and the cloud it deploys to. GitHub, GitLab and Bitbucket Cloud are three of the ${SAAS_PLATFORMS} SaaS platforms it covers, with 122 CIS rules for GitLab; in its cloud rule catalogue, 502 rule definitions are tagged to secrets and key management and 241 to application and API. One honest limit: GitHub and Bitbucket Cloud have posture checks but no CIS rule pack yet.
 
 - [Onam Code Security](/platform/code-security)
 - [Onam SaaS Security (GitHub, GitLab)](/platform/saas-security)

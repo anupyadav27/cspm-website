@@ -65,7 +65,23 @@ const out = [
   ["SAAS_PLATFORMS", cleared(facts.saas_platforms, "saas_platforms")],
   ["CSPM_POSTURE_RULES", cleared(facts.rules.cspm_posture, "rules.cspm_posture")],
   ["RULE_CATALOG_TOTAL", cleared(facts.rules.catalog_total, "rules.catalog_total")],
+  ["CIEM_RULES", cleared(facts.rules.ciem, "rules.ciem")],
+  ["SAST_LANGUAGES", { ...cleared(facts.code_security.sast_languages, "code_security.sast_languages"), scope: "programming languages analysed by Onam Code Security static analysis (SAST)" }],
+  ["SAST_SECURITY_RULES_TOTAL", { ...cleared(facts.code_security.sast_security_rules_total, "code_security.sast_security_rules_total"), scope: "code security rules: code rules plus secret detectors (public wording: \"781 code rules and 310 secret detectors\")" }],
+  ["DEPENDENCY_ECOSYSTEMS", { ...cleared(facts.code_security.dependency_ecosystems, "code_security.dependency_ecosystems"), scope: "package ecosystems covered by dependency analysis (SCA)" }],
 ].filter(Boolean);
+
+// Per-cloud splits of cleared counts (each node must itself be cleared; the split rides on that clearance).
+const perCloudOf = (node, path) => {
+  cleared(node, path);
+  if (!node.per_cloud) throw new Error(`${path}.per_cloud: missing in product.yaml`);
+  return Object.entries(node.per_cloud).map(([k, v]) => `  ${k}: ${Number(v)},`).join("\n");
+};
+const byCloud = [
+  ["CSPM_POSTURE_RULES_BY_CLOUD", "CSPM posture rule definitions per cloud (rules.cspm_posture.per_cloud)", perCloudOf(facts.rules.cspm_posture, "rules.cspm_posture")],
+  ["RULE_CATALOG_BY_CLOUD", "all posture rule definitions per cloud (rules.catalog_total.per_cloud)", perCloudOf(facts.rules.catalog_total, "rules.catalog_total")],
+  ["SERVICES_BY_CLOUD", "cloud services per cloud (services.per_cloud)", perCloudOf(facts.services, "services")],
+];
 
 const verified = facts.meta?.last_verified ?? "unknown";
 
@@ -91,6 +107,11 @@ ${out
       `/** ${f.scope} */\nexport const ${name} = ${f.value};`
   )
   .join("\n\n")}
+
+${byCloud.map(([n, d, body]) => `/** ${d} */\nexport const ${n} = {\n${body}\n} as const;`).join("\n\n")}
+
+/** Date the facts file was last verified (product.yaml meta.last_verified), ISO yyyy-mm-dd. */
+export const FACTS_LAST_VERIFIED = "${verified}";
 
 /** Thousands-separated, for display. */
 export const fmt = (n: number): string => n.toLocaleString("en-US");

@@ -5,7 +5,8 @@ import {
   GitFork, KeyRound, Radio, ShieldCheck, ScanLine, HardDrive, Package,
 } from "@/components/site/icons";
 import { useState, type ReactNode, type ComponentType } from "react";
-import { RULE_CATALOG_TOTAL, CLOUDS, SERVICES, FRAMEWORKS, ENGINES, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
+import { RULE_CATALOG_TOTAL, CSPM_POSTURE_RULES, CLOUDS, SERVICES, FRAMEWORKS, ENGINES, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { SITE_URL } from "@/lib/seo";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { BrandButton } from "@/components/site/BrandButton";
@@ -26,11 +27,11 @@ import { cn } from "@/lib/utils";
 export const SECURITY_FAQ = [
   {
     q: "What is Onam Security?",
-    a: "Onam Security is cloud, SaaS and code security on one security graph. It finds and prioritises risk across posture, identity (CIEM), data, workloads, SaaS, code, attack paths and threat detection, and maps every finding to the compliance frameworks it affects. Onam AI, your AI security analyst, answers questions about those findings and suggests fixes.",
+    a: `Onam Security is cloud, SaaS and code security on one security graph. It finds and prioritises risk across posture, identity (CIEM), data, workloads, SaaS, code, attack paths and threat detection, and maps every finding to the compliance frameworks it affects. It gives you a fix prompt for your own AI. ${AI_PRODUCT}, the AI SOC that fixes with your approval, investigates those findings and carries out the fix after you approve that exact change.`,
   },
   {
     q: "What is cloud security posture management (CSPM)?",
-    a: "Cloud security posture management (CSPM) continuously checks your cloud accounts for misconfigurations such as public storage buckets, open security groups, unencrypted databases and over-permissive IAM, and tells you how to fix them. Onam's catalogue holds 11,856 CSPM posture rule definitions across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes, and every scan re-checks your resources, so a misconfiguration shows up at the next scan rather than at the next audit.",
+    a: `Cloud security posture management (CSPM) continuously checks your cloud accounts for misconfigurations such as public storage buckets, open security groups, unencrypted databases and over-permissive IAM, and tells you how to fix them. Onam's catalogue holds ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes, and every scan re-checks your resources, so a misconfiguration shows up at the next scan rather than at the next audit.`,
   },
   {
     q: "Which cloud providers does Onam Security support?",
@@ -66,7 +67,7 @@ export const SECURITY_JSONLD = [
     description:
       "Onam Security: CSPM, CIEM, DSPM, CWPP, SSPM, attack paths, threat detection, code security and compliance across seven clouds.",
     featureList: [
-      "CSPM: 11,856 posture rule definitions across seven clouds, checked on every scan",
+      `CSPM: ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across seven clouds, checked on every scan`,
       "CIEM: 30-day behavioral identity risk analysis",
       "Cross-cloud attack path analysis",
       "Compliance: 144 frameworks (119 with automated checks) with evidence per control (CIS, NIST 800-53, ISO 27001, PCI DSS, HIPAA, SOC 2)",
@@ -1053,7 +1054,7 @@ export function PlatformPillars() {
       heading: "Posture, identity and network",
       items: [
         { title: "CNAPP", q: "What's our posture, in one number?", metric: "7 pillars · one score", to: "/platform/cnapp" },
-        { title: "CSPM", q: "What's misconfigured, cloud by cloud?", metric: "11,856 posture rule definitions", to: "/platform/cspm" },
+        { title: "CSPM", q: "What's misconfigured, cloud by cloud?", metric: `${fmt(CSPM_POSTURE_RULES)} posture rule definitions`, to: "/platform/cspm" },
         { title: "CIEM", q: "Which identities are quietly over-privileged?", metric: "30-day behavioral baselines", to: "/platform/ciem" },
         { title: "IAM Security", q: "Who has access to what?", metric: "Policies · users · roles", to: "/platform/iam" },
         { title: "Asset Inventory", q: "What do we run, and where?", metric: `${fmt(SERVICES)} services · 7 clouds`, to: "/platform/inventory" },
@@ -1094,7 +1095,7 @@ export function PlatformPillars() {
     {
       heading: "Fixing it and proving it",
       items: [
-        { title: "AI Assistant", q: "Can I ask in plain English what's exposed?", metric: "13 domain specialists", to: "/platform/ai-assistant" },
+        { title: "AI Assistant", q: "Can I ask in plain English what's exposed?", metric: "Cited, read-only answers", to: "/platform/ai-assistant" },
         { title: "Remediation", q: "How does each finding get fixed?", metric: "Fix guidance per finding", to: "/platform/remediation" },
         { title: "Compliance", q: "Are we ready for the next audit?", metric: "144 frameworks", to: "/platform/compliance" },
       ],

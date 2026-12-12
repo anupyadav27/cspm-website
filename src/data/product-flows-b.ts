@@ -643,7 +643,7 @@ export const flowsB: Record<string, FlowData> = {
       { label: "Your permissions", icon: "UserRound", hint: "Scope every query", accent: true },
     ],
     engine: {
-      name: "Onam AI Assistant",
+      name: "Onam Security AI Assistant",
       sub: "Specialists query your real findings",
       steps: [
         "Route the question",
@@ -651,7 +651,7 @@ export const flowsB: Record<string, FlowData> = {
         "Combine across domains",
         "Cite every claim",
       ],
-      footer: "Thirteen domain specialists, read-only",
+      footer: "Domain specialists, read-only",
     },
     visual: {
       kind: "chat",
@@ -707,11 +707,11 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "The assistant is read-only. Applying a fix goes through the normal remediation workflow with human approval.",
     caption:
-      "How the Onam AI Assistant works: your posture, identity, network, data, vulnerability and attack path findings, scoped by your own permissions, are what the assistant reads. An orchestrator routes each question to domain specialists, which query your live findings, combine results across domains and cite every claim. In an example, a question about production databases exposed to the internet and holding customer data gets an answer that links to the findings behind it and notes that applying a fix needs human approval. The outputs are plain-language answers, cited claims, cross-domain answers, attack paths explained, remediation guidance and tenant-scoped results.",
+      "How the Onam Security AI Assistant works: your posture, identity, network, data, vulnerability and attack path findings, scoped by your own permissions, are what the assistant reads. An orchestrator routes each question to domain specialists, which query your live findings, combine results across domains and cite every claim. In an example, a question about production databases exposed to the internet and holding customer data gets an answer that links to the findings behind it and notes that applying a fix needs human approval. The outputs are plain-language answers, cited claims, cross-domain answers, attack paths explained, remediation guidance and tenant-scoped results.",
   },
 
   // remediation: fix by prompt (owner rule 11 Dec 2026): rule guidance, AI fix prompt, code prompts via MCP/IDE,
-  // advisory versions, and the AI product (early access) carrying out a fix after approval.
+  // advisory versions, and the AI product carrying out a fix after approval.
   remediation: {
     heading: "From a finding to a fix your team reviews",
     intro:

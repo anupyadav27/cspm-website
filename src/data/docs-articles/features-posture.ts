@@ -1,4 +1,5 @@
 import type { DocArticle } from "./types";
+import { CSPM_POSTURE_RULES, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -6,7 +7,7 @@ export const articles: DocArticle[] = [
     title: "CSPM: Cloud Security Posture Management",
     breadcrumb: "Features / CSPM",
     body: `
-CSPM is the core posture engine of the Onam platform. It evaluates every resource in your connected clouds against **11,856 posture rule definitions**, records a PASS, FAIL or ERROR result for each rule-resource pair, and turns every FAIL into a severity-ranked finding with remediation guidance, MITRE ATT&CK mapping, and compliance citations.
+CSPM is the core posture engine of the Onam platform. It evaluates every resource in your connected clouds against **${fmt(CSPM_POSTURE_RULES)} posture rule definitions**, records a PASS, FAIL or ERROR result for each rule-resource pair, and turns every FAIL into a severity-ranked finding with remediation guidance, MITRE ATT&CK mapping, and compliance citations.
 
 This page explains what the rule registry covers per cloud, how a single rule is evaluated, how the severity model works, how to suppress findings you have accepted, and how PASS/FAIL results roll up into compliance scores.
 
@@ -36,7 +37,7 @@ CSPM answers one question on every scan: **is every resource configured the way 
 
 ## Rule coverage by cloud
 
-The posture catalogue holds **11,856 rule definitions** across seven clouds. A definition that is switched off or has no check yet is still counted, so not every definition runs as a working check today; Kubernetes in particular has far fewer working checks than definitions.
+The posture catalogue holds **${fmt(CSPM_POSTURE_RULES)} rule definitions** across seven clouds. A definition that is switched off or has no check yet is still counted, so not every definition runs as a working check today; Kubernetes in particular has far fewer working checks than definitions.
 
 | Cloud | Posture rule definitions |
 | --- | --- |
@@ -141,7 +142,7 @@ There is no separate "compliance scan" — posture and compliance are the same e
     title: "CIEM: Cloud Identity & Entitlement Management",
     breadcrumb: "Features / CIEM",
     body: `
-CIEM works out what each cloud identity can do, how it could escalate, who outside your account can get in and, on AWS, what it never uses.
+CIEM works out what each cloud identity can do, how it could escalate, who outside your account can get in and, on AWS, Azure and Google Cloud, what it never uses.
 
 :::dataflow ciem
 :::

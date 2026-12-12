@@ -3,7 +3,7 @@ import {
   Cpu, Box, Bug, Terminal, TrendingUp, CheckSquare, Layers,
   Radar, Blocks, Server, Webhook, HardDrive, Lock, Bot, Wrench, Boxes, ShieldHalf, Wand2,
 } from "@/components/site/icons";
-import { SERVICES, fmt } from "@/lib/product-facts";
+import { SERVICES, CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD as BY_CLOUD, CIEM_RULES, SAST_LANGUAGES, SAST_SECURITY_RULES_TOTAL, DEPENDENCY_ECOSYSTEMS, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
 import { AI_PRODUCT } from "@/data/ai-product";
 
@@ -27,9 +27,9 @@ export const platformPages: Record<string, ProductPageData> = {
   "code-security": {
     hideDemo: true,
     stats: [
-      { v: "835", l: "SAST security rules" },
-      { v: "13", l: "languages scanned" },
-      { v: "8", l: "dependency ecosystems" },
+      { v: fmt(SAST_SECURITY_RULES_TOTAL), l: "code rules and secret detectors" },
+      { v: String(SAST_LANGUAGES), l: "languages scanned" },
+      { v: String(DEPENDENCY_ECOSYSTEMS), l: "dependency ecosystems" },
       { v: "479", l: "DAST test payloads" },
     ],
     risk: {
@@ -62,7 +62,7 @@ export const platformPages: Record<string, ProductPageData> = {
     whatYouGet: [
       "Confirmed issues kept apart from hotspots: data-flow and code-structure findings first, pattern matches in a separate review list capped at medium",
       "CWE and OWASP on every code finding, with the file, line and rule that produced it",
-      "Coverage for 13 languages: Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift and Scala",
+      `Coverage for ${SAST_LANGUAGES} languages: Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C`,
       "Dependency risk beyond CVSS: a 0–10 score built from CVSS, EPSS, CISA KEV and whether a fixed version exists",
       "A CycloneDX 1.5 SBOM per repository, and import of existing CycloneDX or SPDX JSON SBOMs",
       "SBOM governance: license classification and policy checks, an NTIA minimum-elements check, VEX statements and SBOM diffs",
@@ -73,7 +73,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which languages does static analysis cover?",
-        a: "Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift and Scala. Depth varies by language: all of them except C and C++ have data-flow rules (traced across functions and files within the repository) as well as code-structure rules; C and C++ have code-structure and pattern rules but no data-flow rules, so expect more of their results in the hotspot list. Other languages, such as Rust, are not analysed today.",
+        a: "Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C. Depth varies by language: Python, JavaScript, TypeScript, Java, C#, Go, Ruby, PHP, Kotlin, Swift and Scala have data-flow rules (traced across functions and files within the repository) as well as code-structure rules; the other languages have code-structure and pattern rules but no data-flow rules, so expect more of their results in the hotspot list.",
       },
       {
         q: "What is the difference between a security issue and a hotspot?",
@@ -81,7 +81,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Will this break our builds?",
-        a: "No. Onam has no CI plugin, GitHub Action or pull-request check today, so nothing blocks a build. A scan reports its findings in the console and through the API. If you want a pipeline gate, a pipeline step can start a scan through the API, read the findings and decide for itself whether to fail.",
+        a: "Only if you want it to. Onam runs pull-request checks and comments on GitHub, GitLab and Bitbucket, and can gate a merge on new findings only, so existing debt does not block a build. Findings also appear in the console, through the API and in the VS Code extension.",
       },
       {
         q: "Does it trace a code finding to the workload running that code?",
@@ -100,7 +100,7 @@ export const platformPages: Record<string, ProductPageData> = {
       { label: "Static analysis (SAST) and secrets", href: "/platform/code-security/sast" },
       { label: "Dependencies and SBOM (SCA)", href: "/platform/code-security/sca-sbom" },
       { label: "Dynamic testing (DAST)", href: "/platform/code-security/dast" },
-      { label: "Onam AI Code Fix", href: "/platform/ai-code-fix" },
+      { label: "AI Code Fix", href: "/platform/ai-code-fix" },
       { label: "Code Security docs", href: "/docs/code-security/overview" },
       { label: "What is code security?", href: "/learn/code-security" },
     ],
@@ -111,13 +111,13 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: brand400,
     label: "CSPM",
     question: "Are my cloud configs secure right now?",
-    headline: "CSPM across seven clouds, built on 11,856 posture rule definitions and run on every scan.",
+    headline: `CSPM across seven clouds, built on ${fmt(CSPM_POSTURE_RULES)} posture rule definitions and run on every scan.`,
     sub: "Every resource your team deploys is checked again on each scan, so a misconfiguration shows up at the first scan after it is introduced. You don't have to wait for the next audit to find it.",
     painPoint:
       "Your DevOps team ships new resources every week. By Friday a few of them are misconfigured: a security group open to the internet, an S3 bucket with public read, an RDS instance with no encryption. Nobody meant it. They are defaults nobody changed, and manual audits can't keep pace with how fast the cloud changes.",
     mechanism: [
       `When you connect a cloud account, Onam discovers its resources across ${fmt(SERVICES)} services, with region and account recorded for each. Posture scanning connects through read-only cloud roles: IAM roles, service principals or service accounts.`,
-      "Each resource is evaluated by one cloud-agnostic engine that records PASS, FAIL or ERROR for every rule and resource. The catalogue holds 11,856 posture rule definitions (AWS 2,633, Azure 2,173, OCI 2,163, Alibaba 1,735, GCP 1,558, Kubernetes 1,023, IBM 571); a definition that is switched off or has no check yet is still counted, so not every one runs as a working check today.",
+      `Each resource is evaluated by one cloud-agnostic engine that records PASS, FAIL or ERROR for every rule and resource. The catalogue holds ${fmt(CSPM_POSTURE_RULES)} posture rule definitions (AWS ${fmt(BY_CLOUD.aws)}, Azure ${fmt(BY_CLOUD.azure)}, OCI ${fmt(BY_CLOUD.oci)}, Alibaba ${fmt(BY_CLOUD.alicloud)}, GCP ${fmt(BY_CLOUD.gcp)}, Kubernetes ${fmt(BY_CLOUD.k8s)}, IBM ${fmt(BY_CLOUD.ibm)}); a definition that is switched off or has no check yet is still counted, so not every one runs as a working check today.`,
       "Every rule carries its severity, rationale, references, remediation guidance, compliance mappings and MITRE ATT&CK tactics and techniques, so each finding arrives with the why and the how-to-fix.",
       "Severity is raised when context makes a finding worse: the resource is exposed and sits on an attack path, it is one of your most valuable assets, or an active threat touches it. Each finding also gets a fix-by date.",
       "Every finding also carries an AI fix prompt, written for your cloud's tooling, that you can paste into an assistant to draft the CLI command, Terraform change or console steps.",
@@ -195,7 +195,7 @@ export const platformPages: Record<string, ProductPageData> = {
     },
     stats: [
       { v: "7", l: "clouds analysed" },
-      { v: "1,431", l: "CIEM rules" },
+      { v: fmt(CIEM_RULES), l: "CIEM rules" },
       { v: "12 hops", l: "assume-role chains traced" },
       { v: "4 states", l: "per access review" },
     ],
@@ -205,7 +205,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Escalation paths",
       "Cross-account trust",
       "Non-human identities",
-      "Unused permissions (AWS, Google Cloud)",
+      "Unused permissions (AWS, Azure, Google Cloud)",
       "Identity risk score",
       "Access reviews",
     ],
@@ -224,7 +224,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Privilege escalation paths: PassRole, multi-hop assume-role chains and boundary removal on AWS, service-account impersonation chains on Google Cloud, and vectors for Azure, OCI, IBM Cloud and Kubernetes",
       "Cross-account and federated trust: external accounts, wildcard principals, missing ExternalId, OIDC and SAML federation",
       "Non-human identities, with roles classified by who can assume them: AWS service, execution, CI/CD over OIDC, EKS service account, cross-account",
-      "Unused permissions on AWS and Google Cloud: granted actions never seen in the audit logs, with the high-risk ones called out",
+      "Unused permissions on AWS, Azure and Google Cloud: granted actions never seen in the audit logs, with the high-risk ones called out",
       "Identity risk score: 0–100 per AWS identity, with the breakdown behind it",
       "Blast radius: how many resources with open high or critical findings an identity can reach",
       "Stale roles: AWS roles with no recent API activity",
@@ -243,7 +243,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Does unused-permission analysis need activity logs?",
-        a: "Yes. The permission gap comes from audit-log activity collected by Onam's threat detection: CloudTrail on AWS and Cloud Audit Logs on Google Cloud. Stale-role findings run for AWS. Other clouds show granted access only. Effective permissions, escalation paths, shadow admins and trust analysis do not depend on logs, so they work as soon as a cloud is connected.",
+        a: "Yes. The permission gap comes from audit-log activity collected by Onam's threat detection: CloudTrail on AWS, the Activity Log on Azure and Cloud Audit Logs on Google Cloud. Stale-role findings run for AWS. Other clouds show granted access only. Effective permissions, escalation paths, shadow admins and trust analysis do not depend on logs, so they work as soon as a cloud is connected.",
       },
       {
         q: "Will Onam change my IAM policies?",
@@ -702,7 +702,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints and notebooks, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
       "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed without a login in front of it (shown live for a NodePort Service). Clusters are read through a read-only ServiceAccount.",
       "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
-      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet.",
+      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access.",
       "AI findings appear in an AI Security area of the console with Inventory, Findings, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet), and can be exported from the AI Security Findings tab (CSV, PDF). Onam checks configuration and does not attack-test models. Prompt-text detection is not available yet; its setting is off by default.",
     ],
@@ -929,7 +929,7 @@ export const platformPages: Record<string, ProductPageData> = {
     docsHref: "/docs/ai-security/data-and-agents",
     hideDemo: true,
     stats: [
-      { v: "Not yet", l: "guardrail checks and admin findings on AI agents" },
+      { v: "Live", l: "guardrail checks and admin findings on AI agents" },
       { v: "CIEM", l: "links AI to the identity it runs as" },
       { v: "S3", l: "buckets your Bedrock knowledge bases read from" },
       { v: "Config", l: "the links come from the knowledge base's configuration" },
@@ -941,14 +941,14 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "A model is only as risky as what it can reach. See the identity and the data.",
     metaDescription:
       "The identity AI runs as and AI-to-data links: SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to their identity, and the S3 buckets each Bedrock knowledge base reads from.",
-    sub: "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet.",
+    sub: "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Guardrail checks show whether a provider guardrail is in place. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
     painPoint:
       "An AI agent gets a role with administrator access just for the demo, reads a bucket nobody has classified, and nothing filters its prompts. Each setting looks harmless on its own. Together they turn a prompt-injection problem into an account takeover.",
     mechanism: [
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as.",
       "Identity risk is shown where the IAM engine has recorded that identity's access.",
       "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration.",
-      "Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Onam does not send prompts to your models or call them.",
+      "Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Onam does not send prompts to your models or call them.",
     ],
     whatYouGet: [
       "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as",
@@ -1139,7 +1139,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix itself?",
-        a: `That is the job of ${AI_PRODUCT}, in early access. Library and template fixes run as an ${AI_PRODUCT} action, and only after your team approves that exact change.`,
+        a: `That is the job of ${AI_PRODUCT}. Library and template fixes run as an ${AI_PRODUCT} action, and only after your team approves that exact change.`,
       },
       {
         q: "Is my source code sent to a language model?",
@@ -1357,8 +1357,8 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: violet400,
     label: "SaaS Security (SSPM)",
     question: "Who can reach your data in Microsoft 365, Google Workspace, and GitHub?",
-    headline: "SSPM: posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake and five more SaaS platforms.",
-    sub: "SaaS Security posture management extends the same rule graph to the platforms your company runs on: Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, SharePoint, Dynamics 365 and Okta. It applies 433 CIS Benchmark rules across six SaaS benchmarks.",
+    headline: `SSPM: posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake and ${SAAS_PLATFORMS - 4} more SaaS platforms.`,
+    sub: `SaaS Security posture management extends the same rule graph to the ${SAAS_PLATFORMS} SaaS platforms your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, SharePoint, Dynamics 365 and Okta, all included in the plan. It applies 433 CIS Benchmark rules across six SaaS benchmarks.`,
     painPoint:
       "A cloud posture tool will tell you an S3 bucket is public. It will say nothing about the SharePoint site shared with 'anyone with the link', the Microsoft 365 global admin without MFA, the stale Google Workspace guest account from a contractor who left in 2023, or the Snowflake service account holding ACCOUNTADMIN. Attackers go after exactly these accounts, and a cloud posture tool never sees them.",
     mechanism: [
@@ -1381,7 +1381,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which SaaS platforms does Onam support today?",
-        a: "Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, and Okta. Each is a read-only connector using the platform's official API. GitHub, Bitbucket Cloud and Okta have posture checks but no CIS rule pack yet. Adding a platform is a connector plus a rule pack, so the list grows without changes to how you consume findings.",
+        a: `Onam covers ${SAAS_PLATFORMS} SaaS platforms, included in the plan. They include Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. Each is a read-only connector using the platform's official API. GitHub, Bitbucket Cloud and Okta have posture checks but no CIS rule pack yet. Adding a platform is a connector plus a rule pack, so the list grows without changes to how you consume findings.`,
       },
       {
         q: "Is this a separate product from CSPM?",
@@ -1699,7 +1699,7 @@ export const platformPages: Record<string, ProductPageData> = {
     label: "AI Assistant",
     question: "Can I just ask what my security posture looks like?",
     headline: "An AI assistant that answers security questions from your own findings, with citations.",
-    sub: "The AI assistant is a multi-agent system with thirteen domain specialists (IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more). Each one can query your real findings instead of guessing from a document.",
+    sub: "The AI assistant is a multi-agent system with domain specialists (IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more). Each one can query your real findings instead of guessing from a document.",
     painPoint:
       "The answer to 'which of our production databases are exposed to the internet and hold customer data' exists in your platform. Getting it out means knowing which console to open, which filters to combine, and how the data model joins databases to classification to network reachability. So the question gets asked in Slack, someone digs out the answer by hand, and the next person asks it again next month.",
     mechanism: [
@@ -1711,7 +1711,7 @@ export const platformPages: Record<string, ProductPageData> = {
     ],
     whatYouGet: [
       "Natural-language querying across every engine's findings",
-      "Thirteen domain specialists: IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security, and findings",
+      "Domain specialists: IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security, and findings",
       "Cited answers: every claim links to the underlying finding",
       "Cross-domain synthesis in a single question",
       "Tenant-scoped and permission-scoped: the assistant sees only what you can see",
@@ -1753,7 +1753,7 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "Fix guidance and an AI fix prompt on every finding.",
     metaDescription:
       "Cloud security remediation: fix guidance per rule and an AI fix prompt on every finding for your own AI assistant, verified on the next scan.",
-    sub: `Every finding comes with fix guidance and an AI fix prompt that names the resource; your own AI assistant drafts the CLI command, Terraform change, console steps or code change. ${AI_PRODUCT}, in early access, can carry out a fix itself once you approve that exact change.`,
+    sub: `Every finding comes with fix guidance and an AI fix prompt that names the resource; your own AI assistant drafts the CLI command, Terraform change, console steps or code change. ${AI_PRODUCT} can carry out a fix itself once you approve that exact change, and undo it if you need to.`,
     painPoint:
       "Security tools are very good at producing findings and very bad at producing outcomes. The queue grows, the dashboard turns red, and the engineering team receives a ticket saying 'S3 bucket policy is overly permissive' with a link back to the tool. Nobody disagrees that it should be fixed. It does not get fixed, because turning that sentence into a correct change against a specific bucket in a specific account is the actual work, and the tool left it undone.",
     mechanism: [
@@ -1761,7 +1761,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into your own assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
       "Code findings reach your developers' own AI coding assistant through the Onam MCP server and Fix with your AI in VS Code. Onam Security does not write code into your repository.",
       "Vulnerable dependencies show the fixed version from the advisory where one exists, so the upgrade to make is named rather than left for someone to research.",
-      `Where you want Onam to do the work, ${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change. Blocking always goes through your own tools. Today only the Asset and Security agents work, on AWS first.`,
+      `Where you want Onam to do the work, ${AI_PRODUCT} investigates, routes the finding to its owner, raises a Jira or ServiceNow ticket and carries out the fix after your team approves that exact change, with undo if you need it. Blocking always goes through your own tools. Four agents work today: Asset, Security, Compliance and Data.`,
     ],
     whatYouGet: [
       "Remediation guidance per rule, plus an AI fix prompt for CLI, Terraform or console steps",
@@ -1783,7 +1783,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}, in early access. It investigates the finding, routes it and carries out the fix only after your team approves that exact change. Blocking goes through your own tools. Today only the Asset agent and the Security agent work, on AWS first, over Onam Security data; others, such as Compliance and Data, are still in development.`,
+        a: `Yes, with ${AI_PRODUCT}. It investigates the finding, routes it to its owner and carries out the fix only after your team approves that exact change, and it can undo an applied fix. Blocking goes through your own tools. Four agents work today over Onam Security data: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default.`,
       },
       {
         q: "How do I know a fix worked?",

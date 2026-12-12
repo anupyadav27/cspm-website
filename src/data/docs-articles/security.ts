@@ -1,4 +1,6 @@
 import type { DocArticle } from "./types";
+import { AI_PRODUCT } from "@/data/ai-product";
+import { RULE_CATALOG_TOTAL, CSPM_POSTURE_RULES, SERVICES, SAAS_PLATFORMS, RULE_CATALOG_BY_CLOUD as ALL, CSPM_POSTURE_RULES_BY_CLOUD as CSPM, SERVICES_BY_CLOUD as SVC, fmt } from "@/lib/product-facts";
 
 /**
  * Onam Security — the product overview. This was the body of
@@ -11,9 +13,9 @@ export const articles: DocArticle[] = [
     title: "Onam Security",
     breadcrumb: "Onam Security / Overview",
     body: `
-**Onam Security** is cloud, SaaS and code security on one platform — a **cloud-native application protection platform (CNAPP)**. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Onam builds an inventory of every resource, evaluates it against **11,856 posture rule definitions**, and correlates posture, identity, data, network, workload, and runtime signals on **one security graph**. The result is a single prioritized queue of findings — with attack paths and FAIR-style dollar loss estimates — instead of eight disconnected consoles.
+**Onam Security** is cloud, SaaS and code security on one platform: a **cloud-native application protection platform (CNAPP)**. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Onam builds an inventory of every resource, evaluates it against **${fmt(CSPM_POSTURE_RULES)} posture rule definitions**, and correlates posture, identity, data, network, workload, and runtime signals on **one security graph**. The result is a single prioritized queue of findings, with attack paths and FAIR-style dollar loss estimates, instead of eight disconnected consoles.
 
-This page explains what Onam Security does, which environments it covers, who it is built for, and where its documentation lives. For Onam as a whole — Onam Security and Onam AI, your AI security analyst — start with the [Introduction](/docs/getting-started/introduction).
+This page explains what Onam Security does, which environments it covers, who it is built for, and where its documentation lives. For Onam as a whole, Onam Security and ${AI_PRODUCT}, the AI SOC that fixes with your approval, start with the [Introduction](/docs/getting-started/introduction).
 
 :::screen /screens/cnapp/cnapp-areas.webp
 url: app.onamsecurity.com/ui/cnapp
@@ -121,10 +123,10 @@ Each row links to its product page. **Available with limits** means the capabili
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
 | [CNAPP](/platform/cnapp) | Combines seven pillar scores (misconfiguration, detection and identity, workloads, data, network, threat, application security) into one 0–100 posture score. | Available | One score per tenant | Cloud cost is not part of the score. |
-| [CSPM](/platform/cspm) | Finds misconfigurations in what is deployed. | Available | 11,856 posture rule definitions across 7 clouds | Checks deployed resources, not Terraform templates (Code Security covers templates). On AWS, no secret is stored: Onam assumes a read-only role. |
+| [CSPM](/platform/cspm) | Finds misconfigurations in what is deployed. | Available | ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across 7 clouds | Checks deployed resources, not Terraform templates (Code Security covers templates). On AWS, no secret is stored: Onam assumes a read-only role. |
 | [CIEM](/platform/ciem) | Works out effective permissions and escalation paths. | Available with limits | Shadow admins: AWS, Azure, Google Cloud and Kubernetes. Escalation chains: AWS and Google Cloud. Access reviews: AWS, Azure and Google Cloud. Unused access: AWS and Google Cloud | Access reviews on Azure and Google Cloud open from high or critical escalation findings and use granted access only. Unused-access analysis runs on AWS and Google Cloud and needs cloud audit logs flowing into Onam; other clouds show granted access only. |
 | [IAM Security](/platform/iam) | Checks MFA, access keys and policy hygiene. | Available | 1,459 identity rules in the catalogue, 7 clouds | — |
-| [Asset Inventory](/platform/inventory) | Lists every discovered resource in one place. | Available | 672 services across 7 clouds | — |
+| [Asset Inventory](/platform/inventory) | Lists every discovered resource in one place. | Available | ${fmt(SERVICES)} services across 7 clouds | None |
 
 ## Threat & Attack
 
@@ -153,14 +155,14 @@ Each row links to its product page. **Available with limits** means the capabili
 | [Agentless Scanning](/platform/agentless) | Scans disk snapshots inside the customer’s own account. | Available | — | — |
 | [Container Security](/platform/container-security) | Cluster, container service and image scanning. | Available | 1,508 container and Kubernetes rules in the catalogue | — |
 | [Vulnerability Management](/platform/vulnerability) | Known vulnerabilities ranked with context, not only by severity score. | Available | — | — |
-| [Code Security](/platform/code-security) | Static analysis, live-app testing, library checks and infrastructure-template checks. | Available with limits | Code repositories | No pull-request comments. No IDE plugin. Cannot gate a build on new findings only (a pipeline can start a scan instead). |
-| [AI Code Fix](/platform/ai-code-fix) | Writes a fix and pushes it to a branch. | Available with limits | Static-analysis findings | Library and live-app findings are not rewritten. The affected file is sent to a language model (Mistral). |
+| [Code Security](/platform/code-security) | Static analysis, live-app testing, library checks and infrastructure-template checks. | Available with limits | Code repositories | Pull-request checks and comments on GitHub, GitLab and Bitbucket; a merge gate on new findings only; a VS Code extension. |
+| [AI Code Fix](/platform/ai-code-fix) | Writes a fix and pushes it to a branch. | Available with limits | Static-analysis findings | Library and live-app findings are not rewritten. The affected file is sent to a language model (Amazon Bedrock in Onam's AWS account, or a model you chose), only if a customer admin has switched AI on; it is off by default. |
 
 ## SaaS, AI & Governance
 
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
-| [SaaS Security (SSPM)](/platform/saas-security) | Posture checks for business SaaS platforms. | Available with limits | 9 platforms; 433 CIS rules across 6 of them | GitHub, Bitbucket and Okta have posture checks but no CIS rule pack yet. |
+| [SaaS Security (SSPM)](/platform/saas-security) | Posture checks for business SaaS platforms. | Available with limits | ${SAAS_PLATFORMS} platforms, included in the plan; 433 CIS rules across 6 of them | GitHub, Bitbucket and Okta have posture checks but no CIS rule pack yet. |
 | [AI Security](/platform/ai-spm) | Inventory and risk checks for AI and machine-learning services such as SageMaker, Azure OpenAI and Vertex AI, and for self-hosted AI on Kubernetes. | Available with limits | Cloud AI services on AWS, Azure and Google Cloud; self-hosted AI on Kubernetes (inventory, exposure and configuration rules) | AWS: SageMaker, and Bedrock knowledge bases (inventory only). Azure: Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Shadow AI detection is not available yet. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. AI services do not appear on attack paths yet. AI services on OCI, Alibaba Cloud and IBM Cloud are not checked. |
 | [AI Assistant](/platform/ai-assistant) | Answers posture questions asked in plain language. | Available | — | — |
 | [Remediation](/platform/remediation) | Fix guidance and a ready-made AI fix prompt for each finding. | Available | — | Guidance only. Onam does not change the customer’s cloud. |
@@ -173,14 +175,14 @@ Each row links to its product page. **Available with limits** means the capabili
 
 | Cloud | All rules | Posture rules | Services |
 | --- | --- | --- | --- |
-| AWS | 2,983 | 2,633 | 147 |
-| Azure | 2,306 | 2,173 | 121 |
-| Oracle Cloud (OCI) | 2,275 | 2,163 | 69 |
-| Google Cloud | 1,826 | 1,558 | 99 |
-| Alibaba Cloud | 1,785 | 1,735 | 91 |
-| Kubernetes | 1,072 | 1,023 | 77 |
-| IBM Cloud | 665 | 571 | 68 |
-| **Total** | **12,912** | **11,856** | **672** |
+| AWS | ${fmt(ALL.aws)} | ${fmt(CSPM.aws)} | ${SVC.aws} |
+| Azure | ${fmt(ALL.azure)} | ${fmt(CSPM.azure)} | ${SVC.azure} |
+| Oracle Cloud (OCI) | ${fmt(ALL.oci)} | ${fmt(CSPM.oci)} | ${SVC.oci} |
+| Google Cloud | ${fmt(ALL.gcp)} | ${fmt(CSPM.gcp)} | ${SVC.gcp} |
+| Alibaba Cloud | ${fmt(ALL.alicloud)} | ${fmt(CSPM.alicloud)} | ${SVC.alicloud} |
+| Kubernetes | ${fmt(ALL.k8s)} | ${fmt(CSPM.k8s)} | ${SVC.k8s} |
+| IBM Cloud | ${fmt(ALL.ibm)} | ${fmt(CSPM.ibm)} | ${SVC.ibm} |
+| **Total** | **${fmt(RULE_CATALOG_TOTAL)}** | **${fmt(CSPM_POSTURE_RULES)}** | **${fmt(SERVICES)}** |
 
 ## Rules by security area
 
@@ -218,9 +220,7 @@ Things a buyer may expect that Onam Security does not do yet.
 | Not available | Where it stands |
 | --- | --- |
 | Data loss prevention and data labelling | Not offered |
-| Unused access outside AWS and Google Cloud; escalation chains outside AWS and Google Cloud | Other clouds show granted access only |
-| Pull-request comments and an IDE plugin | Code Security |
-| Failing a build on new findings only | Code Security |
+| Unused access outside AWS, Azure and Google Cloud; escalation chains outside AWS and Google Cloud | Other clouds show granted access only |
 | AI fixes for library and live-app findings | AI Code Fix covers static analysis only |
 | Template scanning inside the misconfiguration scanner | Handled by Code Security instead |
 | Making changes in the customer’s cloud | Onam reads and recommends |
@@ -278,7 +278,7 @@ Works out effective permissions and escalation paths. Available with limits. [Pr
 | Privilege escalation paths | PassRole, multi-hop assume-role chains and boundary removal on AWS; service-account impersonation chains (up to 4 hops) on Google Cloud; vectors for Azure, OCI, IBM Cloud and Kubernetes |
 | Cross-account and federated trust | external accounts, wildcard principals, missing ExternalId, OIDC and SAML federation |
 | Non-human identities | roles classified by who can assume them: AWS service, execution, CI/CD over OIDC, EKS service account, cross-account |
-| Unused permissions | granted compared with used, from audit logs, on AWS (CloudTrail) and Google Cloud; other clouds show granted access only |
+| Unused permissions | granted compared with used, from audit logs, on AWS (CloudTrail), Azure and Google Cloud; other clouds show granted access only |
 | Identity risk score | 0–100 per AWS identity, with the breakdown behind it |
 | Blast radius | how many resources with open high or critical findings an identity can reach |
 | Stale roles | AWS roles with no recent API activity |
@@ -307,7 +307,7 @@ Lists every discovered resource in one place. Available. [Product page](/platfor
 
 | Feature | Detail |
 | --- | --- |
-| Unified inventory | seven clouds and 672 services |
+| Unified inventory | seven clouds and ${fmt(SERVICES)} services |
 | Normalised resource model | comparable objects across providers |
 | Relationship graph | the dependency map attack paths are computed on |
 | Refresh on every scan | new resources picked up at the next scan |
@@ -583,9 +583,9 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 | Vertex AI datasets and batch prediction jobs | customer-managed keys |
 | Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure; configuration rules switched on |
 | AI bill of materials | AI libraries and MCP SDKs taken from the SBOMs of your container images |
-| Guardrail checks | not available yet: Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor |
+| Guardrail checks | whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters, Google Model Armor |
 | AI-to-data links | which S3 buckets an Amazon Bedrock knowledge base reads from |
-| AI identity links | SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to the identity they run as; identity risk where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet. |
+| AI identity links | SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to the identity they run as; identity risk where the IAM engine has recorded that identity's access. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. |
 
 ### AI Assistant
 
@@ -594,7 +594,7 @@ Answers posture questions asked in plain language. Available. [Product page](/pl
 | Feature | Detail |
 | --- | --- |
 | Natural-language querying | across every engine's findings |
-| Thirteen domain specialists | IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security and findings |
+| Domain specialists | IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security and findings |
 | Cited answers | every claim links to the underlying finding |
 | Cross-domain synthesis | in a single question |
 | Tenant-scoped and permission-scoped | the assistant sees only what the user can see |

@@ -96,9 +96,9 @@ It checks how your AI is set up and what it can reach. It does not test your mod
 + Lists the AI components in your container images from their SBOMs: the **AI bill of materials**
 + **AI in SaaS** (being verified): AI apps found in connected Google Workspace tenants
 + Shows which S3 buckets an Amazon Bedrock knowledge base reads from
++ Shows whether a provider guardrail is in place (Amazon Bedrock Guardrails, Azure content filters, Google Model Armor) and raises findings for AI agents with admin or wide write access
 - Send prompts to your models, red-team them, or measure what a guardrail blocks
 - Detect prompt text: **prompt-text detection** is not available yet; its setting is off by default
-- Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) or raise findings for AI agents with admin or wide write access: not available yet
 - Draw AI findings on attack paths (not switched on yet)
 - Cover AI services on Oracle Cloud, Alibaba Cloud or IBM Cloud, or connect to the OpenAI platform
 - Make you compliant: a framework mapping is evidence, not full coverage
@@ -123,7 +123,7 @@ See AI Security on your own clouds, with someone who builds it.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-Bedrock Guardrails filters content on the models you attach it to. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Today Onam covers what guardrails do not: each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service); SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as; and Onam records which S3 buckets a Bedrock knowledge base reads from. Onam does not replace the guardrail or test its policy.
+Bedrock Guardrails filters content on the models you attach it to. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Today Onam covers what guardrails do not: each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service); SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts are linked to the identity they run as; and Onam records which S3 buckets a Bedrock knowledge base reads from. Onam does not replace the guardrail or test its policy.
 ### Does Onam read our prompts or model data?
 **Prompt-text detection** is not available yet; its setting is off by default.
 ### Do I need to deploy anything for AI Security?
@@ -244,18 +244,18 @@ Yes. Inventory, Findings and the other AI tabs export to PDF and Excel or CSV, l
     title: "Exposure checks",
     breadcrumb: "AI Security / Exposure checks",
     description:
-      "Which self-hosted AI workloads on Kubernetes are exposed without a login in front of them (shown live for a NodePort Service). Guardrail checks are not available yet.",
+      "Which self-hosted AI workloads on Kubernetes are exposed without a login in front of them (shown live for a NodePort Service). Guardrail checks show whether a provider guardrail is in place.",
     body: `
 :::hero light
 eyebrow: Is any of our self-hosted AI exposed with no login in front?
 title: Onam checks self-hosted AI for exposure.
-lead: Each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service). Guardrail checks are not available yet.
+lead: Each self-hosted AI workload is checked for exposure without a login in front of it (shown live for a NodePort Service). Guardrail checks show whether a provider guardrail is in place.
 chips: Self-hosted on Kubernetes · No login in front · NodePort shown live
 :::
 
 ## What exactly does Onam see?
 
-Whether a self-hosted AI workload is exposed without a login in front of it (shown live for a NodePort Service). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.
+Whether a self-hosted AI workload is exposed without a login in front of it (shown live for a NodePort Service). Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor.
 
 ## Why is an open model server a big deal?
 
@@ -271,7 +271,7 @@ On the **Findings** tab of AI Security, grouped by category, with the configurat
 + Each self-hosted AI workload checked for exposure without a login in front of it (shown live for a NodePort Service)
 + Configuration rules for self-hosted model servers, notebooks and vector databases are switched on
 + Configuration findings on cloud AI services, such as public network access and key-based sign-in
-- Check guardrails (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor): not available yet
++ Whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters, Google Model Armor
 - Test prompts against a guardrail or judge its policy
 - Send prompts to your models, red-team them or scan model files
 - Change anything: attaching a guardrail or closing an exposed service is your change
@@ -288,7 +288,7 @@ Only some AI controls are mapped to automated checks today; the rest you attest.
 
 :::faq
 ### We already use Bedrock Guardrails. What does Onam add?
-Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Guardrails filter content; they do not tell you whether a self-hosted model server is exposed without a login in front of it (shown live for a NodePort Service). Onam checks that.
+Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Guardrails filter content; they do not tell you whether a self-hosted model server is exposed without a login in front of it (shown live for a NodePort Service). Onam checks that.
 ### Does Onam test whether our guardrail actually blocks prompt injection?
 No. That needs prompts sent to the model, and Onam does not call your models. Use the provider's own evaluation tools or a dedicated AI red-teaming tool for that.
 ### Will Onam stop an exposed model server?
@@ -336,7 +336,7 @@ caption: Real console, Onam's internal test workspace, captured 27 Nov 2026. Acc
 
 ## What identity does each AI service run as?
 
-Because an AI service acts through a role, an over-powered role turns a prompt-injection problem into an account takeover. Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as. Identity risk is shown where the IAM engine has recorded that identity's access. Findings for AI agents with admin or wide write access are not available yet.
+Because an AI service acts through a role, an over-powered role turns a prompt-injection problem into an account takeover. Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as. Identity risk is shown where the IAM engine has recorded that identity's access. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.
 
 Right-sizing follows the normal [right-sizing workflow](/docs/ciem/right-sizing).
 
@@ -344,7 +344,7 @@ Right-sizing follows the normal [right-sizing workflow](/docs/ciem/right-sizing)
 + Which S3 buckets each Amazon Bedrock knowledge base reads from
 + The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as
 + Identity risk, where the IAM engine has recorded that identity's access
-- Raise findings for AI agents with admin or wide write access: not available yet
++ Findings for AI agents with admin or wide write access
 - Draw multi-hop paths: AI is not on attack paths yet
 - Join SAST findings to AI applications: they stay in Code security
 - See data reached in ways the scan cannot see, such as credentials embedded in code
@@ -465,7 +465,7 @@ chips: AWS · Azure · Google Cloud · Kubernetes
 
 :::switchboard Pick a cloud
 ### AWS | yes
-**Amazon SageMaker:** inventory and configuration checks. **Amazon Bedrock knowledge bases:** inventory only. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet.
+**Amazon SageMaker:** inventory and configuration checks. **Amazon Bedrock knowledge bases:** inventory only. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor.
 ### Azure | yes
 **Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces:** inventory and configuration checks.
 ### Google Cloud | yes
@@ -524,9 +524,9 @@ See AI Security on your own clouds, with someone who builds it.
 
 :::faq
 ### We use Azure OpenAI. Is that covered?
-Yes. Azure OpenAI runs in Azure AI services accounts, which are discovered and checked. Content filter checks are not available yet.
+Yes. Azure OpenAI runs in Azure AI services accounts, which are discovered and checked. Onam also shows whether a content filter is in place.
 ### We use Gemini through Vertex AI. What do you see?
-Vertex AI endpoints, datasets and Workbench instances, and their configuration. Google Model Armor checks are not available yet.
+Vertex AI endpoints, datasets and Workbench instances, and their configuration. Onam also shows whether Google Model Armor is in place.
 ### We run models on OKE in Oracle Cloud. Is that covered?
 The managed AI services on Oracle Cloud are not. Self-hosted AI on an OKE cluster is covered as Kubernetes once the cluster is connected: inventory, exposure and configuration rules.
 ### Is the OpenAI API covered?

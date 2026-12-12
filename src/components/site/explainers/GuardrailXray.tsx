@@ -5,14 +5,14 @@ import { AlertTriangle, CheckCircle2, Cpu, LockOpen, Server } from "@/components
  * :::xray
  * :::
  *
- * Guardrail X-ray (illustrative). Not used on any page since the 29 Nov 2026 claims rework:
- * guardrail checks are not available yet. The X-ray side shows that, and whether a self-hosted
+ * Guardrail X-ray (illustrative). Not used on any page since the 29 Nov 2026 claims rework.
+ * Guardrail presence is live (product.yaml capabilities.ai_spm_live_items). The X-ray side shows that, and whether a self-hosted
  * server is exposed with no login in front. All states are in the server HTML as a list.
  */
 const MODELS = [
-  { name: "support-assistant", type: "Bedrock agent", seen: "Guardrail check not available yet", status: "na" as const },
-  { name: "chat-prod", type: "Azure OpenAI deployment", seen: "Content filter check not available yet", status: "na" as const },
-  { name: "pricing-model", type: "Vertex AI endpoint", seen: "Model Armor check not available yet", status: "na" as const },
+  { name: "support-assistant", type: "Bedrock agent", seen: "Guardrail in place", status: "ok" as const },
+  { name: "chat-prod", type: "Azure OpenAI deployment", seen: "Content filter in place", status: "ok" as const },
+  { name: "pricing-model", type: "Vertex AI endpoint", seen: "Model Armor in place", status: "ok" as const },
   { name: "llm-gpu", type: "Ollama on Kubernetes", seen: "Open, no login in front", status: "critical" as const },
 ];
 
@@ -82,7 +82,7 @@ export function GuardrailXray() {
         ))}
       </ul>
       <figcaption className="mt-2 text-[13px] text-on-night-muted">
-        Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Onam checks whether a self-hosted server is exposed with no login in front.
+        Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam also checks whether a self-hosted server is exposed with no login in front.
       </figcaption>
     </figure>
   );

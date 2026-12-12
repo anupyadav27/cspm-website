@@ -611,7 +611,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Route the question",
         body: "An orchestrator interprets your question and routes it to the domain specialists that can answer it, often several at once.",
-        proof: "Thirteen domain specialists",
+        proof: "Specialists answer together",
         icon: Workflow,
       },
       {
@@ -649,7 +649,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "A specialist for each domain",
-        body: "Thirteen domain specialists, with cross-domain questions answered in a single question.",
+        body: "Domain specialists for identity, network, data, threats and more, with cross-domain questions answered in a single question.",
         icon: Users,
         chips: ["IAM", "Compliance", "Encryption", "Network", "CDR", "Vulnerability"],
       },
@@ -698,8 +698,8 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: `Or ask ${AI_PRODUCT}`,
-        body: `${AI_PRODUCT} (early access) investigates, routes the finding and carries out the fix after your team approves that exact change.`,
-        proof: "Early access",
+        body: `${AI_PRODUCT} investigates, routes the finding to its owner and carries out the fix after your team approves that exact change.`,
+        proof: "Live, with your approval",
         icon: ShieldCheck,
       },
     ],

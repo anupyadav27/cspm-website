@@ -69,7 +69,7 @@ AWS has the deepest coverage: full effective-permission resolution, multi-hop as
 ## What CIEM does not do
 
 - **It never changes your IAM.** Findings and reviews tell you what to remove; you remove it.
-- **Unused-permission analysis runs on AWS and Google Cloud only**, and needs their audit logs (CloudTrail, Cloud Audit Logs) to be flowing into Onam's threat detection. Other clouds show granted access only.
+- **Unused-permission analysis runs on AWS, Azure and Google Cloud**, and needs their audit logs (CloudTrail, Azure Activity Log, Cloud Audit Logs) to be flowing into Onam's threat detection. Other clouds show granted access only.
 - **There is no separate identity-graph screen.** You read the graph through the Effective Access panel, escalation findings and the [Attack Path](/docs/features/attack-path) view.
 `,
   },
@@ -383,7 +383,7 @@ What CIEM does on each cloud today. AWS has the deepest coverage; the other clou
 
 ## Not yet on these clouds
 
-The 0–100 risk score with usage and stale-role findings run on AWS identities today. Unused-permission analysis runs on AWS and Google Cloud; Kubernetes, OCI, Alibaba Cloud and IBM Cloud show granted access only. Access reviews run on AWS, Azure and Google Cloud. Multi-hop chains are followed on AWS (assume-role) and Google Cloud (service-account impersonation); shadow admins are found on AWS, Azure, Google Cloud and Kubernetes.
+The 0–100 risk score with usage and stale-role findings run on AWS identities today. Unused-permission analysis runs on AWS, Azure and Google Cloud; Kubernetes, OCI, Alibaba Cloud and IBM Cloud show granted access only. Access reviews run on AWS, Azure and Google Cloud. Multi-hop chains are followed on AWS (assume-role) and Google Cloud (service-account impersonation); shadow admins are found on AWS, Azure, Google Cloud and Kubernetes.
 `,
   },
 ];
