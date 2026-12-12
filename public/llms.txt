@@ -1,8 +1,9 @@
 # Onam
 
 > Onam (https://www.onamsecurity.com) is Onam Security: cloud security, SaaS security and code security on one
-> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. Onam Agentic SOC,
-> its AI security analyst and agentic SOC (early access), carries out the fix after you approve that exact change.
+> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. Onam Agentic SOC
+> (formerly Onam AI), its AI security analyst and agentic SOC, is live: the AI SOC that fixes, with your approval.
+> It carries out the fix after you approve that exact change.
 >
 > The company, Onam Security, is based in Noida, India (office: Sector-62,
 > Noida, Uttar Pradesh), founded by Anup Yadav. Its product, Onam Security, is priced per unit:
@@ -12,7 +13,7 @@
 > data-content or vulnerability scanning): visitors register at /start-free and the team emails their
 > login. A free one-time audit scan of one cloud account is also offered.
 >
-> Onam Security is a unified CNAPP (cloud-native application protection platform) —
+> Onam Security is a unified CNAPP (cloud-native application protection platform):
 > CSPM (cloud security posture management), CIEM, DSPM (data security posture management), CWPP
 > (cloud workload protection), SSPM (SaaS security posture management), agentless workload scanning,
 > attack path analysis, cloud threat detection & response (CDR), API security, database security,
@@ -25,7 +26,7 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 ## Products
 
 - [Onam Security](https://www.onamsecurity.com/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at https://www.onamsecurity.com/pricing. A free one-time audit scan of one cloud account is available: https://www.onamsecurity.com/audit-scan
-- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (early access, by invitation): your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; answers cite their evidence and mask sensitive values. Onam Agentic SOC carries out the fix after you approve that exact change (early access); blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
+- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after you approve that exact change; an applied fix can be undone. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
@@ -40,15 +41,15 @@ Key facts:
 - Unified CNAPP posture score across 7 pillars: CSPM, CDR and identity, CWPP, DSPM, network, threat, AppSec
 - FAIR-style loss estimate per finding (minimum, likely, maximum) from EPSS, exposure, records, data sensitivity, asset value and regulation, raised for findings on attack paths
 - Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; code findings get a ready fix prompt for the developer's own AI coding assistant through the Onam MCP server and VS Code
-- Code security in the same console: SAST (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring, and DAST — see https://www.onamsecurity.com/platform/code-security
-- AI assistant with 13 domain specialists answers posture questions from live findings, read-only and tenant-scoped
+- Code security in the same console: SAST in 17 languages (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across 16 dependency ecosystems, and DAST. See https://www.onamsecurity.com/platform/code-security
+- The AI Assistant inside Onam Security answers posture questions from live findings, read-only and tenant-scoped, with a link to every finding behind each answer
 
 ## Positioning
 
 Onam Security is an alternative to Wiz, Orca Security, Palo Alto Networks (Prisma Cloud / Cortex Cloud),
 and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture rules on all 7 clouds
 (including OCI, Alibaba Cloud, and IBM Cloud) through one engine, a single cross-cloud security graph,
-and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS and Google Cloud (it needs
+and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS, Azure and Google Cloud (it needs
 cloud audit logs); shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes.
 See: https://www.onamsecurity.com/resources/blog/wiz-vs-orca-poc-questions
 
@@ -89,13 +90,13 @@ the right choice. Onam has no public reference customers.
 - [Risk Quantification](https://www.onamsecurity.com/platform/risk): Onam's Risk engine gives every critical and high finding a FAIR-style loss estimate (a low, likely and high figure in dollars) built from inputs you can see and tune, and raised…
 - [Compliance](https://www.onamsecurity.com/platform/compliance): Onam maps posture, threat, vulnerability and technology findings to 144 compliance frameworks and recomputes a score for each framework from the latest findings, so the score…
 - [Technology Engine](https://www.onamsecurity.com/platform/technology): The technology engine discovers the runtime stack across your fleet (databases, operating systems, web servers, container runtimes, network appliances and SaaS platforms) and…
-- [SaaS Security (SSPM)](https://www.onamsecurity.com/platform/saas-security): SaaS Security posture management extends the same rule graph to the platforms your company runs on: Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake,…
+- [SaaS Security (SSPM)](https://www.onamsecurity.com/platform/saas-security): SaaS Security posture management extends the same rule graph to the 94 SaaS platforms your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket…
 - [CWPP — Workload Protection](https://www.onamsecurity.com/platform/cwpp): Cloud Workload Protection covers every compute form factor you run: virtual machines, containers, serverless functions and managed hosts. Each is scored on one workload posture…
 - [Agentless Scanning](https://www.onamsecurity.com/platform/agentless): Onam scans workloads using point-in-time volume snapshots orchestrated inside your own cloud account with native services: AWS Step Functions, Azure Logic Apps and GCP Workflows.…
 - [API Security Posture](https://www.onamsecurity.com/platform/api-security): Onam API Security is API security posture management for cloud APIs. It reads the configuration of the API gateways and ingress routes in your cloud accounts and clusters, and…
 - [Database Security](https://www.onamsecurity.com/platform/database-security): Database Security evaluates every managed and self-hosted database across your estate (RDS, Aurora, Azure SQL, Cloud SQL, DynamoDB, Redshift, OCI DB Systems and more) against 310…
 - [Encryption & Key Management](https://www.onamsecurity.com/platform/encryption): The encryption engine evaluates 502 secrets and key-management rules across every cloud, then answers the questions that matter more than the checkbox: who a key policy lets in,…
-- [AI Assistant](https://www.onamsecurity.com/platform/ai-assistant): The AI assistant is a multi-agent system with thirteen domain specialists (IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more).…
+- [AI Assistant](https://www.onamsecurity.com/platform/ai-assistant): The AI assistant is a multi-agent system with domain specialists (IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more). Each one can…
 - [Remediation and AI fix](https://www.onamsecurity.com/platform/remediation): Every finding comes with fix guidance and an AI fix prompt that names the resource; your own AI assistant drafts the CLI command, Terraform change, console steps or code change.…
 - [Asset Inventory & Discovery](https://www.onamsecurity.com/platform/inventory): The discovery engine is the foundation every other engine reads from: continuous, read-only enumeration of every resource across seven clouds and 679 services, with the…
 - [CNAPP](https://www.onamsecurity.com/platform/cnapp): CNAPP is the unified view across what Onam runs: posture, threat detection and identity, workloads, data, network, threat and code. Each is scored as a pillar, and the pillars…
@@ -132,7 +133,7 @@ the right choice. Onam has no public reference customers.
 - [How Onam finds the paths that matter](https://www.onamsecurity.com/whitepapers/wp1-attack-path-methodology.html): the attack-path method end to end — cloud inventory to a confirmed, MITRE-mapped, scored path. Demo-tenant examples are illustrations, not customer results.
 - [Cloud risk in business terms](https://www.onamsecurity.com/whitepapers/wp2-risk-quantification.html): how Onam puts a FAIR-style loss estimate on each finding, with every input shown. An estimate, not a prediction of breach.
 - [One graph, one data model](https://www.onamsecurity.com/whitepapers/wp3-architecture.html): why every engine writes the same finding contract into one store, and what correlation that makes possible.
-- [Compliance, mapped once](https://www.onamsecurity.com/whitepapers/wp5-compliance.html): one control evaluation reported against 78 frameworks, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
+- [Compliance, mapped once](https://www.onamsecurity.com/whitepapers/wp5-compliance.html): one control evaluation reported against every mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
 - All whitepapers: https://www.onamsecurity.com/whitepapers
 
 ## Illustrative scenarios (NOT customer results)
@@ -178,7 +179,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Features by capability](https://www.onamsecurity.com/docs/security/features-by-capability)
 
 ### Security features
-- [CNAPP — posture score](https://www.onamsecurity.com/docs/features/cnapp)
+- [CNAPP: posture score](https://www.onamsecurity.com/docs/features/cnapp)
 - [CSPM](https://www.onamsecurity.com/docs/features/cspm)
 - [CIEM](https://www.onamsecurity.com/docs/features/ciem)
 - [Access Reviews](https://www.onamsecurity.com/docs/features/access-reviews)
@@ -245,7 +246,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Scanning Engine](https://www.onamsecurity.com/docs/architecture/scanning)
 - [Data Security](https://www.onamsecurity.com/docs/architecture/data-security)
 
-### Onam AI
+### Onam Agentic SOC (formerly Onam AI)
 - [Overview](https://www.onamsecurity.com/docs/operations/overview)
 - [Availability & Status](https://www.onamsecurity.com/docs/operations/availability)
 - [Concepts](https://www.onamsecurity.com/docs/operations/concepts)
@@ -256,7 +257,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Security Agent](https://www.onamsecurity.com/docs/operations/agents/security-agent)
 - [Compliance Agent](https://www.onamsecurity.com/docs/operations/agents/compliance-agent)
 - [Data Agent](https://www.onamsecurity.com/docs/operations/agents/data-agent)
-- [Automation Agent](https://www.onamsecurity.com/docs/operations/agents/automation-agent)
+- [Automation step](https://www.onamsecurity.com/docs/operations/agents/automation-agent)
 - [Governance & Approvals](https://www.onamsecurity.com/docs/operations/governance)
 - [Security & AI Safety](https://www.onamsecurity.com/docs/operations/security)
 - [Architecture](https://www.onamsecurity.com/docs/operations/architecture)
@@ -309,7 +310,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [The FAIR model for cloud findings: ranking risk in money, per finding](https://www.onamsecurity.com/resources/blog/fair-model-cloud-risk): Two findings, both CVSS 9.1: which first? How FAIR ranks cloud findings by estimated loss, and why Onam's figures are per-finding estimates for ranking, not…
 - [How does a ServiceAccount end up as cluster-admin? Kubernetes RBAC pitfalls with kubectl checks](https://www.onamsecurity.com/resources/blog/kubernetes-rbac-pitfalls): Six Kubernetes RBAC patterns that grant cluster-admin by accident, each with a read-only kubectl and jq command to find it in your own cluster.
 - [EPSS over CVSS: which CVEs do we patch first?](https://www.onamsecurity.com/resources/blog/epss-over-cvss): CVSS tells you how bad a vulnerability could be. EPSS tells you how likely it is to be exploited in the next 30 days. Guess which one predicts breaches.
-- [Why cloud IAM permissions go unused — and why that matters](https://www.onamsecurity.com/resources/blog/why-cloud-iam-permissions-are-never-used): Your IAM policies are accumulating unused permissions faster than your team can audit them. Here's what the data shows and how to close the gap.
+- [Why cloud IAM permissions go unused, and why that matters](https://www.onamsecurity.com/resources/blog/why-cloud-iam-permissions-are-never-used): Your IAM policies are accumulating unused permissions faster than your team can audit them. Here's what the data shows and how to close the gap.
 - [Which MITRE ATT&CK techniques are open in our AWS account today?](https://www.onamsecurity.com/resources/blog/mitre-attack-cloud-mapping): Four ATT&CK cloud techniques, the misconfiguration each one needs, and a read-only AWS CLI command that tells you whether it is open in your account.
 - [How we check thousands of rules without agents: the architecture behind Onam](https://www.onamsecurity.com/resources/blog/agentless-cloud-security-architecture): Agentless cloud security architecture: how Onam scans 7 clouds with read-only posture roles and agentless workload scanning that runs in your account.
 
