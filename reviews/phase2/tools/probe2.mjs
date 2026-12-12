@@ -10,14 +10,15 @@ const AXE = fs.readFileSync(process.env.AXE, 'utf8');
 const base = process.env.BASE || 'http://127.0.0.1:3070';
 const [sampleFile, outDir] = process.argv.slice(2);
 const sample = fs.readFileSync(sampleFile, 'utf8').trim().split('\n').map(l => l.split(' '));
-const VPS = [{ name: 'd1440', width: 1440, height: 900 }, { name: 'm375', width: 375, height: 812 }];
+const VPS = [{ name: 'd1440', width: 1440, height: 900 }, { name: 'm375', width: 375, height: 812 }, ...(process.env.SHORT ? [{ name: 's375', width: 375, height: 667, foldOnly: true }] : [])];
 fs.mkdirSync(outDir + '/shots', { recursive: true });
 const browser = await chromium.launch();
 const results = [];
 const jobs = [];
 for (const [sec, p] of sample) for (const vp of VPS) jobs.push([sec, p, vp]);
 
-const INTERACTIVE = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], summary, [role=tab]';
+// Baseline set plus the SPEC 6.2 targets (iframe, video[controls], [role=link], [tabindex]>=0).
+const INTERACTIVE = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], summary, [role=tab], iframe, video[controls], [role=link], [tabindex]:not([tabindex="-1"])';
 
 async function run([sec, p, vp]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, isMobile: vp.width < 500, hasTouch: vp.width < 500 });
@@ -41,7 +42,7 @@ async function run([sec, p, vp]) {
       const vw = innerWidth, vh = innerHeight;
       const rect = el => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
       const ov = (a, b) => a && b ? Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)) : 0;
-      const banner = document.querySelector('[role="dialog"][aria-label="Cookie consent"], [aria-label="Cookie consent"]');
+      const banner = document.querySelector('[aria-label="Cookie consent"], [aria-label="Cookie choice"]');
       const chatBtn = document.querySelector('button[aria-label="Talk to our team"]');
       const br = rect(banner), cr = rect(chatBtn);
       let chatTopAtCenter = null;
@@ -72,6 +73,7 @@ async function run([sec, p, vp]) {
         skip, mainCount: document.querySelectorAll('main').length,
       };
     }, INTERACTIVE);
+    if (vp.foldOnly) { await ctx.close(); process.stderr.write(`${vp.name} ${p} fold\n`); return r; }
     if (vp.width < 500) {
       r.taps = await page.evaluate(() => {
         const sel = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=link], [role=tab], [role=checkbox], summary';
@@ -102,7 +104,7 @@ async function run([sec, p, vp]) {
     // so both paths are exercised. The launcher sweep is the same either way.
     const choice = vp.width < 500 ? 'Accept' : 'Decline';
     r.choice = choice; r.chose = false;
-    try { const d = page.locator('[aria-label="Cookie consent"] button', { hasText: choice }); if (await d.count()) { phase = 'after'; await d.first().click(); r.chose = true; await page.waitForTimeout(1200); } } catch {}
+    try { const d = page.locator('[aria-label="Cookie consent"] button, [aria-label="Cookie choice"] button', { hasText: choice }); if (await d.count()) { phase = 'after'; await d.first().click(); r.chose = true; await page.waitForTimeout(1200); } } catch {}
     phase = 'after';
     r.storageAfter = await page.evaluate(() => ({ consent: localStorage.getItem('onam.analytics-consent.v1'), cookies: document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(Boolean), dataLayer: Array.isArray(window.dataLayer) ? window.dataLayer.length : null, gtagScript: !!document.querySelector('script[src*="googletagmanager"]') }));
     r.scrollCollisions = await page.evaluate(async (INTERACTIVE) => {
@@ -112,14 +114,14 @@ async function run([sec, p, vp]) {
       let wrap = btn0; while (wrap && getComputedStyle(wrap).position !== 'fixed') wrap = wrap.parentElement;
       const H = document.documentElement.scrollHeight;
       for (let y = 0; y < H && steps < 40; y += Math.round(vh * 0.8)) {
-        scrollTo(0, y); await new Promise(r => setTimeout(r, 250)); steps++;
+        scrollTo({ top: y, left: 0, behavior: 'instant' }); await new Promise(r => setTimeout(r, 250)); steps++; if (Math.abs(scrollY - Math.min(y, H - vh)) > 2) { /* clamped at page end */ }
         const btn = document.querySelector('button[aria-label="Talk to our team"]'); if (!btn) break;
         const cs = getComputedStyle(wrap);
         const faded = cs.opacity === '0' || cs.visibility === 'hidden';
         if (faded) { fadedSteps++; continue; }
         const b = btn.getBoundingClientRect();
         for (const e of document.querySelectorAll(INTERACTIVE)) {
-          if (wrap.contains(e) || e.closest('[aria-label="Cookie consent"]')) continue;
+          if (wrap.contains(e) || e.closest('[aria-label="Cookie consent"], [aria-label="Cookie choice"]')) continue;
           const o = e.getBoundingClientRect(); if (!o.width || !o.height) continue;
           if (!(o.left < b.right && o.right > b.left && o.top < b.bottom && o.bottom > b.top)) continue;
           if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
@@ -130,7 +132,7 @@ async function run([sec, p, vp]) {
           hits.add(((e.getAttribute('aria-label') || e.textContent || '').trim() || e.tagName).slice(0, 40) + ' @' + y);
         }
       }
-      scrollTo(0, 0);
+      scrollTo({ top: 0, behavior: 'instant' });
       return { rendered: true, steps, fadedSteps, coveredTargets: [...hits].slice(0, 10), coveredCount: hits.size };
     }, INTERACTIVE);
   } catch (e) { r.error = String(e.message).slice(0, 300); }

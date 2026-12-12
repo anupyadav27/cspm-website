@@ -37,6 +37,7 @@ import {
 } from "@/data/operations";
 import { seo, faqJsonLd } from "@/lib/seo";
 import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * Onam Agentic SOC (formerly Onam AI; before that "Onam AIOps" at /platform/ai-operations, which
@@ -576,7 +577,10 @@ function ApprovalSection() {
           <ApprovalMock />
         </IllustrativeFrame>
         <div>
-          <div className="overflow-x-auto rounded-xl border border-line bg-white">
+          <ScrollRegion
+            label="Who must approve each risk level"
+            className="rounded-xl border border-line bg-white"
+          >
             <table className="w-full min-w-[420px] text-left text-[13.5px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -597,7 +601,7 @@ function ApprovalSection() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <ul className="mt-5 space-y-2.5 text-[14px] text-ink">
             {[
               "An approval binds to the change’s hash, so approving one change cannot authorise another.",

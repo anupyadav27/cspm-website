@@ -43,7 +43,13 @@ export function IllustrativeFrame({
           Illustrative · sample data
         </span>
       </div>
-      <div className="overflow-x-auto" role="img" aria-label={`${title}: illustrative mockup with sample data. ${caption}`}>
+      <div
+        className="overflow-x-auto"
+        role="img"
+        tabIndex={0}
+        data-scroll-region=""
+        aria-label={`${title}: illustrative mockup with sample data. ${caption}`}
+      >
         <div aria-hidden="true">{children}</div>
       </div>
       <figcaption className="border-t border-line bg-surface px-4 py-2.5 text-[12px] leading-relaxed text-caption">

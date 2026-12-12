@@ -6,6 +6,7 @@ import { LEARN_ARTICLES, LEARN_PRODUCT_LABEL, learnProduct, type LearnProduct } 
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /** The acronym comparison table — the thing people actually arrive looking for. */
 const COMPARISON: { acronym: string; expands: string; scope: string; slug: string }[] = [
@@ -78,7 +79,10 @@ function LearnIndex() {
           <p className="mt-3 text-body">
             The short version: five of these are components, and one is the umbrella.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion
+            label="CSPM, CNAPP, CWPP, CIEM, DSPM and SSPM compared"
+            className="mt-8 rounded-sm border border-line"
+          >
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-surface">
@@ -105,7 +109,7 @@ function LearnIndex() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 

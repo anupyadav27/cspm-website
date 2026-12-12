@@ -1,0 +1,67 @@
+{
+ "375": {
+  "tab1": {
+   "text": "Skip to main content",
+   "visible": true,
+   "rect": [
+    8,
+    8,
+    188,
+    50
+   ]
+  },
+  "tab2": "in strip: Privacy policy",
+  "afterSkip": "MAIN#main",
+  "afterDecline": {
+   "focus": "MAIN#main",
+   "strip": false,
+   "consentAttr": false,
+   "pad": "0px",
+   "launcher": true
+  },
+  "region": {
+   "before": 0,
+   "after": 200,
+   "overflow": true,
+   "hint": 1
+  }
+ },
+ "1440": {
+  "tab1": {
+   "text": "Skip to main content",
+   "visible": true,
+   "rect": [
+    8,
+    8,
+    188,
+    50
+   ]
+  },
+  "tab2": "in strip: Privacy policy",
+  "afterSkip": "MAIN#main",
+  "afterDecline": {
+   "focus": "MAIN#main",
+   "strip": false,
+   "consentAttr": false,
+   "pad": "0px",
+   "launcher": true
+  },
+  "region": {
+   "before": 0,
+   "after": 0,
+   "overflow": false,
+   "hint": 0
+  }
+ },
+ "withdraw": {
+  "cookiesAfterAccept": [
+   "_ga_9PBXSJ69NH",
+   "_ga"
+  ],
+  "reopenText": "Current choice: AcceptedPrivacy policy\n\nDecline\nAccept",
+  "cookiesAfterWithdraw": [],
+  "disabled": true,
+  "googleRequestsAfterReload": 1,
+  "stored": "denied"
+ }
+}

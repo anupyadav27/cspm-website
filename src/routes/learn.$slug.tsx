@@ -199,7 +199,11 @@ function LearnPage() {
               {(() => {
                 const author = getAuthor(article.author);
                 return author ? (
-                  <Link to="/company/team/$slug" params={{ slug: author.slug }} className="font-medium text-ink hover:text-brand">
+                  <Link
+                    to="/company/team/$slug"
+                    params={{ slug: author.slug }}
+                    className="inline-flex min-h-6 items-center font-medium text-ink hover:text-brand"
+                  >
                     By {author.name}, {author.role}
                   </Link>
                 ) : null;

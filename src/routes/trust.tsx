@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 import { FRAMEWORKS } from "@/lib/product-facts";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { Backdrop } from "@/components/site/system";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * Trust Center — /trust
@@ -202,7 +203,7 @@ function TrustPage() {
             You grant access with a template we provide, run in your own account, so you can read
             every permission before you deploy it.
           </p>
-          <div className="overflow-x-auto rounded-xl border border-line">
+          <ScrollRegion label="Cloud access permissions" className="rounded-xl border border-line">
             <table className="w-full min-w-[600px] text-left text-[14px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -221,7 +222,7 @@ function TrustPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p>
             <strong className="text-ink">Posture scanning is read-only.</strong> It uses read
             permissions only.
@@ -371,7 +372,7 @@ function TrustPage() {
 
         <Section id="sub-processors" title="Sub-processors">
           <p>The third parties that process customer data on our behalf today:</p>
-          <div className="overflow-x-auto rounded-xl border border-line">
+          <ScrollRegion label="Sub-processors" className="rounded-xl border border-line">
             <table className="w-full min-w-[600px] text-left text-[14px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -390,7 +391,7 @@ function TrustPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p>We will update this list before adding a new sub-processor.</p>
         </Section>
 

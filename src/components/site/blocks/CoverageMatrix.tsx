@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * :::matrix Coverage by cloud
@@ -93,7 +94,10 @@ export function CoverageMatrix({
       {spec.title && (
         <figcaption className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">{spec.title}</figcaption>
       )}
-      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <ScrollRegion
+        label={spec.title || "Coverage matrix"}
+        className="rounded-xl border border-line bg-white"
+      >
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
@@ -130,7 +134,7 @@ export function CoverageMatrix({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {used.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-caption" aria-label="Legend">
           <span className="font-semibold text-body">Legend</span>

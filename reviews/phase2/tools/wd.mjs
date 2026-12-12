@@ -1,0 +1,12 @@
+import { createRequire } from 'module';
+const require = createRequire(process.env.PWDIR + '/node_modules/');
+const { chromium } = require('playwright');
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+const reqs = []; let phase = 'load';
+page.on('request', q => { if (/google/.test(q.url())) reqs.push(phase + ' ' + q.url().slice(0, 140)); });
+await page.goto('http://127.0.0.1:3071/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+phase = 'accept'; await page.locator('[aria-label="Cookie choice"] button', { hasText: 'Accept' }).click(); await page.waitForTimeout(2500);
+phase = 'withdraw'; await page.evaluate(() => window.dispatchEvent(new Event('onam:consent-reopen'))); await page.waitForTimeout(300);
+await page.locator('[aria-label="Cookie choice"] button', { hasText: 'Decline' }).click(); await page.waitForTimeout(2000);
+phase = 'reload'; await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(3000);
+console.log(reqs.join('\n')); await b.close();

@@ -49,3 +49,26 @@ export function writeConsent(state: ConsentState): void {
     // the banner simply returns on the next navigation.
   }
 }
+
+/**
+ * Whether the consent strip is showing, for the rest of the page (phase 2 SPEC 5.2 and 6.1).
+ *
+ * The strip sets `data-consent-open` and `--consent-h` (its measured height) on <html> while it shows, and
+ * fires CONSENT_UI_EVENT whenever that changes. The chat launcher is not rendered while the strip is open,
+ * and styles.css pads the page bottom by `--consent-h` so the last content can be scrolled clear of it.
+ */
+export const CONSENT_UI_EVENT = "onam:consent-ui";
+/** Fired by "Cookie settings" (footer) to reopen the strip so a visitor can change or withdraw a choice. */
+export const CONSENT_REOPEN_EVENT = "onam:consent-reopen";
+
+export function isConsentStripOpen(): boolean {
+  return (
+    typeof document !== "undefined" && document.documentElement.hasAttribute("data-consent-open")
+  );
+}
+
+/** Reopen the consent strip. For the footer's "Cookie settings" button (SPEC 4 and 5.4). */
+export function openConsentSettings(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(CONSENT_REOPEN_EVENT));
+}

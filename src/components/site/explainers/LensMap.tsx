@@ -25,6 +25,7 @@ import {
   type Lens,
   type Status,
 } from "@/data/explainers/ai-estate";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * :::lensmap ai-estate
@@ -351,7 +352,7 @@ export function LensMap() {
         className="mt-3 rounded-xl bg-night px-3 py-2 text-[13px] text-on-night-muted"
       >
         <summary className="cursor-pointer select-none font-semibold text-white">View as table</summary>
-        <div className="mt-2 overflow-x-auto">
+        <ScrollRegion label="Demo estate as a table" className="mt-2">
           <table className="w-full text-left text-[13px]">
             <caption className="pb-2 text-left text-[12px]">Illustrative demo estate. Every name is made up.</caption>
             <thead>
@@ -383,7 +384,7 @@ export function LensMap() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </details>
       <figcaption className="mt-2 px-1 text-[12px] text-on-night-muted">
         Illustrative demo estate. Every name is made up.

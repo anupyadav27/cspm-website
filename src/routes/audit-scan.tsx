@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * /audit-scan — the free one-time audit scan, self-serve.
@@ -196,7 +197,7 @@ function AuditScanPage() {
             You run a template we give you, in your own account. Posture scanning connects through read-only
             cloud roles and changes nothing in your cloud. For Kubernetes, we agree access at the scoping call.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion label="What access we need" className="mt-8 rounded-sm border border-line">
             <table className="w-full text-sm text-left">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -217,7 +218,7 @@ function AuditScanPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 

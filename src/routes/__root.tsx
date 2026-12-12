@@ -16,6 +16,7 @@ import { AI_PRODUCT } from "../data/ai-product";
 import { analyticsScripts } from "../lib/analytics";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { TalkToUs } from "../components/site/TalkToUs";
+import { SkipLink } from "../components/site/SkipLink";
 
 const STRUCTURED_DATA = [
   {
@@ -231,9 +232,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <SkipLink />
+      {/* Consent strip next in the DOM, so keyboard users reach it second (SPEC 5.3). */}
+      <ConsentBanner />
       <Outlet />
       <TalkToUs />
-      <ConsentBanner />
     </QueryClientProvider>
   );
 }

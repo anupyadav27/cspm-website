@@ -13,6 +13,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { DemoVideos } from "@/components/site/DemoVideos";
 import { CloudLogo, cloudLogoKey } from "@/components/site/CloudLogo";
 import { cn } from "@/lib/utils";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * The Onam Security story — what the homepage was before Onam became a platform of
@@ -419,11 +420,14 @@ export function ProductDemo() {
                 unreachable-clipping, since the panel clips to its radius. The
                 inner min-w is what gives the mock room to keep its desktop
                 layout instead of collapsing into an unreadable stack. */}
-            <div className="p-6 bg-surface min-h-[520px] overflow-x-auto">
+            <ScrollRegion
+              label={`Console recreation: ${t.label}`}
+              className="p-6 bg-surface min-h-[520px]"
+            >
               <div role="img" aria-label={`Recreation of the Onam console with sample data: ${t.label}. ${t.caption}`} className="min-w-[680px] lg:min-w-0">
                 <div aria-hidden="true">{t.view()}</div>
               </div>
-            </div>
+            </ScrollRegion>
           </div>
         </div>
       </div>
@@ -1223,7 +1227,7 @@ export function Differentiator() {
         <SectionHeader eyebrow="Why Onam Security" title="Onam Security vs. the alternatives"
                        subtitle="How Onam Security compares with native cloud tools, single-layer products and manual audits."
                        gradientWords="the alternatives" />
-        <div className="mt-14 overflow-x-auto">
+        <ScrollRegion label="Onam Security vs. the alternatives" className="mt-14">
           <div className="min-w-[860px] bg-white rounded-sm border border-line overflow-hidden">
             <div className="grid grid-cols-5 bg-surface border-b border-line">
               <div className="px-5 py-4 text-[12px] uppercase tracking-widest text-caption font-bold">Capability</div>
@@ -1248,7 +1252,7 @@ export function Differentiator() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollRegion>
       </div>
     </section>
   );

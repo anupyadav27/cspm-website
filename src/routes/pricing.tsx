@@ -51,6 +51,7 @@ import {
   sizeFor,
 } from "@/data/pricing";
 import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 const COMPLETE = CLOUD_PLANS[0];
 const POSTURE = CLOUD_PLANS[1];
@@ -893,7 +894,10 @@ function PricingPage() {
             Cloud security plans, with SaaS security included. Code security is sold separately, alone
             or with any plan.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+          <ScrollRegion
+            label="Plan comparison"
+            className="mt-8 rounded-lg border border-line bg-white"
+          >
             <table className="w-full text-sm min-w-[720px]">
               <thead>
                 <tr className="bg-surface border-b border-line text-left">
@@ -924,7 +928,7 @@ function PricingPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 

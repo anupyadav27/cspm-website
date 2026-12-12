@@ -71,7 +71,10 @@ export function Hero() {
             See pricing
           </a>{" "}
           ·{" "}
-          <a href="#platform" className="inline-flex items-center gap-1 font-semibold text-white underline-offset-4 hover:underline">
+          <a
+            href="#platform"
+            className="inline-flex min-h-6 items-center gap-1 font-semibold text-white underline-offset-4 hover:underline"
+          >
             How it fits together <ArrowDown className="w-3.5 h-3.5" />
           </a>
         </p>

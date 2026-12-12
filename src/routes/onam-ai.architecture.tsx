@@ -6,6 +6,7 @@ import { DiagramFigure, OpsSection, StatusBadge } from "@/components/site/ops/Op
 import { OPS_LEVELS } from "@/data/operations";
 import { seo } from "@/lib/seo";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * How Onam Agentic SOC is designed: block architecture, drawn from the agentic platform's
@@ -229,7 +230,10 @@ function ArchitecturePage() {
           caption="Onam Security feeds the Cloud Context layer; agents reach it only through one controlled path; they use approved models only; changes run only after a person approves them."
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
-          <div className="overflow-x-auto rounded-xl border border-line bg-white">
+          <ScrollRegion
+            label="Blocks on the request path"
+            className="rounded-xl border border-line bg-white"
+          >
             <table className="w-full min-w-[560px] text-left text-[13.5px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -251,7 +255,7 @@ function ArchitecturePage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <div className="space-y-3">
             {CONTROL.map((c) => (
               <div key={c.name} className="rounded-xl border border-line bg-white p-4">
@@ -310,7 +314,10 @@ function ArchitecturePage() {
             </div>
           ))}
         </div>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
+        <ScrollRegion
+          label="Data sources agents see"
+          className="mt-6 rounded-xl border border-line bg-white"
+        >
           <table className="w-full min-w-[520px] text-left text-[13.5px]">
             <thead className="bg-surface text-ink">
               <tr>
@@ -344,7 +351,7 @@ function ArchitecturePage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </OpsSection>
 
       <OpsSection
@@ -425,7 +432,7 @@ function ArchitecturePage() {
         tint
       >
         <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-          <div className="overflow-x-auto rounded-xl border border-line bg-white">
+          <ScrollRegion label="Autonomy levels" className="rounded-xl border border-line bg-white">
             <table className="w-full min-w-[440px] text-left text-[13.5px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -446,8 +453,8 @@ function ArchitecturePage() {
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="overflow-x-auto rounded-xl border border-line bg-white">
+          </ScrollRegion>
+          <ScrollRegion label="Action words" className="rounded-xl border border-line bg-white">
             <table className="w-full min-w-[440px] text-left text-[13.5px]">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -472,7 +479,7 @@ function ArchitecturePage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
         <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-body">
           An agent’s level is fixed in its definition. Promotion is a governance event that needs

@@ -129,7 +129,10 @@ function StartFreePage() {
                 </ul>
                 <p className="mt-3 text-sm text-body">
                   These need a scanner or access inside your environment. See{" "}
-                  <Link to="/pricing" className="text-brand-hover hover:underline">pricing</Link>.
+                  <Link to="/pricing" className="ledger-link">
+                    pricing
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
@@ -139,7 +142,7 @@ function StartFreePage() {
               <p className="mt-1.5 text-sm text-body leading-relaxed">
                 The same unit the paid plans use: for example, one virtual machine is one unit, and several smaller
                 resources such as storage buckets share one. Everything else is scanned and reported at no charge.
-                The <Link to="/pricing" className="text-brand-hover hover:underline">pricing calculator</Link> shows how
+                The <Link to="/pricing" className="ledger-link">pricing calculator</Link> shows how
                 your estate counts.
               </p>
             </div>
@@ -239,7 +242,7 @@ function SignUpForm() {
           </p>
           <p className="mt-4 text-sm text-body">
             While you wait: read how{" "}
-            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-hover hover:underline">
+            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="ledger-link">
               the read-only connection works
             </Link>
             .

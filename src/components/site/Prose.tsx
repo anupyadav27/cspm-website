@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { ScrollRegion, scrollRegion } from "./ledger/ScrollRegion";
 import { SummaryCard, parseCardRows } from "./blocks/SummaryCard";
 import { FlowDiagram, parseFlow } from "./blocks/FlowDiagram";
 import { CoverageMatrix, parseMatrix } from "./blocks/CoverageMatrix";
@@ -158,7 +159,12 @@ function renderInline(text: string): ReactNode[] {
       nodes.push(<em key={key++} className="italic">{renderInline(tok.slice(1, -1))}</em>);
     } else {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
-      if (mm) nodes.push(<a key={key++} href={mm[2]} className="text-brand hover:underline">{renderInline(mm[1])}</a>);
+      if (mm)
+        nodes.push(
+          <a key={key++} href={mm[2]} className="ledger-link">
+            {renderInline(mm[1])}
+          </a>,
+        );
     }
     last = m.index + tok.length;
   }
@@ -332,8 +338,26 @@ export function extractHeadings(src: string): { text: string; id: string }[] {
 
 export function Prose({ source }: { source: string }) {
   const blocks = parse(source);
+  // Scroll-region names (B3, SPEC 7.3): a table or code block is named by the nearest heading above it (else
+  // "Table" or a numbered "Code sample"); a repeated name gets its number appended, so no two regions share a
+  // label even when a page renders more than one Prose body.
+  const regionNames = new Map<object, string>();
+  const used = new Map<string, number>();
+  let lastHeading = "";
+  let codeCount = 0;
+  for (const blk of blocks) {
+    if (blk.kind === "h2" || blk.kind === "h3") lastHeading = plainText(blk.text).trim();
+    let name = "";
+    if (blk.kind === "code") name = lastHeading ? `Code: ${lastHeading}` : `Code sample ${++codeCount}`;
+    else if (blk.kind === "table") name = lastHeading || "Table";
+    if (!name) continue;
+    const seen = (used.get(name) ?? 0) + 1;
+    used.set(name, seen);
+    regionNames.set(blk, seen > 1 ? `${name} (${seen})` : name);
+  }
+  const regionName = (blk: object) => regionNames.get(blk) ?? "Table";
   return (
-    <div className="max-w-none">
+    <div className="ledger-prose max-w-none">
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "directive":
@@ -382,13 +406,17 @@ export function Prose({ source }: { source: string }) {
             );
           case "code":
             return (
-              <pre key={i} className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-[13px] leading-[1.6] font-mono">
+              <pre
+                key={i}
+                {...scrollRegion(regionName(b))}
+                className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-[13px] leading-[1.6] font-mono"
+              >
                 <code>{b.text}</code>
               </pre>
             );
           case "table":
             return (
-              <div key={i} className="my-6 overflow-x-auto">
+              <ScrollRegion key={i} label={regionName(b)} className="my-6">
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr>
@@ -407,7 +435,7 @@ export function Prose({ source }: { source: string }) {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             );
         }
       })}

@@ -44,7 +44,7 @@ function Thanks() {
         </ol>
         <p className="mt-8 text-sm text-body">
           While you wait, read{" "}
-          <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-hover hover:underline">
+          <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="ledger-link">
             how the read-only connection works
           </Link>{" "}
           or reply to the confirmation email with any question.

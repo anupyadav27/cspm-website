@@ -11,6 +11,7 @@ import { governmentData } from "@/data/solutions-industries";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { cn } from "@/lib/utils";
 import { faqJsonLd, seo } from "@/lib/seo";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 // Search Console (28 days to 2026-11-11): 1,310 impressions, 0 clicks, avg position 47.
 // Head terms "fedramp conmon tools / fedramp conmon / fedramp conmon platform" sit at
@@ -221,7 +222,10 @@ function DeliverablesTable() {
             .
           </p>
         </div>
-        <div className="mt-10 overflow-x-auto rounded-sm border border-line bg-white">
+        <ScrollRegion
+          label="FedRAMP ConMon deliverables"
+          className="mt-10 rounded-sm border border-line bg-white"
+        >
           <table className="w-full min-w-[760px] text-sm text-left">
             <thead className="bg-paper-2 text-ink">
               <tr>
@@ -242,7 +246,7 @@ function DeliverablesTable() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </div>
     </section>
   );

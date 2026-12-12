@@ -8,7 +8,7 @@ if len(sys.argv) > 2:
     runs = [retry.get((r['path'], r['vp']), r) for r in runs]
     json.dump(runs, open(sys.argv[1].replace('.json', '-merged.json'), 'w'), indent=1)
 
-FORMS = {'/start-free', '/request-demo', '/company/contact', '/partners'}
+FORMS = {'/start-free', '/start-free/thanks', '/request-demo', '/company/contact', '/partners', '/audit-scan'}
 ok = [r for r in runs if not r.get('error')]
 pages = sorted({r['path'] for r in runs})
 by = defaultdict(dict)
@@ -24,14 +24,19 @@ def denom(vp):
 out = []
 P = out.append
 P(f"runs: {len(runs)}, errors: {len(runs) - len(ok)}; pages: {len(pages)}")
-for vp in ('m375', 'd1440'):
+for vp in ('s375', 'm375', 'd1440'):
     d = denom(vp)
+    if not d: continue
     hs = [by[p][vp]['fold']['banner']['h'] for p in pages if vp in by[p] and by[p][vp]['fold'].get('banner')]
     P(f"\n## {vp} ({d} pages)")
     P(f"B1 banner shown: {n_pages(lambda r: bool(r['fold'].get('banner')), vp)} of {d}; height px min/max: {min(hs) if hs else '-'} / {max(hs) if hs else '-'}")
     P(f"B1 banner covers any main control: {n_pages(lambda r: len(r['fold']['controlsUnderBanner']) > 0, vp)} of {d}")
     P(f"B1 banner covers a CTA (styled button/link): {n_pages(lambda r: len(r['fold']['ctasUnderBanner']) > 0, vp)} of {d}")
     P(f"B1 first CTA fully in first viewport above banner: {n_pages(lambda r: r['fold']['heroCtaAboveBanner'] is True, vp)} of {n_pages(lambda r: r['fold']['heroCtaAboveBanner'] is not None, vp)} pages that have a CTA")
+    if vp == 's375':
+        continue
+    P(f"B2 launcher rendered while the strip shows (first visit): {n_pages(lambda r: r['fold']['chatRendered'] and bool(r['fold'].get('banner')), vp)} of {d}")
+    P(f"B2 launcher rendered after the choice on form pages: {sorted(p for p in FORMS if vp in by.get(p, {}) and by[p][vp].get('scrollCollisions', {}).get('rendered'))}")
     P(f"B2 launcher hidden under banner at its centre: {n_pages(lambda r: r['fold'].get('chatTopAtCenter') == 'banner', vp)} of {d}")
     P(f"B2 launcher overlaps a banner button: {n_pages(lambda r: len(r['fold'].get('chatOverBannerControl', [])) > 0, vp)} of {d}")
     P(f"B2 launcher covers a control during scroll sweep: {n_pages(lambda r: r.get('scrollCollisions', {}).get('coveredCount', 0) > 0, vp)} of {d}")

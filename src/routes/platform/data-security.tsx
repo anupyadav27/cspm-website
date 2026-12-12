@@ -14,6 +14,7 @@ import { ProductPageTemplate } from "@/components/site/ProductPageTemplate";
 import { DataSecurityFamily } from "@/components/site/DataSecurityFamily";
 import { platformPages } from "@/data/platform-pages";
 import { seo } from "@/lib/seo";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 const data = platformPages["data-security"];
 
@@ -303,7 +304,10 @@ function DspmDeepDive() {
               Timestream, queues and more — are covered by the storage and database posture rules.
             </p>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion
+            label="Data services with full DSPM checks"
+            className="mt-10 rounded-sm border border-line"
+          >
             <table className="w-full text-sm">
               <tbody>
                 {coverage.map(([cloud, stores]) => (
@@ -319,7 +323,7 @@ function DspmDeepDive() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 

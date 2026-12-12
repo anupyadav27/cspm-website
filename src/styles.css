@@ -401,3 +401,21 @@
 .dev-bob { animation: dev-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes dev-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px) rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .dev-bob { animation: none !important; } }
+
+/* Phase 2 accessibility (B3): keyboard-reachable scrollers show a brand focus ring (ScrollRegion.tsx). */
+[data-scroll-region]:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Phase 2 (C-2, SPEC 8.2): links in prose are underlined by default, not marked by colour alone
+   (axe link-in-text-block, WCAG 1.4.1). One rule for Prose bodies (.ledger-prose) and for single links in
+   running text elsewhere (.ledger-link). Navigation, buttons, pagers and menu links are not in text blocks. */
+.ledger-prose :is(p, li, td, blockquote) > a:not([class]), a.ledger-link {
+  color: var(--color-brand);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ledger-prose :is(p, li, td, blockquote) > a:not([class]):hover, a.ledger-link:hover { color: var(--color-brand-hover); text-decoration-thickness: 2px; }
+.ledger-prose :is(p, li, td, blockquote) > a:not([class]):focus-visible, a.ledger-link:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Phase 2 (B1, SPEC 5.2): while the consent strip shows, the page can scroll its last content clear of it. */
+html[data-consent-open] body { padding-bottom: var(--consent-h, 0px); }

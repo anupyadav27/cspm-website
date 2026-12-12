@@ -5,6 +5,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { SCENARIOS, type Scenario } from "@/data/scenarios";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 export const Route = createFileRoute("/resources/scenarios")({
   head: () =>
@@ -24,7 +25,7 @@ function AttackPath({ s }: { s: Scenario }) {
       <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-caption">
         The attack path Onam surfaces
       </div>
-      <div className="mt-4 overflow-x-auto">
+      <ScrollRegion label={`Attack path: ${s.title}`} className="mt-4">
         <div className="flex items-center gap-2 min-w-max pb-1">
           {s.path.map((n, i) => (
             <div key={n.label} className="flex items-center gap-2">
@@ -49,7 +50,7 @@ function AttackPath({ s }: { s: Scenario }) {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollRegion>
     </div>
   );
 }
