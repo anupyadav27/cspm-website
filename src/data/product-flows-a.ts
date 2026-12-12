@@ -466,7 +466,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Your SBOMs", icon: "Package", hint: "Container images", accent: true },
     ],
     engine: {
-      name: "Onam AI-SPM",
+      name: "Onam Security AI-SPM",
       sub: "Finds the AI and checks its setup",
       steps: [
         "Inventory AI resources",
@@ -534,7 +534,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Covers AWS, Azure, Google Cloud and Kubernetes; not Oracle, Alibaba or IBM Cloud. Prompt-text detection is not available yet.",
     caption:
-      "How Onam AI-SPM works: SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam builds for your container images go into Onam AI-SPM. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, read-only and with no agent. The example shows an Azure OpenAI account with public network access and key-based sign-in, in the AI inventory, and the execution identity it runs as. The outputs are an AI inventory, an AI bill of materials, configuration findings, self-hosted AI exposure, AI-to-data links and AI identity links.",
+      "How Onam Security AI-SPM works: SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam builds for your container images go into Onam Security AI-SPM. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, read-only and with no agent. The example shows an Azure OpenAI account with public network access and key-based sign-in, in the AI inventory, and the execution identity it runs as. The outputs are an AI inventory, an AI bill of materials, configuration findings, self-hosted AI exposure, AI-to-data links and AI identity links.",
   },
 
   // ai-spm-inventory: sub, stats (3 clouds, 175 catalogue products), mechanism (cloud roles, SBOM filter,
@@ -553,7 +553,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Your SBOMs", icon: "Package", hint: "Container images", accent: true },
     ],
     engine: {
-      name: "Onam AI-SPM",
+      name: "Onam Security AI-SPM",
       sub: "Finds the AI and lists it once",
       steps: [
         "Read managed AI",
@@ -621,7 +621,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Oracle Cloud, Alibaba Cloud and IBM Cloud AI are not covered. OpenAI API use shows up only as a library in the AI BOM.",
     caption:
-      "How Onam builds the AI inventory: SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected Google Workspace tenants (being verified) and the SBOMs of your container images go into Onam AI-SPM. It reads managed AI, filters the SBOMs for AI software, adds cluster and SaaS AI and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, exports and a Coverage tab.",
+      "How Onam builds the AI inventory: SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, AI apps in connected Google Workspace tenants (being verified) and the SBOMs of your container images go into Onam Security AI-SPM. It reads managed AI, filters the SBOMs for AI software, adds cluster and SaaS AI and shows coverage per AI product. The outputs are managed AI services, an AI bill of materials, self-hosted AI, AI in SaaS, exports and a Coverage tab.",
   },
 
   // ai-spm-ai-in-saas: sub, mechanism (read-only SaaS connectors, AI apps such as Microsoft Copilot or Claude
@@ -638,7 +638,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "AI bill of materials", icon: "Package", hint: "Already in the inventory" },
     ],
     engine: {
-      name: "Onam AI-SPM",
+      name: "Onam Security AI-SPM",
       sub: "Lists AI apps found in Google Workspace",
       steps: [
         "Read connected SaaS",
@@ -707,7 +707,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "AI in SaaS lists the apps and is being verified; prompt-text detection is not available yet.",
     caption:
-      "How Onam finds AI in SaaS (being verified): your connected Google Workspace tenants go into Onam AI-SPM alongside the cloud AI, self-hosted AI and AI bill of materials already in the inventory. It reads the connected tenants, finds the AI apps, adds them to the AI inventory and leaves platform settings to SaaS security. The example shows Microsoft Copilot and Claude found in Google Workspace. The outputs are AI apps in SaaS, one AI inventory, the Inventory › AI in SaaS view, prompt-text detection (not available yet), settings kept in SaaS security, and exports.",
+      "How Onam finds AI in SaaS (being verified): your connected Google Workspace tenants go into Onam Security AI-SPM alongside the cloud AI, self-hosted AI and AI bill of materials already in the inventory. It reads the connected tenants, finds the AI apps, adds them to the AI inventory and leaves platform settings to SaaS security. The example shows Microsoft Copilot and Claude found in Google Workspace. The outputs are AI apps in SaaS, one AI inventory, the Inventory › AI in SaaS view, prompt-text detection (not available yet), settings kept in SaaS security, and exports.",
   },
 
   // ai-spm-self-hosted: sub, stats (read-only ServiceAccount, paid plans), mechanism (classifier list,
@@ -724,7 +724,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Vector databases", icon: "Database", hint: "Qdrant" },
     ],
     engine: {
-      name: "Onam AI-SPM",
+      name: "Onam Security AI-SPM",
       sub: "Finds self-hosted AI and open access",
       steps: [
         "Read images, ports and labels",
@@ -791,7 +791,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Configuration rules for self-hosted model servers, notebooks and vector databases are switched on.",
     caption:
-      "How Onam checks self-hosted AI: each connected Kubernetes cluster, read through a read-only ServiceAccount, goes into Onam AI-SPM with its model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. It reads images, ports, environment variables and labels, classifies AI workloads, joins them with network exposure, with configuration rules switched on. Each workload is checked for exposure without a login in front of it (shown live for a NodePort Service). The example shows the internet reaching a model server through a NodePort Service with no login. The outputs are model servers, notebooks, vector databases, configuration rules, exposure checks and a read-only connection.",
+      "How Onam checks self-hosted AI: each connected Kubernetes cluster, read through a read-only ServiceAccount, goes into Onam Security AI-SPM with its model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant. It reads images, ports, environment variables and labels, classifies AI workloads, joins them with network exposure, with configuration rules switched on. Each workload is checked for exposure without a login in front of it (shown live for a NodePort Service). The example shows the internet reaching a model server through a NodePort Service with no login. The outputs are model servers, notebooks, vector databases, configuration rules, exposure checks and a read-only connection.",
   },
 
   // ai-spm-agents: sub, stats (not-yet items, CIEM, S3), mechanism (identity links, identity
@@ -808,7 +808,7 @@ export const flowsA: Record<string, FlowData> = {
       { label: "Amazon S3", icon: "Database", hint: "Buckets knowledge bases read" },
     ],
     engine: {
-      name: "Onam AI-SPM",
+      name: "Onam Security AI-SPM",
       sub: "Shows what each AI can reach",
       steps: [
         "Link AI to identity",
@@ -877,7 +877,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "Onam does not send prompts to your models or call them. AI is not drawn onto attack paths yet.",
     caption:
-      "How Onam shows what an AI service can reach: AWS and Azure AI, CIEM's effective access and the Amazon S3 buckets Bedrock knowledge bases read go into Onam AI-SPM. It links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, shows identity risk where the IAM engine has recorded that identity's access, and links each Bedrock knowledge base to the S3 buckets it reads, taken from its configuration. The example shows an AI service, the identity it runs as, and the data store its Bedrock knowledge base reads, taken from configuration. The outputs are AI identity links, identity risk, AI-to-data links, guardrail and agent findings, a note that Onam does not send prompts to your models or call them, and configuration-based links.",
+      "How Onam shows what an AI service can reach: AWS and Azure AI, CIEM's effective access and the Amazon S3 buckets Bedrock knowledge bases read go into Onam Security AI-SPM. It links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, shows identity risk where the IAM engine has recorded that identity's access, and links each Bedrock knowledge base to the S3 buckets it reads, taken from its configuration. The example shows an AI service, the identity it runs as, and the data store its Bedrock knowledge base reads, taken from configuration. The outputs are AI identity links, identity risk, AI-to-data links, guardrail and agent findings, a note that Onam does not send prompts to your models or call them, and configuration-based links.",
   },
 
   // container-security: sub, painPoint (root pod, service account listing secrets, old image), mechanism

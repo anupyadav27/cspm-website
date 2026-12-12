@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 442" width="792" height="442" font-family="Inter, 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Onam AI: the read path and the write path</title>
+  <title id="t">Onam Agentic SOC: the read path and the write path</title>
   <desc id="d">A read passes three automatic gates and returns an answer with evidence from Onam Security&#x27;s inventory and graph. A write passes seven gates, one of them a person approving the exact change, then runs in a sandbox, is validated and produces evidence; a failed validation rolls back.</desc>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker></defs>
   <rect width="792" height="442" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -73,5 +73,5 @@
   <text x="542.0" y="398.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">If validation fails:</text>
   <text x="542.0" y="414.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">roll back and raise an incident</text>
   <text x="30.0" y="328.0" font-size="12.5" fill="#991B1B" font-weight="700">Execution in a customer</text>
-  <text x="30.0" y="346.0" font-size="12.5" fill="#991B1B" font-weight="700">cloud: on the roadmap</text>
+  <text x="30.0" y="346.0" font-size="12.5" fill="#991B1B" font-weight="700">cloud: live, after approval</text>
 </svg>

@@ -9,6 +9,7 @@ import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/request-demo")({
     seo({
       title: "Book a demo | Onam",
       description:
-        "Book a 45-minute demo of Onam Security or Onam AI, your AI security analyst, with someone who knows the product. No deck, no generic walkthrough.",
+        `Book a 45-minute demo of Onam Security or ${AI_PRODUCT}, your AI security analyst, with someone who knows the product. No deck, no generic walkthrough.`,
       path: "/request-demo",
     }),
   component: RequestDemo,
@@ -166,9 +167,9 @@ function RequestDemo() {
               {heading}
             </h1>
             <p className="mt-5 text-lg text-body leading-relaxed">
-              No deck. No generic walkthrough. A working session with someone who knows the product —
-              cloud, SaaS and code security, or Onam AI, your AI security analyst — and the problem it is
-              meant to solve.
+              No deck. No generic walkthrough. A working session with someone who knows the product
+              (cloud, SaaS and code security, or {AI_PRODUCT}, your AI security analyst) and the problem
+              it is meant to solve.
             </p>
             <p className="mt-4 text-sm text-body leading-relaxed">
               Would you rather try it yourself first?{" "}

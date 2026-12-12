@@ -15,19 +15,19 @@ import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
  * The AI product's visible name comes from AI_PRODUCT (owner, 11 Dec 2026: the AI security analyst
- * and agentic SOC are ONE product). The shared suite data still carries the older name, so every
- * component in this file renders through this view and shows one name on every page that uses it.
+ * and agentic SOC are ONE product). Every component in this file renders through this view and
+ * shows one name on every page that uses it. (The suite data no longer carries the older name in
+ * visible text, so the earlier text-rename helper was removed on 12 Dec 2026.)
  */
-const renameAi = (t: string) => t.replace(/Onam AI(?! Security| Assistant)/g, AI_PRODUCT);
 const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   ...p,
   name: p.key === "aiops" ? AI_PRODUCT : p.name,
   short: p.key === "aiops" ? AI_PRODUCT : p.short,
-  imageAlt: renameAi(p.imageAlt),
+  imageAlt: p.imageAlt,
   blurb:
     p.key === "aiops"
-      ? "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It carries out a fix only after a person approves that exact change."
-      : renameAi(p.blurb),
+      ? "The AI SOC that fixes, with your approval. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after a person approves that exact change."
+      : p.blurb,
   agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
 }));
 const suite = (k: SuiteKey) => SUITE_VIEW.find((x) => x.key === k)!;
@@ -303,7 +303,7 @@ export function OnamAiSpotlight() {
                   ["Sensitive values stay masked.", "Secrets, keys and data values are not shown in answers."],
                   [
                     "It acts only after a person approves.",
-                    "You see the diff and the rollback first, and the approval covers only that change.",
+                    "You see the exact change and how to undo it first, and the approval covers only that change.",
                   ],
                   [
                     "It can be stopped.",
@@ -329,7 +329,7 @@ export function OnamAiSpotlight() {
                 search={{ product: "aiops" }}
                 className="inline-flex items-center gap-2 rounded-[10px] border border-[#334155] px-5 py-3 text-[15px] font-semibold text-white transition hover:border-[#5A6A80]"
               >
-                Ask for early access
+                Book a demo
               </Link>
             </div>
           </div>
@@ -433,8 +433,8 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
           </h2>
           <p className="mt-3 text-[#475569]">
             Onam Security finds and ranks risk across cloud, SaaS and code. {AI_PRODUCT}, your AI
-            security analyst, investigates those findings and carries out a fix only after you
-            approve that exact change (early access).
+            security analyst and agentic SOC, investigates those findings and carries out a fix only
+            after you approve that exact change.
           </p>
         </div>
         <div className="mt-10 grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">

@@ -8,13 +8,14 @@ import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/company/contact")({
   head: () =>
     seo({
       title: "Contact | Onam",
       description:
-        "Get in touch with Onam about Onam Security or Onam AI — general questions, pre-sales, security disclosure, and privacy.",
+        `Get in touch with Onam about Onam Security or ${AI_PRODUCT}: general questions, pre-sales, security disclosure, and privacy.`,
       path: "/company/contact",
     }),
   component: ContactPage,

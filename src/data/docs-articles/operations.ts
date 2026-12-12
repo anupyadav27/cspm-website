@@ -8,10 +8,11 @@ import {
   OPS_LEVELS,
   type OpsAgent,
 } from "../operations";
+import { AI_PRODUCT } from "../ai-product";
 
 /**
- * Docs for Onam AI — your AI security analyst, for Onam Security (renamed from
- * "Onam AIOps" 17 Nov 2026; URLs stay /docs/operations/*). Agent articles are generated from
+ * Docs for Onam Agentic SOC (formerly Onam AI; before that "Onam AIOps"), your AI security analyst
+ * and agentic SOC for Onam Security. URLs stay /docs/operations/*. Agent articles are generated from
  * src/data/operations.ts so the docs and the product page cannot disagree about an agent's
  * status, tools or limits. Honesty rules are in the header of that file.
  */
@@ -65,21 +66,21 @@ ${a.limits}
 function agentArticle(slug: (typeof AGENT_DOC_SLUGS)[number]): DocArticle {
   const agents = OPS_AGENTS.filter((a) => a.slug === slug);
   const first = agents[0];
-  const title = slug === "automation-agent" ? "Automation Agent" : first.name;
+  const title = slug === "automation-agent" ? "Automation step" : first.name;
   const intro =
     slug === "automation-agent"
-      ? "The Automation Agent works in two modes: a planner that turns a recommendation into a reversible change proposal, and an actor that may execute only from an approval."
-      : `The ${first.name} — ${first.question.charAt(0).toLowerCase()}${first.question.slice(1)}`;
+      ? "The Automation step works in two modes: a planner that turns a recommendation into a reversible change proposal, and an actor that carries out the fix only from an approval."
+      : `The ${first.name}: ${first.question.charAt(0).toLowerCase()}${first.question.slice(1)}`;
   return {
     slug: `operations/agents/${slug}`,
     title,
-    breadcrumb: `Onam AI / Agents / ${title}`,
+    breadcrumb: `${AI_PRODUCT} / Agents / ${title}`,
     body: `
 ${intro}
 
-Every agent in Onam AI is a versioned definition — purpose, level, skills, tools and permissions held as data — certified through scope review, security review, an evaluation suite and documentation before it can be enabled. See [how agents work](/docs/operations/concepts) and the [full roster](/docs/operations/agents).
+Every agent in ${AI_PRODUCT} is a versioned definition (purpose, level, skills, tools and permissions held as data), certified through scope review, security review, an evaluation suite and documentation before it can be enabled. See [how agents work](/docs/operations/concepts) and the [full roster](/docs/operations/agents).
 ${agents.map(agentSection).join("\n---\n")}
-> Status labels mean exactly what [Availability](/docs/operations/availability) says. Nothing marked “On the roadmap” is offered today.
+> Status labels mean exactly what [Availability](/docs/operations/availability) says. Nothing marked “Planned” is offered today.
 `,
   };
 }
@@ -87,34 +88,35 @@ ${agents.map(agentSection).join("\n---\n")}
 export const articles: DocArticle[] = [
   {
     slug: "operations/overview",
-    title: "Onam AI overview",
-    breadcrumb: "Onam AI / Overview",
+    title: `${AI_PRODUCT} overview`,
+    breadcrumb: `${AI_PRODUCT} / Overview`,
     body: `
-Onam AI is your AI security analyst for Onam Security. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim, masks sensitive values, and suggests fixes. It changes nothing without a person’s approval.
+${AI_PRODUCT} (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. An applied fix can be undone.
 
-> **Status: Early access.** Onam AI runs on the Onam platform and is enabled per organisation by invitation, starting with AWS and the Onam Security inventory and findings. Organisations start at the “propose” ceiling: agents answer, investigate and propose; nothing changes your cloud. See [Availability](/docs/operations/availability) for every capability’s status.
+> **Status: Live.** ${AI_PRODUCT} works over the Onam Security inventory and findings, starting with AWS. Four agents work today: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
 
 ## What it is
 
-A real security question usually spans several views — posture, identity, network, data security, attack paths — and today someone joins the answers by hand. Onam AI adds a workspace above Onam Security, which already knows your cloud:
+A real security question usually spans several views (posture, identity, network, data security, attack paths), and today someone joins the answers by hand. ${AI_PRODUCT} adds a workspace above Onam Security, which already knows your cloud:
 
 - An **orchestrator** turns your question into a visible plan and routes each step to a specialist agent.
-- **Specialist agents** — Asset, Security, Compliance, Data and Automation — each with a declared job, permissions and limits. The Asset and Security agents work today; Compliance and Data are in development.
+- **Four specialist agents** (Asset, Security, Compliance and Data), each with a declared job, permissions and limits, plus the **Automation step** that drafts and carries out an approved fix.
 - **Evidence** on every claim: the skill, query, rows and scan behind each number.
 - **Masking**: answers name the resource and the finding; secrets, keys and sensitive data values are masked.
-- **Suggested fixes**: a fix for a finding, with its rollback, for a person to decide.
+- **Fixes carried out after approval**: the exact change for a finding, with its undo plan, applied once a person approves it.
+- **Routing and tickets**: each finding goes to the team that owns it, with a Jira or ServiceNow ticket.
 - An **approval centre** where every proposed change is decided by a named person, diff first.
 - An **audit trail** of every turn, tool call, decision and approval, append-only and hash-chained.
 
 ## What it is not
 
 - **Not a chatbot.** A chatbot answers. This plans, investigates, proposes and records.
-- **Not autonomous.** Every change to a customer cloud passes a human approval gate. No setting removes it.
+- **Not unsupervised.** Every change to a customer cloud passes a human approval gate. No setting removes it.
 - **Not a second scanner.** Agents reason over the data Onam Security already resolved. An agent that re-scans your cloud is a bug.
 
 ## How it relates to the AI Assistant
 
-The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to every customer today: ask questions about your findings and get cited answers. Onam AI is the workspace above it — plans, tasks, suggested fixes, approvals and an audit trail across specialist agents.
+The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to every customer today: ask questions about your findings and get cited answers. ${AI_PRODUCT} is the workspace above it: plans, tasks, approved fixes, routing, tickets and an audit trail across specialist agents.
 
 ## Read next
 
@@ -129,9 +131,9 @@ The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to 
   {
     slug: "operations/availability",
     title: "Availability and status",
-    breadcrumb: "Onam AI / Availability",
+    breadcrumb: `${AI_PRODUCT} / Availability`,
     body: `
-What in Onam AI you can use today, what is in early access or development, and what is on the roadmap — stated plainly, capability by capability.
+What in ${AI_PRODUCT} is live today and what is still planned, stated plainly, capability by capability.
 
 ## What the labels mean
 
@@ -157,19 +159,19 @@ ${OPS_AGENTS.map((a) => `| [${a.name}](/docs/operations/agents/${a.slug}) | ${a.
 |---|---|---|
 ${OPS_USE_CASES.map((u) => `| ${u.title} | ${u.agents} | ${label(u.status)} |`).join("\n")}
 
-## Getting early access
+## Getting started
 
-Early access is by invitation. Onam enables your organisation, connects the agents to your Onam Security data, and sets your autonomy ceiling to “propose”. [Ask for early access](/request-demo).
+Onam connects the agents to your Onam Security data and sets your autonomy ceiling with you. [Book a demo](/request-demo).
 
-> Executing changes in your cloud is not offered in early access. When it is, it will need a write role you create in your own account and an autonomy ceiling you raise yourself — and every change will still need a person’s approval.
+> Carrying out a fix in your cloud uses a write role you create in your own account, and every change still needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
 `,
   },
   {
     slug: "operations/concepts",
     title: "Concepts: agents, skills, tools, tasks and approvals",
-    breadcrumb: "Onam AI / Concepts",
+    breadcrumb: `${AI_PRODUCT} / Concepts`,
     body: `
-The words Onam AI uses, each with one meaning. Permissions are only reasonable when these are never used interchangeably.
+The words ${AI_PRODUCT} uses, each with one meaning. Permissions are only reasonable when these are never used interchangeably.
 
 ## The vocabulary
 
@@ -215,11 +217,11 @@ Cloud facts change; a remembered fact goes stale silently. Agents read the curre
   {
     slug: "operations/workspace",
     title: "The workspace",
-    breadcrumb: "Onam AI / Workspace",
+    breadcrumb: `${AI_PRODUCT} / Workspace`,
     body: `
-The Onam AI workspace is shaped like team chat and behaves like an operations console: plans, evidence, approvals and an audit trail around the conversation.
+The ${AI_PRODUCT} workspace is shaped like team chat and behaves like an operations console: plans, evidence, approvals and an audit trail around the conversation.
 
-> **Status: Early access.** Screens below are described from the design; the illustrations on the [product page](/onam-ai#workspace) are mockups with sample data, not screenshots.
+> **Status: Live.** The illustrations on the [product page](/onam-ai#workspace) are mockups with sample data, not screenshots.
 
 ## Three rules
 
@@ -270,11 +272,11 @@ Enable or disable agents for your organisation, set the autonomy ceiling, budget
   {
     slug: "operations/orchestrator",
     title: "The orchestrator",
-    breadcrumb: "Onam AI / Orchestrator",
+    breadcrumb: `${AI_PRODUCT} / Orchestrator`,
     body: `
 The orchestrator turns a request into a plan, routes each step to a specialist agent, joins the results and surfaces conflicts. It never answers on its own.
 
-> **Status: Early access.**
+> **Status: Live.**
 
 ## What it does
 
@@ -316,9 +318,9 @@ Permission denied is reported as “not authorised”, never as “no data”. A
   {
     slug: "operations/agents",
     title: "The specialist agents",
-    breadcrumb: "Onam AI / Agents",
+    breadcrumb: `${AI_PRODUCT} / Agents`,
     body: `
-Onam AI has five specialist agent roles — Asset, Security, Compliance, Data and Automation — each with a declared job, level, skills, tools and limits. Automation works in two modes: planner and actor.
+${AI_PRODUCT} has four specialist agents (Asset, Security, Compliance and Data), each with a declared job, level, skills, tools and limits, plus the Automation step, which works in two modes: planner and actor.
 
 ![The orchestrator routes to read-and-recommend agents and proposing agents; proposals pass a human approval gate before the automation actor may execute.](/diagrams/ops-agent-roster.svg)
 
@@ -346,11 +348,11 @@ No agent is enabled until it passes four gates, each producing a recorded artifa
   {
     slug: "operations/governance",
     title: "Governance and approvals",
-    breadcrumb: "Onam AI / Governance",
+    breadcrumb: `${AI_PRODUCT} / Governance`,
     body: `
-How Onam AI decides what an agent may do, how risk is classified, and how a person approves a change before anything is applied.
+How ${AI_PRODUCT} decides what an agent may do, how risk is classified, and how a person approves a change before anything is applied.
 
-> The approval centre is in **early access**. Executing an approved change in a customer cloud is **on the roadmap**.
+> The approval centre is **live**. ${AI_PRODUCT} carries out a fix in a customer cloud only after a person approves that exact change, and an applied fix can be undone. Auto-run of safe fixes is off by default.
 
 ## Principles, in priority order
 
@@ -400,7 +402,7 @@ An approval link in an email or chat message only opens the workspace — it nev
 
 ## Autonomy ceiling and kill switch
 
-Your organisation sets how far agents may go: read → analyse → recommend → simulate → propose → execute. Early access starts at **propose**. The kill switch in Settings stops all agent activity for your organisation; tasks in flight are cancelled safely and nothing already executed is reverted.
+Your organisation sets how far agents may go: read → analyse → recommend → simulate → propose → execute. Every execute step still waits for a person’s approval. The kill switch in Settings stops all agent activity for your organisation; tasks in flight are cancelled safely and nothing already executed is reverted.
 
 ## Audit
 
@@ -410,9 +412,9 @@ Every agent turn, tool call, decision, approval and action is recorded with acto
   {
     slug: "operations/security",
     title: "Security and AI safety",
-    breadcrumb: "Onam AI / Security",
+    breadcrumb: `${AI_PRODUCT} / Security`,
     body: `
-Onam AI is designed on the assumption that a model can be fooled. The controls that protect your cloud sit in code, in the call path.
+${AI_PRODUCT} is designed on the assumption that a model can be fooled. The controls that protect your cloud sit in code, in the call path.
 
 ## Tenant isolation at every layer
 
@@ -424,7 +426,7 @@ An agent is an untrusted principal. It has an identity on every call; its scope 
 
 ## Prompt injection
 
-Text in your cloud — resource tags, object keys, policy descriptions, finding titles, commit messages — can be written by an attacker. Onam AI treats all of it as untrusted:
+Text in your cloud (resource tags, object keys, policy descriptions, finding titles, commit messages) can be written by an attacker. ${AI_PRODUCT} treats all of it as untrusted:
 
 1. **Structured tool output only.** Free text from your cloud travels in designated fields, never spliced into instructions.
 2. **Instruction and data separated.** Untrusted content is delimited and labelled as data.
@@ -448,17 +450,17 @@ All inference goes through one model gateway: approved models only, in the regio
 
 Every agent level has ceilings on tool calls and time, every task a cost ceiling, and repeated identical calls are detected and stopped. When a ceiling is reached, the task stops and reports what was spent and what is left undone.
 
-## Execution sandbox (on the roadmap)
+## Execution sandbox
 
-When execution is offered, changes will run in an isolated namespace holding the only write credential: default-deny egress allowlisted per action, a short-lived role scoped to the target, one action per container, a hard time limit, and every call captured as evidence.
+Approved changes run in an isolated namespace holding the only write credential: default-deny egress allowlisted per action, a short-lived role scoped to the target, one action per container, a hard time limit, and every call captured as evidence.
 `,
   },
   {
     slug: "operations/architecture",
     title: "Architecture",
-    breadcrumb: "Onam AI / Architecture",
+    breadcrumb: `${AI_PRODUCT} / Architecture`,
     body: `
-The block architecture of Onam AI: eight blocks on the request path, a control plane beside them, and three forks — read, execute, infer.
+The block architecture of ${AI_PRODUCT}: eight blocks on the request path, a control plane beside them, and three forks: read, execute, infer.
 
 ![Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, the execution sandbox and approved models, with governance, policy, approval and audit beside them.](/diagrams/ops-block-architecture.svg)
 
@@ -471,7 +473,7 @@ The block architecture of Onam AI: eight blocks on the request path, a control p
 | C · Orchestration | Orchestrator, task service, workflow engine | Read security data, or decide whether a control applies |
 | D · Agents | Agent runtime, registry, context engine, memory | Call a tool directly, or change its own scope |
 | E · Capability | Skill runtime, tool gateway, model gateway | Let unsanitised text back into the model’s context |
-| F · Intelligence | Cloud Estate Intelligence | Write anything, or guess an identity mapping |
+| F · Intelligence | Cloud Context layer | Write anything, or guess an identity mapping |
 | G · Execution | The execution sandbox | Start without an approval record |
 | H · Models | Approved model providers | Receive data outside the permitted provider or region |
 
@@ -485,9 +487,9 @@ Governance (kill switch, registries), the policy engine (permissions, risk class
 
 Reading passes entitlement, agent scope and the tenant filter, and returns an answer with evidence. Writing passes entitlement, agent scope, the actor level, an execute permission, a policy risk class, a person approving the exact change and a drift check — then runs in the sandbox, is validated, and rolls back on failure.
 
-## Cloud Estate Intelligence
+## Cloud Context layer
 
-A read-only layer over what Onam Security already found. It reads published contract views of its data — never their own tables — resolves every resource to one canonical identity, stamps every row with when it was observed, and says which sources were unavailable. In early access it carries the Onam Security inventory, assets and findings; relationships, exposure, attack paths and compliance results are being connected.
+A read-only layer over what Onam Security already found. It reads published contract views of its data (never their own tables), resolves every resource to one canonical identity, stamps every row with when it was observed, and says which sources were unavailable. It carries the Onam Security inventory, assets, findings, relationships, exposure, attack paths, compliance results and data classification.
 
 ## Five architectural commitments
 
@@ -497,7 +499,7 @@ A read-only layer over what Onam Security already found. It reads published cont
 4. Identity comes only from the platform gateway.
 5. Agent records live alongside the platform’s own, under the same tenancy rules.
 
-The product page has the same design with diagrams: [How Onam AI is designed](/onam-ai/architecture).
+The product page has the same design with diagrams: [How ${AI_PRODUCT} is designed](/onam-ai/architecture).
 `,
   },
 ];

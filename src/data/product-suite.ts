@@ -247,7 +247,7 @@ export const SUITE: SuiteProduct[] = [
       "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It carries out a fix only after a person approves that exact change.",
     image: "/images/products/onam-ai.svg",
     imageAlt:
-      `Drawing of ${AI_PRODUCT}'s suggested fixes: each fix, the evidence behind it, and whether a person approved it.`,
+      `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
     imageLabel: "Drawing, sample data",
     docs: "/docs/operations/overview",
     groups: [

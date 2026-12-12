@@ -1,5 +1,5 @@
 /**
- * Onam AI — your AI security analyst, for Onam Security. One source of truth for the
+ * Onam Agentic SOC (formerly Onam AI): the AI SOC that fixes, with your approval. One source of truth for the
  * flagship page (/onam-ai), the design page (/onam-ai/architecture) and the docs section
  * (/docs/operations/*, URLs kept stable).
  *
@@ -14,13 +14,18 @@
  *   levels, permissions, orchestrator), 04 (UX), 05 (block architecture), 08 (security),
  *   09 (governance), 10 (approval model), 11 (MVP), 12 (roadmap), 15 (use cases); agents/*.yaml.
  *
- * HONESTY RULES FOR THIS FILE — read before editing a status:
- *   - "available"   = a customer can use it today in Onam Security. Only the AI Assistant.
- *   - "early"       = running on the Onam platform, enabled per organisation by Onam,
- *                     autonomy starting at "propose". Reads Onam Security inventory and findings.
- *   - "development" = built or specified, but its data feed or enablement is not in place yet.
- *   - "roadmap"     = not offered. Includes executing changes in a customer cloud (built and
- *                     tested, enabled for no customer) and clouds other than AWS for actions.
+ * Owner ruling 12 Dec 2026 (facts: product.yaml ai_product_fix_step; limits.yaml
+ * ops_agents_available_today, ops_no_change_execution, soc_undo_applied_fix,
+ * soc_routing_to_owner, soc_jira_servicenow_tickets): Onam Agentic SOC is LIVE. Four agents
+ * (Asset, Security, Compliance, Data); it carries out a fix after a person approves that exact
+ * change; undo, routing to the owner and Jira/ServiceNow tickets are live. Containment and
+ * runtime response through EDR are planned. Auto-run of safe fixes is off by default.
+ *
+ * STATUS KEYS (the keys are internal; only the labels render):
+ *   - "available"   = in Onam Security today, for every customer. Only the AI Assistant.
+ *   - "early"       = live in Onam Agentic SOC (label "Live"). The key name is historical.
+ *   - "development" = built or specified, not offered yet.
+ *   - "roadmap"     = planned, not offered (label "Planned"). Includes containment and EDR.
  *   No counts of skills/tools/tests appear: none is cleared.
  */
 
@@ -38,9 +43,9 @@ export const OPS_STATUS: Record<
     border: "#A7F3D0",
   },
   early: {
-    label: "Early access",
+    label: "Live",
     meaning:
-      "Running on the Onam platform and enabled per organisation by invitation. Agents answer and propose; nothing changes your cloud.",
+      "Live in Onam Agentic SOC. Agents answer and propose; a change runs only after a person approves that exact change.",
     fg: "#1D4ED8",
     bg: "#EFF4FF",
     border: "#C7D7FE",
@@ -53,15 +58,15 @@ export const OPS_STATUS: Record<
     border: "#FDE68A",
   },
   roadmap: {
-    label: "On the roadmap",
-    meaning: "Designed, not offered. No date is promised.",
+    label: "Planned",
+    meaning: "Designed, not offered yet. No date is promised.",
     fg: "#475569",
     bg: "#F1F5F9",
     border: "#CBD5E1",
   },
 };
 
-export const OPS_PRODUCT = "Onam AI";
+/* The product name lives in one place: AI_PRODUCT in ./ai-product (OPS_PRODUCT was removed 12 Dec 2026). */
 
 export type OpsAgent = {
   id: string;
@@ -95,7 +100,7 @@ export const OPS_LEVELS: {
     name: "Investigator",
     reads: "Any Onam Security data it is granted",
     writes: "Its own investigation notes",
-    approval: "None — it cannot change anything",
+    approval: "None: it cannot change anything",
   },
   {
     level: "L2",
@@ -130,15 +135,15 @@ export const OPS_AGENTS: OpsAgent[] = [
     authority: "Read and recommend",
     color: "#0F766E",
     status: "early",
-    statusNote: "Reads the Onam Security inventory today.",
+    statusNote: "Live. Reads the Onam Security inventory.",
     question: "What do we have, how is it connected, and what is a crown jewel?",
     purpose:
-      "Answers asset questions from Onam Security's own inventory: what exists, how it is connected, what depends on what (the blast radius of a change), which assets are crown jewels, and who owns them — never by re-scanning.",
+      "Answers asset questions from Onam Security's own inventory: what exists, how it is connected, what depends on what (the blast radius of a change), which assets are crown jewels, and who owns them, never by re-scanning.",
     does: [
       "Finds and summarises assets by cloud, account, region, type, environment and criticality",
       "Maps relationships and dependencies between resources, for the blast radius of a finding or a fix",
       "Identifies crown-jewel assets and classifies assets",
-      "Attributes ownership from tags and records, stating the source and confidence — or saying the owner is unattributed",
+      "Attributes ownership from tags and records, stating the source and confidence, or saying the owner is unattributed",
     ],
     skills: [
       "discover_assets",
@@ -166,10 +171,10 @@ export const OPS_AGENTS: OpsAgent[] = [
     authority: "Read and recommend",
     color: "#1D4ED8",
     status: "early",
-    statusNote: "Reads findings today; exposure and attack-path context are being connected.",
+    statusNote: "Live. Reads findings, exposure and attack paths from Onam Security.",
     question: "What is exposed, how can it be reached, and how bad is it?",
     purpose:
-      "Determines what is exposed, how it can be reached, how bad that is and what should be done — always over Onam Security findings and inventory.",
+      "Determines what is exposed, how it can be reached, how bad that is and what should be done, always over Onam Security findings and inventory.",
     does: [
       "Queries and triages findings across the Onam Security engines",
       "Explains exposure, identity and network risk for a set of assets",
@@ -197,7 +202,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "cloud.identity.read",
       "cloud.audit.read",
     ],
-    never: ["Apply a fix", "Probe your network itself", "Report a finding it cannot cite"],
+    never: ["Apply a fix itself (the Automation step does that, after approval)", "Probe your network itself", "Report a finding it cannot cite"],
     limits:
       "Exposure is as the engines computed it at the last scan; a rule changed since then is not reflected.",
   },
@@ -209,11 +214,11 @@ export const OPS_AGENTS: OpsAgent[] = [
     levelName: "Investigator",
     authority: "Read and recommend",
     color: "#4338CA",
-    status: "development",
-    statusNote: "Waits on the compliance-results feed.",
+    status: "early",
+    statusNote: "Live. Reads Onam Security's compliance results.",
     question: "Which controls hold, which do not, and where is the evidence?",
     purpose:
-      "States which controls hold and which do not, and produces evidence an auditor can follow — dated, retained and re-derivable.",
+      "States which controls hold and which do not, and produces evidence an auditor can follow: dated, retained and re-derivable.",
     does: [
       "Assesses posture against a framework and maps controls to policies",
       "Validates one control across your cloud accounts",
@@ -249,11 +254,11 @@ export const OPS_AGENTS: OpsAgent[] = [
     levelName: "Investigator",
     authority: "Read and recommend",
     color: "#7C3AED",
-    status: "development",
-    statusNote: "Waits on the exposure and relationship feeds.",
+    status: "early",
+    statusNote: "Live. Reads data classification and exposure from Onam Security.",
     question: "What data is where, how sensitive is it, and who can reach it?",
     purpose:
-      "Says what data exists where, how sensitive it is, who can reach it and where it flows — classifications, counts and locations, never the values.",
+      "Says what data exists where, how sensitive it is, who can reach it and where it flows: classifications, counts and locations, never the values.",
     does: [
       "Finds sensitive data stores and their classification",
       "Analyses who and what can reach a data store",
@@ -279,16 +284,16 @@ export const OPS_AGENTS: OpsAgent[] = [
   {
     id: "automation_planner",
     slug: "automation-agent",
-    name: "Automation Agent — planner",
+    name: "Automation step: planner",
     level: "L2",
     levelName: "Proposer",
     authority: "Propose",
     color: "#BE185D",
-    status: "development",
-    statusNote: "Proposal flow is built; blast-radius inputs are being connected.",
+    status: "early",
+    statusNote: "Live. Drafts the exact change and how to undo it, for a person to approve.",
     question: "How exactly should this be changed, and how do we undo it?",
     purpose:
-      "Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run — writing nothing outside the proposal.",
+      "Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run, writing nothing outside the proposal.",
     does: [
       "Builds the exact change artifact and its rollback artifact",
       "Assesses blast radius from recorded dependencies and recent activity",
@@ -310,47 +315,46 @@ export const OPS_AGENTS: OpsAgent[] = [
       "cloud.audit.read",
       "cloud.change.plan",
     ],
-    never: ["Apply a change", "Approve anything — agents cannot hold approval authority"],
+    never: ["Apply a change", "Approve anything: agents cannot hold approval authority"],
     limits:
       "Blast radius comes from recorded dependencies and recent activity and may miss traffic the platform does not observe.",
   },
   {
     id: "automation_actor",
     slug: "automation-agent",
-    name: "Automation Agent — actor",
+    name: "Automation step: actor",
     level: "L3",
     levelName: "Actor",
     authority: "Execute an approved change",
     color: "#BE185D",
-    status: "roadmap",
-    statusNote: "Built and tested in the platform; not enabled for any customer.",
+    status: "early",
+    statusNote: "Live. Carries out a fix only after a person approves that exact change; auto-run of safe fixes is off by default.",
     question: "Apply exactly what was approved, check it worked, undo it if not.",
     purpose:
       "Executes an approved change against an unchanged target inside an isolated sandbox, validates the result, rolls back on failure and produces the evidence package.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
-      "Applies the approved artifact — nothing wider — with short-lived, scoped credentials",
+      "Applies the approved artifact, nothing wider, with short-lived, scoped credentials",
       "Validates the result and rolls back automatically on failure",
       "Stores the before state, the commands and the after state as evidence",
     ],
     skills: ["execute_change", "validate_change", "rollback_change", "produce_execution_evidence"],
     tools: [
       "cloud.*.write (scoped, one hour)",
-      "repo.pull_request",
       "cloud.change.plan",
       "evidence.store",
     ],
     never: [
-      "Start from chat — only from an approval record",
+      "Start from chat: only from an approval record",
       "Widen a change beyond the approved artifact",
       "Continue past a failed validation",
     ],
     limits:
-      "Requires you to create a write role in your own cloud account and to raise your autonomy ceiling past “propose”.",
+      "Runs with a write role you create in your own cloud account, and only on an approved change. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
 ];
 
-/** The five specialist roles (Automation counted once, in two modes). */
+/** Four agents plus the Automation step that drafts and carries out an approved fix. */
 export const OPS_AGENT_ROLES = ["Asset", "Security", "Compliance", "Data", "Automation"] as const;
 
 export type OpsFeature = { name: string; status: OpsStatus; detail: string };
@@ -360,24 +364,24 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "AI Assistant in Onam Security",
     status: "available",
     detail:
-      "Ask questions about your posture in plain language; specialists query your findings and cite them. Read-only.",
+      "Ask questions about your posture in plain language; specialists query your findings and cite them. Read-only. Part of Onam Security.",
   },
   {
     name: "Workspace",
     status: "early",
     detail:
-      "Ask Onam AI in plain language, each reply attributed to the agent that produced it, with a context panel for evidence, tasks and suggested fixes.",
+      "Ask Onam Agentic SOC in plain language, each reply attributed to the agent that produced it, with a context panel for evidence, tasks and proposed fixes.",
   },
   {
     name: "Orchestrator and visible plans",
     status: "early",
     detail:
-      "A multi-step question becomes a plan you can see — which agent, which skill, in which order — before and while it runs.",
+      "A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs.",
   },
   {
-    name: "Asset Agent and Security Agent",
+    name: "Four agents: Asset, Security, Compliance and Data",
     status: "early",
-    detail: "Assets, relationships, crown jewels, findings, exposure and attack paths over the Onam Security inventory and findings, on AWS first.",
+    detail: "Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first.",
   },
   {
     name: "Sensitive values masked",
@@ -394,7 +398,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Approval centre",
     status: "early",
     detail:
-      "One queue for every suggested change, diff first, with rollback and blast radius shown before the decision.",
+      "One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision.",
   },
   {
     name: "Activity and audit trail",
@@ -411,18 +415,28 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Kill switch and autonomy ceiling",
     status: "early",
     detail:
-      "Stop all agent activity for your organisation; cap how far agents may go — read, analyse, recommend, simulate, propose.",
+      "Stop all agent activity for your organisation; cap how far agents may go: read, analyse, recommend, simulate, propose, execute.",
   },
   {
-    name: "Compliance Agent and Data Agent",
-    status: "development",
-    detail: "Built; waiting on the compliance-results, exposure and relationship feeds.",
-  },
-  {
-    name: "Change proposals with rollback",
-    status: "development",
+    name: "Fix carried out after your approval",
+    status: "early",
     detail:
-      "Automation Planner proposals with exact change, rollback and dry run; blast-radius inputs are being connected.",
+      "The Automation step applies the exact change a person approved, in an isolated sandbox, validates it and rolls back on failure. Auto-run of safe fixes is off by default.",
+  },
+  {
+    name: "Undo an applied fix",
+    status: "early",
+    detail: "Every change is planned with its undo, so a fix that was applied can be reversed.",
+  },
+  {
+    name: "Routing to the owner",
+    status: "early",
+    detail: "Each finding goes to the person or team that owns the resource.",
+  },
+  {
+    name: "Jira and ServiceNow tickets",
+    status: "early",
+    detail: "Raises a Jira or ServiceNow ticket that carries the finding, its evidence and the fix.",
   },
   {
     name: "Pre-built workflows",
@@ -431,10 +445,9 @@ export const OPS_FEATURES: OpsFeature[] = [
       "Multi-step procedures such as audit preparation and exposure remediation, with approval steps built in.",
   },
   {
-    name: "Executing approved changes",
+    name: "Emergency containment and runtime response through EDR",
     status: "roadmap",
-    detail:
-      "The actor applies an approved change in an isolated sandbox, validates it and rolls back on failure. Built and tested; enabled for no customer.",
+    detail: "Planned. Blocking today goes through your own tools.",
   },
   {
     name: "Azure, Google Cloud and Kubernetes actions",
@@ -471,7 +484,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     agents: "Asset → Security",
     outcome:
       "A table of assets with exposure type and severity, with evidence on every row.",
-    approval: "None — read only",
+    approval: "None: read only",
     status: "early",
   },
   {
@@ -479,8 +492,8 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Is this finding real, and what does it actually reach?",
     agents: "Security → Asset",
     outcome:
-      "The finding in context: the resource, what depends on it (its blast radius), the attack paths it sits on and a suggested fix.",
-    approval: "None — read only",
+      "The finding in context: the resource, what depends on it (its blast radius), the attack paths it sits on and a proposed fix.",
+    approval: "None: read only",
     status: "early",
   },
   {
@@ -489,7 +502,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     agents: "Security",
     outcome:
       "Identities ranked by unused privilege, each with the policy and finding that shows it.",
-    approval: "None — read only",
+    approval: "None: read only",
     status: "early",
   },
   {
@@ -497,7 +510,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "We just connected this account. What should I worry about first?",
     agents: "Asset → Security",
     outcome: "An inventory summary, the crown jewels and the highest-risk findings for the new account, ready to export as a report.",
-    approval: "None — read only",
+    approval: "None: read only",
     status: "early",
   },
   {
@@ -505,16 +518,16 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Prove control 8.2 held all quarter.",
     agents: "Compliance → Data → Security",
     outcome: "Control status with dated evidence assembled into an audit package.",
-    approval: "None — read only",
-    status: "development",
+    approval: "None: read only",
+    status: "early",
   },
   {
     title: "Find sensitive data exposed publicly",
     ask: "Which public buckets hold regulated data?",
     agents: "Data → Security",
     outcome: "Data stores by classification and exposure, without ever reading the data itself.",
-    approval: "None — read only",
-    status: "development",
+    approval: "None: read only",
+    status: "early",
   },
   {
     title: "Create a remediation plan",
@@ -523,7 +536,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     outcome:
       "An exact change, its rollback, its blast radius and a dry run, waiting in the approval queue.",
     approval: "A human decides",
-    status: "development",
+    status: "early",
   },
   {
     title: "Execute an approved security remediation",
@@ -532,7 +545,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     outcome:
       "Applied in a sandbox, validated, rolled back automatically if validation fails, with the evidence package stored.",
     approval: "Required; two people for critical changes",
-    status: "roadmap",
+    status: "early",
   },
 ];
 
@@ -545,7 +558,7 @@ export const OPS_RISK_CLASSES: {
 }[] = [
   {
     cls: "Low",
-    approval: "None",
+    approval: "None for reads and analysis; a change such as adding a tag still waits for approval while auto-run is off (the default)",
     examples: "Any read or analysis; adding a tag; enabling a log",
     color: "#15803D",
   },
@@ -572,7 +585,7 @@ export const OPS_RISK_CLASSES: {
 /** docs/01 §3.1 — design commitments, stated as such. */
 export const OPS_COMMITMENTS: string[] = [
   "No change to your cloud without a human approval recorded against a named person. There is no autonomy setting that removes it.",
-  "No data derived from another customer, ever — not in a query, a cache, a prompt, a memory or a log line.",
+  "No data derived from another customer, ever: not in a query, a cache, a prompt, a memory or a log line.",
   "No answer it cannot ground in a tool call. “Unable to verify” is a designed answer, not an error.",
   "No agent can widen its own permissions, call an unregistered tool or use a model that is not approved.",
   "No workflow continues past a failed validation step.",

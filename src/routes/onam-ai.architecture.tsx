@@ -5,20 +5,21 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { DiagramFigure, OpsSection, StatusBadge } from "@/components/site/ops/OpsUi";
 import { OPS_LEVELS } from "@/data/operations";
 import { seo } from "@/lib/seo";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
- * How Onam AI is designed — block architecture, drawn from the agentic platform's
+ * How Onam Agentic SOC is designed: block architecture, drawn from the agentic platform's
  * docs/05 §1 (block architecture), docs/18 (architecture views), docs/03 (agents, permissions),
  * docs/08 (security) and docs/10 (approval). Diagrams live in public/diagrams/ops-*.svg.
- * Status badges follow src/data/operations.ts. Executing changes is ON THE ROADMAP.
+ * Status badges follow src/data/operations.ts. Executing an approved change is LIVE (owner ruling 12 Dec 2026).
  */
 
 export const Route = createFileRoute("/onam-ai/architecture")({
   head: () =>
     seo({
-      title: "How Onam AI is designed: architecture of the AI security analyst",
+      title: "How Onam Agentic SOC is designed: AI security analyst",
       description:
-        "Onam AI architecture: orchestrator, agent runtime, model and tool gateways, a read-only layer over Onam Security data, and a human approval gate before any change.",
+        "Onam Agentic SOC architecture: orchestrator, agents, model and tool gateways, a read-only layer over Onam Security data, and human approval before any change.",
       path: "/onam-ai/architecture",
     }),
   component: ArchitecturePage,
@@ -69,7 +70,7 @@ const BLOCKS: { id: string; name: string; contains: string; never: string }[] = 
   {
     id: "F",
     name: "Intelligence",
-    contains: "Cloud Estate Intelligence: estate query, graph, identity resolver",
+    contains: "Cloud Context layer: context query, graph, identity resolver",
     never: "Write anything, or guess an identity mapping",
   },
   {
@@ -173,7 +174,7 @@ function ArchitecturePage() {
             to="/onam-ai"
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2563EB] hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Onam AI
+            <ArrowLeft className="h-3.5 w-3.5" /> {AI_PRODUCT}
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-full border border-[#DBE7FE] bg-[#EFF4FF] px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest text-[#1D4ED8]">
@@ -185,10 +186,10 @@ function ArchitecturePage() {
             Where a person approves, and <span className="gradient-text">where the agents stop</span>.
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#475569]">
-            Onam AI, your AI security analyst, is a governed agent platform built above Onam Security,
-            which already knows your cloud. It reasons over its resolved data instead of re-scanning, sends every call
+            {AI_PRODUCT}, your AI security analyst and agentic SOC, is a governed agent platform built
+            above Onam Security, which already knows your cloud. It reasons over its resolved data instead of re-scanning, sends every call
             through one tool gateway and one model gateway, and puts a person between any
-            recommendation and any change. This page walks through the design, block by block.
+            recommendation and the fix it carries out. This page walks through the design, block by block.
           </p>
           <ol className="mt-8 flex flex-wrap items-center gap-2 text-[13px]">
             {SPINE.map((s, i) => (
@@ -226,7 +227,7 @@ function ArchitecturePage() {
         <DiagramFigure
           src="/diagrams/ops-block-architecture.svg"
           alt="Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, the execution sandbox and approved models, with a control-plane column of governance, policy, approval and audit beside them."
-          caption="Onam Security feeds Cloud Estate Intelligence; agents reach it only through the tool gateway; inference goes only through the model gateway; changes go only through the approval gate and the sandbox."
+          caption="Onam Security feeds the Cloud Context layer; agents reach it only through the tool gateway; inference goes only through the model gateway; changes go only through the approval gate and the sandbox."
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
           <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
@@ -273,11 +274,11 @@ function ArchitecturePage() {
 
       <OpsSection
         id="estate"
-        eyebrow="Cloud Estate Intelligence"
+        eyebrow="Cloud Context layer"
         title="Agents work from Onam Security’s resolved data instead of rediscovering your cloud"
         intro={
           <p>
-            Onam Security already scans your cloud. Cloud Estate Intelligence is a read-only layer
+            Onam Security already scans your cloud. The Cloud Context layer is a read-only layer
             over what it found: assets, relationships and findings.
             Agents query it instead of calling cloud APIs, which is the difference between an answer
             in seconds and an answer after a fresh scan. An agent that goes and scans your cloud
@@ -330,7 +331,7 @@ function ArchitecturePage() {
                   [
                     "Onam Security: relationships, exposure, attack paths, compliance results",
                     "How it connects, what is reachable, which controls hold",
-                    "development",
+                    "early",
                   ],
                 ] as const
               ).map(([src, what, st]) => (
@@ -509,12 +510,12 @@ function ArchitecturePage() {
         <div className="mt-8 rounded-2xl border border-[#E5E9F0] bg-white p-6">
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="font-display text-xl font-bold text-[#0B1220]">The execution sandbox</h3>
-            <StatusBadge status="roadmap" />
+            <StatusBadge status="early" />
           </div>
           <p className="mt-2 max-w-3xl text-[14px] text-[#475569]">
-            Built and tested in the platform; enabled for no customer yet. When it is, it will
-            require a write role you create in your own account and an autonomy ceiling you raise
-            past “propose”.
+            Live. A fix runs here only after a named person approves that exact change, with a write
+            role you create in your own account. An applied fix can be undone. Auto-run of safe fixes
+            is off by default.
           </p>
           <ul className="mt-4 grid gap-2 text-[14px] text-[#334155] md:grid-cols-2 [&>*]:min-w-0">
             {[
@@ -540,7 +541,7 @@ function ArchitecturePage() {
         title="A new surface on the existing platform"
         intro={
           <p>
-            Onam AI runs as its own service group on the Onam platform, behind the same
+            {AI_PRODUCT} runs as its own service group on the Onam platform, behind the same
             gateway, session and organisation model as Onam Security. It introduces no new identity
             or tenancy mechanism: identity reaches it only from the gateway, every table carries the
             tenant, and its data stays in the region agreed with you.
@@ -550,7 +551,7 @@ function ArchitecturePage() {
       >
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 [&>*]:min-w-0">
           {[
-            "Never touches a product database directly. All reads go through Cloud Estate Intelligence",
+            "Never touches a product database directly. All reads go through the Cloud Context layer",
             "Nothing reaches a customer cloud except through the tool gateway and the sandbox",
             "No component holds a model SDK; inference goes through the model gateway",
             "Identity and tenant come only from the platform gateway",
@@ -565,7 +566,7 @@ function ArchitecturePage() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <BrandButton to="/onam-ai">Back to Onam AI</BrandButton>
+          <BrandButton to="/onam-ai">Back to {AI_PRODUCT}</BrandButton>
           <BrandButton href="/docs/operations/governance" variant="secondary">
             Governance and safety docs <ArrowRight className="h-4 w-4" />
           </BrandButton>

@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileSearch, ListChecks, Lock } from "@/components/site/icons";
 import { StatusBadge } from "./OpsUi";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
- * Promotional band for Onam AI, used on the Onam Security hub (/platform).
- * Keep the "Early access" badge: the workspace is enabled per organisation by invitation and
- * agents cannot change a customer's cloud (see src/data/operations.ts).
+ * Promotional band for the AI product (AI_PRODUCT), used on the Onam Security hub (/platform).
+ * Live per the owner ruling of 12 Dec 2026; it carries out a fix only after a person approves that
+ * exact change (see src/data/operations.ts).
  */
 export function OpsBand() {
   return (
@@ -14,27 +15,26 @@ export function OpsBand() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[12px] font-bold uppercase tracking-widest text-[#93B4F8]">
-              Onam AI
+              {AI_PRODUCT}
             </span>
             <StatusBadge status="early" />
           </div>
           <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white md:text-[40px]">
-            Your AI security analyst — it suggests fixes and changes nothing without your
-            approval.
+            The AI SOC that fixes, with your approval.
           </h2>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#CBD5E1]">
-            Ask Onam AI about your assets, findings, attack paths and data security. The Asset agent
-            and the Security agent work today in early access; Compliance, Data and Automation are in
-            development. Answers cite the
-            evidence for every number and mask sensitive values, and suggested fixes wait for a
-            person to decide, with every step on the record.
+            Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Four agents
+            work today: Asset, Security, Compliance and Data. Answers cite the evidence for every
+            number and mask sensitive values. It routes each finding to its owner, raises Jira or
+            ServiceNow tickets, and carries out the fix after a person approves that exact change,
+            with every step on the record.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/onam-ai"
               className="inline-flex items-center gap-2 rounded-[10px] bg-[#2563EB] px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-[#1D4ED8]"
             >
-              Meet Onam AI <ArrowRight className="h-4 w-4" />
+              Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/onam-ai/architecture"
@@ -59,8 +59,8 @@ export function OpsBand() {
               ],
               [
                 Lock,
-                "Suggests fixes; a person approves every change",
-                "Diff first, rollback shown, bound to the exact change.",
+                "Fixes after a person approves the exact change",
+                "Diff first, undo plan shown, bound to the exact change.",
               ],
             ] as const
           ).map(([Icon, t, b]) => (

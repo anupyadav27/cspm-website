@@ -1,4 +1,6 @@
 import type { DocArticle } from "./types";
+import { AI_PRODUCT } from "@/data/ai-product";
+import { CSPM_POSTURE_RULES, FRAMEWORKS, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -7,7 +9,7 @@ export const articles: DocArticle[] = [
     breadcrumb: "Platform / Introduction",
     body: `
 
-Onam is **Onam Security** — cloud security, SaaS security and code security on one security graph — with **Onam AI**, your AI security analyst (early access). You connect each cloud account, SaaS platform and code repository once, and everything works from that connection — in the same console, behind the same login.
+Onam is two products. **Onam Security** is cloud security, SaaS security and code security on one security graph: it finds and ranks risk and gives a fix prompt for your own AI. **${AI_PRODUCT}** is your AI security analyst and agentic SOC: it carries out the fix after you approve that exact change. You connect each cloud account, SaaS platform and code repository once, and everything works from that connection, in the same console, behind the same login.
 
 This page explains what each part answers and how the documentation is organised.
 
@@ -18,10 +20,10 @@ This page explains what each part answers and how the documentation is organised
 | **Cloud security** | Is my cloud secure, and what do I fix first? CSPM, CIEM, DSPM, AI security, vulnerabilities and workloads (CWPP), attack paths, threat detection and compliance | [Security overview](/docs/security/overview) |
 | **SaaS security** | Are Microsoft 365, Google Workspace, GitHub, Snowflake and our other SaaS platforms configured safely? | [Security overview](/docs/security/overview) |
 | **Code security** | What is wrong in our code before it ships? SAST, secrets, IaC, SCA with an SBOM, and DAST | [Code security overview](/docs/code-security/overview) |
-| **Onam AI** *(early access)* | Can I ask my security data a question and get an answer I can check? | [Onam AI overview](/docs/operations/overview) |
+| **${AI_PRODUCT}** | Can I ask my security data a question, get an answer I can check, and have the fix carried out once I approve it? | [${AI_PRODUCT} overview](/docs/operations/overview) |
 
-- **Onam Security** evaluates your inventory for misconfiguration, identity, data, network, workload and runtime risk, and correlates the results on one security graph — see the [Security overview](/docs/security/overview).
-- **Onam AI** answers questions about your findings, attack paths and data security, with evidence on every claim and sensitive values masked. It suggests fixes; a person approves every change. It is in [early access](/docs/operations/availability).
+- **Onam Security** evaluates your inventory for misconfiguration, identity, data, network, workload and runtime risk, and correlates the results on one security graph. See the [Security overview](/docs/security/overview).
+- **${AI_PRODUCT}** answers questions about your findings, attack paths and data security, with evidence on every claim and sensitive values masked. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. See [Availability](/docs/operations/availability).
 
 ## Connect once
 
@@ -33,7 +35,7 @@ Everything works from **one connection per cloud account**. Onboarding uses a re
 | --- | --- | --- |
 | Platform | This introduction, a quickstart, core concepts, and connection guides for every cloud | [Quickstart](/docs/getting-started/quickstart) |
 | Onam Security | Features, data security (DSPM), code security, identity (CIEM), compliance, security architecture | [Security overview](/docs/security/overview) |
-| Onam AI | Agents, workspace, orchestrator, approvals and AI safety — with each capability's status | [Onam AI overview](/docs/operations/overview) |
+| ${AI_PRODUCT} | Agents, workspace, orchestrator, approvals and AI safety, with each capability's status | [${AI_PRODUCT} overview](/docs/operations/overview) |
 | Trust & reference | How Onam secures your data, the REST API, finding schema, integrations, RBAC and SSO, release notes | [Trust Center](/docs/trust/security) |
 
 ## Next steps
@@ -90,10 +92,10 @@ The first scan starts automatically once validation passes (you can also trigger
 
 1. **Credential validation** — the role is assumed and its permissions confirmed.
 2. **Discovery and Inventory (DI)** — multi-phase enumeration of every resource in the account, written to \`asset_inventory\` with cross-resource links in \`asset_relationships\`.
-3. **Rule evaluation** — the posture engine evaluates the inventory against 11,856 posture rule definitions, producing PASS, FAIL or ERROR per resource per rule.
+3. **Rule evaluation**: the posture engine evaluates the inventory against ${fmt(CSPM_POSTURE_RULES)} posture rule definitions, producing PASS, FAIL or ERROR per resource per rule.
 4. **Engine fan-out** — the domain engines (CIEM, data security, network, container, vulnerability, and the rest) run in parallel against the same inventory.
 5. **Attack path build** — assets, relationships, and findings are loaded into the security graph and traversed from entry points to crown jewels.
-6. **Compliance and risk** — findings map onto 144 framework control catalogs (119 with automated checks), then risk quantification gives Critical and High findings a FAIR-style loss estimate in dollars.
+6. **Compliance and risk**: findings map onto ${fmt(FRAMEWORKS)} framework control catalogs (119 with automated checks), then risk quantification gives Critical and High findings a FAIR-style loss estimate in dollars.
 
 Watch progress on the **Scans** page. Findings appear as each stage completes — you don't have to wait for the pipeline to finish.
 
@@ -182,7 +184,7 @@ The platform runs 30 engines; each is a service responsible for one security dom
 
 | Engine | What it evaluates |
 | --- | --- |
-| Check (CSPM core) | The posture rules (11,856 definitions) against every discovered resource — [CSPM](/docs/features/cspm) |
+| Check (CSPM core) | The posture rules (${fmt(CSPM_POSTURE_RULES)} definitions) against every discovered resource. [CSPM](/docs/features/cspm) |
 | IAM / CIEM | Effective permissions, unused access, privilege-escalation chains — [CIEM](/docs/features/ciem) |
 | Attack Path v2 | Graph traversal from entry points to crown jewels — [Attack Path](/docs/features/attack-path) |
 | CDR / Behavioral Analysis | Audit-log threat detection across all 7 providers — [CDR](/docs/features/cdr) |
@@ -190,7 +192,7 @@ The platform runs 30 engines; each is a service responsible for one security dom
 | Vulnerability | CVEs prioritized by EPSS, CISA KEV, and exposure — [Vulnerability Management](/docs/features/vulnerability-management) |
 | Network Security | 7-layer network posture and effective exposure — [Network Security](/docs/features/network-security) |
 | Container Security | EKS, ECS, AKS, GKE posture, images, and K8s RBAC — [Container Security](/docs/features/container-security) |
-| Compliance | Mapping findings onto 144 framework control catalogs — [Compliance](/docs/features/compliance) |
+| Compliance | Mapping findings onto ${fmt(FRAMEWORKS)} framework control catalogs. [Compliance](/docs/features/compliance) |
 | Risk Quantification | FAIR-based dollar exposure — [Risk Quantification](/docs/features/risk-quantification) |
 | Code Security | SAST, secret detection, IaC checks, SCA with CycloneDX SBOM, and DAST — [Code Security](/docs/code-security/overview) |
 | Technology Engine | 34 self-hosted technologies in 9 categories |
@@ -214,7 +216,7 @@ A **choke point** is a node that many paths pass through. The console ranks the 
 
 ## Compliance mapping
 
-Rules are mapped to the controls they evidence across **144 frameworks** (119 with automated checks) — CIS Benchmarks, NIST 800-53, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP, and more. One finding can count against controls in several frameworks; fixing it moves all of those scores at once. Per-framework reports show control-by-control pass rates with the underlying findings as evidence. Details in [Framework Coverage](/docs/compliance/frameworks).
+Rules are mapped to the controls they evidence across **${fmt(FRAMEWORKS)} frameworks** (119 with automated checks): CIS Benchmarks, NIST 800-53, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP, and more. One finding can count against controls in several frameworks; fixing it moves all of those scores at once. Per-framework reports show control-by-control pass rates with the underlying findings as evidence. Details in [Framework Coverage](/docs/compliance/frameworks).
 
 ## Risk in dollars: FAIR
 
@@ -230,7 +232,7 @@ Every input is visible: default per-record costs by industry (healthcare $10.93,
 | Asset relationship | A typed edge between assets: assumes, contains, can-read, exposes |
 | Security graph | Assets plus relationships plus findings, stored as a traversable graph |
 | Finding | One rule failing on one resource, with evidence and remediation |
-| Rule | A single check (11,856 posture rule definitions), mapped to framework controls |
+| Rule | A single check (${fmt(CSPM_POSTURE_RULES)} posture rule definitions), mapped to framework controls |
 | Engine | A service that evaluates one security domain and emits findings |
 | Scan run | One execution of the pipeline; every finding references its run |
 | Severity | Rule-assigned impact level: Critical, High, Medium, Low, Info |

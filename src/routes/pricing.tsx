@@ -690,7 +690,7 @@ const faqs = [
   },
   {
     q: `How do we get ${AI_PRODUCT}?`,
-    a: `${AI_PRODUCT}, your AI security analyst and agentic SOC, is in early access, by invitation. Onam enables it for your organisation and connects the agents to your Onam Security data. It investigates and routes findings, and carries out a fix only after your team approves that exact change; blocking goes through your own tools. There is no published price; ask us for an invitation.`,
+    a: `${AI_PRODUCT}, your AI security analyst and agentic SOC, is live. Onam connects its agents to your Onam Security data. It investigates findings, routes each one to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after your team approves that exact change; blocking goes through your own tools. There is no published price; book a demo and we will quote.`,
   },
 ];
 
@@ -941,8 +941,8 @@ function PricingPage() {
                   <StatusChip status="early" />
                 </div>
                 <p className="mt-2 text-sm text-[#475569] leading-relaxed max-w-2xl">
-                  By invitation. {OPS_STATUS.early.meaning} Agents work on your Onam Security data
-                  today. No price is published.
+                  {OPS_STATUS.early.meaning} Agents work on your Onam Security data today. No price
+                  is published.
                 </p>
                 <Link
                   to="/onam-ai"
@@ -953,7 +953,7 @@ function PricingPage() {
               </div>
             </div>
             <BrandButton to="/request-demo" search={{ product: "aiops" }} variant="secondary">
-              Ask for an invitation
+              Book a demo
             </BrandButton>
           </div>
         </div>

@@ -8,6 +8,7 @@ import { ProductDemo } from "@/components/site/DemoVideos";
 import { AcrossThePlatform, industryPlatformNotes } from "@/components/site/CloudSolutionTemplate";
 import type { IndustryFaq } from "@/components/site/IndustrySolutionTemplate";
 import { governmentData } from "@/data/solutions-industries";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { cn } from "@/lib/utils";
 import { faqJsonLd, seo } from "@/lib/seo";
 
@@ -403,7 +404,7 @@ function GovernmentPage() {
       <WhyChoose />
       <AcrossThePlatform
         title="One platform for government teams"
-        lead="Security evidence is covered in detail above. Onam AI, your AI security analyst, works from the same findings."
+        lead={`Security evidence is covered in detail above. ${AI_PRODUCT}, your AI security analyst, works from the same findings.`}
         notes={{ ...industryPlatformNotes(governmentData.industryName), ...governmentData.platform }}
       />
       <ProductDemo

@@ -16,6 +16,8 @@ import {
   RULE_CATALOG_TOTAL,
   SAAS_PLATFORMS,
   SERVICES,
+  SAST_LANGUAGES,
+  DEPENDENCY_ECOSYSTEMS,
   fmt,
 } from "../src/lib/product-facts";
 import { AI_PRODUCT } from "../src/data/ai-product";
@@ -307,8 +309,9 @@ const industries = [
 const llms = `# Onam
 
 > Onam (${SITE_URL}) is Onam Security: cloud security, SaaS security and code security on one
-> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. ${AI_PRODUCT},
-> its AI security analyst and agentic SOC (early access), carries out the fix after you approve that exact change.
+> security graph. It finds and ranks risks and gives a fix prompt for your own AI assistant. ${AI_PRODUCT}
+> (formerly Onam AI), its AI security analyst and agentic SOC, is live: the AI SOC that fixes, with your approval.
+> It carries out the fix after you approve that exact change.
 >
 > The company, Onam Security, is based in Noida, India (office: Sector-62,
 > Noida, Uttar Pradesh), founded by Anup Yadav. Its product, Onam Security, is priced per unit:
@@ -318,7 +321,7 @@ const llms = `# Onam
 > data-content or vulnerability scanning): visitors register at /start-free and the team emails their
 > login. A free one-time audit scan of one cloud account is also offered.
 >
-> Onam Security is a unified CNAPP (cloud-native application protection platform) —
+> Onam Security is a unified CNAPP (cloud-native application protection platform):
 > CSPM (cloud security posture management), CIEM, DSPM (data security posture management), CWPP
 > (cloud workload protection), SSPM (SaaS security posture management), agentless workload scanning,
 > attack path analysis, cloud threat detection & response (CDR), API security, database security,
@@ -331,7 +334,7 @@ Full site content (docs + blog, one file): ${SITE_URL}/llms-full.txt
 ## Products
 
 - [Onam Security](${SITE_URL}/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at ${SITE_URL}/pricing. A free one-time audit scan of one cloud account is available: ${SITE_URL}/audit-scan
-- [${AI_PRODUCT}](${SITE_URL}/onam-ai) (early access, by invitation): your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; answers cite their evidence and mask sensitive values. ${AI_PRODUCT} carries out the fix after you approve that exact change (early access); blocking goes through your own tools. Design: ${SITE_URL}/onam-ai/architecture
+- [${AI_PRODUCT}](${SITE_URL}/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after you approve that exact change; an applied fix can be undone. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: ${SITE_URL}/onam-ai/architecture
 
 Key facts:
 - ${CLOUDS} cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
@@ -346,15 +349,15 @@ Key facts:
 - Unified CNAPP posture score across 7 pillars: CSPM, CDR and identity, CWPP, DSPM, network, threat, AppSec
 - FAIR-style loss estimate per finding (minimum, likely, maximum) from EPSS, exposure, records, data sensitivity, asset value and regulation, raised for findings on attack paths
 - Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; code findings get a ready fix prompt for the developer's own AI coding assistant through the Onam MCP server and VS Code
-- Code security in the same console: SAST (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring, and DAST — see ${SITE_URL}/platform/code-security
-- AI assistant with 13 domain specialists answers posture questions from live findings, read-only and tenant-scoped
+- Code security in the same console: SAST in ${SAST_LANGUAGES} languages (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across ${DEPENDENCY_ECOSYSTEMS} dependency ecosystems, and DAST. See ${SITE_URL}/platform/code-security
+- The AI Assistant inside Onam Security answers posture questions from live findings, read-only and tenant-scoped, with a link to every finding behind each answer
 
 ## Positioning
 
 Onam Security is an alternative to Wiz, Orca Security, Palo Alto Networks (Prisma Cloud / Cortex Cloud),
 and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture rules on all 7 clouds
 (including OCI, Alibaba Cloud, and IBM Cloud) through one engine, a single cross-cloud security graph,
-and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS and Google Cloud (it needs
+and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS, Azure and Google Cloud (it needs
 cloud audit logs); shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes.
 See: ${SITE_URL}/resources/blog/wiz-vs-orca-poc-questions
 
@@ -390,7 +393,7 @@ ${LEARN_ARTICLES.map((a) => `- [${a.question}](${SITE_URL}/learn/${a.slug}): ${a
 - [How Onam finds the paths that matter](${SITE_URL}/whitepapers/wp1-attack-path-methodology.html): the attack-path method end to end — cloud inventory to a confirmed, MITRE-mapped, scored path. Demo-tenant examples are illustrations, not customer results.
 - [Cloud risk in business terms](${SITE_URL}/whitepapers/wp2-risk-quantification.html): how Onam puts a FAIR-style loss estimate on each finding, with every input shown. An estimate, not a prediction of breach.
 - [One graph, one data model](${SITE_URL}/whitepapers/wp3-architecture.html): why every engine writes the same finding contract into one store, and what correlation that makes possible.
-- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against 78 frameworks, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
+- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against every mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
 - All whitepapers: ${SITE_URL}/whitepapers
 
 ## Illustrative scenarios (NOT customer results)
@@ -410,7 +413,7 @@ ${industries.map(([slug, d]) => `- [${d.industryName}](${SITE_URL}/solutions/${s
 
 ${DOC_SECTIONS.map(
   (s) =>
-    `### ${s.heading}\n${s.items
+    `### ${s.heading === AI_PRODUCT ? `${AI_PRODUCT} (formerly Onam AI)` : s.heading}\n${s.items
       .map((i) => `- [${i.title}](${SITE_URL}/docs/${i.slug})`)
       .join("\n")}`,
 ).join("\n\n")}

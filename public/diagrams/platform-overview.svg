@@ -44,7 +44,7 @@
   <!-- step 2: Evaluate -->
   <rect x="324" y="130" width="272" height="52" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="8"/>
   <text x="460" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1E40AF">Evaluate Security Rules</text>
-  <text x="460" y="170" text-anchor="middle" font-size="10" fill="#64748B">11,856 rule definitions · PASS / FAIL</text>
+  <text x="460" y="170" text-anchor="middle" font-size="10" fill="#64748B">11,968 rule definitions · PASS / FAIL</text>
   <!-- arrow -->
   <line x1="460" y1="182" x2="460" y2="196" stroke="#94A3B8" stroke-width="1.5"/>
   <polygon points="454,194 460,204 466,194" fill="#94A3B8"/>

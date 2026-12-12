@@ -9,6 +9,7 @@ import { Backdrop, Button, Card, Container, IconTile, Section, SectionHeading, S
 import { OneFoundation } from "@/components/site/home/ProductSuite";
 import { Differentiator, TrustBar } from "@/components/site/security/SecurityHome";
 import { OPS_AGENTS } from "@/data/operations";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /**
  * /why-onam — the buying argument, in the top bar where Pricing used to be (owner
@@ -48,7 +49,7 @@ const PROBLEMS = [
     icon: Lock,
     pain: "AI you cannot audit",
     detail: "Automation that acts on its own is a change nobody approved and nobody can explain afterwards.",
-    answer: "Onam AI, your AI security analyst, answers with evidence on every claim and suggests fixes; a person approves every change.",
+    answer: `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers with evidence on every claim and carries out a fix only after a person approves that exact change.`,
   },
 ];
 
@@ -117,8 +118,8 @@ function WhyOnam() {
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <SectionHeading
               eyebrow="AI you can audit"
-              title="Every Onam AI answer has evidence, and every change waits for a person."
-              lead="Every Onam AI answer links to the query and scan behind it and masks sensitive values. Every suggested fix shows its diff and rollback, and waits in an approval centre. Autonomy is capped per organisation and can be stopped."
+              title={`Every ${AI_PRODUCT} answer has evidence, and every change waits for a person.`}
+              lead={`Every ${AI_PRODUCT} answer links to the query and scan behind it and masks sensitive values. Every fix shows its diff and how to undo it, waits in an approval centre, and runs only after a person approves it. Autonomy is capped per organisation and can be stopped.`}
             />
             <Card className="p-6">
               <div className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-500">Where each agent is today</div>
@@ -168,7 +169,7 @@ function WhyOnam() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted-500">
-            Comparisons cover Onam Security. Onam AI is best compared in a demo, on your own cloud.{" "}
+            Comparisons cover Onam Security. {AI_PRODUCT} is best compared in a demo, on your own cloud.{" "}
             <Link to="/pricing" className="font-semibold text-brand-500 hover:text-brand-600">
               Plans and pricing →
             </Link>

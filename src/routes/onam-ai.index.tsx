@@ -36,37 +36,41 @@ import {
   type OpsStatus,
 } from "@/data/operations";
 import { seo, faqJsonLd } from "@/lib/seo";
+import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
 
 /**
- * Onam AI — your AI security analyst, for Onam Security. Was "Onam AIOps" at
- * /platform/ai-operations until 17 Nov 2026; that address 301s here.
+ * Onam Agentic SOC (formerly Onam AI; before that "Onam AIOps" at /platform/ai-operations, which
+ * 301s here). Live per the owner ruling of 12 Dec 2026 (product.yaml ai_product_fix_step).
  *
- * Honesty rules (see src/data/operations.ts header): every capability carries a status badge.
- * Only the AI Assistant is "Available". The workspace, orchestrator, Asset and Security agents
- * are "Early access". Executing changes in a customer cloud is "On the roadmap". Do not move a
- * status without evidence in the agentic platform repo's deploy history and onboarding notes.
+ * Every capability carries a status badge from src/data/operations.ts. Only the AI Assistant is
+ * "Available" (it is part of Onam Security). The agents, the approved fix, undo, routing and
+ * tickets are "Live". Containment and EDR response are "Planned".
  */
 
 const FAQS = [
   {
-    q: "What is Onam AI?",
-    a: "Onam AI is your AI security analyst for Onam Security. You ask questions about your findings, attack paths and data security in plain language; it answers from your own Onam Security data, cites the evidence, masks sensitive values, and suggests fixes. It never changes your cloud without a person's approval.",
+    q: "What is Onam Agentic SOC?",
+    a: "Onam Agentic SOC is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. You ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data, cites the evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix only after a person approves that exact change.",
   },
   {
-    q: "Can I use Onam AI today?",
-    a: "It is in early access: running on the Onam platform and enabled per organisation by invitation, starting with AWS and the Onam Security inventory and findings. The AI Assistant inside Onam Security is available to every customer today.",
+    q: "Is Onam Agentic SOC the same as Onam AI?",
+    a: "Yes. It is the same product, formerly Onam AI, renamed Onam Agentic SOC in December 2026. It now carries out approved fixes as well as answering.",
   },
   {
-    q: "Will Onam AI show secrets or sensitive data in an answer?",
+    q: "Can I use Onam Agentic SOC today?",
+    a: "Yes, it is live. Four agents work today: Asset, Security, Compliance and Data. It works over your Onam Security inventory and findings, starting on AWS. The AI Assistant inside Onam Security is also available to every customer.",
+  },
+  {
+    q: "Will Onam Agentic SOC show secrets or sensitive data in an answer?",
     a: "No. Answers name the resource and the finding behind them; secrets, keys and sensitive data values are masked. For data security questions it works from classifications and counts, never the content of your data.",
   },
   {
-    q: "Can Onam AI change my cloud?",
-    a: "Not in early access. It suggests fixes; it does not apply them. Organisations start at the “propose” ceiling: agents answer, investigate and propose, and nothing touches your cloud. Executing an approved change is on the roadmap, and even then it needs a named person to approve the exact change, a write role you create in your own account, and it runs in an isolated sandbox that validates and rolls back.",
+    q: "Can Onam Agentic SOC change my cloud?",
+    a: "Only after you approve. It carries out a fix once a named person approves that exact change, using a write role you create in your own account. The change runs in an isolated sandbox that validates it and rolls back on failure, and an applied fix can be undone. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
   {
     q: "How is this different from the AI Assistant?",
-    a: "The AI Assistant answers questions about your findings inside the Onam Security console. Onam AI is a workspace above it: multi-step investigations with visible plans, evidence cards, tasks, an approval centre and an audit trail, run by specialist agents with declared permissions.",
+    a: "The AI Assistant answers questions about your findings inside the Onam Security console. Onam Agentic SOC is a workspace above it: multi-step investigations with visible plans, evidence cards, tasks, an approval centre and an audit trail, run by specialist agents with declared permissions, and it carries out approved fixes.",
   },
   {
     q: "Is my data used to train models?",
@@ -81,9 +85,9 @@ const FAQS = [
 export const Route = createFileRoute("/onam-ai/")({
   head: () =>
     seo({
-      title: "Onam AI: your AI security analyst",
+      title: "Onam Agentic SOC: your AI security analyst",
       description:
-        "Onam AI: ask about findings, attack paths and data security. Answers cite evidence and mask sensitive values; it suggests fixes and changes nothing without approval.",
+        "Onam Agentic SOC: ask about findings, attack paths and data security. Answers cite evidence and mask sensitive values; it fixes only after you approve.",
       path: "/onam-ai",
       image: "/og/onam-ai.png",
     }),
@@ -129,7 +133,7 @@ function OnamAiPage() {
   );
 }
 
-/** Onam AI indigo, lightened to read as text on the night band. */
+/** AI product indigo, lightened to read as text on the night band. */
 const AIOPS_ON_NIGHT = "color-mix(in srgb, #4F46E5 50%, #FFFFFF)";
 
 function Hero() {
@@ -144,7 +148,7 @@ function Hero() {
                 className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest"
                 style={{ color: AIOPS_ON_NIGHT }}
               >
-                Onam AI
+                {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
             </div>
@@ -153,15 +157,16 @@ function Hero() {
               <span style={{ color: AIOPS_ON_NIGHT }}>with a person approving every change.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-night-muted text-pretty">
-              Onam AI is the AI security analyst for Onam Security. Ask about your findings, attack
-              paths and data security in plain language. It answers from your own Onam Security data,
-              shows the evidence for every number, masks sensitive values, and suggests fixes for a
-              person to decide. It never changes your cloud without that approval. Every step is
-              recorded.
+              {AI_PRODUCT} (formerly Onam AI) is the AI security analyst and agentic SOC for Onam
+              Security. {AI_PRODUCT_TAGLINE} Ask about your findings, attack paths and data security
+              in plain language. It answers from your own Onam Security data, shows the evidence for
+              every number and masks sensitive values. It routes each finding to its owner, raises
+              Jira or ServiceNow tickets, and carries out the fix after a person approves that exact
+              change, with undo. Every step is recorded.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BrandButton to="/request-demo" search={{ product: "aiops" }} size="lg">
-                Ask for early access <ArrowRight className="h-4 w-4" />
+                Book a demo <ArrowRight className="h-4 w-4" />
               </BrandButton>
               <BrandButton to="/onam-ai/architecture" size="lg" variant="onDark">
                 How it is designed
@@ -174,8 +179,8 @@ function Hero() {
                 src: "/images/products/onam-ai.svg",
                 width: 640,
                 height: 420,
-                alt: "Drawing of Onam AI's suggested fixes: each fix, the evidence behind it, and whether a person approved it.",
-                caption: "Drawing with sample data. Some capabilities are in early access or on the roadmap (see availability below). No change reaches your cloud without approval.",
+                alt: "Drawing of Onam Agentic SOC's proposed fixes: each fix, the evidence behind it, and whether a person approved it.",
+                caption: "Drawing with sample data. Each capability carries its status below. No change reaches your cloud without approval.",
               }}
             />
           </div>
@@ -184,7 +189,7 @@ function Hero() {
           {[
             [FileSearch, "Evidence on every claim"],
             [Eye, "Sensitive values masked"],
-            [Lock, "Suggests fixes; a person approves every change"],
+            [Lock, "Fixes after a person approves the exact change"],
           ].map(([Icon, text]) => {
             const I = Icon as typeof Check;
             return (
@@ -228,9 +233,8 @@ function TodaySection() {
       title="What you can use today, and what is still coming"
       intro={
         <p>
-          Onam AI is new. We label every capability on this page so you never have to guess
-          whether something exists. Nothing marked “On the roadmap” is available, and no date is
-          promised for it.
+          We label every capability on this page so you never have to guess whether something
+          exists. Nothing marked “Planned” is available, and no date is promised for it.
         </p>
       }
       tint
@@ -301,7 +305,7 @@ function ProblemSection() {
         </div>
         <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-6">
           <div className="text-[12px] font-bold uppercase tracking-widest text-[#15803D]">
-            With Onam AI
+            With {AI_PRODUCT}
           </div>
           <ul className="mt-4 space-y-3 text-[15px] text-[#14532D]">
             {[
@@ -309,7 +313,7 @@ function ProblemSection() {
               "Answers come from your Onam Security findings, not a model's recollection",
               "Every number cites the query, rows and scan time behind it",
               "Sensitive values are masked in every answer",
-              "Fixes are suggested with a diff and a rollback, and a person decides",
+              "Each fix comes with its diff and undo plan; it runs after a person approves it",
             ].map((t) => (
               <li key={t} className="flex gap-2.5">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
@@ -320,7 +324,7 @@ function ProblemSection() {
         </div>
       </div>
       <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-[#5A6A80]">
-        In early access Onam AI reads the Onam Security inventory and findings, on AWS first.
+        {AI_PRODUCT} reads the Onam Security inventory and findings, on AWS first.
       </p>
     </OpsSection>
   );
@@ -372,7 +376,7 @@ function WorkspaceSection() {
       </div>
       <div className="mt-8">
         <IllustrativeFrame
-          title="Onam AI · Chat"
+          title={`${AI_PRODUCT} · Chat`}
           caption="Chat with the agents: navigation on the left, each agent’s reply in its own attributed card, and a context panel for evidence, tasks and actions."
         >
           <WorkspaceMock />
@@ -410,8 +414,9 @@ function AgentsSection() {
         <p>
           Each agent is a versioned definition rather than a prompt: its purpose, level, skills, tools and
           permissions are data that can be reviewed. An agent invokes skills; skills invoke tools;
-          only tools touch anything outside the platform. Automation works in two modes: a planner
-          that proposes and an actor that may execute only from an approval.
+          only tools touch anything outside the platform. Four agents answer today: Asset, Security,
+          Compliance and Data. The Automation step works in two modes: a planner that proposes and an
+          actor that carries out a fix only from an approval.
         </p>
       }
     >
@@ -798,15 +803,15 @@ function FinalCta() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="gradient-border rounded-3xl p-8 text-center md:p-14">
           <h2 className="font-display text-3xl font-black tracking-tight text-[#0B1220] md:text-4xl">
-            Request <span className="gradient-text">early access.</span>
+            See the AI SOC that <span className="gradient-text">fixes, with your approval.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[#475569]">
-            Early access is by invitation and starts on AWS with your Onam Security data. Onam AI
-            answers and suggests fixes; nothing changes your cloud without your approval.
+            {AI_PRODUCT} starts on AWS with your Onam Security data. It answers, routes and raises
+            tickets, and carries out a fix only after you approve that exact change.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <BrandButton to="/request-demo" search={{ product: "aiops" }} size="lg">
-              Ask for early access
+              Book a demo
             </BrandButton>
             <BrandButton href="/docs/operations/overview" size="lg" variant="secondary">
               Read the documentation

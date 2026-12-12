@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { seo } from "@/lib/seo";
 import { CloudLogo, cloudLogoKey } from "@/components/site/CloudLogo";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 type CardDef = { name: string; href: string; blurb: string; color: string; abbr: string };
 
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/solutions/")({
     seo({
       title: "Solutions | Onam",
       description:
-        "Onam on every cloud and for every industry — Onam Security and Onam AI on AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes.",
+        `Onam on every cloud and for every industry: Onam Security and ${AI_PRODUCT} on AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes.`,
       path: "/solutions",
     }),
   component: SolutionsIndex,
@@ -83,7 +84,7 @@ function SolutionsIndex() {
             Onam on every cloud, for every industry.
           </h1>
           <p className="mt-6 text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">
-            Onam Security — cloud, SaaS and code security — with Onam AI, your AI security analyst, connected once
+            Onam Security (cloud, SaaS and code security) with {AI_PRODUCT}, your AI security analyst, connected once
             with read-only access. Each page shows what Onam does on that cloud or for that industry, and where
             coverage stops today.
           </p>

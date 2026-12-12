@@ -1,4 +1,5 @@
 import type { DocArticle } from "./docs-articles/types";
+import { AI_PRODUCT } from "./ai-product";
 import { articles as gettingStarted } from "./docs-articles/getting-started";
 import { articles as onboarding } from "./docs-articles/onboarding";
 import { articles as featuresPosture } from "./docs-articles/features-posture";
@@ -22,7 +23,7 @@ export type DocProduct = "platform" | "security" | "aiops" | "shared";
 export const DOC_PRODUCT_LABEL: Record<DocProduct, string> = {
   platform: "Platform",
   security: "Onam Security",
-  aiops: "Onam AI",
+  aiops: AI_PRODUCT,
   shared: "Trust & reference",
 };
 
@@ -161,9 +162,9 @@ export const DOC_SECTIONS: DocSection[] = [
       { title: "Data Security", slug: "architecture/data-security" },
     ],
   },
-  /* ── Onam AI (URLs stay /docs/operations/*) ── */
+  /* Onam Agentic SOC, formerly Onam AI (URLs stay /docs/operations/*) */
   {
-    heading: "Onam AI",
+    heading: AI_PRODUCT,
     product: "aiops",
     items: [
       { title: "Overview", slug: "operations/overview" },
@@ -176,7 +177,7 @@ export const DOC_SECTIONS: DocSection[] = [
       { title: "Security Agent", slug: "operations/agents/security-agent" },
       { title: "Compliance Agent", slug: "operations/agents/compliance-agent" },
       { title: "Data Agent", slug: "operations/agents/data-agent" },
-      { title: "Automation Agent", slug: "operations/agents/automation-agent" },
+      { title: "Automation step", slug: "operations/agents/automation-agent" },
       { title: "Governance & Approvals", slug: "operations/governance" },
       { title: "Security & AI Safety", slug: "operations/security" },
       { title: "Architecture", slug: "operations/architecture" },

@@ -5,13 +5,14 @@ import { Backdrop, Card, IconTile, StatusChip } from "@/components/site/system";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { DOC_SECTIONS } from "@/data/docs";
 import { seo } from "@/lib/seo";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/docs/")({
   head: () =>
     seo({
       title: "Documentation | Onam",
       description:
-        "Onam docs: connect a cloud once, then guides for Onam Security (cloud, SaaS and code security) and Onam AI, your AI security analyst.",
+        `Onam docs: connect a cloud once, then guides for Onam Security (cloud, SaaS and code security) and ${AI_PRODUCT}, your AI security analyst.`,
       path: "/docs",
       image: "/og/docs.png",
     }),
@@ -57,7 +58,7 @@ function DocsHome() {
             Onam documentation
           </h1>
           <p className="mt-4 text-lg text-body max-w-2xl">
-            Onam Security and Onam AI, your AI security analyst. Connect a cloud once, then pick
+            Onam Security and {AI_PRODUCT}, your AI security analyst. Connect a cloud once, then pick
             what you are working on. Not sure where to begin? Read the{" "}
             <Link
               to="/docs/$"

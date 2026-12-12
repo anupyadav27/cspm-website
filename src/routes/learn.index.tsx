@@ -5,6 +5,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { LEARN_ARTICLES, LEARN_PRODUCT_LABEL, learnProduct, type LearnProduct } from "@/data/learn-articles";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 /** The acronym comparison table — the thing people actually arrive looking for. */
 const COMPARISON: { acronym: string; expands: string; scope: string; slug: string }[] = [
@@ -156,8 +157,8 @@ function LearnIndex() {
               See it on <span className="gradient-text">your own cloud.</span>
             </h2>
             <p className="mt-4 text-[#475569] max-w-lg mx-auto">
-              Onam Security covers cloud, SaaS and code security on one graph, with Onam AI, your AI security
-              analyst. Connect a read-only role once to get started.
+              Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI
+              security analyst. Connect a read-only role once to get started.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <BrandButton to="/request-demo" size="lg">Book a live demo →</BrandButton>

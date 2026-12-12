@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   AppWindow,
   ArrowRight,
-  Ban,
+  ClipboardList,
   Blocks,
   Boxes,
   Bot,
@@ -51,7 +51,9 @@ import { AI_PRODUCT } from "@/data/ai-product";
  * becomes three columns at 1024px, where measured connectors join each source to its line and
  * each line to Onam AI.
  *
- * Facts (threat-engine): AI review only labels likely false positives (secops_fix routers/triage.py);
+ * Facts: false-positive flagging has no cleared fact (limits.yaml soc_false_positive_flagging), so it is
+ * not shown; routing and Jira/ServiceNow tickets are live (soc_routing_to_owner, soc_jira_servicenow_tickets).
+ * Earlier note (threat-engine): AI review only labels likely false positives (secops_fix routers/triage.py);
  * Jira / ServiceNow tickets carry fix steps, commands and the AI fix prompt (bff/_ticket_content.py);
  * the VS Code step uses the customer's own coding agent and the ticketing system's MCP server.
  * Example rows only: no counts, no customer data. Estate, FinOps and DRM are retired.
@@ -146,7 +148,7 @@ const ROW: Record<Line["id"], string> = {
 const STEPS: { name: string; icon: LucideIcon; doing: string }[] = [
   { name: "Triage", icon: ListOrdered, doing: "Ranking every alert by real risk" },
   { name: "Assign", icon: Users, doing: "Routing each finding to its owner" },
-  { name: "False positives", icon: Ban, doing: "Flagging likely false positives" },
+  { name: "Ticket", icon: ClipboardList, doing: "Raising a Jira or ServiceNow ticket" },
   { name: "Focus", icon: Crosshair, doing: "Cutting the queue to what needs you" },
   { name: "Fix prompt", icon: ScrollText, doing: "Writing a fix prompt into each ticket" },
 ];
@@ -517,7 +519,7 @@ function Handover({ step, still }: { step: number; still: boolean }) {
         </tbody>
       </table>
       <div className="border-t border-line bg-surface px-3 py-1.5 text-[12.5px] text-muted-500">
-        Set aside for your review: likely false positives and low-risk findings.
+        Set aside for later: low-risk findings.
       </div>
     </div>
   );
@@ -758,9 +760,8 @@ export function PlatformLayers() {
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
             SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
             shared inventory and security graph. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
-            risk, routes each finding to its owner, flags likely false positives for your team to
-            confirm, cuts the queue to what needs you, and raises a Jira or ServiceNow ticket with
-            an AI fix prompt. Your coding agent in VS Code reads the ticket through MCP and drafts
+            risk, routes each finding to its owner, cuts the queue to what needs you, and raises a
+            Jira or ServiceNow ticket with an AI fix prompt. Your coding agent in VS Code reads the ticket through MCP and drafts
             the fix in your own code, and a person reviews every change.
           </figcaption>
 

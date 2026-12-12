@@ -4,9 +4,10 @@ import { DOC_SECTIONS, docGroups, type DocProduct } from "@/data/docs";
 import { SUITE } from "@/data/product-suite";
 import { Search } from "@/components/site/icons";
 import { useState } from "react";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 const DESCRIPTION =
-  "Documentation for Onam — connect a cloud once, then Onam Security (cloud, SaaS and code security) and Onam AI, your AI security analyst.";
+  `Documentation for Onam: connect a cloud once, then Onam Security (cloud, SaaS and code security) and ${AI_PRODUCT}, your AI security analyst.`;
 
 export const Route = createFileRoute("/docs")({
   head: () => ({

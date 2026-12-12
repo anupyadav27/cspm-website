@@ -8,6 +8,7 @@
  */
 import type { ReactNode } from "react";
 import { OPS_STATUS, type OpsStatus } from "@/data/operations";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export function StatusBadge({ status, className = "" }: { status: OpsStatus; className?: string }) {
   const s = OPS_STATUS[status];
@@ -89,7 +90,7 @@ export function WorkspaceMock() {
   return (
     <div className="grid min-w-[340px] text-[12.5px] md:grid-cols-[150px_1fr] lg:grid-cols-[150px_1fr_220px]">
       <aside className="hidden border-r border-[#E5E9F0] bg-[#F8FAFC] p-3 md:block">
-        <div className="mb-3 text-[11px] font-extrabold text-[#0B1220]">Onam AI</div>
+        <div className="mb-3 text-[11px] font-extrabold text-[#0B1220]">{AI_PRODUCT}</div>
         {NAV.map((g) => (
           <div key={g.section} className="mb-3">
             <div className="mb-1 text-[9.5px] font-bold uppercase tracking-widest text-[#5A6A80]">

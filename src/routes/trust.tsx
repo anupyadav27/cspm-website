@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { seo } from "@/lib/seo";
 import { FRAMEWORKS } from "@/lib/product-facts";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { Backdrop } from "@/components/site/system";
 
 /**
@@ -105,15 +106,15 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
       "Posture scanning uses read permissions only. Agentless workload scanning, if you enable it, runs inside your own account.",
   },
   {
-    name: "Onam AI (early access)",
+    name: AI_PRODUCT,
     href: "/onam-ai",
     docs: "/docs/operations/security",
     reads:
-      "Your Onam Security data, once Onam enables early access for your organisation. All inference goes through one model gateway — today Amazon Bedrock in the region agreed with you, one customer's data per call.",
+      "Your Onam Security data. All inference goes through one model gateway: Amazon Bedrock in the region agreed with you, one customer's data per call.",
     stores:
       "An append-only, hash-chained audit trail of every turn, tool call, decision and approval, and the evidence behind each claim. Sensitive values are masked in its answers.",
     never:
-      "Changes nothing in your cloud without a person's approval; executing changes is not offered in early access. Customer data is never used to train or fine-tune a model.",
+      "Changes nothing in your cloud until a person approves that exact change; then it carries out the fix with a write role you create, and an applied fix can be undone. Auto-run of safe fixes is off by default. Customer data is never used to train or fine-tune a model.",
   },
 ];
 
@@ -121,15 +122,9 @@ const SUB_PROCESSORS: { name: string; purpose: string; location: string }[] = [
   {
     name: "Amazon Web Services",
     purpose:
-      "Hosting, databases, key management, and the model behind the AI assistant (Amazon Bedrock)",
+      "Hosting, databases, key management, and Amazon Bedrock in Onam's AWS account for AI features. Optional AI features that send code to a model are opt-in and off by default; a customer admin switches them on.",
     location:
-      "The region agreed with each customer — US, Europe, India or other regions — to meet your compliance requirements",
-  },
-  {
-    name: "Mistral AI",
-    purpose:
-      "AI Code Fix only, and only when you run it: the content of each source file that has findings is sent to the model to generate the fix",
-    location: "Mistral AI's hosted API",
+      "The region agreed with each customer (US, Europe, India or other regions) to meet your compliance requirements",
   },
   {
     name: "Google Workspace",
@@ -248,9 +243,9 @@ function TrustPage() {
 
         <Section id="per-product" title="What each product reads and stores">
           <p>
-            Onam Security and Onam AI run in the same console, behind the same login, and work from
-            the same connection to your clouds. Onam AI is enabled per organisation in early access.
-            Here is what each reads, what it keeps, and what it does not do.
+            Onam Security and {AI_PRODUCT} run in the same console, behind the same login, and work
+            from the same connection to your clouds. Here is what each reads, what it keeps, and what
+            it does not do.
           </p>
           <div className="grid gap-4">
             {PER_PRODUCT.map((p) => (

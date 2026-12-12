@@ -7,13 +7,14 @@ import { AUTHORS, personJsonLd } from "@/data/authors";
 import { FRAMEWORKS, RULE_CATALOG_TOTAL, SERVICES, fmt } from "@/lib/product-facts";
 import { SUITE } from "@/data/product-suite";
 import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/company/about")({
   head: () =>
     seo({
       title: "About | Onam",
       description:
-        "Onam is Onam Security — cloud, SaaS and code security on one security graph — with Onam AI, your AI security analyst. Here is why we built it.",
+        `Onam is Onam Security, cloud, SaaS and code security on one security graph, and ${AI_PRODUCT}, the AI SOC that fixes with your approval. Why we built it.`,
       path: "/company/about",
     }),
   component: AboutPage,
@@ -30,7 +31,7 @@ const principles = [
   },
   {
     title: "A person approves every change.",
-    body: "Scans read your configuration. Onam AI, your AI security analyst (early access), can suggest a fix, but nothing changes in your cloud until someone on your team approves it.",
+    body: `Scans read your configuration. ${AI_PRODUCT}, your AI security analyst, carries out a fix only after someone on your team approves that exact change.`,
   },
 ];
 
@@ -91,9 +92,9 @@ function AboutPage() {
                 over-permissive identity and a sensitive data store show up as one route an attacker could take.
               </p>
               <p>
-                Onam AI, in early access, is the AI security analyst on top of that graph: it answers questions about
-                your findings with evidence, masks sensitive values, and suggests fixes, leaving every change to a
-                person. Everything runs in one console, behind one login, and your cloud accounts are connected once.
+                {AI_PRODUCT} (formerly Onam AI) is the AI security analyst and agentic SOC on top of that graph: it
+                answers questions about your findings with evidence, masks sensitive values, routes each finding to its
+                owner, and carries out the fix only after a person approves that exact change. Everything runs in one console, behind one login, and your cloud accounts are connected once.
               </p>
             </div>
           </div>

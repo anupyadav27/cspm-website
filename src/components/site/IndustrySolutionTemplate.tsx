@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { ProductDemo } from "@/components/site/DemoVideos";
 import { cn } from "@/lib/utils";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { FrameworkWall } from "@/components/site/solutions/CoverageAndCompliance";
 import { AcrossThePlatform, industryPlatformNotes, type PlatformNotes } from "@/components/site/CloudSolutionTemplate";
 
@@ -181,7 +182,7 @@ export function IndustrySolutionTemplate({ data }: { data: IndustrySolutionData 
       <StatStrip stats={data.stats} />
       <AcrossThePlatform
         title={`One platform for ${data.industryName.toLowerCase()} teams`}
-        lead="Security evidence is covered in detail below. Onam AI, your AI security analyst, works from the same findings."
+        lead={`Security evidence is covered in detail below. ${AI_PRODUCT}, your AI security analyst, works from the same findings.`}
         notes={{ ...industryPlatformNotes(data.industryName), ...data.platform }}
       />
       <UseCases data={data} />

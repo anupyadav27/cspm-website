@@ -5,6 +5,7 @@ import { ArrowRight, Scale } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
 import { COMPETITORS, QUESTIONS, VERIFIED_ON } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/compare/")({
   head: () =>
@@ -39,8 +40,8 @@ function Page() {
         <p className="mt-4 max-w-[720px] rounded-xl border border-[#E2E8F2] bg-white px-4 py-3 text-[15px] leading-relaxed text-[#475569]">
           <strong className="text-[#0B1220]">These comparisons cover Onam Security.</strong> A
           comparison for{" "}
-          <Link to="/onam-ai" className="text-[#2563EB] underline">Onam AI</Link>, our AI security
-          analyst, is not published yet. Its page says plainly what it does and does not do — or ask
+          <Link to="/onam-ai" className="text-[#2563EB] underline">{AI_PRODUCT}</Link>, our AI security
+          analyst and agentic SOC, is not published yet. Its page says plainly what it does and does not do, or ask
           us on a{" "}
           <Link to="/request-demo" className="text-[#2563EB] underline">demo</Link>.
         </p>

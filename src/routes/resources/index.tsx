@@ -6,13 +6,14 @@ import { ArrowRight, Cloud, ShieldCheck, Layers, BadgeCheck, BookOpen, Library }
 import { seo } from "@/lib/seo";
 import { ResourceSignup } from "@/components/site/ResourceSignup";
 import { Backdrop } from "@/components/site/system";
+import { AI_PRODUCT } from "@/data/ai-product";
 
 export const Route = createFileRoute("/resources/")({
   head: () =>
     seo({
       title: "Resources | Onam",
       description:
-        "Guides, documentation and technical references for cloud and security teams, covering Onam Security and Onam AI.",
+        `Guides, documentation and technical references for cloud and security teams, covering Onam Security and ${AI_PRODUCT}.`,
       path: "/resources",
       image: "/og/resources.png",
     }),
@@ -39,7 +40,7 @@ const categories: Category[] = [
     links: [
       { label: "Onam Security", to: "/docs/security/overview" },
       { label: "Code security", to: "/docs/code-security/overview" },
-      { label: "Onam AI (early access)", to: "/docs/operations/overview" },
+      { label: AI_PRODUCT, to: "/docs/operations/overview" },
     ],
   },
   {
@@ -165,7 +166,7 @@ function Page() {
           <h1 className="font-display font-black text-[#0B1220] text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">Resources</h1>
           <p className="mt-4 text-lg text-[#475569] max-w-2xl">
             Guides, documentation and technical references for cloud and security teams, covering Onam Security
-            and Onam AI.
+            and {AI_PRODUCT}.
           </p>
         </div>
       </section>

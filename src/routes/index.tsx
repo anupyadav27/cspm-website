@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
     seo({
       title: "Onam Security: cloud, SaaS and code security with an AI security analyst",
       description:
-        `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with ${AI_PRODUCT}, your AI security analyst, in early access.`,
+        `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with ${AI_PRODUCT}, the AI SOC that fixes with your approval.`,
       path: "/",
       image: "/og/home.png",
     }),
@@ -53,17 +53,17 @@ function HomePage() {
   );
 }
 
-// Facts: marketing facts/product.yaml (ai_spm_live_items, plan wording), threat-engine
-// secops_fix routers/triage.py (AI review only labels likely false positives) and
-// bff/_ticket_content.py (tickets carry fix steps, commands and the AI fix prompt).
+// Facts: marketing facts/product.yaml (ai_spm_live_items, ai_product_fix_step, plan wording);
+// limits.yaml soc_routing_to_owner, soc_jira_servicenow_tickets, soc_undo_applied_fix (live, owner
+// 12 Dec 2026). False-positive flagging has no cleared fact (soc_false_positive_flagging): not claimed.
 const PLATFORM_FAQ = [
   {
     q: "What is Onam?",
-    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, ${AI_PRODUCT}, your AI security analyst, works through the findings with you. ${AI_PRODUCT} is in early access.`,
+    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, ${AI_PRODUCT}, the AI SOC that fixes with your approval, works through the findings with you and carries out the fix once you approve it.`,
   },
   {
     q: `What does ${AI_PRODUCT} do with all those alerts?`,
-    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), routes each finding to the team that owns it, flags likely false positives for your team to confirm, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change.",
+    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), routes each finding to the team that owns it, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone.",
   },
   {
     q: `How do my developers fix what ${AI_PRODUCT} hands over?`,
@@ -71,7 +71,7 @@ const PLATFORM_FAQ = [
   },
   {
     q: "What does AI-SPM cover?",
-    a: "The AI in your estate: an AI inventory and an AI bill of materials built from the SBOMs of your container images, which S3 buckets your Amazon Bedrock knowledge bases read from, and, being verified, AI apps found in connected Google Workspace tenants. Self-hosted AI on Kubernetes is found and checked for exposure. Guardrail checks, and findings for AI agents with admin or wide write access, are not available yet.",
+    a: "The AI in your estate: an AI inventory and an AI bill of materials built from the SBOMs of your container images, which S3 buckets your Amazon Bedrock knowledge bases read from, and, being verified, AI apps found in connected Google Workspace tenants. Self-hosted AI on Kubernetes is found and checked for exposure. Onam shows whether a provider guardrail is in place and raises findings for AI agents with admin or wide write access.",
   },
   {
     q: "Which clouds, code hosts and SaaS apps does Onam connect to?",
@@ -83,7 +83,7 @@ const PLATFORM_FAQ = [
   },
   {
     q: "Does Onam change anything in my cloud accounts?",
-    a: `Onam Security does not. Posture scanning and discovery use read-only cloud roles, agentless workload scanning runs inside your own account, and each fix comes as a prompt for your own AI assistant. ${AI_PRODUCT}, in early access, carries out a fix itself only after you approve that exact change; blocking goes through your own tools.`,
+    a: `Onam Security does not. Posture scanning and discovery use read-only cloud roles, agentless workload scanning runs inside your own account, and each fix comes as a prompt for your own AI assistant. ${AI_PRODUCT} carries out a fix itself only after you approve that exact change; blocking goes through your own tools.`,
   },
 ];
 
@@ -97,12 +97,12 @@ const HOME_JSONLD = [
     operatingSystem: "Cloud (SaaS)",
     url: SITE_URL,
     description:
-      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with ${AI_PRODUCT}, the AI security analyst, in early access.`,
+      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with ${AI_PRODUCT}, the AI security analyst and agentic SOC that fixes with your approval.`,
     featureList: [
       "Cloud security: CSPM, CIEM, DSPM, CWPP, vulnerability management, AI security, attack paths, threat detection and compliance",
       "SaaS security (SSPM): Microsoft 365, Google Workspace, GitHub, Snowflake and more",
       "Code security: SAST, secrets, IaC, SCA with SBOM, and DAST",
-      `${AI_PRODUCT} (early access): an AI security analyst and agentic SOC that answers questions about findings, attack paths and data security, masks sensitive values and carries out a fix after a person approves that exact change`,
+      `${AI_PRODUCT}: an AI security analyst and agentic SOC that answers questions about findings, attack paths and data security, masks sensitive values, routes each finding to its owner, raises Jira or ServiceNow tickets and carries out a fix after a person approves that exact change`,
     ],
     publisher: { "@type": "Organization", name: "Onam", url: SITE_URL },
   },

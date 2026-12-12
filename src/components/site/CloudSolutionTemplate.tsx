@@ -6,6 +6,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { ProductDemo } from "@/components/site/DemoVideos";
 import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
 import { getSuite, type SuiteKey } from "@/data/product-suite";
+import { AI_PRODUCT } from "@/data/ai-product";
 import { CloudLogo, cloudLogoKey } from "@/components/site/CloudLogo";
 import { CompassMark } from "@/components/site/Logo";
 import { CoverageMap, FrameworkWall } from "@/components/site/solutions/CoverageAndCompliance";
@@ -255,8 +256,8 @@ export function cloudPlatformNotes(cloudName: string): PlatformNotes {
   return {
     security: `Posture, identity, attack paths, workloads and compliance for ${cloudName}. The detail is on the rest of this page.`,
     aiops: isAws
-      ? "Onam AI, your AI security analyst, answers questions about your Onam Security findings, attack paths and data security, masks sensitive values and suggests fixes a person approves. Executing a change in your AWS account is built but not offered — it is on the roadmap."
-      : `Onam AI, your AI security analyst, answers questions about your Onam Security findings and suggests fixes a person approves. It starts with AWS; nothing is executed in ${cloudName}.`,
+      ? `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security findings, attack paths and data security and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix in your AWS account only after a person approves that exact change.`
+      : `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security findings and proposes fixes a person approves. It starts with AWS; nothing is executed in ${cloudName}.`,
   };
 }
 
@@ -265,7 +266,7 @@ export function industryPlatformNotes(industryName: string): PlatformNotes {
   return {
     security: `Posture, identity, data security and compliance evidence for ${who} workloads. The detail is on the rest of this page.`,
     aiops:
-      "Onam AI, your AI security analyst, answers questions about your Onam Security data with evidence on every claim and sensitive values masked, and suggests fixes a person approves. Nothing changes your cloud without that approval.",
+      `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security data with evidence on every claim and sensitive values masked. It carries out a fix only after a person approves that exact change.`,
   };
 }
 
@@ -283,7 +284,7 @@ export function AcrossThePlatform({
   return (
     <Section id="platform" tone="surface">
       <Container>
-        <SectionHeading eyebrow="Onam Security and Onam AI" title={title} lead={lead} />
+        <SectionHeading eyebrow={`Onam Security and ${AI_PRODUCT}`} title={title} lead={lead} />
         <div className="mt-12 grid md:grid-cols-2 gap-5">
           {PLATFORM_ORDER.map((key) => {
             const p = getSuite(key);
@@ -313,7 +314,7 @@ export function AcrossThePlatform({
                     Docs
                   </Link>
                   <Link to="/request-demo" search={{ product: key }} className="text-body hover:text-brand-500">
-                    {key === "aiops" ? "Ask for early access" : "Book a demo"}
+                    Book a demo
                   </Link>
                 </div>
               </Card>
@@ -332,7 +333,7 @@ export function CloudSolutionTemplate({ data }: { data: CloudSolutionData }) {
       <StatStrip stats={data.stats} />
       <AcrossThePlatform
         title={`Onam on ${data.cloudName}`}
-        lead={`Connect ${data.cloudName} once. Onam Security is covered in detail below; Onam AI works from the same findings.`}
+        lead={`Connect ${data.cloudName} once. Onam Security is covered in detail below; ${AI_PRODUCT} works from the same findings.`}
         notes={{ ...cloudPlatformNotes(data.cloudName), ...data.platform }}
       />
       <Services data={data} />
