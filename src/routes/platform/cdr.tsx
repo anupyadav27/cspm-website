@@ -8,7 +8,7 @@ const data = platformPages["cdr"];
 export const Route = createFileRoute("/platform/cdr")({
   head: () =>
     seo({
-      title: `${data.label} — Onam Security`,
+      title: `${data.label} | Onam Security`,
       description: data.metaDescription ?? data.sub,
       path: "/platform/cdr",
     }),

@@ -473,7 +473,7 @@ function ViewOverview() {
       <StatTile label="Medium" value="319" sev="medium" hint="stable" />
 
       <div className="md:col-span-2">
-        <Panel title="Posture score — 30 days" right={<span className="text-xs text-[#047857] font-semibold">+6.2</span>}>
+        <Panel title="Posture score: 30 days" right={<span className="text-xs text-[#047857] font-semibold">+6.2</span>}>
           <div className="flex items-end gap-2 h-40">
             {[42, 48, 45, 52, 55, 58, 54, 62, 60, 65, 68, 72].map((h, i) => (
               <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: "linear-gradient(to top, #2563EB, #93C5FD)" }} />
@@ -747,7 +747,7 @@ function ViewNetwork() {
   ];
   return (
     <div className="grid md:grid-cols-2 gap-4">
-      <Panel title="VPC topology — us-east-1">
+      <Panel title="VPC topology: us-east-1">
         <div className="relative h-[300px] rounded-lg bg-[#F8FAFC] border border-[#E5E9F0] p-4">
           <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-[#5A6A80] font-bold">Internet</div>
           <div className="absolute inset-6 rounded-md border-2 border-dashed border-[#CBD5E1] p-3">
@@ -846,7 +846,7 @@ function ViewContainer() {
       <StatTile label="CVEs w/ active exploit" value="3" sev="critical" />
 
       <div className="md:col-span-3">
-        <Panel title="High-priority CVEs — sorted by EPSS">
+        <Panel title="High-priority CVEs: sorted by EPSS">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -952,7 +952,7 @@ function ViewData() {
       <StatTile label="Encrypted at rest" value="94%" sev="medium" />
 
       <div className="md:col-span-4">
-        <Panel title="Storage exposure — S3">
+        <Panel title="Storage exposure: S3">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>

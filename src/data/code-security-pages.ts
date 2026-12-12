@@ -34,7 +34,7 @@ const sharedStats = [
 export const codeSecuritySubPages: Record<CodeSecuritySubPage["slug"], CodeSecuritySubPage> = {
   sast: {
     slug: "sast",
-    title: "Static analysis (SAST) and secret detection — Onam Security",
+    title: "Static analysis (SAST) and secret detection | Onam Security",
     docsHref: "/docs/code-security/sast",
     diagram: {
       src: "/diagrams/code-sec-sast-tiers.svg",
@@ -122,7 +122,7 @@ export const codeSecuritySubPages: Record<CodeSecuritySubPage["slug"], CodeSecur
 
   "sca-sbom": {
     slug: "sca-sbom",
-    title: "Dependency analysis (SCA) and SBOM — Onam Security",
+    title: "Dependency analysis (SCA) and SBOM | Onam Security",
     docsHref: "/docs/code-security/sca-sbom",
     diagram: {
       src: "/diagrams/code-sec-sca-sbom.svg",
@@ -212,7 +212,7 @@ export const codeSecuritySubPages: Record<CodeSecuritySubPage["slug"], CodeSecur
 
   dast: {
     slug: "dast",
-    title: "Dynamic application testing (DAST) — Onam Security",
+    title: "Dynamic application testing (DAST) | Onam Security",
     docsHref: "/docs/code-security/dast",
     diagram: {
       src: "/diagrams/code-sec-dast.svg",

@@ -24,7 +24,7 @@ import { ComicFaq } from "@/components/site/ComicFaq";
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Onam Security — cloud, SaaS and code security with an AI security analyst",
+      title: "Onam Security: cloud, SaaS and code security with an AI security analyst",
       description:
         `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with ${AI_PRODUCT}, your AI security analyst, in early access.`,
       path: "/",

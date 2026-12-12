@@ -8,7 +8,7 @@ const data = platformPages["cnapp"];
 export const Route = createFileRoute("/platform/cnapp")({
   head: () =>
     seo({
-      title: "CNAPP — Unified Cloud-Native Application Protection — Onam Security",
+      title: "CNAPP: Unified Cloud-Native Application Protection | Onam Security",
       description:
         "One CNAPP posture score across seven pillars — posture, threat detection and IAM, workloads, data, network, threat and code — with a risk band and a trend.",
       path: "/platform/cnapp",

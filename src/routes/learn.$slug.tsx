@@ -101,7 +101,7 @@ export const Route = createFileRoute("/learn/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Not found — Onam" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Not found | Onam" }, { name: "robots", content: "noindex" }] };
     }
     const a = loaderData.article;
     return seo({

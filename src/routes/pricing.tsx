@@ -58,7 +58,7 @@ const POSTURE = CLOUD_PLANS[1];
 export const Route = createFileRoute("/pricing")({
   head: () =>
     seo({
-      title: "Pricing — Onam",
+      title: "Pricing | Onam",
       description: `Cloud security from ${usd(COMPLETE.unitPrice)} per unit a month with CIEM and DSPM included, SaaS security included in the plan, code security per developer.`,
       path: "/pricing",
       image: "/og/pricing.png",

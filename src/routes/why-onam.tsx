@@ -22,7 +22,7 @@ import { OPS_AGENTS } from "@/data/operations";
 export const Route = createFileRoute("/why-onam")({
   head: () =>
     seo({
-      title: "Why Onam — cloud, SaaS and code security on one graph",
+      title: "Why Onam: cloud, SaaS and code security on one graph",
       description:
         "Why Onam: cloud, SaaS and code security on one security graph, an AI security analyst that needs a person's approval for any change, and read-only access to your cloud.",
       path: "/why-onam",

@@ -15,13 +15,13 @@ export const Route = createFileRoute("/compare/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Not found — Onam Security" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Not found | Onam Security" }, { name: "robots", content: "noindex" }],
       };
     }
     const c = loaderData.competitor;
     const n = countWord(questionsFor(c).length);
     return seo({
-      title: c.metaTitle ?? `Onam vs ${c.shortName} — ${n} questions to ask both — Onam Security`,
+      title: c.metaTitle ?? `Onam vs ${c.shortName}: ${n} questions to ask both | Onam Security`,
       description:
         c.metaDescription ??
         `Onam vs ${c.shortName}: ${c.shortName} in its own published words, and seven questions to ask both cloud security platforms, answered for Onam.`,

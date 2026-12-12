@@ -9,7 +9,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/resources/scenarios")({
   head: () =>
     seo({
-      title: "Industry Scenarios — The Attack Path, Priced, By Sector — Onam Security",
+      title: "Industry Scenarios: The Attack Path, Priced, By Sector | Onam Security",
       description:
         "Illustrative cloud attack-path scenarios for five sectors: the route to a high-value asset, the choke point that cuts it, and the exposure priced in dollars.",
       path: "/resources/scenarios",

@@ -16,7 +16,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/onam-ai/architecture")({
   head: () =>
     seo({
-      title: "How Onam AI is designed — architecture of the AI security analyst",
+      title: "How Onam AI is designed: architecture of the AI security analyst",
       description:
         "Onam AI architecture: orchestrator, agent runtime, model and tool gateways, a read-only layer over Onam Security data, and a human approval gate before any change.",
       path: "/onam-ai/architecture",

@@ -9,7 +9,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/compare/")({
   head: () =>
     seo({
-      title: "Compare cloud security platforms — Onam",
+      title: "Compare cloud security platforms | Onam",
       description:
         "Compare cloud security platforms: Wiz, Orca, Prisma Cloud and Defender, plus Snyk, Cyera and CIEM tools, each in its own published words, with seven questions.",
       path: "/compare",

@@ -9,9 +9,9 @@ import { seo } from "@/lib/seo";
  */
 export const Route = createFileRoute("/start-free/thanks")({
   head: () => ({
-    ...seo({ title: "You're registered — Onam free plan", description: "We are creating your Onam workspace.", path: "/start-free/thanks" }),
+    ...seo({ title: "You're registered | Onam free plan", description: "We are creating your Onam workspace.", path: "/start-free/thanks" }),
     meta: [
-      ...seo({ title: "You're registered — Onam free plan", description: "We are creating your Onam workspace.", path: "/start-free/thanks" }).meta,
+      ...seo({ title: "You're registered | Onam free plan", description: "We are creating your Onam workspace.", path: "/start-free/thanks" }).meta,
       { name: "robots", content: "noindex" },
     ],
   }),

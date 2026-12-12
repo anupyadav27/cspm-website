@@ -8,7 +8,7 @@ import type { DocArticle } from "./types";
 export const articles: DocArticle[] = [
   {
     slug: "features/cnapp",
-    title: "CNAPP — the unified posture score",
+    title: "CNAPP: the unified posture score",
     breadcrumb: "Features / CNAPP",
     body: `
 **CNAPP** is the unified view across what Onam Security runs: seven pillars, each scored by its own engine, rolled into one posture score.

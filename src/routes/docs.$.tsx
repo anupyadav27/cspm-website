@@ -18,11 +18,11 @@ export const Route = createFileRoute("/docs/$")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Not found — Onam docs" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Not found | Onam docs" }, { name: "robots", content: "noindex" }] };
     }
     const { article } = loaderData;
     return seo({
-      title: `${article.title} — Onam docs`,
+      title: `${article.title} | Onam docs`,
       description:
         article.description || descriptionFromMarkdown(article.body) || `${article.title} — Onam documentation.`,
       path: `/docs/${article.slug}`,

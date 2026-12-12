@@ -76,7 +76,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
         desc: "Routes to crown jewels, choke points",
       },
       {
-        title: "Threats — Detection",
+        title: "Threats: Detection",
         href: "/platform/cdr",
         desc: "L1/L2/L3 behavioral threat detection",
       },
@@ -126,7 +126,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
     heading: "Workloads & Code",
     items: [
       {
-        title: "CWPP — Workloads",
+        title: "CWPP: Workloads",
         href: "/platform/cwpp",
         desc: "VMs, containers, serverless, hosts",
       },

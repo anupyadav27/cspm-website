@@ -12,7 +12,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/company/contact")({
   head: () =>
     seo({
-      title: "Contact — Onam",
+      title: "Contact | Onam",
       description:
         "Get in touch with Onam about Onam Security or Onam AI — general questions, pre-sales, security disclosure, and privacy.",
       path: "/company/contact",

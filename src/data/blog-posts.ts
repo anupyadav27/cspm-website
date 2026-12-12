@@ -4980,7 +4980,7 @@ No. EPSS is a probability across the whole internet. A low-EPSS CVE on your most
   },
   {
     slug: "why-cloud-iam-permissions-are-never-used",
-    title: "Why cloud IAM permissions go unused — and why that matters",
+    title: "Why cloud IAM permissions go unused, and why that matters",
     category: "Identity",
     tags: ["identity","ciem","aws"],
     excerpt: "Your IAM policies are accumulating unused permissions faster than your team can audit them. Here's what the data shows and how to close the gap.",

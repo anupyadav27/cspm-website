@@ -81,7 +81,7 @@ const FAQS = [
 export const Route = createFileRoute("/onam-ai/")({
   head: () =>
     seo({
-      title: "Onam AI — your AI security analyst",
+      title: "Onam AI: your AI security analyst",
       description:
         "Onam AI: ask about findings, attack paths and data security. Answers cite evidence and mask sensitive values; it suggests fixes and changes nothing without approval.",
       path: "/onam-ai",

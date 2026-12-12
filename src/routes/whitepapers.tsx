@@ -16,7 +16,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/whitepapers")({
   head: () =>
     seo({
-      title: "Technical whitepapers — Onam",
+      title: "Technical whitepapers | Onam",
       description:
         "Cloud security whitepapers on attack-path analysis, FAIR-style risk estimates, single-graph architecture and multi-framework compliance.",
       path: "/whitepapers",

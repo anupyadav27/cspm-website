@@ -30,7 +30,7 @@ const SECURITY_EMAIL = "security@onamsecurity.com";
 export const Route = createFileRoute("/trust")({
   head: () =>
     seo({
-      title: "Trust Center — how Onam protects your data — Onam",
+      title: "Trust Center: how Onam protects your data | Onam",
       description:
         "Onam Trust Center: how Onam connects to your clouds, what each product reads and stores, encryption, sub-processors, and how to report a vulnerability.",
       path: "/trust",

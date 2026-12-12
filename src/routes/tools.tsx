@@ -8,7 +8,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/tools")({
   head: () =>
     seo({
-      title: "Free cloud security tools — Onam",
+      title: "Free cloud security tools | Onam",
       description:
         "Free cloud security calculators: a FAIR-style cloud exposure estimator and a tool-consolidation ROI estimator. Ungated, no signup, no email required.",
       path: "/tools",

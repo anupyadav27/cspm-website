@@ -7,7 +7,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/company/terms")({
   head: () =>
     seo({
-      title: "Terms of Service — Onam",
+      title: "Terms of Service | Onam",
       description:
         "The terms governing your use of Onam Security's cloud security platform and website.",
       path: "/company/terms",

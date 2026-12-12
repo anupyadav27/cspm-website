@@ -13,7 +13,7 @@ import type { DocArticle } from "./types";
 export const articles: DocArticle[] = [
   {
     slug: "code-security/overview",
-    title: "Code Security — overview",
+    title: "Code Security: overview",
     breadcrumb: "Code Security / Overview",
     body: `
 Onam Code Security scans the things that build your applications: source code, dependencies, infrastructure-as-code templates and — if you give it a URL — the running application itself. It lives in the same console as Onam's cloud posture, identity and data engines, under the same login and roles.
@@ -554,7 +554,7 @@ The scan service has a \`fail_on_findings\` option, and it is **off by default**
   // ── Older feature slugs, kept because other pages link to them ───────────────
   {
     slug: "features/secops",
-    title: "SecOps — code and application security",
+    title: "SecOps: code and application security",
     breadcrumb: "Features / SecOps",
     body: `
 SecOps is the engine behind Onam Code Security. It runs static analysis, secret detection, IaC checks, dependency and SBOM analysis, and dynamic testing, and reports them in the Code Security area of the console.

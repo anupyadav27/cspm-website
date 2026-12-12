@@ -19,7 +19,7 @@ import { submitLead } from "@/lib/lead-capture";
 export const Route = createFileRoute("/start-free")({
   head: () =>
     seo({
-      title: "Start free: cloud security for up to 25 units — Onam",
+      title: "Start free: cloud security for up to 25 units | Onam",
       description:
         "Onam's free plan: cloud posture, identity, data and AI security checks through your cloud's APIs, for up to 25 units. No agent, no card.",
       path: "/start-free",

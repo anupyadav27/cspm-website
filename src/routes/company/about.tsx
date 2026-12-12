@@ -11,7 +11,7 @@ import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChi
 export const Route = createFileRoute("/company/about")({
   head: () =>
     seo({
-      title: "About — Onam",
+      title: "About | Onam",
       description:
         "Onam is Onam Security — cloud, SaaS and code security on one security graph — with Onam AI, your AI security analyst. Here is why we built it.",
       path: "/company/about",

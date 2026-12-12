@@ -9,7 +9,7 @@ const data = platformPages["code-security"];
 export const Route = createFileRoute("/platform/code-security/")({
   head: () =>
     seo({
-      title: `${data.label} — SAST, SCA, SBOM, IaC and DAST — Onam Security`,
+      title: `${data.label}: SAST, SCA, SBOM, IaC and DAST | Onam Security`,
       description: data.metaDescription ?? data.sub,
       path: "/platform/code-security",
     }),

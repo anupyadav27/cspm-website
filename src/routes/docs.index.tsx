@@ -9,7 +9,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/docs/")({
   head: () =>
     seo({
-      title: "Documentation — Onam",
+      title: "Documentation | Onam",
       description:
         "Onam docs: connect a cloud once, then guides for Onam Security (cloud, SaaS and code security) and Onam AI, your AI security analyst.",
       path: "/docs",

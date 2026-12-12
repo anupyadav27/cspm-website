@@ -11,7 +11,7 @@ const DESCRIPTION =
 export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
-      { title: "Documentation — Onam" },
+      { title: "Documentation | Onam" },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: "Onam documentation" },
       { property: "og:description", content: DESCRIPTION },

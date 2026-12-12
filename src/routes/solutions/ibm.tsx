@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/solutions/ibm")({
   head: () =>
     seo({
-      title: "IBM Cloud Security: Network & Posture Management (CSPM) — Onam",
+      title: "IBM Cloud Security: Network & Posture Management (CSPM) | Onam",
       description: ibmData.metaDescription ?? ibmData.sub,
       path: "/solutions/ibm",
       image: "/og/solutions-ibm.png",

@@ -3,7 +3,7 @@ import type { DocArticle } from "./types";
 export const articles: DocArticle[] = [
   {
     slug: "features/network-security",
-    title: "Network Security — 7-Layer Exposure Analysis",
+    title: "Network Security: 7-Layer Exposure Analysis",
     breadcrumb: "Features / Network Security",
     body: `
 Onam analyzes your cloud network topology across **seven layers** — from VPC isolation at the top to flow-log monitoring at the bottom — to identify exposure paths, misconfigured firewall rules, and unprotected internet-facing resources. The output is a prioritized list of **effectively exposed** resources, not a static dump of open security-group ports: a port that is open in a security group but unreachable through the other layers is a low-priority finding, while a port reachable through every layer is a critical one.

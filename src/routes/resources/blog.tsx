@@ -9,9 +9,9 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/resources/blog")({
   head: () => ({
     meta: [
-      { title: "The Onam blog — Onam Security" },
+      { title: "The Onam blog | Onam Security" },
       { name: "description", content: "Answers to the questions cloud security teams ask, with the commands and screens to check them yourself." },
-      { property: "og:title", content: "The Onam blog — Onam Security" },
+      { property: "og:title", content: "The Onam blog | Onam Security" },
       { property: "og:description", content: "Answers to the questions cloud security teams ask, with the commands and screens to check them yourself." },
     ],
   }),

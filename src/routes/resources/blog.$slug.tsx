@@ -64,12 +64,12 @@ export const Route = createFileRoute("/resources/blog/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Not found — Onam Security" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Not found | Onam Security" }, { name: "robots", content: "noindex" }] };
     }
     const p = loaderData.post;
     const answer = p.body ? splitAnswer(p.body).answer : undefined;
     return seo({
-      title: p.seoTitle ?? `${p.title} — Onam Security`,
+      title: p.seoTitle ?? `${p.title} | Onam Security`,
       description: answer ? plainAnswer(answer) : p.excerpt,
       path: `/resources/blog/${p.slug}`,
       ogType: "article",

@@ -370,7 +370,7 @@ The [Trust Center](/trust) explains how Onam connects to your clouds, what it st
   },
   {
     slug: "architecture/scanning",
-    title: "The Scan Pipeline — End to End",
+    title: "The Scan Pipeline: End to End",
     breadcrumb: "Architecture / Scan Pipeline",
     body: `
 This page walks through everything that happens between the moment a scan starts and the moment findings appear in the Onam console: how scans are triggered, how Discovery & Inventory (DI) enumerates your estate, how the 30 engines fan out, how the attack-path graph is built, and how compliance mapping and FAIR risk quantification finish the run.

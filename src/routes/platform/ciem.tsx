@@ -9,7 +9,7 @@ const data = platformPages["ciem"];
 export const Route = createFileRoute("/platform/ciem")({
   head: () =>
     seo({
-      title: `${data.label} — Cloud Identity & Entitlement Management — Onam Security`,
+      title: `${data.label}: Cloud Identity & Entitlement Management | Onam Security`,
       description: data.metaDescription ?? data.sub,
       path: "/platform/ciem",
       image: "/og/platform-ciem.png",

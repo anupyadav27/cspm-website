@@ -8,7 +8,7 @@ const data = platformPages["cwpp"];
 export const Route = createFileRoute("/platform/cwpp")({
   head: () =>
     seo({
-      title: "Cloud Workload Protection Platform (CWPP) — Onam Security",
+      title: "Cloud Workload Protection Platform (CWPP) | Onam Security",
       description:
         "CWPP for VMs, containers, serverless and hosts across seven clouds: 219 workload posture rules plus CIS OS benchmarks, collected without agents.",
       path: "/platform/cwpp",

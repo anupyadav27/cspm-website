@@ -90,7 +90,7 @@ const CLIPS: Clip[] = [
     sub: "12,481 resources across AWS, GCP and Azure — typed, tagged and risk-ranked",
     nav: "assets",
     page: {
-      title: "Assets — Inventory",
+      title: "Assets: Inventory",
       chips: [
         { text: "12,481 resources", tone: "gray" },
         { text: "3 clouds", tone: "blue" },
@@ -138,7 +138,7 @@ const CLIPS: Clip[] = [
     sub: "2.3M events/hour distilled into 4 active alerts, mapped to MITRE ATT&CK",
     nav: "cdr",
     page: {
-      title: "Threats — Detections & Incidents",
+      title: "Threats: Detections & Incidents",
       chips: [
         { text: "4 Active Alerts", tone: "red" },
         { text: "2.3M events/hr", tone: "green" },
@@ -186,7 +186,7 @@ const CLIPS: Clip[] = [
     sub: "Every data store labelled from metadata — public and unencrypted sensitive stores flagged first",
     nav: "datasec",
     page: {
-      title: "Data Security — DSPM",
+      title: "Data Security: DSPM",
       chips: [{ text: "3 Public Buckets with PII", tone: "red" }],
       action: "Export Catalog",
     },
@@ -201,7 +201,7 @@ const CLIPS: Clip[] = [
     sub: "FAIR-style loss estimates per finding — $5.1M likely exposure across 6 scenarios and 3 crown jewels",
     nav: "risk",
     page: {
-      title: "Risk — FAIR-style estimate",
+      title: "Risk: FAIR-style estimate",
       chips: [{ text: "Exposure: $2.4M – $8.7M", tone: "blue" }],
       action: "Export Risk Report",
     },
@@ -796,7 +796,7 @@ function ScanAnimation({ duration }: { duration: number }) {
 const STEPS = [
   { title: "Create read-only IAM role", desc: "CloudFormation stack: OnamReadOnly", code: "aws cloudformation create-stack --stack-name onam --template-url ..." },
   { title: "Paste Role ARN", desc: "Copied from stack outputs", code: "arn:aws:iam::****4821:role/OnamReadOnly" },
-  { title: "Validated — scanning…", desc: "sts:AssumeRole succeeded across 4 regions", code: "✓ 12,481 resources discovered • scan in progress" },
+  { title: "Validated: scanning…", desc: "sts:AssumeRole succeeded across 4 regions", code: "✓ 12,481 resources discovered • scan in progress" },
 ] as const;
 
 function OnboardAnimation({ duration }: { duration: number }) {

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/request-demo")({
   },
   head: () =>
     seo({
-      title: "Book a demo — Onam",
+      title: "Book a demo | Onam",
       description:
         "Book a 45-minute demo of Onam Security or Onam AI, your AI security analyst, with someone who knows the product. No deck, no generic walkthrough.",
       path: "/request-demo",

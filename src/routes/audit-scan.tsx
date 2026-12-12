@@ -35,7 +35,7 @@ import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 export const Route = createFileRoute("/audit-scan")({
   head: () =>
     seo({
-      title: "Free cloud security audit scan, with a readout — Onam",
+      title: "Free cloud security audit scan, with a readout | Onam",
       description:
         "For estates over 25 units, regulated teams, or anyone who wants a readout: a one-time scan of one cloud account through read-only roles, at no charge, with ranked findings, fixes and a 45-minute readout.",
       path: "/audit-scan",

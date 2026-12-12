@@ -9,7 +9,7 @@ const data = platformPages["ai-spm"];
 export const Route = createFileRoute("/platform/ai-spm/")({
   head: () =>
     seo({
-      title: `${data.label} — Onam Security`,
+      title: `${data.label} | Onam Security`,
       description: data.metaDescription ?? data.sub,
       path: "/platform/ai-spm",
     }),

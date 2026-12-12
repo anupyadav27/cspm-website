@@ -9,7 +9,7 @@ const data = platformPages["inventory"];
 export const Route = createFileRoute("/platform/inventory")({
   head: () =>
     seo({
-      title: "Cloud Asset Inventory & Discovery — Onam Security",
+      title: "Cloud Asset Inventory & Discovery | Onam Security",
       description:
         `Cloud asset inventory across seven clouds and ${fmt(SERVICES)} services, normalised into one resource model with the relationship graph attack paths run on.`,
       path: "/platform/inventory",

@@ -25,7 +25,7 @@ const resourceGroups: { heading: string; items: MenuItem[] }[] = [
   {
     heading: "Learn",
     items: [
-      { title: "Learn — glossary", href: "/learn", desc: "Cloud security terms, explained" },
+      { title: "Learn: glossary", href: "/learn", desc: "Cloud security terms, explained" },
       { title: "Blog", href: "/resources/blog", desc: "Engineering and product writing" },
       { title: "Scenarios", href: "/resources/scenarios", desc: "Illustrative situations, step by step" },
     ],

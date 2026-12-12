@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Onam Security — cloud, SaaS and code security with an AI security analyst" },
+      { title: "Onam Security: cloud, SaaS and code security with an AI security analyst" },
       {
         name: "description",
         content:
@@ -172,7 +172,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "alternate",
         type: "application/rss+xml",
-        title: "Onam Security — Blog & Learn",
+        title: "Onam Security: Blog & Learn",
         href: `${SITE_URL}/rss.xml`,
       },
       // /favicon.ico is also the only icon non-HTML routes get (a PDF under

@@ -41,11 +41,11 @@ export const Route = createFileRoute("/company/team/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Not found — Onam" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Not found | Onam" }, { name: "robots", content: "noindex" }] };
     }
     const a = loaderData.author;
     return seo({
-      title: `${a.name}, ${a.role} — Onam`,
+      title: `${a.name}, ${a.role} | Onam`,
       description: a.metaDescription ?? a.bio ?? `${a.name} is ${a.role} at Onam and writes about ${a.topics.join(", ").toLowerCase()}.`,
       path: `/company/team/${a.slug}`,
       ogType: "profile",

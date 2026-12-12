@@ -20,7 +20,7 @@ const data = platformPages["data-security"];
 export const Route = createFileRoute("/platform/data-security")({
   head: () =>
     seo({
-      title: "DSPM — Data Security Posture Management — Onam Security",
+      title: "DSPM: Data Security Posture Management | Onam Security",
       description: data.metaDescription ?? data.sub,
       path: "/platform/data-security",
       image: "/og/platform-data-security.png",

@@ -71,7 +71,7 @@ export const DOC_SECTIONS: DocSection[] = [
     heading: "Security features",
     product: "security",
     items: [
-      { title: "CNAPP — posture score", slug: "features/cnapp" },
+      { title: "CNAPP: posture score", slug: "features/cnapp" },
       { title: "CSPM", slug: "features/cspm" },
       { title: "CIEM", slug: "features/ciem" },
       { title: "Access Reviews", slug: "features/access-reviews" },

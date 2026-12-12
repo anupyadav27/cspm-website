@@ -7,7 +7,7 @@ import { Backdrop } from "@/components/site/system";
 export const Route = createFileRoute("/company/privacy")({
   head: () =>
     seo({
-      title: "Privacy Policy — Onam",
+      title: "Privacy Policy | Onam",
       description:
         "How Onam Security collects, uses, and protects data — including cloud connection metadata, sub-processors, retention, and user rights.",
       path: "/company/privacy",

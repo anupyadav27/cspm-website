@@ -64,7 +64,7 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
 export const Route = createFileRoute("/solutions/")({
   head: () =>
     seo({
-      title: "Solutions — Onam",
+      title: "Solutions | Onam",
       description:
         "Onam on every cloud and for every industry — Onam Security and Onam AI on AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes.",
       path: "/solutions",

@@ -38,7 +38,7 @@ const collectionJsonLd = {
 export const Route = createFileRoute("/learn/")({
   head: () =>
     seo({
-      title: "Cloud Security Glossary — CSPM, CNAPP, CIEM, DSPM and More Explained",
+      title: "Cloud Security Glossary: CSPM, CNAPP, CIEM, DSPM and More Explained",
       description:
         "Cloud security glossary in plain English: asset inventory, CSPM, CNAPP, CIEM, DSPM, CWPP, SSPM, KSPM, attack paths and code security.",
       path: "/learn",

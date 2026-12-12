@@ -207,7 +207,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "onam-vs-snyk",
-    metaTitle: "Onam vs Snyk for code security — seven questions to ask both — Onam Security",
+    metaTitle: "Onam vs Snyk for code security: seven questions to ask both | Onam Security",
     name: "Snyk",
     shortName: "Snyk",
     domain: "Code security",
@@ -272,7 +272,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "onam-vs-cyera",
-    metaTitle: "Onam vs Cyera for DSPM — six data security questions — Onam Security",
+    metaTitle: "Onam vs Cyera for DSPM: six data security questions | Onam Security",
     name: "Cyera",
     shortName: "Cyera",
     domain: "Data security (DSPM)",
@@ -334,7 +334,7 @@ export const COMPETITORS: Competitor[] = [
   },
   {
     slug: "onam-vs-ciem-tools",
-    metaTitle: "Onam vs CIEM tools: Sonrai and Entra Permissions Management — Onam Security",
+    metaTitle: "Onam vs CIEM tools: Sonrai and Entra Permissions Management | Onam Security",
     name: "dedicated CIEM tools",
     shortName: "CIEM tools",
     referAs: "the dedicated CIEM tools",

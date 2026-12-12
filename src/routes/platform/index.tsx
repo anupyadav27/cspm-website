@@ -29,7 +29,7 @@ import {
 export const Route = createFileRoute("/platform/")({
   head: () =>
     seo({
-      title: "Onam Security — every cloud security engine on one graph",
+      title: "Onam Security: every cloud security engine on one graph",
       description:
         "Cloud security platform covering CNAPP, CSPM, CIEM, DSPM, CWPP, SSPM, attack paths, threat detection and compliance: 30 engines on one security graph.",
       path: "/platform",
