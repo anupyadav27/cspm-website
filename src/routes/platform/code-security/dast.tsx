@@ -7,12 +7,20 @@ import { seo } from "@/lib/seo";
 const page = codeSecuritySubPages["dast"];
 
 export const Route = createFileRoute("/platform/code-security/dast")({
-  head: () =>
-    seo({
-      title: page.title,
-      description: page.data.metaDescription ?? page.data.sub,
-      path: "/platform/code-security/dast",
-    }),
+  // Phase 9A: the loader loads the page data for this route only and hands the head its
+  // fields, so the data module stays out of the client entry chunk.
+  loader: async () => {
+    const { codeSecuritySubPages } = await import("@/data/code-security-pages");
+    const page = codeSecuritySubPages["dast"];
+    return {
+      seo: {
+        title: page.title,
+        description: page.data.metaDescription ?? page.data.sub,
+        path: "/platform/code-security/dast",
+      },
+    };
+  },
+  head: ({ loaderData }) => seo(loaderData!.seo),
   component: () => (
     <ProductPageTemplate
       data={page.data}

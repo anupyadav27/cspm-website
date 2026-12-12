@@ -6,11 +6,19 @@ import { seo } from "@/lib/seo";
 const data = platformPages["ai-spm-agents"];
 
 export const Route = createFileRoute("/platform/ai-spm/agents")({
-  head: () =>
-    seo({
-      title: `${data.label}: AI-SPM | Onam Security`,
-      description: data.metaDescription ?? data.sub,
-      path: "/platform/ai-spm/agents",
-    }),
+  // Phase 9A: the loader loads the page data for this route only and hands the head its
+  // fields, so the data module stays out of the client entry chunk.
+  loader: async () => {
+    const { platformPages } = await import("@/data/platform-pages");
+    const data = platformPages["ai-spm-agents"];
+    return {
+      seo: {
+        title: `${data.label}: AI-SPM | Onam Security`,
+        description: data.metaDescription ?? data.sub,
+        path: "/platform/ai-spm/agents",
+      },
+    };
+  },
+  head: ({ loaderData }) => seo(loaderData!.seo),
   component: () => <ProductPageTemplate data={data} />,
 });
