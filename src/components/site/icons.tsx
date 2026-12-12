@@ -23,48 +23,48 @@ function make(name: string, body: ReactNode) {
 }
 
 // ---- the 24 field marks
-/** A cloud resource: a frame around the subject node. */
-export const ResourceMark = make("ResourceMark", <><rect x={4} y={4} width={16} height={16} /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** An identity (user, service account, principal): a card with the subject node as its photo. */
-export const IdentityMark = make("IdentityMark", <><rect x={3} y={6} width={18} height={12} /><rect x={6} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M12 10.5H18" /><path d="M12 13.5H16" /></>);
+/** A cloud resource: a frame with one corner cut (an asset tag), the subject node at its centre. */
+export const ResourceMark = make("ResourceMark", <><path d="M4 4H15L20 9V20H4Z" /><path d="M15 4V9H20" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** An identity (user, service account, principal): a portrait badge on a clip, the subject node as its photo. */
+export const IdentityMark = make("IdentityMark", <><path d="M10 3H14V6" /><rect x={6} y={6} width={12} height={15} /><rect x={10.5} y={9.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M9 15H15" /><path d="M9 18H13" /><path d="M10 3V6" /></>);
 /** A role: a label an identity can take on, pointing to what it grants. */
 export const RoleMark = make("RoleMark", <><path d="M3 7H15L20 12L15 17H3Z" /><rect x={6} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** A data store (bucket, database, disk): three tiers, the subject node in the middle one. */
 export const DataStoreMark = make("DataStoreMark", <><rect x={4} y={3} width={16} height={18} /><path d="M4 9H20" /><path d="M4 15H20" /><rect x={6.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** A secret (key, token, password): a masked value field. */
-export const SecretMark = make("SecretMark", <><rect x={2} y={7} width={20} height={10} /><rect x={5.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><rect x={15.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** A workload (VM, container, function): a ribbed unit with the subject node running inside. */
-export const WorkloadMark = make("WorkloadMark", <><rect x={3} y={6} width={18} height={12} /><path d="M9 6V18" /><path d="M15 6V18" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A secret (key, token, password): a masked value written on a ledger line, no frame. */
+export const SecretMark = make("SecretMark", <><path d="M3 17H21" /><path d="M3 14V17" /><path d="M21 14V17" /><rect x={5.5} y={9.5} width={3} height={3} fill="currentColor" stroke="none" /><rect x={10.5} y={9.5} width={3} height={3} fill="currentColor" stroke="none" /><rect x={15.5} y={9.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A workload (VM, container, function): a chamfered unit, an octagon of 45 degree cuts, the subject node running on its axis. */
+export const WorkloadMark = make("WorkloadMark", <><path d="M8 3H16L21 8V16L16 21H8L3 16V8Z" /><path d="M3 12H9" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M15 12H21" /></>);
 /** A code repository: a bound ledger with a spine and entries. */
 export const RepositoryMark = make("RepositoryMark", <><rect x={5} y={3} width={14} height={18} /><path d="M8.5 3V21" /><rect x={11.5} y={6.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M11.5 13H16" /><path d="M11.5 16.5H15" /></>);
 /** A SaaS tenant: an application window split into tenants, ours holding the subject node. */
 export const SaasTenantMark = make("SaasTenantMark", <><rect x={3} y={4} width={18} height={16} /><path d="M3 8H21" /><path d="M12 8V20" /><rect x={6} y={12.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** A cloud account or subscription: a cloud drawn from three true circles, the subject node inside. */
-export const CloudAccountMark = make("CloudAccountMark", <><path d="M7 19A3 3 0 0 1 7 13A5 5 0 0 1 17 13A3 3 0 0 1 17 19Z" /><rect x={10.5} y={13} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A cloud account or subscription: a flat base, 45 degree shoulders and one true-circle dome, the subject node inside. */
+export const CloudAccountMark = make("CloudAccountMark", <><path d="M3 20H21V16L18 13H17A5 5 0 0 0 7 13H6L3 16Z" /><rect x={10.5} y={14} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** An attack path: two nodes and one edge, reaching the subject. */
 export const PathMark = make("PathMark", <><rect x={3} y={15} width={6} height={6} /><path d="M9 15L15 9" /><rect x={15} y={3} width={6} height={6} /><rect x={16.5} y={4.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** Exposure: the subject node inside a bracket that opens outward, with its reach leaving. */
 export const ExposureMark = make("ExposureMark", <><path d="M14 4H5V20H14" /><rect x={8.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M11.5 12H21" /><path d="M18 9L21 12L18 15" /></>);
-/** A boundary (account, network or trust edge): a dashed frame around the subject node. */
-export const BoundaryMark = make("BoundaryMark", <><rect x={3} y={3} width={18} height={18} strokeDasharray="2.5 3.5" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A boundary (account, network or trust edge): a dashed frame; the subject node sits on the edge, crossing it. */
+export const BoundaryMark = make("BoundaryMark", <><rect x={3} y={3} width={18} height={18} strokeDasharray="2.5 3.5" /><rect x={16.5} y={16.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** A permission: a key-shaped edge from the subject node to what it opens. */
 export const PermissionMark = make("PermissionMark", <><circle cx={7} cy={12} r={4} /><rect x={5.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M11 12H21" /><path d="M17 12V16" /><path d="M20 12V15" /></>);
 /** A finding: the subject node with a margin-note tick leading to its label. */
-export const FindingMark = make("FindingMark", <><rect x={4} y={17} width={3} height={3} fill="currentColor" stroke="none" /><path d="M7 17L13 11H21" /><path d="M15 15H21" /></>);
+export const FindingMark = make("FindingMark", <><rect x={3.5} y={16.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M6.5 16.5L13 10H21" /><path d="M15 14H21" /><path d="M15 18H19" /></>);
 /** Evidence: a sheet with a folded corner and a hash mark (the record can be checked). */
 export const EvidenceMark = make("EvidenceMark", <><path d="M5 3H15L19 7V21H5Z" /><path d="M15 3V7H19" /><path d="M8.5 13H15.5" /><path d="M8.5 16.5H15.5" /><path d="M10.5 11V18.5" /><path d="M13.5 11V18.5" /></>);
-/** An approval: a stamp, a circle with a check. */
-export const ApprovalMark = make("ApprovalMark", <><circle cx={12} cy={12} r={9} /><path d="M7.5 12L10.5 15L16.5 9" /></>);
+/** An approval: a tick that starts at the subject node, signed on a ruled line. */
+export const ApprovalMark = make("ApprovalMark", <><rect x={3} y={10} width={3} height={3} fill="currentColor" stroke="none" /><path d="M6 13L10 17L20 7" /><path d="M3 21H21" /></>);
 /** A fix: a diff mark, a line taken out and a line put in. */
 export const FixMark = make("FixMark", <><path d="M3 8H9" /><path d="M12 8H21" /><path d="M3 16H9" /><path d="M6 13V19" /><path d="M12 16H21" /></>);
 /** A ticket (Jira, ServiceNow): a notched stub with a perforation, the subject node on it. */
 export const TicketMark = make("TicketMark", <><path d="M3 6H21V10A2 2 0 0 0 21 14V18H3V14A2 2 0 0 0 3 10Z" /><path d="M15 8V16" strokeDasharray="1 3" /><rect x={7.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** A re-scan: a circular arrow broken at the subject node, coming back to check it. */
 export const RescanMark = make("RescanMark", <><path d="M16 5.072A8 8 0 1 1 6.343 6.343" /><path d="M2.843 6.343H6.343V9.843" /><rect x={10.5} y={2.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** An agent: the subject node inside a bracket pair. No face. */
-export const AgentMark = make("AgentMark", <><path d="M8 4H4V20H8" /><path d="M16 4H20V20H16" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** A human reviewer: head and shoulders in one stroke. */
-export const ReviewerMark = make("ReviewerMark", <><path d="M4 21V17L7 14H10A3.606 3.606 0 1 1 14 14H17L20 17V21" /></>);
+/** An agent: the subject node held inside a bracket pair, tied to both sides. No face. */
+export const AgentMark = make("AgentMark", <><path d="M8 4H4V20H8" /><path d="M16 4H20V20H16" /><path d="M4 12H10.5" /><path d="M13.5 12H20" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A human reviewer: the subject node seated in an open bracket, the seat where a person decides. */
+export const ReviewerMark = make("ReviewerMark", <><rect x={10.5} y={4} width={3} height={3} fill="currentColor" stroke="none" /><path d="M5 10V20H19V10" /><path d="M9 15H15" /></>);
 /** A handover: two nodes, one edge, a small gate between them. */
 export const HandoverMark = make("HandoverMark", <><rect x={3} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M6 12H10" /><rect x={10} y={8} width={4} height={8} /><path d="M14 12H16.5" /><rect x={16.5} y={9.5} width={5} height={5} /></>);
 /** A network (VPC, subnet, graph): a bus with attached nodes, the subject node on it. */
@@ -73,36 +73,36 @@ export const NetworkMark = make("NetworkMark", <><path d="M3 12H21" /><path d="M
 export const ControlMark = make("ControlMark", <><rect x={3} y={4} width={4} height={4} /><path d="M10 6H21" /><rect x={3.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M10 12H21" /><rect x={3} y={16} width={4} height={4} /><path d="M10 18H17" /></>);
 
 // ---- extended marks
-/** A runtime event or detection signal: a stepped trace. */
-export const EventMark = make("EventMark", <><path d="M3 14H7V7H11V17H15V11H17V14H21" /></>);
-/** A report or chart: axes and three bars. */
-export const ChartMark = make("ChartMark", <><path d="M4 3V20H21" /><rect x={7} y={11} width={3} height={6} /><rect x={12} y={6} width={3} height={11} /><rect x={17} y={13} width={3} height={4} /></>);
-/** A rising trend. */
-export const TrendUpMark = make("TrendUpMark", <><path d="M3 3V21H21" /><path d="M7 16L11 12L13 14L19 8" /><path d="M15 8H19V12" /></>);
-/** A falling trend. */
-export const TrendDownMark = make("TrendDownMark", <><path d="M3 3V21H21" /><path d="M7 8L11 12L13 10L18 15" /><path d="M18 11V15H14" /></>);
-/** A score: a half dial with one needle. */
-export const GaugeMark = make("GaugeMark", <><path d="M4 17A8 8 0 0 1 20 17" /><path d="M12 17L16.5 12.5" /><rect x={10.5} y={15.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A runtime event or detection signal: a stepped trace ending at the subject node. */
+export const EventMark = make("EventMark", <><path d="M3 15H7V8H11V18H15V12H17" /><rect x={17} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A report: axes and three bars, the subject node over the one that matters. */
+export const ChartMark = make("ChartMark", <><path d="M4 3V20H21" /><rect x={7} y={12} width={3} height={5} /><rect x={12} y={8} width={3} height={9} /><rect x={17} y={14} width={3} height={3} /><rect x={12} y={3.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A rising trend: a stepped ledger line climbing to the subject node. */
+export const TrendUpMark = make("TrendUpMark", <><path d="M3 3V21H21" /><path d="M6 18H10V14H14V10H16.5" /><rect x={16.5} y={7} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A falling trend: a stepped ledger line stepping down to the subject node. */
+export const TrendDownMark = make("TrendDownMark", <><path d="M3 3V21H21" /><path d="M6 7H10V11H14V15H16.5" /><rect x={16.5} y={15} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A score: four stepped bars on a base, the subject node marking where the score stands. */
+export const GaugeMark = make("GaugeMark", <><path d="M3 20H21" /><path d="M5 20V16" /><path d="M9.5 20V13" /><path d="M14 20V10" /><path d="M18.5 20V7" /><rect x={12.5} y={4} width={3} height={3} fill="currentColor" stroke="none" /></>);
 /** A scan or view: four frame corners and a scan line. */
 export const ScanMark = make("ScanMark", <><path d="M3 8V3H8" /><path d="M16 3H21V8" /><path d="M21 16V21H16" /><path d="M8 21H3V16" /><path d="M6 12H18" /></>);
-/** Source code: a pair of angle brackets. */
-export const CodeMark = make("CodeMark", <><path d="M9 6L3 12L9 18" /><path d="M15 6L21 12L15 18" /></>);
-/** A terminal or command line: a frame, a prompt and a cursor line. */
-export const TerminalMark = make("TerminalMark", <><rect x={3} y={4} width={18} height={16} /><path d="M7 9L10 12L7 15" /><path d="M12 15H17" /></>);
-/** A document: a sheet with a folded corner and text lines. */
-export const DocumentMark = make("DocumentMark", <><path d="M5 3H15L19 7V21H5Z" /><path d="M15 3V7H19" /><path d="M8 11H16" /><path d="M8 14H16" /><path d="M8 17H13" /></>);
-/** A guide or course: an open book. */
-export const GuideMark = make("GuideMark", <><path d="M12 7L10 5H3V19H10L12 21" /><path d="M12 7L14 5H21V19H14L12 21" /><path d="M12 7V21" /></>);
-/** A date or schedule: a calendar sheet with the subject node on the day. */
-export const CalendarMark = make("CalendarMark", <><rect x={3} y={5} width={18} height={16} /><path d="M3 10H21" /><path d="M8 3V7" /><path d="M16 3V7" /><rect x={14.5} y={14.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
-/** Time, history or a timer: a dial with two hands. */
-export const ClockMark = make("ClockMark", <><circle cx={12} cy={12} r={9} /><path d="M12 7V12H16" /></>);
-/** Email: an envelope. */
-export const MailMark = make("MailMark", <><rect x={3} y={6} width={18} height={12} /><path d="M3 6L9 12H15L21 6" /></>);
-/** A conversation or support: a speech box. */
-export const MessageMark = make("MessageMark", <><path d="M3 4H21V16H10L6 20V16H3Z" /></>);
-/** An organisation or industry: a building on a ground line. */
-export const BuildingMark = make("BuildingMark", <><path d="M2 21H22" /><rect x={5} y={3} width={9} height={18} /><rect x={14} y={9} width={5} height={12} /><path d="M8 7H11" /><path d="M8 11H11" /><path d="M8 15H11" /></>);
+/** Source code: indented lines, the subject node marking the line in question. */
+export const CodeMark = make("CodeMark", <><path d="M3 5H11" /><path d="M7 10H14" /><rect x={16.5} y={8.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M7 15H18" /><path d="M3 20H9" /></>);
+/** A terminal or command line: a frame, a prompt and the subject node as the cursor. */
+export const TerminalMark = make("TerminalMark", <><rect x={3} y={4} width={18} height={16} /><path d="M7 9L10 12L7 15" /><rect x={12} y={13.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A document: a sheet with a folded corner, the subject node bulleting the line that counts. */
+export const DocumentMark = make("DocumentMark", <><path d="M5 3H15L19 7V21H5Z" /><path d="M15 3V7H19" /><rect x={7.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M12 12H16" /><path d="M8 16H16" /></>);
+/** A guide or course: a squared two-page spread, ruled on the left, the subject node on the right page. */
+export const GuideMark = make("GuideMark", <><rect x={3} y={5} width={8} height={15} /><rect x={13} y={5} width={8} height={15} /><path d="M5.5 9H8.5" /><path d="M5.5 12.5H8.5" /><rect x={15.5} y={8.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A date or schedule: a calendar sheet with a grid of days, the subject node on the day. */
+export const CalendarMark = make("CalendarMark", <><rect x={3} y={5} width={18} height={16} /><path d="M3 10H21" /><path d="M8 3V7" /><path d="M16 3V7" /><rect x={6.25} y={13.25} width={1.5} height={1.5} fill="currentColor" stroke="none" /><rect x={11.25} y={13.25} width={1.5} height={1.5} fill="currentColor" stroke="none" /><rect x={6.25} y={17.25} width={1.5} height={1.5} fill="currentColor" stroke="none" /><rect x={14.5} y={15.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Time, history or a timer: an instrument dial with four index ticks, one hand, the subject node at the pivot. */
+export const ClockMark = make("ClockMark", <><circle cx={12} cy={12} r={8} /><path d="M12 4V6" /><path d="M20 12H18" /><path d="M12 20V18" /><path d="M4 12H6" /><path d="M13.5 10.5L16 8" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Email: an envelope whose flap is sealed by the subject node. */
+export const MailMark = make("MailMark", <><rect x={3} y={6} width={18} height={12} /><path d="M3 6L8.5 11.5" /><path d="M21 6L15.5 11.5" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A conversation or support: a squared speech box with the subject node opening a line. */
+export const MessageMark = make("MessageMark", <><path d="M3 4H21V16H10L6 20V16H3Z" /><rect x={6} y={8.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M11 10H18" /></>);
+/** An organisation or industry: a building in elevation on a ground line, the subject node as one lit floor. */
+export const BuildingMark = make("BuildingMark", <><path d="M2 21H22" /><rect x={5} y={3} width={9} height={18} /><rect x={14} y={9} width={5} height={12} /><rect x={8} y={6} width={3} height={3} fill="currentColor" stroke="none" /><path d="M8 12H11" /><path d="M8 16H11" /></>);
 /** Cost or billing: a receipt with a torn edge. */
 export const CostMark = make("CostMark", <><path d="M5 3H19V21L17 19L15 21L13 19L11 21L9 19L7 21L5 19Z" /><path d="M8 7.5H16" /><path d="M8 11H16" /><path d="M8 14.5H12" /></>);
 /** An integration or connector: a plug. */
@@ -111,6 +111,22 @@ export const ConnectorMark = make("ConnectorMark", <><path d="M9 3V7" /><path d=
 export const LayersMark = make("LayersMark", <><rect x={9} y={3} width={12} height={9} /><path d="M6 6V15H18" /><path d="M3 9V18H15" /></>);
 /** A dashboard: a frame split into panels. */
 export const DashboardMark = make("DashboardMark", <><rect x={3} y={3} width={18} height={18} /><path d="M10 3V21" /><path d="M10 11H21" /></>);
+/** Encrypted or private data: a block of 45 degree cipher hatching, closed on all sides, the subject node inside. */
+export const EncryptedMark = make("EncryptedMark", <><rect x={3} y={5} width={18} height={14} /><path d="M4.5 11.5L10.5 5.5" /><path d="M13.5 18.5L19.5 12.5" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Encryption off: the cipher block opened at one side, hatching gone, the subject node left in the clear. */
+export const UnencryptedMark = make("UnencryptedMark", <><path d="M21 9V5H3V19H21V15" /><path d="M17 12H21" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A cloud region: a map sheet cut by a territory border, the subject node in one region. */
+export const RegionMark = make("RegionMark", <><rect x={3} y={4} width={18} height={16} /><path d="M3 15H8L13 10H21" /><rect x={6} y={7.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Healthcare: a squared medical cross in outline, the subject node at its centre. */
+export const HealthcareMark = make("HealthcareMark", <><path d="M9.5 4H14.5V9.5H20V14.5H14.5V20H9.5V14.5H4V9.5H9.5Z" /><rect x={10.5} y={10.5} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Gaming: a squared controller with a direction pad and the subject node as the button. */
+export const GamingMark = make("GamingMark", <><path d="M3 8H21V17H15L13 15H11L9 17H3Z" /><path d="M7 10.5V14.5" /><path d="M5 12.5H9" /><rect x={15} y={11} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** Priority support: a ring buoy of two true circles and four 45 degree bands. */
+export const SupportMark = make("SupportMark", <><circle cx={12} cy={12} r={8} /><circle cx={12} cy={12} r={3.5} /><path d="M6.343 6.343L9.525 9.525" /><path d="M17.657 6.343L14.475 9.525" /><path d="M17.657 17.657L14.475 14.475" /><path d="M6.343 17.657L9.525 14.475" /></>);
+/** A differentiator: the subject node on the one pillar that stands above its neighbours. */
+export const StandoutMark = make("StandoutMark", <><path d="M3 20H21" /><rect x={4} y={15} width={4} height={5} /><rect x={10} y={9} width={4} height={11} /><rect x={16} y={15} width={4} height={5} /><rect x={10.5} y={4} width={3} height={3} fill="currentColor" stroke="none" /></>);
+/** A marketplace listing: a storefront with an awning, a door and the subject node in the window. */
+export const MarketplaceMark = make("MarketplaceMark", <><rect x={3} y={4} width={18} height={5} /><path d="M9 4V9" /><path d="M15 4V9" /><path d="M5 9V20H19V9" /><rect x={12} y={14} width={4} height={6} /><rect x={7} y={12} width={3} height={3} fill="currentColor" stroke="none" /></>);
 
 // ---- interface glyphs
 export const ArrowRightGlyph = make("ArrowRightGlyph", <><path d="M4 12H20" /><path d="M14 6L20 12L14 18" /></>);
@@ -134,8 +150,8 @@ export const ReplayGlyph = make("ReplayGlyph", <><path d="M17.657 6.343A8 8 0 1 
 export const UndoGlyph = make("UndoGlyph", <><path d="M4 8H15A5 5 0 0 1 15 18H8" /><path d="M8 4L4 8L8 12" /></>);
 export const ExternalLinkGlyph = make("ExternalLinkGlyph", <><path d="M10 4H4V20H20V14" /><path d="M14 4H20V10" /><path d="M20 4L11 13" /></>);
 export const DownloadGlyph = make("DownloadGlyph", <><path d="M12 3V15" /><path d="M6 9L12 15L18 9" /><path d="M4 20H20" /></>);
-export const InfoGlyph = make("InfoGlyph", <><circle cx={12} cy={12} r={9} /><rect x={11.25} y={7} width={1.5} height={1.5} fill="currentColor" stroke="none" /><path d="M12 11V17" /></>);
-export const HelpGlyph = make("HelpGlyph", <><circle cx={12} cy={12} r={9} /><path d="M9 9V7H15V11H12V13.5" /><rect x={11.25} y={16} width={1.5} height={1.5} fill="currentColor" stroke="none" /></>);
+export const InfoGlyph = make("InfoGlyph", <><rect x={3} y={3} width={18} height={18} /><rect x={11.25} y={7} width={1.5} height={1.5} fill="currentColor" stroke="none" /><path d="M12 11V17" /></>);
+export const HelpGlyph = make("HelpGlyph", <><rect x={3} y={3} width={18} height={18} /><path d="M9 9V7H15V11H12V13.5" /><rect x={11.25} y={16} width={1.5} height={1.5} fill="currentColor" stroke="none" /></>);
 export const WarningGlyph = make("WarningGlyph", <><path d="M12 2.5L21.5 12L12 21.5L2.5 12Z" /><path d="M12 7.5V13" /><rect x={11.25} y={15.25} width={1.5} height={1.5} fill="currentColor" stroke="none" /></>);
 export const QuoteGlyph = make("QuoteGlyph", <><path d="M4 6H10V12L7 15V12H4Z" /><path d="M14 6H20V12L17 15V12H14Z" /></>);
 export const GripGlyph = make("GripGlyph", <><rect x={8} y={5} width={2} height={2} fill="currentColor" stroke="none" /><rect x={14} y={5} width={2} height={2} fill="currentColor" stroke="none" /><rect x={8} y={11} width={2} height={2} fill="currentColor" stroke="none" /><rect x={14} y={11} width={2} height={2} fill="currentColor" stroke="none" /><rect x={8} y={17} width={2} height={2} fill="currentColor" stroke="none" /><rect x={14} y={17} width={2} height={2} fill="currentColor" stroke="none" /></>);
@@ -145,11 +161,11 @@ export const CircleGlyph = make("CircleGlyph", <><circle cx={12} cy={12} r={8} /
 export const BanGlyph = make("BanGlyph", <><circle cx={12} cy={12} r={9} /><path d="M5.636 5.636L18.364 18.364" /></>);
 export const MapPinGlyph = make("MapPinGlyph", <><circle cx={12} cy={9} r={6} /><rect x={10.5} y={7.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M12 15V21" /></>);
 export const PowerGlyph = make("PowerGlyph", <><path d="M17.657 6.343A8 8 0 1 1 6.343 6.343" /><path d="M12 3V12" /></>);
-export const SearchGlyph = make("SearchGlyph", <><circle cx={10} cy={10} r={6} /><path d="M14.5 14.5L20 20" /></>);
+export const SearchGlyph = make("SearchGlyph", <><rect x={3} y={3} width={12} height={12} /><rect x={7.5} y={7.5} width={3} height={3} fill="currentColor" stroke="none" /><path d="M15 15L21 21" /></>);
 
 // ---- third-party platform marks (footer links)
 export const LinkedInGlyph = make("LinkedInGlyph", <><rect x={3} y={3} width={18} height={18} /><rect x={7.25} y={6.5} width={1.5} height={1.5} fill="currentColor" stroke="none" /><path d="M8 10.5V17" /><path d="M11.5 17V10.5H16.5V17" /></>);
-export const GitHubGlyph = make("GitHubGlyph", <><circle cx={12} cy={12} r={9} /><path d="M8.5 18V15L7 13.5V8L9 10H15L17 8V13.5L15.5 15V18" /></>);
+export const GitHubGlyph = make("GitHubGlyph", <><path d="M5 3L9 7H15L19 3V13L15 17V21H9V17L5 13Z" /><path d="M9 19H6L4 17" /></>);
 export const YouTubeGlyph = make("YouTubeGlyph", <><rect x={2} y={5} width={20} height={14} /><path d="M10 8L14 12L10 16Z" /></>);
 export const XGlyph = make("XGlyph", <><path d="M4 4H9L20 20H15Z" /><path d="M19.5 4L13.5 10.5" /><path d="M10.5 13.5L4.5 20" /></>);
 
@@ -200,8 +216,8 @@ export const CalendarCheck = CalendarMark;
 export const CalendarRange = CalendarMark;
 /** @deprecated R2 alias, removed next release: use CheckGlyph (tick). */
 export const Check = CheckGlyph;
-/** @deprecated R2 alias, removed next release: use ApprovalMark (checked, approved). */
-export const CheckCircle2 = ApprovalMark;
+/** @deprecated R2 alias, removed next release: use CheckSquareGlyph (pass status (SME: not ApprovalMark)). */
+export const CheckCircle2 = CheckSquareGlyph;
 /** @deprecated R2 alias, removed next release: use CheckSquareGlyph (pass status glyph (tick in a square, section 5.1)). */
 export const CheckSquare = CheckSquareGlyph;
 /** @deprecated R2 alias, removed next release: use ChevronDownGlyph (control). */
@@ -228,8 +244,8 @@ export const CloudUpload = CloudAccountMark;
 export const Cloudy = CloudAccountMark;
 /** @deprecated R2 alias, removed next release: use CostMark (cost). */
 export const Coins = CostMark;
-/** @deprecated R2 alias, removed next release: use PathMark (direction; the logo is never reused as an icon). */
-export const Compass = PathMark;
+/** @deprecated R2 alias, removed next release: use BuildingMark (about page backdrop: the company (QA); nothing dial-like, the logo is a compass dial). */
+export const Compass = BuildingMark;
 /** @deprecated R2 alias, removed next release: use WorkloadMark (containers). */
 export const Container = WorkloadMark;
 /** @deprecated R2 alias, removed next release: use WorkloadMark (compute (banned chip-as-AI replaced)). */
@@ -256,8 +272,8 @@ export const FileCode2 = CodeMark;
 export const FileSearch = SearchGlyph;
 /** @deprecated R2 alias, removed next release: use DocumentMark (documents). */
 export const FileText = DocumentMark;
-/** @deprecated R2 alias, removed next release: use WorkloadMark (gaming customer story (workloads)). */
-export const Gamepad2 = WorkloadMark;
+/** @deprecated R2 alias, removed next release: use GamingMark (gaming customer story (QA, SME)). */
+export const Gamepad2 = GamingMark;
 /** @deprecated R2 alias, removed next release: use GaugeMark (scores). */
 export const Gauge = GaugeMark;
 /** @deprecated R2 alias, removed next release: use RepositoryMark (code repositories). */
@@ -270,25 +286,25 @@ export const GitFork = RepositoryMark;
 export const GitPullRequest = FixMark;
 /** @deprecated R2 alias, removed next release: use ExposureMark (internet reach and public access (banned globe replaced)). */
 export const Globe = ExposureMark;
-/** @deprecated R2 alias, removed next release: use NetworkMark (regions and global networks (banned globe replaced)). */
-export const Globe2 = NetworkMark;
+/** @deprecated R2 alias, removed next release: use RegionMark (cloud regions (QA: region meaning); the S3 exposure use imports ExposureMark directly). */
+export const Globe2 = RegionMark;
 /** @deprecated R2 alias, removed next release: use GuideMark (learning). */
 export const GraduationCap = GuideMark;
 /** @deprecated R2 alias, removed next release: use GripGlyph (resize handle). */
 export const GripVertical = GripGlyph;
-/** @deprecated R2 alias, removed next release: use HandoverMark (partners and handover). */
-export const Handshake = HandoverMark;
+/** @deprecated R2 alias, removed next release: use ConnectorMark (partners (SME)). */
+export const Handshake = ConnectorMark;
 /** @deprecated R2 alias, removed next release: use DataStoreMark (disks and storage). */
 export const HardDrive = DataStoreMark;
-/** @deprecated R2 alias, removed next release: use EventMark (healthcare, health signals). */
-export const HeartPulse = EventMark;
+/** @deprecated R2 alias, removed next release: use HealthcareMark (healthcare industry (QA, SME)). */
+export const HeartPulse = HealthcareMark;
 /** @deprecated R2 alias, removed next release: use HelpGlyph (help). */
 export const HelpCircle = HelpGlyph;
 /** @deprecated R2 alias, removed next release: use ClockMark (history). */
 export const History = ClockMark;
 /** @deprecated R2 alias, removed next release: use InfoGlyph (information). */
 export const Info = InfoGlyph;
-/** @deprecated R2 alias, removed next release: use PermissionMark (keys and permissions). */
+/** @deprecated R2 alias, removed next release: use PermissionMark (IAM permissions; secret and KMS key uses import SecretMark directly). */
 export const KeyRound = PermissionMark;
 /** @deprecated R2 alias, removed next release: use BuildingMark (financial services, government). */
 export const Landmark = BuildingMark;
@@ -298,16 +314,16 @@ export const Layers = LayersMark;
 export const LayoutDashboard = DashboardMark;
 /** @deprecated R2 alias, removed next release: use GuideMark (library). */
 export const Library = GuideMark;
-/** @deprecated R2 alias, removed next release: use MessageMark (support). */
-export const LifeBuoy = MessageMark;
+/** @deprecated R2 alias, removed next release: use SupportMark (priority support (QA)). */
+export const LifeBuoy = SupportMark;
 /** @deprecated R2 alias, removed next release: use ControlMark (checklists and controls). */
 export const ListChecks = ControlMark;
 /** @deprecated R2 alias, removed next release: use DocumentMark (ordered steps). */
 export const ListOrdered = DocumentMark;
-/** @deprecated R2 alias, removed next release: use SecretMark (encryption and secrets (banned padlock replaced)). */
-export const Lock = SecretMark;
-/** @deprecated R2 alias, removed next release: use ExposureMark (unencrypted or open (banned padlock replaced)). */
-export const LockOpen = ExposureMark;
+/** @deprecated R2 alias, removed next release: use EncryptedMark (encryption and privacy (SME: neutral, not SecretMark)). */
+export const Lock = EncryptedMark;
+/** @deprecated R2 alias, removed next release: use UnencryptedMark (encryption off (SME: own treatment, not ExposureMark)). */
+export const LockOpen = UnencryptedMark;
 /** @deprecated R2 alias, removed next release: use MailMark (email). */
 export const Mail = MailMark;
 /** @deprecated R2 alias, removed next release: use MapPinGlyph (location). */
@@ -368,22 +384,22 @@ export const Search = SearchGlyph;
 export const Server = WorkloadMark;
 /** @deprecated R2 alias, removed next release: use NetworkMark (graph and relationships). */
 export const Share2 = NetworkMark;
-/** @deprecated R2 alias, removed next release: use BoundaryMark (posture boundary (banned shield replaced)). */
-export const Shield = BoundaryMark;
+/** @deprecated R2 alias, removed next release: use ControlMark (posture and compliance (SME; banned shield replaced)). */
+export const Shield = ControlMark;
 /** @deprecated R2 alias, removed next release: use FindingMark (a risk found (banned shield replaced)). */
 export const ShieldAlert = FindingMark;
 /** @deprecated R2 alias, removed next release: use ControlMark (posture and controls passing (banned shield replaced)). */
 export const ShieldCheck = ControlMark;
-/** @deprecated R2 alias, removed next release: use BoundaryMark (posture and secrets boundary (banned shield replaced)). */
-export const ShieldHalf = BoundaryMark;
-/** @deprecated R2 alias, removed next release: use CostMark (marketplace purchase). */
-export const ShoppingBag = CostMark;
-/** @deprecated R2 alias, removed next release: use CostMark (retail customer story). */
-export const ShoppingCart = CostMark;
+/** @deprecated R2 alias, removed next release: use ControlMark (posture (SME; banned shield replaced)). */
+export const ShieldHalf = ControlMark;
+/** @deprecated R2 alias, removed next release: use MarketplaceMark (marketplace listing (QA: not cost)). */
+export const ShoppingBag = MarketplaceMark;
+/** @deprecated R2 alias, removed next release: use MarketplaceMark (retail customer story). */
+export const ShoppingCart = MarketplaceMark;
 /** @deprecated R2 alias, removed next release: use FixMark (AI fix prompt (banned sparkle replaced)). */
 export const Sparkles = FixMark;
-/** @deprecated R2 alias, removed next release: use FindingMark (a noted point (banned star replaced)). */
-export const Star = FindingMark;
+/** @deprecated R2 alias, removed next release: use StandoutMark (the differentiator, a positive (QA: not a finding)). */
+export const Star = StandoutMark;
 /** @deprecated R2 alias, removed next release: use TerminalMark (command line). */
 export const Terminal = TerminalMark;
 /** @deprecated R2 alias, removed next release: use ClockMark (timing). */
@@ -396,7 +412,7 @@ export const TrendingUp = TrendUpMark;
 export const Unplug = ConnectorMark;
 /** @deprecated R2 alias, removed next release: use ReviewerMark (a person). */
 export const UserRound = ReviewerMark;
-/** @deprecated R2 alias, removed next release: use IdentityMark (identities (CIEM) and owners). */
+/** @deprecated R2 alias, removed next release: use IdentityMark (identities (CIEM); owner uses import ReviewerMark directly). */
 export const Users = IdentityMark;
 /** @deprecated R2 alias, removed next release: use IdentityMark (identities). */
 export const Users2 = IdentityMark;
@@ -404,8 +420,8 @@ export const Users2 = IdentityMark;
 export const Wand2 = FixMark;
 /** @deprecated R2 alias, removed next release: use ConnectorMark (webhooks and integrations). */
 export const Webhook = ConnectorMark;
-/** @deprecated R2 alias, removed next release: use PathMark (workflows). */
-export const Workflow = PathMark;
+/** @deprecated R2 alias, removed next release: use ArrowRightGlyph (workflows (SME)). */
+export const Workflow = ArrowRightGlyph;
 /** @deprecated R2 alias, removed next release: use FixMark (remediation). */
 export const Wrench = FixMark;
 /** @deprecated R2 alias, removed next release: use CloseGlyph (close). */

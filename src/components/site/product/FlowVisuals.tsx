@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Database, GitBranch, Globe, Lock, Sparkles, Users } from "@/components/site/icons";
+import { ReviewerMark, Check, Database, GitBranch, Globe, Lock, Sparkles, Users } from "@/components/site/icons";
 import { useReducedMotion } from "./DataFlow";
 
 /**
@@ -244,7 +244,7 @@ export function DataStoreRisk() {
   const sat = [
     { x: 58, y: 48, icon: Globe, label: "Public grant", red: true, d: 0, top: true },
     { x: 262, y: 48, icon: Lock, label: "Encryption", d: 0.4, top: true },
-    { x: 58, y: 182, icon: Users, label: "Who touched it", d: 0.8 },
+    { x: 58, y: 182, icon: ReviewerMark, label: "Who touched it", d: 0.8 },
     { x: 262, y: 182, icon: GitBranch, label: "Copies", d: 1.2 },
   ];
   return (

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
+import { SecretMark,
   ArrowRight,
   Bug,
   Boxes,
@@ -44,7 +44,7 @@ const scanners: ScannerCard[] = [
     cta: "How SAST works",
   },
   {
-    icon: KeyRound,
+    icon: SecretMark,
     title: "Secret detection",
     body: "Cloud keys, private keys, SaaS tokens and hard-coded credentials, found in the same pass as SAST.",
     href: "/platform/code-security/sast",

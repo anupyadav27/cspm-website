@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import {
+import { ReviewerMark, SecretMark,
   AppWindow,
   ArrowRight,
   ClipboardList,
@@ -88,7 +88,7 @@ const LINES: Line[] = [
     color: "#0E7490",
     points: [
       { label: "SAST", icon: ScanSearch },
-      { label: "Secrets", icon: KeyRound },
+      { label: "Secrets", icon: SecretMark },
       { label: "IaC", icon: Blocks },
       { label: "SCA + SBOM", icon: Package },
       { label: "DAST", icon: Radar },
@@ -147,7 +147,7 @@ const ROW: Record<Line["id"], string> = {
 
 const STEPS: { name: string; icon: LucideIcon; doing: string }[] = [
   { name: "Triage", icon: ListOrdered, doing: "Ranking every alert by real risk" },
-  { name: "Assign", icon: Users, doing: "Routing each finding to its owner" },
+  { name: "Assign", icon: ReviewerMark, doing: "Routing each finding to its owner" },
   { name: "Ticket", icon: ClipboardList, doing: "Raising a Jira or ServiceNow ticket" },
   { name: "Focus", icon: Crosshair, doing: "Cutting the queue to what needs you" },
   { name: "Fix prompt", icon: ScrollText, doing: "Writing a fix prompt into each ticket" },

@@ -1,7 +1,7 @@
 import type { ProductSections } from "./product-sections.types";
 import { SERVICES, fmt } from "@/lib/product-facts";
 import { AI_PRODUCT } from "./ai-product";
-import {
+import { SecretMark,
   AlertTriangle, BarChart3, BookOpenText, Boxes, Calculator, CalendarCheck, ClipboardCheck,
   ClipboardList, Clock, Cloud, Database, DollarSign, Download, Eye, FileCheck, FileCheck2,
   GitBranch, GitCompareArrows, GitPullRequest, Globe, Gauge, HardDrive, History, KeyRound, Layers,
@@ -395,7 +395,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Host configuration and secrets on disk",
         body: "Users, keys, services and hardening state for each host, plus secrets and credentials found on disk.",
-        icon: KeyRound,
+        icon: SecretMark,
       },
       {
         title: "Raw disk data stays with you",
@@ -554,7 +554,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Parse key policies and reach",
         body: "Key policies are parsed for wildcard principals, other accounts and grants. Each key is mapped to the resources that depend on it.",
-        icon: KeyRound,
+        icon: SecretMark,
       },
       {
         title: "Check rotation and certificate expiry",
@@ -578,7 +578,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Who each key lets in",
         body: "Wildcard principals, other accounts and grants on every key, plus the resources that depend on each key.",
-        icon: KeyRound,
+        icon: SecretMark,
       },
       {
         title: "Sensitive data on weak keys flagged",
