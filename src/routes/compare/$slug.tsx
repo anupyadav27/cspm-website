@@ -3,14 +3,17 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { ArrowRight, ChevronRight, ExternalLink, Quote, Scale } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
-import { COMPETITORS, VERIFIED_ON, countWord, getCompetitor, questionsFor } from "@/data/compare";
+import { COMPETITORS, VERIFIED_ON, countWord, questionsFor } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
 
 export const Route = createFileRoute("/compare/$slug")({
-  loader: ({ params }) => {
-    const competitor = getCompetitor(params.slug);
+  loader: async ({ params }) => {
+    // Loaded per route (phase 9A): keeps this data out of the client entry chunk.
+    const data = await import("@/data/compare");
+    const competitor = data.getCompetitor(params.slug);
     if (!competitor) throw notFound();
-    return { competitor };
+    // The head reads the question count from here so it does not import the data module.
+    return { competitor, questionCountWord: data.countWord(data.questionsFor(competitor).length) };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -19,7 +22,7 @@ export const Route = createFileRoute("/compare/$slug")({
       };
     }
     const c = loaderData.competitor;
-    const n = countWord(questionsFor(c).length);
+    const n = loaderData.questionCountWord;
     return seo({
       title: c.metaTitle ?? `Onam vs ${c.shortName}: ${n} questions to ask both | Onam Security`,
       description:

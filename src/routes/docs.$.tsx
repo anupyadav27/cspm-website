@@ -2,17 +2,19 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { retiredTarget } from "@/data/retired-pages";
 import { Prose } from "@/components/site/Prose";
 import { BrandButton } from "@/components/site/BrandButton";
-import { getDocArticle, DOC_SECTIONS, DOC_PRODUCT_LABEL, allDocSlugs } from "@/data/docs";
+import { DOC_SECTIONS, DOC_PRODUCT_LABEL } from "@/data/docs";
 import { seo, descriptionFromMarkdown, SITE_URL } from "@/lib/seo";
 import { extractHeadings, slugifyHeading, faqJsonLd, hasHero } from "@/components/site/Prose";
 import { ChevronRight } from "@/components/site/icons";
 
 export const Route = createFileRoute("/docs/$")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const slug = params._splat ?? "";
     // Retired product docs (Estate, FinOps, DRM, retired agents) 301 to the closest page.
     const moved = retiredTarget(`/docs/${slug}`);
     if (moved) throw redirect({ href: moved, statusCode: 301 });
+    // Loaded per route (phase 9A): keeps this data out of the client entry chunk.
+    const { getDocArticle, allDocSlugs } = await import("@/data/docs");
     if (!slug || !allDocSlugs().includes(slug)) throw notFound();
     return { article: getDocArticle(slug) };
   },

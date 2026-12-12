@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { Prose, faqJsonLd } from "@/components/site/Prose";
-import { getPost, relatedPosts, type BlogPost } from "@/data/blog-posts";
+import { relatedPosts, type BlogPost } from "@/data/blog-posts";
 import { retiredTarget } from "@/data/retired-pages";
 import { seo, SITE_URL } from "@/lib/seo";
 import { getAuthor, personJsonLd } from "@/data/authors";
@@ -54,10 +54,12 @@ function articleJsonLd(p: BlogPost) {
 }
 
 export const Route = createFileRoute("/resources/blog/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     // Retired or merged posts 301 to the post that absorbed them (src/data/retired-pages.ts).
     const moved = retiredTarget(`/resources/blog/${params.slug}`);
     if (moved) throw redirect({ href: moved, statusCode: 301 });
+    // Loaded per route (phase 9A): keeps this data out of the client entry chunk.
+    const { getPost } = await import("@/data/blog-posts");
     const post = getPost(params.slug);
     if (!post) throw notFound();
     return { post };
