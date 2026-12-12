@@ -146,14 +146,14 @@ function PipelinePanel({
                       ? "bg-brand text-white"
                       : done
                         ? "bg-brand-hover/60 text-brand-on-dark ring-1 ring-brand/50"
-                        : "bg-night-2 text-caption ring-1 ring-white/10"
+                        : "bg-night-2 text-on-night-muted ring-1 ring-white/10"
                   }`}
                 >
                   {done ? <Check className="h-5 w-5" /> : <NodeIcon className="h-5 w-5" />}
                 </span>
                 <span
                   className={`mt-3 hidden px-1 text-[12px] font-semibold leading-tight sm:block ${
-                    on ? "text-white" : done ? "text-brand-on-dark" : "text-caption"
+                    on ? "text-white" : done ? "text-brand-on-dark" : "text-on-night-muted"
                   }`}
                 >
                   {st.title}

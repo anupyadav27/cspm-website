@@ -645,7 +645,7 @@ function LaptopIde({ t }: { t: number }) {
               <Terminal className="h-3.5 w-3.5 shrink-0" /> VS Code · your repository
             </span>
             <span
-              className={`whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${done ? "bg-pass text-pass-on-dark" : "bg-white/10 text-on-night-muted"}`}
+              className={`whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${done ? "bg-pass text-white" : "bg-white/10 text-on-night-muted"}`}
             >
               {done ? "All fixed" : "Your coding agent"}
             </span>

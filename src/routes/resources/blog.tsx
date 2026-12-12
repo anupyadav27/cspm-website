@@ -98,11 +98,13 @@ function BlogIndex() {
                 </div>
               </div>
               <div className="relative aspect-[4/3] rounded-sm bg-paper-2 border border-line overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-6xl font-semibold font-display tracking-tight text-ink/10 select-none">
+                {/* Decorative watermark: drawn as SVG and hidden from assistive tech, so it is not
+                    page text (contrast checks apply to text, not to decoration). */}
+                <svg className="absolute inset-0 h-full w-full text-ink/10 select-none" aria-hidden="true" focusable="false">
+                  <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" fill="currentColor" className="font-display font-semibold" style={{ fontSize: 56 }}>
                     {featured.category}
-                  </div>
-                </div>
+                  </text>
+                </svg>
               </div>
             </div>
           </Link>
