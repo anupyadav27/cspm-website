@@ -26,7 +26,7 @@ const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   imageAlt: p.imageAlt,
   blurb:
     p.key === "aiops"
-      ? "The AI SOC that fixes, with your approval. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after a person approves that exact change."
+      ? "The AI SOC that fixes, with your approval. Ask about findings, attack paths and data security; every answer cites its evidence and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out a fix only after a person approves that exact change."
       : p.blurb,
   agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
 }));
@@ -300,14 +300,14 @@ export function OnamAiSpotlight() {
                     "About findings, attack paths and data security, from your own Onam Security data.",
                   ],
                   ["Numbers come with evidence.", "Each one links to the query and scan behind it."],
-                  ["Sensitive values stay masked.", "Secrets, keys and data values are not shown in answers."],
+                  ["Sensitive values stay masked.", "Personal data, card numbers, ID numbers, keys and passwords are masked before an answer is shown."],
                   [
                     "It acts only after a person approves.",
                     "You see the exact change and how to undo it first, and the approval covers only that change.",
                   ],
                   [
-                    "It can be stopped.",
-                    "Autonomy is capped per organisation, and there is a kill switch.",
+                    "Nothing runs on its own.",
+                    "Every fix waits for a person, and automatic fixes are off by default.",
                   ],
                 ] as const
               ).map(([t, b]) => (

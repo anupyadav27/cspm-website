@@ -45,7 +45,7 @@ export const OPS_STATUS: Record<
   early: {
     label: "Live",
     meaning:
-      "Live in Onam Agentic SOC. Agents answer and propose; a change runs only after a person approves that exact change.",
+      "Live in Onam Agentic SOC. It investigates, identifies the owner and raises a Jira or ServiceNow ticket, and carries out a fix only after a person approves that exact change.",
     fg: "#1D4ED8",
     bg: "#EFF4FF",
     border: "#C7D7FE",
@@ -118,7 +118,7 @@ export const OPS_LEVELS: {
   },
   {
     level: "L4",
-    name: "Orchestrator",
+    name: "Coordinator",
     reads: "No security data at all",
     writes: "Nothing",
     approval: "Routes work; never answers or acts itself",
@@ -331,11 +331,11 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Carries out a fix only after a person approves that exact change; auto-run of safe fixes is off by default.",
     question: "Apply exactly what was approved, check it worked, undo it if not.",
     purpose:
-      "Carries out only the change a person approved, and an applied fix can be undone.",
+      "Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
       "Applies the approved change, nothing wider",
-      "An applied fix can be undone",
+      "Every change carries its undo plan, shown before you approve",
       "Stores the before state, the commands and the after state as evidence",
     ],
     skills: ["execute_change", "validate_change", "rollback_change", "produce_execution_evidence"],
@@ -350,7 +350,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "Continue past a failed validation",
     ],
     limits:
-      "Runs only the change you approved, and you can undo it. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+      "Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
 ];
 
@@ -373,7 +373,7 @@ export const OPS_FEATURES: OpsFeature[] = [
       "Ask Onam Agentic SOC in plain language, each reply attributed to the agent that produced it, with a context panel for evidence, tasks and proposed fixes.",
   },
   {
-    name: "Orchestrator and visible plans",
+    name: "Visible plans",
     status: "early",
     detail:
       "A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs.",
@@ -387,7 +387,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Sensitive values masked",
     status: "early",
     detail:
-      "Answers name the resource and the finding; secrets, keys and sensitive data values are masked.",
+      "Answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.",
   },
   {
     name: "Evidence on every claim",
@@ -412,21 +412,21 @@ export const OPS_FEATURES: OpsFeature[] = [
     detail: "A conversation or task exported with its evidence preserved.",
   },
   {
-    name: "Kill switch and autonomy ceiling",
+    name: "Automatic fixes off by default",
     status: "early",
     detail:
-      "Stop all agent activity for your organisation; cap how far agents may go: read, analyse, recommend, simulate, propose, execute.",
+      "Every fix waits for a person, and auto-run of safe fixes is off by default.",
   },
   {
     name: "Fix carried out after your approval",
     status: "early",
     detail:
-      "The Automation step runs only the exact change a person approved, and you can undo it. Auto-run of safe fixes is off by default.",
+      "The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.",
   },
   {
-    name: "Undo an applied fix",
+    name: "Undo plan for every change",
     status: "early",
-    detail: "Every change is planned with its undo, so a fix that was applied can be reversed.",
+    detail: "Every change carries its undo plan, shown before you approve.",
   },
   {
     name: "Routing to the owner",
@@ -543,7 +543,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Apply the approved change to the production security group.",
     agents: "Automation actor",
     outcome:
-      "Only the approved change runs, and an applied fix can be undone.",
+      "Only the approved change runs. Every change carries its undo plan, shown before you approve.",
     approval: "Required; two people for critical changes",
     status: "early",
   },

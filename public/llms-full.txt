@@ -26,7 +26,7 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 ## Products
 
 - [Onam Security](https://www.onamsecurity.com/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at https://www.onamsecurity.com/pricing. A free one-time audit scan of one cloud account is available: https://www.onamsecurity.com/audit-scan
-- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after you approve that exact change; an applied fix can be undone. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
+- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
@@ -347,7 +347,7 @@ This page explains what each part answers and how the documentation is organised
 | **Onam Agentic SOC** | Can I ask my security data a question, get an answer I can check, and have the fix carried out once I approve it? | [Onam Agentic SOC overview](/docs/operations/overview) |
 
 - **Onam Security** evaluates your inventory for misconfiguration, identity, data, network, workload and runtime risk, and correlates the results on one security graph. See the [Security overview](/docs/security/overview).
-- **Onam Agentic SOC** answers questions about your findings, attack paths and data security, with evidence on every claim and sensitive values masked. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. See [Availability](/docs/operations/availability).
+- **Onam Agentic SOC** answers questions about your findings, attack paths and data security, with evidence behind every answer and recognised sensitive values masked. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after a person approves that exact change. See [Availability](/docs/operations/availability).
 
 ## Connect once
 
@@ -5510,7 +5510,7 @@ The home page has six tabs: **Overview**, **Alerts**, **Scan History**, **SAST**
 
 ![Illustrative layout of a scan result — a stylised view, not a screenshot](/diagrams/ui-code-sec-scan-detail.svg)
 
-*Illustrative — a stylised view of the layout, not a screenshot. Names and findings are invented.*
+*Illustrative: a stylised view of the layout, not a screenshot. Names and findings are invented.*
 
 A scan opens on four numbers: **Total Findings**, **Security Issues**, **Hotspots to Review** and **Languages**. Below them are a severity chart, the most-triggered rules, and two panels:
 
@@ -5527,7 +5527,7 @@ Each row shows severity, rule, file and line, message, language and status. Sele
 
 ![Illustrative layout of an SBOM result — a stylised view, not a screenshot](/diagrams/ui-code-sec-sbom.svg)
 
-*Illustrative — a stylised view of the layout, not a screenshot. Package names and figures are invented.*
+*Illustrative: a stylised view of the layout, not a screenshot. Package names and figures are invented.*
 
 An SBOM view shows total components, vulnerable packages, total CVEs and license types, a **Vulnerable Packages** table (package, package URL, CVE count, risk level, CVE IDs, license) and a **License Analysis** tab.
 
@@ -6731,7 +6731,7 @@ Findings appear as each domain completes, so you do not wait for the whole scan.
 
 ### Data residency and backups
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements. Databases are backed up with AWS Backup.
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements. Databases are backed up with AWS Backup.
 
 ---
 
@@ -6974,7 +6974,7 @@ You grant access with a template run in your own account, so you can read every 
 
 ## Data residency, backups and deletion
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements. Databases are backed up with AWS Backup. Customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements. Databases are backed up with AWS Backup. Customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
 
 ## Frequently asked questions
 
@@ -6999,7 +6999,7 @@ Where a stored credential is needed, in AWS Secrets Manager, encrypted with AWS 
 ## Onam Agentic SOC overview
 URL: https://www.onamsecurity.com/docs/operations/overview
 
-Onam Agentic SOC (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. An applied fix can be undone.
+Onam Agentic SOC (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve.
 
 > **Status: Live.** Onam Agentic SOC works over the Onam Security inventory and findings, starting with AWS. Four agents work today: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
 
@@ -7010,8 +7010,8 @@ A real security question usually spans several views (posture, identity, network
 - An **orchestrator** turns your question into a visible plan and routes each step to a specialist agent.
 - **Four specialist agents** (Asset, Security, Compliance and Data), each with a declared job, permissions and limits, plus the **Automation step** that drafts and carries out an approved fix.
 - **Evidence** on every claim: the skill, query, rows and scan behind each number.
-- **Masking**: answers name the resource and the finding; secrets, keys and sensitive data values are masked.
-- **Fixes carried out after approval**: the exact change for a finding, with its undo plan, applied once a person approves it.
+- **Masking**: answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.
+- **Fixes carried out after approval**: the exact change for a finding, applied once a person approves it. Every change carries its undo plan, shown before you approve.
 - **Routing and tickets**: each finding goes to the team that owns it, with a Jira or ServiceNow ticket.
 - An **approval centre** where every proposed change is decided by a named person, diff first.
 - An **audit trail** of every turn, tool call, decision and approval, append-only and hash-chained.
@@ -7028,7 +7028,7 @@ The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to 
 
 ## Read next
 
-- [Concepts](/docs/operations/concepts) — agents, skills, tools, tasks, approvals, evidence
+- [Concepts](/docs/operations/concepts): agents, skills, tools, tasks, approvals, evidence
 - [The workspace](/docs/operations/workspace)
 - [The agents](/docs/operations/agents)
 - [Governance and approvals](/docs/operations/governance)
@@ -7047,7 +7047,7 @@ What in Onam Agentic SOC is live today and what is still planned, stated plainly
 | Label | Meaning |
 |---|---|
 | **Available** | In Onam Security today, for every customer. |
-| **Live** | Live in Onam Agentic SOC. Agents answer and propose; a change runs only after a person approves that exact change. |
+| **Live** | Live in Onam Agentic SOC. It investigates, identifies the owner and raises a Jira or ServiceNow ticket, and carries out a fix only after a person approves that exact change. |
 | **In development** | Built or specified; its data feed or enablement is not in place yet. |
 | **Planned** | Designed, not offered yet. No date is promised. |
 
@@ -7057,16 +7057,16 @@ What in Onam Agentic SOC is live today and what is still planned, stated plainly
 |---|---|---|
 | AI Assistant in Onam Security | Available | Ask questions about your posture in plain language; it queries your findings and cites them. Read-only. Part of Onam Security. |
 | Workspace | Live | Ask Onam Agentic SOC in plain language, each reply attributed to the agent that produced it, with a context panel for evidence, tasks and proposed fixes. |
-| Orchestrator and visible plans | Live | A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs. |
+| Visible plans | Live | A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs. |
 | Four agents: Asset, Security, Compliance and Data | Live | Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first. |
-| Sensitive values masked | Live | Answers name the resource and the finding; secrets, keys and sensitive data values are masked. |
+| Sensitive values masked | Live | Answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown. |
 | Evidence on every claim | Live | Each number cites the skill, tool, query, rows and scan time that produced it. |
 | Approval centre | Live | One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision. |
 | Activity and audit trail | Live | Every turn, tool call, decision and approval recorded append-only, with a hash-chain check that nothing was edited. |
 | Reports | Live | A conversation or task exported with its evidence preserved. |
-| Kill switch and autonomy ceiling | Live | Stop all agent activity for your organisation; cap how far agents may go: read, analyse, recommend, simulate, propose, execute. |
-| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved, and you can undo it. Auto-run of safe fixes is off by default. |
-| Undo an applied fix | Live | Every change is planned with its undo, so a fix that was applied can be reversed. |
+| Automatic fixes off by default | Live | Every fix waits for a person, and auto-run of safe fixes is off by default. |
+| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. |
+| Undo plan for every change | Live | Every change carries its undo plan, shown before you approve. |
 | Routing to the owner | Live | Each finding goes to the person or team that owns the resource. |
 | Jira and ServiceNow tickets | Live | Raises a Jira or ServiceNow ticket that carries the finding, its evidence and the fix. |
 | Pre-built workflows | In development | Multi-step procedures such as audit preparation and exposure remediation, with approval steps built in. |
@@ -7101,9 +7101,9 @@ What in Onam Agentic SOC is live today and what is still planned, stated plainly
 
 ## Getting started
 
-Onam connects the agents to your Onam Security data and sets your autonomy ceiling with you. [Book a demo](/request-demo).
+Onam connects the agents to your Onam Security data and agrees the setup with you. [Book a demo](/request-demo).
 
-> Onam Agentic SOC runs only the change you approved, and you can undo it. Every change needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
+> Onam Agentic SOC runs only the change you approved. Every change carries its undo plan, shown before you approve. Every change needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
 
 ---
 
@@ -7116,7 +7116,7 @@ The words Onam Agentic SOC uses, each with one meaning. Permissions are only rea
 
 | Term | Meaning | Example |
 |---|---|---|
-| **Agent** | A specialist with a declared purpose, level, skills, tools and permissions — a versioned definition, not a prompt | Security Agent, L1 |
+| **Agent** | A specialist with a declared purpose, level, skills, tools and permissions: a versioned definition, not a prompt | Security Agent, L1 |
 | **Skill** | A declared, versioned capability with typed input and output, a risk level and an evidence contract | `find_public_exposure` |
 | **Tool** | A concrete integration that touches something outside the platform | `cei.query` |
 | **Permission** | Authority for one agent to perform one action on one class of resource through one tool | Security Agent may *read* findings |
@@ -7147,13 +7147,13 @@ Two rules follow and are enforced everywhere:
 | L1 | Investigator | Any Onam Security data it is granted | Its own investigation notes | None: it cannot change anything |
 | L2 | Proposer | Any Onam Security data it is granted | Change proposals only | Every proposal needs a human decision before anything is applied |
 | L3 | Actor | Any Onam Security data it is granted | The customer cloud, scoped to one approved change | Mandatory, per action. Starts only from an approval record |
-| L4 | Orchestrator | No security data at all | Nothing | Routes work; never answers or acts itself |
+| L4 | Coordinator | No security data at all | Nothing | Routes work; never answers or acts itself |
 
 An agent’s level is fixed in its definition. Promotion needs re-certification; it is never a runtime decision.
 
 ## Memory never holds a fact about your cloud
 
-Cloud facts change; a remembered fact goes stale silently. Agents read the current data on every turn, with its observed time. Memory holds preferences and context you give them — and never a secret.
+Cloud facts change; a remembered fact goes stale silently. Agents read the current data on every turn, with its observed time. Memory holds preferences and context you give them, and never a secret.
 
 ---
 
@@ -7170,7 +7170,7 @@ The Onam Agentic SOC workspace is shaped like team chat and behaves like an oper
 |---|---|
 | Every claim is inspectable | Numbers and names in an agent’s reply open the evidence: skill, query, rows, scan and time |
 | The plan is visible before it runs | A multi-step request shows its steps first, so you can stop it before it works |
-| Actions look like changes, not messages | Proposed changes are distinct cards — diff first, with explicit decision buttons |
+| Actions look like changes, not messages | Proposed changes are distinct cards: diff first, with explicit decision buttons |
 
 ## Navigation
 
@@ -7179,7 +7179,7 @@ The Onam Agentic SOC workspace is shaped like team chat and behaves like an oper
 | Needs you | Home (what is waiting, running, failed) · Approvals · Inbox |
 | Ask | Chat · Assets (the resources the agents see) · Agents (who does what, and may touch what) |
 | Run | Tasks · Workflows · Reports |
-| Govern | Knowledge (what you told the agents) · Activity (the audit trail and its chain) · Settings (autonomy, budget, kill switch) |
+| Govern | Knowledge (what you told the agents) · Activity (the audit trail and its chain) · Settings |
 
 ## Chat
 
@@ -7187,7 +7187,7 @@ The primary working surface. Each agent answers in its own card, marked with its
 
 ## Agents
 
-The agent directory shows each agent’s purpose, level, status and skills. An agent’s detail page lists its skills, tools, permission tuples, knowledge sources and known limits — a trust surface, so you can see exactly what it may touch.
+The agent directory shows each agent’s purpose, level, status and skills. An agent’s detail page lists its skills, tools, permission tuples, knowledge sources and known limits: a trust surface, so you can see exactly what it may touch.
 
 ## Tasks
 
@@ -7195,19 +7195,19 @@ Every unit of work, its state and what it is waiting on: running, waiting for ap
 
 ## Approvals
 
-The single queue where changes are decided — grouped by risk then age. Each card leads with the exact change, then blast radius, reason, rollback and impact. You can approve, reject (with a reason), modify within declared bounds, or simulate. See [Governance and approvals](/docs/operations/governance).
+The single queue where changes are decided: grouped by risk then age. Each card leads with the exact change, then blast radius, reason, rollback and impact. You can approve, reject (with a reason), modify within declared bounds, or simulate. See [Governance and approvals](/docs/operations/governance).
 
 ## Activity
 
-The audit record: query by user, agent, task, resource, action or time, with a check that the hash chain is intact — no record edited or removed.
+The audit record: query by user, agent, task, resource, action or time, with a check that the hash chain is intact, so no record was edited or removed.
 
 ## Reports
 
 A conversation or task exported with its evidence preserved.
 
-## Settings and the kill switch
+## Settings
 
-Enable or disable agents for your organisation, set the autonomy ceiling, budgets and notification routing. The kill switch stops all agent activity for your organisation; it asks you to type the organisation name and says plainly what will happen.
+Enable or disable agents for your organisation and set notification routing. Every fix waits for a person, and automatic fixes are off by default.
 
 ---
 
@@ -7222,11 +7222,11 @@ The orchestrator turns a request into a plan, routes each step to a specialist a
 
 1. Detects the intent and classifies the request.
 2. Breaks it into steps and picks the agent for each.
-3. Builds a plan and resolves dependencies — steps with no dependency run in parallel.
+3. Builds a plan and resolves dependencies: steps with no dependency run in parallel.
 4. Passes each step the previous step’s result set, so agents narrow rather than re-discover.
 5. Aggregates the answers on one canonical resource identity.
 6. Surfaces conflicts between agents to you.
-7. If an action is needed, raises it for approval — and stops there.
+7. If an action is needed, raises it for approval, and stops there.
 
 The orchestrator has **no access to security data itself**. An orchestrator that could read data would eventually answer a question on its own, unaudited and without evidence.
 
@@ -7282,10 +7282,10 @@ Escalation is upward-only and explicit. An investigating agent that finds someth
 
 No agent is enabled until it passes four gates, each producing a recorded artifact:
 
-1. **Scope review** — every skill, tool and permission is necessary, and the narrowest that works.
-2. **Security review** — the prompt-injection test corpus passes in full; no path to an unregistered tool; cross-customer tests pass.
-3. **Evaluation** — accuracy, groundedness, tool success and cost per task meet declared floors on test environments.
-4. **Documentation** — purpose, capabilities and known limits written for customers. An agent with no documented limits has not been examined.
+1. **Scope review**: every skill, tool and permission is necessary, and the narrowest that works.
+2. **Security review**: the prompt-injection test corpus passes in full; no path to an unregistered tool; cross-customer tests pass.
+3. **Evaluation**: accuracy, groundedness, tool success and cost per task meet declared floors on test environments.
+4. **Documentation**: purpose, capabilities and known limits written for customers. An agent with no documented limits has not been examined.
 
 ---
 
@@ -7532,13 +7532,13 @@ Blast radius comes from recorded dependencies and recent activity and may miss t
 | Authority | Execute an approved change |
 | Answers | Apply exactly what was approved, check it worked, undo it if not. |
 
-Carries out only the change a person approved, and an applied fix can be undone.
+Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.
 
 ### What it does
 
 - Re-reads the target and aborts if it changed since approval
 - Applies the approved change, nothing wider
-- An applied fix can be undone
+- Every change carries its undo plan, shown before you approve
 - Stores the before state, the commands and the after state as evidence
 
 ### Skills it may invoke
@@ -7557,7 +7557,7 @@ Carries out only the change a person approved, and an applied fix can be undone.
 
 ### Known limits
 
-Runs only the change you approved, and you can undo it. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
+Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
 
 > Status labels mean exactly what [Availability](/docs/operations/availability) says. Nothing marked “Planned” is offered today.
 
@@ -7568,19 +7568,19 @@ URL: https://www.onamsecurity.com/docs/operations/governance
 
 How Onam Agentic SOC decides what an agent may do, how risk is classified, and how a person approves a change before anything is applied.
 
-> The approval centre is **live**. Onam Agentic SOC carries out a fix in a customer cloud only after a person approves that exact change, and an applied fix can be undone. Auto-run of safe fixes is off by default.
+> The approval centre is **live**. Onam Agentic SOC carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.
 
 ## Principles, in priority order
 
-1. **Human in the loop** — no configuration allows a change to your cloud without a recorded human approval. There is no flag for this.
-2. **Fail safe** — on ambiguity, timeout, missing data or policy doubt, stop and report.
-3. **Least privilege** — each agent holds the narrowest scope that does its job, checked per call.
-4. **Explicit authorisation** — permission is granted to an agent, organisation, accounts, resource class, tool and action — never implied by a role.
-5. **Evidence-based** — a claim with no evidence is a defect.
+1. **Human in the loop**: no configuration allows a change to your cloud without a recorded human approval. There is no flag for this.
+2. **Fail safe**: on ambiguity, timeout, missing data or policy doubt, stop and report.
+3. **Least privilege**: each agent holds the narrowest scope that does its job, checked per call.
+4. **Explicit authorisation**: permission is granted to an agent, organisation, accounts, resource class, tool and action, never implied by a role.
+5. **Evidence-based**: a claim with no evidence is a defect.
 
 ## Permissions
 
-A permission is a tuple: agent · organisation · accounts · resource class · tool · action. The effective permission is the intersection of the agent’s grant, your own authority, your organisation’s policy and the conversation’s scope. An agent cannot exceed the person it acts for, and **no agent can ever hold the approve action** — the database refuses to record it.
+A permission is a tuple: agent · organisation · accounts · resource class · tool · action. The effective permission is the intersection of the agent’s grant, your own authority, your organisation’s policy and the conversation’s scope. An agent cannot exceed the person it acts for, and **no agent can ever hold the approve action**: the database refuses to record it.
 
 ## Risk classes
 
@@ -7612,20 +7612,20 @@ A change is raised one class automatically when the target is production, is on 
 
 ## The four decisions
 
-- **Approve** — records the decision and binds the change’s hash.
-- **Reject** — terminal for this change; a reason is mandatory.
-- **Modify** — change parameters within the bounds the skill declares; risk is re-classified.
-- **Simulate** — a dry run with no side effect, shown before you decide.
+- **Approve**: records the decision and binds the change’s hash.
+- **Reject**: terminal for this change; a reason is mandatory.
+- **Modify**: change parameters within the bounds the skill declares; risk is re-classified.
+- **Simulate**: a dry run with no side effect, shown before you decide.
 
-An approval link in an email or chat message only opens the workspace — it never decides.
+An approval link in an email or chat message only opens the workspace; it never decides.
 
-## Autonomy ceiling and kill switch
+## Automatic fixes off by default
 
-Your organisation sets how far agents may go: read → analyse → recommend → simulate → propose → execute. Every execute step still waits for a person’s approval. The kill switch in Settings stops all agent activity for your organisation; tasks in flight are cancelled safely and nothing already executed is reverted.
+Every fix waits for a person’s approval of that exact change, and auto-run of safe fixes is off by default.
 
 ## Audit
 
-Every agent turn, tool call, decision, approval and action is recorded with actor, time, input, output and justification — append-only and hash-chained, so an edit or deletion is detectable. The Activity screen shows whether the chain is intact.
+Every agent turn, tool call, decision, approval and action is recorded with actor, time, input, output and justification: append-only and hash-chained, so an edit or deletion is detectable. The Activity screen shows whether the chain is intact.
 
 ---
 
@@ -7649,7 +7649,7 @@ Text in your cloud (resource tags, object keys, policy descriptions, finding tit
 1. **Structured tool output only.** Free text from your cloud travels in designated fields, never spliced into instructions.
 2. **Instruction and data separated.** Untrusted content is delimited and labelled as data.
 3. **Detection.** Known patterns are quarantined and logged; the investigation continues without them.
-4. **Authorisation after the model — the decisive control.** Whatever the model was persuaded to attempt, the policy engine and tool gateway check it against the agent’s declared scope, in code.
+4. **Authorisation after the model: the decisive control.** Whatever the model was persuaded to attempt, the policy engine and tool gateway check it against the agent’s declared scope, in code.
 5. **No new instructions through tool results.** Tool output cannot introduce tools, skills or instructions.
 
 The first three reduce the chance an injection succeeds. The last two mean that when one does, nothing happens.
@@ -7658,7 +7658,7 @@ The first three reduce the chance an injection succeeds. The last two mean that 
 
 ## Groundedness
 
-Every factual claim cites the skill, tool, query and rows behind it. Resource, finding and account identifiers must come from a tool result. When an agent cannot ground a claim it says so — “unable to verify” is a designed answer.
+Every factual claim cites the skill, tool, query and rows behind it. Resource, finding and account identifiers must come from a tool result. When an agent cannot ground a claim it says so: “unable to verify” is a designed answer.
 
 ## Models
 
@@ -7670,7 +7670,7 @@ Every agent level has ceilings on tool calls and time, every task a cost ceiling
 
 ## Execution sandbox
 
-A fix runs only after a named person approves that exact change, and only that change runs. An applied fix can be undone. Auto-run of safe fixes is off by default.
+A fix runs only after a named person approves that exact change, and only that change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.
 
 ---
 
@@ -7696,7 +7696,7 @@ The block architecture of Onam Agentic SOC: eight blocks on the request path, a 
 
 ## The control plane
 
-Governance (kill switch, registries), the policy engine (permissions, risk class), the approval service (the human gate) and audit and evidence (append-only, hash-chained) sit beside every block. They are in the call path, not advisory: each can refuse, and a refusal stops the request.
+Governance (settings and approved agents), the policy engine (permissions, risk class), the approval service (the human gate) and audit and evidence (append-only, hash-chained) sit beside every block. They are in the call path, not advisory: each can refuse, and a refusal stops the request.
 
 ## Two paths
 
@@ -7748,9 +7748,9 @@ You grant access with a template we provide, run in your own account, so you can
 
 ## What we store, and where
 
-- **Hosting:** Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements.
+- **Hosting:** Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
 - **What we store:** configuration and metadata from your clouds, findings, the asset and attack-path graph, and your users' account details, in PostgreSQL and a graph database (Neo4j).
-- **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret — Onam assumes your role.
+- **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret: Onam assumes your role.
 - **Your source code (AI Code Fix only):** when you run a fix, the repository is cloned for that run and the clone is deleted when it finishes. The Git token is used for that request only and is never stored or logged.
 - **Retention and deletion:** customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
 
@@ -7841,7 +7841,7 @@ Databases are backed up with AWS Backup, in the region agreed with you.
 
 ## Where your data is stored
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements.
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
 
 ## Questions
 
@@ -11737,7 +11737,7 @@ Our prices are public: $20 per unit a month for Complete, which includes data se
 
 - **Best for, in our view:** estates that run OCI, Alibaba Cloud or IBM Cloud alongside AWS, Azure or GCP, and teams that need to rank risk in money for a board.
 - **The honest gap:** we have no public reference customers yet, and no live runtime enforcement. API-based posture scanning cannot see inside a running process. If inline blocking is what you are buying, buy it from one of the vendors above who sells it.
-- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-cortex-cloud.html) page.
+- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-prisma-cloud) page.
 
 ## How to choose a Prisma Cloud alternative
 

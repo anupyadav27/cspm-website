@@ -1,7 +1,7 @@
 /**
  * The one name of Onam's AI product: the AI security analyst and agentic SOC as ONE product
  * (owner, 11 Dec 2026), formerly Onam AI. Tagline: "The AI SOC that fixes, with your approval."
- * It investigates, routes each finding to its owner, raises Jira or ServiceNow tickets and carries
+ * It investigates, identifies the owner of each finding and raises a Jira or ServiceNow ticket for it and carries
  * out a fix itself after the customer approves that exact change, with undo. Live (owner ruling
  * 12 Dec 2026). Containment and runtime response through EDR are planned. Auto-run of safe fixes
  * is off by default. Facts: product.yaml ai_product_fix_step; limits.yaml soc_* keys.

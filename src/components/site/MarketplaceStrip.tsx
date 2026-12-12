@@ -59,8 +59,8 @@ export function MarketplaceStrip({ tone = "white" }: { tone?: "white" | "surface
             title={live ? "Buy Onam through your cloud marketplace." : "Coming to your cloud marketplace."}
             lead={
               live
-                ? `Onam is listed on ${liveNames}, so you can procure it where your company already buys cloud software.${pending ? ` ${pending} listings are on the way; until then, buy directly — talk to us.` : ""}`
-                : "We are onboarding with AWS, Microsoft Azure and Google Cloud marketplaces, so you can procure Onam where your company already buys cloud software. Until then, buy directly — talk to us."
+                ? `Onam is listed on ${liveNames}, so you can procure it where your company already buys cloud software.${pending ? ` ${pending} listings are on the way; until then, buy directly: talk to us.` : ""}`
+                : "We are onboarding with AWS, Microsoft Azure and Google Cloud marketplaces, so you can procure Onam where your company already buys cloud software. Until then, buy directly: talk to us."
             }
           />
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">

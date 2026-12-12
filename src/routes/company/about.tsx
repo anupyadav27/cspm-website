@@ -93,8 +93,8 @@ function AboutPage() {
               </p>
               <p>
                 {AI_PRODUCT} (formerly Onam AI) is the AI security analyst and agentic SOC on top of that graph: it
-                answers questions about your findings with evidence, masks sensitive values, routes each finding to its
-                owner, and carries out the fix only after a person approves that exact change. Everything runs in one console, behind one login, and your cloud accounts are connected once.
+                answers questions about your findings with evidence, masks recognised sensitive values, identifies the owner of each
+                finding, and carries out the fix only after a person approves that exact change. Everything runs in one console, behind one login, and your cloud accounts are connected once.
               </p>
             </div>
           </div>

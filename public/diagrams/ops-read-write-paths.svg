@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 442" width="792" height="442" font-family="Inter, 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Onam Agentic SOC: the read path and the write path</title>
-  <desc id="d">A read passes three automatic gates and returns an answer with evidence from Onam Security&#x27;s inventory and graph. A write passes seven gates, one of them a person approving the exact change, then runs only the approved change, raises a ticket and routes it to the owner; an applied fix can be undone.</desc>
+  <desc id="d">A read passes three automatic gates and returns an answer with evidence from Onam Security&#x27;s inventory and graph. A write passes seven gates, one of them a person approving the exact change, then runs only the approved change, raises a ticket and identifies the owner; every change carries its undo plan, shown before approval.</desc>
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker></defs>
   <rect width="792" height="442" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
   <text x="24.0" y="30.0" font-size="12.5" fill="#4F46E5" font-weight="700" letter-spacing="1.2">TWO PATHS THROUGH THE SAME BLOCKS</text>
@@ -67,11 +67,11 @@
   <text x="328.0" y="406.5" font-size="12.5" fill="#0B1220" text-anchor="middle" font-weight="700">Ticket raised</text>
   <line x1="270.0" y1="402.0" x2="238.0" y2="402.0" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
   <rect x="86.0" y="382.0" width="150.0" height="40.0" rx="6" fill="#082869"/>
-  <text x="161.0" y="406.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">Routed to owner</text>
+  <text x="161.0" y="406.5" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">Owner identified</text>
   <line x1="386.0" y1="402.0" x2="422.0" y2="402.0" stroke="#EA580C" stroke-width="1.5" marker-end="url(#ah)"/>
   <rect x="424.0" y="382.0" width="236.0" height="40.0" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.3"/>
-  <text x="542.0" y="398.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">If you need to:</text>
-  <text x="542.0" y="414.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">undo the applied fix</text>
+  <text x="542.0" y="398.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">Undo plan:</text>
+  <text x="542.0" y="414.5" font-size="12" fill="#9A3412" text-anchor="middle" font-weight="700">shown before you approve</text>
   <text x="30.0" y="328.0" font-size="12.5" fill="#991B1B" font-weight="700">Execution in a customer</text>
   <text x="30.0" y="346.0" font-size="12.5" fill="#991B1B" font-weight="700">cloud: live, after approval</text>
 </svg>

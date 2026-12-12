@@ -698,7 +698,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: `Or ask ${AI_PRODUCT}`,
-        body: `${AI_PRODUCT} investigates, routes the finding to its owner and carries out the fix after your team approves that exact change.`,
+        body: `${AI_PRODUCT} investigates, identifies the owner and carries out the fix after your team approves that exact change.`,
         proof: "Live, with your approval",
         icon: ShieldCheck,
       },

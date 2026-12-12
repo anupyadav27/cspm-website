@@ -340,7 +340,7 @@ export function ProductPageTemplate({
           eyebrow="Recreation with sample data"
           title={`How ${data.label} looks in Onam.`}
           gradientWords="looks in Onam."
-          subtitle="A recreation of the Onam console with sample data — the screens and finding types your team works with."
+          subtitle="A recreation of the Onam console with sample data: the screens and finding types your team works with."
         />
       )}
       {extra}

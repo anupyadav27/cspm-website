@@ -89,15 +89,15 @@ export const QUESTIONS: { q: string; onam: string }[] = [
   },
   {
     q: "Is the analysis cross-cloud, or per-cloud silos side by side?",
-    onam: "One security graph. Engines write their findings and relationships into it, attack-path entry points include other clouds, and federation between clouds is modelled as an edge — so a path can start in one cloud and end in another.",
+    onam: "One security graph. Engines write their findings and relationships into it, attack-path entry points include other clouds, and federation between clouds is modelled as an edge, so a path can start in one cloud and end in another.",
   },
   {
-    q: "Agentless — and what does onboarding grant?",
+    q: "Is it agentless, and what does onboarding grant?",
     onam: "Agentless. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account, using resources deployed there at onboarding. No agent runs on your workloads, and every permission is in a template you can read before you run it. The trade-off is stated in the trust whitepaper: snapshot scanning cannot see inside a running process.",
   },
   {
-    q: "How does it prioritise — severity labels or business impact?",
-    onam: "By business impact as well as severity. Each finding gets a FAIR-style loss estimate — a minimum, likely and maximum figure from exploit likelihood, exposure, records at risk, data sensitivity, asset value and applicable regulations — raised for findings that sit on attack paths. Ask to see the inputs, not just the ranking.",
+    q: "How does it prioritise: severity labels or business impact?",
+    onam: "By business impact as well as severity. Each finding gets a FAIR-style loss estimate: a minimum, likely and maximum figure from exploit likelihood, exposure, records at risk, data sensitivity, asset value and applicable regulations: raised for findings that sit on attack paths. Ask to see the inputs, not just the ranking.",
   },
   {
     q: "Does it connect findings across engines?",
@@ -245,7 +245,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Does a dependency finding know whether the code is running and reachable?",
-        onam: "No. Onam ranks a dependency finding by CVSS, EPSS exploit probability, CISA KEV membership and whether a fix exists — not by call-graph reachability. Code findings do link to the cloud workload or container image built from the repository, with the match method and confidence shown.",
+        onam: "No. Onam ranks a dependency finding by CVSS, EPSS exploit probability, CISA KEV membership and whether a fix exists, not by call-graph reachability. Code findings do link to the cloud workload or container image built from the repository, with the match method and confidence shown.",
       },
       {
         q: "How does it decide which code findings are real?",
@@ -253,7 +253,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Are IaC templates judged by the same rules as the running cloud?",
-        onam: "No. Terraform, Kubernetes YAML, CloudFormation and Dockerfiles in the repository are checked in the same scan as the code, using an IaC rule set of their own — separate from the rules the posture engine applies to deployed resources.",
+        onam: "No. Terraform, Kubernetes YAML, CloudFormation and Dockerfiles in the repository are checked in the same scan as the code, using an IaC rule set of their own, separate from the rules the posture engine applies to deployed resources.",
       },
       {
         q: "Where does secret detection look?",
@@ -381,7 +381,7 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         q: "Are machine identities first-class?",
-        onam: "Yes. AWS roles are classified by who can assume them — AWS services, execution roles, CI/CD over OIDC, EKS service accounts, cross-account principals — and Azure managed identities, GCP service accounts and Kubernetes service accounts are resolved like users, with the link from each VM, instance or pod to the identity it runs as.",
+        onam: "Yes. AWS roles are classified by who can assume them: AWS services, execution roles, CI/CD over OIDC, EKS service accounts, cross-account principals, and Azure managed identities, GCP service accounts and Kubernetes service accounts are resolved like users, with the link from each VM, instance or pod to the identity it runs as.",
       },
       {
         q: "Which privilege-escalation paths have actually been used?",

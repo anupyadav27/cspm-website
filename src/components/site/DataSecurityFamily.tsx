@@ -27,7 +27,7 @@ const members: {
     href: "/platform/data-security",
     icon: Database,
     color: "#F59E0B",
-    name: "DSPM — Data Security",
+    name: "DSPM: Data Security",
     asks: "What data do we hold, where, and how exposed is it?",
     covers: "Every kind of store: buckets, databases, warehouses, streams, Kubernetes secrets.",
     gives:

@@ -12,7 +12,7 @@
     <!-- row 1 -->
     <rect x="30" y="72" width="200" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
     <text x="46" y="94" font-weight="700" fill="#2563EB">1</text><text x="62" y="94" font-weight="700" fill="#0B1220" font-size="12.5">Governance check</text>
-    <text x="46" y="116" fill="#475569">kill switch off? agent enabled</text><text x="46" y="131" fill="#475569">for this organisation? within</text><text x="46" y="146" fill="#475569">budget?</text>
+    <text x="46" y="116" fill="#475569">settings allow it? agent enabled</text><text x="46" y="131" fill="#475569">for this organisation? within</text><text x="46" y="146" fill="#475569">budget?</text>
     <line x1="230" y1="120" x2="256" y2="120" stroke="#64748B" stroke-width="1.5" marker-end="url(#a)"/>
 
     <rect x="258" y="72" width="200" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
@@ -22,11 +22,11 @@
 
     <rect x="486" y="72" width="200" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
     <text x="502" y="94" font-weight="700" fill="#2563EB">3</text><text x="518" y="94" font-weight="700" fill="#0B1220" font-size="12.5">Model chooses a skill</text>
-    <text x="502" y="116" fill="#475569">via the model gateway, from</text><text x="502" y="131" fill="#475569">the skills this agent declares</text><text x="502" y="146" fill="#475569">— nothing else is offered</text>
+    <text x="502" y="116" fill="#475569">by an approved model, from</text><text x="502" y="131" fill="#475569">the skills this agent declares</text><text x="502" y="146" fill="#475569">only; nothing else is offered</text>
     <line x1="686" y1="120" x2="712" y2="120" stroke="#64748B" stroke-width="1.5" marker-end="url(#a)"/>
 
     <rect x="714" y="72" width="216" height="96" rx="8" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.5"/>
-    <text x="730" y="94" font-weight="700" fill="#2563EB">4</text><text x="746" y="94" font-weight="700" fill="#0B1220" font-size="12.5">Policy check — in code</text>
+    <text x="730" y="94" font-weight="700" fill="#2563EB">4</text><text x="746" y="94" font-weight="700" fill="#0B1220" font-size="12.5">Policy check: in code</text>
     <text x="730" y="116" fill="#334155">may this agent run this skill</text><text x="730" y="131" fill="#334155">on this target, for this user?</text><text x="730" y="146" fill="#334155">deny is recorded with its rule</text>
 
     <line x1="822" y1="168" x2="822" y2="196" stroke="#64748B" stroke-width="1.5" marker-end="url(#a)"/>
@@ -34,7 +34,7 @@
     <!-- row 2 (right to left) -->
     <rect x="714" y="198" width="216" height="96" rx="8" fill="#082869"/>
     <text x="730" y="220" font-weight="700" fill="#93B4F8">5</text><text x="746" y="220" font-weight="700" fill="#FFFFFF" font-size="12.5">Tool gateway</text>
-    <text x="730" y="242" fill="#CBD5E1">permission · tenant scope ·</text><text x="730" y="257" fill="#CBD5E1">rate limit · schema — the</text><text x="730" y="272" fill="#CBD5E1">single way out</text>
+    <text x="730" y="242" fill="#CBD5E1">permission · tenant scope ·</text><text x="730" y="257" fill="#CBD5E1">rate limit · schema: the</text><text x="730" y="272" fill="#CBD5E1">single way out</text>
     <line x1="714" y1="246" x2="688" y2="246" stroke="#64748B" stroke-width="1.5" marker-end="url(#a)"/>
 
     <rect x="486" y="198" width="200" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>

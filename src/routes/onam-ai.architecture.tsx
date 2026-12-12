@@ -19,7 +19,7 @@ export const Route = createFileRoute("/onam-ai/architecture")({
     seo({
       title: "How Onam Agentic SOC is designed: AI security analyst",
       description:
-        "Onam Agentic SOC architecture: orchestrator, agents, model and tool gateways, read-only Onam Security data, and human approval before any change.",
+        "Onam Agentic SOC architecture: how it is built so that nothing changes in your cloud without a person approving that exact change.",
       path: "/onam-ai/architecture",
     }),
   component: ArchitecturePage,
@@ -46,13 +46,13 @@ const BLOCKS: { id: string; name: string; contains: string; never: string }[] = 
   {
     id: "B",
     name: "Entry",
-    contains: "The existing platform API gateway and the Operations API",
+    contains: "The same sign-in and API as Onam Security",
     never: "Accept a tenant ID from a request body",
   },
   {
     id: "C",
     name: "Orchestration",
-    contains: "Orchestrator, task service, workflow engine",
+    contains: "Planning, tasks and workflows",
     never: "Read security data itself, or decide whether a control applies",
   },
   {
@@ -64,7 +64,7 @@ const BLOCKS: { id: string; name: string; contains: string; never: string }[] = 
   {
     id: "E",
     name: "Capability",
-    contains: "Skill runtime, tool gateway, model gateway",
+    contains: "Skills, tool access and approved models",
     never: "Let unsanitised text re-enter the model’s context",
   },
   {
@@ -90,7 +90,7 @@ const BLOCKS: { id: string; name: string; contains: string; never: string }[] = 
 const CONTROL: { name: string; does: string; never: string }[] = [
   {
     name: "Governance",
-    does: "Kill switch, organisation settings, agent / skill / tool registries",
+    does: "Organisation settings and the list of approved agents",
     never: "Be bypassed at runtime",
   },
   {
@@ -121,7 +121,7 @@ const VOCAB: [string, string][] = [
   ],
   [
     "Tool",
-    "A concrete integration that touches something outside the platform. Only skills invoke tools; only the tool gateway runs them.",
+    "A concrete integration that touches something outside the platform. Only skills use tools, and every use is checked.",
   ],
   [
     "Permission",
@@ -187,9 +187,9 @@ function ArchitecturePage() {
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#475569]">
             {AI_PRODUCT}, your AI security analyst and agentic SOC, is a governed agent platform built
-            above Onam Security, which already knows your cloud. It reasons over its resolved data instead of re-scanning, sends every call
-            through one tool gateway and one model gateway, and puts a person between any
-            recommendation and the fix it carries out. This page walks through the design, block by block.
+            above Onam Security, which already knows your cloud. It reasons over its resolved data instead of re-scanning, every action goes
+            through one controlled path, and a person sits between any recommendation and the fix
+            it carries out. This page walks through the design, block by block.
           </p>
           <ol className="mt-8 flex flex-wrap items-center gap-2 text-[13px]">
             {SPINE.map((s, i) => (
@@ -227,7 +227,7 @@ function ArchitecturePage() {
         <DiagramFigure
           src="/diagrams/ops-block-architecture.svg"
           alt="Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, approved changes and approved models, with a control-plane column of governance, policy, approval and audit beside them."
-          caption="Onam Security feeds the Cloud Context layer; agents reach it only through the tool gateway; inference goes only through the model gateway; changes go only through the approval gate."
+          caption="Onam Security feeds the Cloud Context layer; agents reach it only through one controlled path; they use approved models only; changes run only after a person approves them."
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
           <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
@@ -350,7 +350,7 @@ function ArchitecturePage() {
 
       <OpsSection
         id="runtime"
-        eyebrow="Agent runtime and model gateway"
+        eyebrow="One agent turn"
         title="One turn: budgeted, scope-checked, recorded"
         intro={
           <p>
@@ -364,14 +364,14 @@ function ArchitecturePage() {
       >
         <DiagramFigure
           src="/diagrams/ops-agent-turn.svg"
-          alt="Eight steps of an agent turn: governance check, context assembly, skill choice through the model gateway, policy check, tool gateway, data query, sanitising, and answer with evidence."
-          caption="If the model is persuaded by injected text to try something else, the policy engine and tool gateway still refuse it."
+          alt="Eight steps of an agent turn: governance check, context, skill choice, policy check, tool call, data query, sanitising, and answer with evidence."
+          caption="If the model is persuaded by injected text to try something else, Onam's own checks still refuse it."
         />
         <div className="mt-8 grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
           {[
             [
-              "Model gateway",
-              "No component holds a model SDK. All inference goes through one gateway that enforces the approved-model list, your region, per-task budgets, and that only one customer’s data is in any call. Today it routes to Amazon Bedrock in-region.",
+              "Approved models only",
+              "Agents use approved models only, in your region, within per-task budgets, with one customer’s data per request. Today that is Amazon Bedrock in-region.",
             ],
             [
               "No silent downgrade",
@@ -498,7 +498,7 @@ function ArchitecturePage() {
         <div className="grid gap-6">
           <DiagramFigure
             src="/diagrams/ops-read-write-paths.svg"
-            alt="Read path with three gates; write path with seven gates, one a person, then it runs only the approved change, raises a ticket, routes it to the owner, and you can undo it."
+            alt="Read path with three gates; write path with seven gates, one a person, then it runs only the approved change, raises a ticket and identifies the owner; every change carries its undo plan, shown before you approve."
             caption="The asymmetry is the product: reading is fast because it is safe; writing is deliberately expensive."
           />
           <DiagramFigure
@@ -514,14 +514,14 @@ function ArchitecturePage() {
           </div>
           <p className="mt-2 max-w-3xl text-[14px] text-[#475569]">
             Live. A fix runs here only after a named person approves that exact change, and only that
-            change runs. An applied fix can be undone. Auto-run of safe fixes
+            change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes
             is off by default.
           </p>
           <ul className="mt-4 grid gap-2 text-[14px] text-[#334155] md:grid-cols-2 [&>*]:min-w-0">
             {[
               "A named person approves that exact change first",
-              "Runs only the change you approved, and you can undo it",
-              "Routed to the owner, with a Jira or ServiceNow ticket",
+              "Runs only the change you approved; its undo plan is shown before you approve",
+              "Identifies the owner and raises a Jira or ServiceNow ticket for it",
               "Auto-run of safe fixes is off by default",
             ].map((t) => (
               <li key={t} className="flex gap-2">
@@ -540,8 +540,8 @@ function ArchitecturePage() {
         intro={
           <p>
             {AI_PRODUCT} runs as its own service group on the Onam platform, behind the same
-            gateway, session and organisation model as Onam Security. It introduces no new identity
-            or tenancy mechanism: identity reaches it only from the gateway, every table carries the
+            sign-in, session and organisation model as Onam Security. It introduces no new identity
+            or tenancy mechanism: identity comes only from the Onam platform, every table carries the
             tenant, and its data stays in the region agreed with you.
           </p>
         }
@@ -550,9 +550,9 @@ function ArchitecturePage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 [&>*]:min-w-0">
           {[
             "Never touches a product database directly. All reads go through the Cloud Context layer",
-            "Nothing reaches a customer cloud except through the tool gateway and a person's approval",
-            "No component holds a model SDK; inference goes through the model gateway",
-            "Identity and tenant come only from the platform gateway",
+            "Nothing reaches a customer cloud without a person's approval",
+            "Agents use approved models only, in the region agreed with you",
+            "Identity and tenant come only from the Onam platform",
             "Agent records live alongside the platform’s own, under the same naming and tenancy rules",
           ].map((t, i) => (
             <div key={t} className="rounded-2xl border border-[#E5E9F0] bg-white p-4">

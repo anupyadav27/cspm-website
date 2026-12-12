@@ -1761,7 +1761,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into your own assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
       "Code findings reach your developers' own AI coding assistant through the Onam MCP server and Fix with your AI in VS Code. Onam Security does not write code into your repository.",
       "Vulnerable dependencies show the fixed version from the advisory where one exists, so the upgrade to make is named rather than left for someone to research.",
-      `Where you want Onam to do the work, ${AI_PRODUCT} investigates, routes the finding to its owner, raises a Jira or ServiceNow ticket and carries out the fix after your team approves that exact change, with undo if you need it. Blocking always goes through your own tools. Four agents work today: Asset, Security, Compliance and Data.`,
+      `Where you want Onam to do the work, ${AI_PRODUCT} investigates, identifies the owner and raises a Jira or ServiceNow ticket for it and carries out the fix after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking always goes through your own tools. Four agents work today: Asset, Security, Compliance and Data.`,
     ],
     whatYouGet: [
       "Remediation guidance per rule, plus an AI fix prompt for CLI, Terraform or console steps",
@@ -1783,7 +1783,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}. It investigates the finding, routes it to its owner and carries out the fix only after your team approves that exact change, and it can undo an applied fix. Blocking goes through your own tools. Four agents work today over Onam Security data: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default.`,
+        a: `Yes, with ${AI_PRODUCT}. It investigates the finding, identifies the owner and carries out the fix only after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking goes through your own tools. Four agents work today over Onam Security data: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default.`,
       },
       {
         q: "How do I know a fix worked?",

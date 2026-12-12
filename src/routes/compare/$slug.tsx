@@ -70,7 +70,7 @@ function Page() {
               <>
                 Everything said about {who} here is a quotation from their own public pages, with
                 the address and the date we read it. We do not say what anyone else&rsquo;s product
-                cannot do — products change monthly, and second-hand assertions age into lies. Then{" "}
+                cannot do: products change monthly, and second-hand assertions age into lies. Then{" "}
                 {n} questions, answered for <strong className="text-[#0B1220]">Onam only</strong>,
                 and plainly where we are not the right choice. Ask {who} the same {n}.
               </>
@@ -95,7 +95,7 @@ function Page() {
           </h2>
           <p className="mt-2 text-[15px] text-[#5C6B84]">
             Quoted verbatim from their public pages. If a page has changed, the quote is out of
-            date, not invented — tell us and we will update it.
+            date, not invented; tell us and we will update it.
           </p>
           <div className="mt-6 space-y-5">
             {quoted.map((v) => (
@@ -178,7 +178,7 @@ function Page() {
           </h2>
           <p className="mt-3 text-[15.5px] leading-relaxed text-[#475569]">
             Run a scan against one account and tell us whether the attack paths we surface are real.
-            If they are noise, we want to hear that — it is more useful to us than a signature. That
+            If they are noise, we want to hear that; it is more useful to us than a signature. That
             is the same offer we make to everyone, and it is the only claim on this page you can
             check yourself today.
           </p>
@@ -247,7 +247,7 @@ function Page() {
           {quoted.length > 0
             ? `Quotations are from ${c.plural ? "each vendor" : c.name}'s own pages on the dates shown.`
             : `Nothing on this page is a claim about ${c.shortName}'s current capabilities.`}{" "}
-          If anything here is wrong or out of date — including anything about {who} — tell us at{" "}
+          If anything here is wrong or out of date, including anything about {who}, tell us at{" "}
           <a className="text-[#2563EB] underline" href="mailto:hello@onamsecurity.com">
             hello@onamsecurity.com
           </a>{" "}

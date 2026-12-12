@@ -25,8 +25,7 @@ export function OpsBand() {
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#CBD5E1]">
             Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Four agents
             work today: Asset, Security, Compliance and Data. Answers cite the evidence for every
-            number and mask sensitive values. It routes each finding to its owner, raises Jira or
-            ServiceNow tickets, and carries out the fix after a person approves that exact change,
+            number and mask recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after a person approves that exact change,
             with every step on the record.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -50,12 +49,12 @@ export function OpsBand() {
               [
                 ListChecks,
                 "A plan you can see before it runs",
-                "The orchestrator shows which agent does what, in which order.",
+                "You see which agent does what, in which order.",
               ],
               [
                 FileSearch,
-                "Evidence on every claim",
-                "Each number links to the query, rows and scan that produced it.",
+                "Evidence on every answer",
+                "Each answer links to the query, rows and scan behind it.",
               ],
               [
                 Lock,

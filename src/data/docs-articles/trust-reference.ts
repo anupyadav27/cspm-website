@@ -32,9 +32,9 @@ You grant access with a template we provide, run in your own account, so you can
 
 ## What we store, and where
 
-- **Hosting:** Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements.
+- **Hosting:** Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
 - **What we store:** configuration and metadata from your clouds, findings, the asset and attack-path graph, and your users' account details, in PostgreSQL and a graph database (Neo4j).
-- **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret — Onam assumes your role.
+- **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret: Onam assumes your role.
 - **Your source code (AI Code Fix only):** when you run a fix, the repository is cloned for that run and the clone is deleted when it finishes. The Git token is used for that request only and is never stored or logged.
 - **Retention and deletion:** customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
 
@@ -126,7 +126,7 @@ Databases are backed up with AWS Backup, in the region agreed with you.
 
 ## Where your data is stored
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements.
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
 
 ## Questions
 

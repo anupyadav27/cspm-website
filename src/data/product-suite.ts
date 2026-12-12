@@ -244,7 +244,7 @@ export const SUITE: SuiteProduct[] = [
     badge: OPS_STATUS.early.label,
     question: "Can I ask my security data a question and get an answer I can check?",
     blurb:
-      "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It carries out a fix only after a person approves that exact change.",
+      "Your AI security analyst and agentic SOC for Onam Security. Ask about findings, attack paths and data security; every answer cites its evidence and masks recognised sensitive values. It carries out a fix only after a person approves that exact change.",
     image: "/images/products/onam-ai.svg",
     imageAlt:
       `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
@@ -276,13 +276,13 @@ export const SUITE: SuiteProduct[] = [
             title: "Data security",
             href: "/onam-ai#agents",
             desc: "What data is where, and who can reach it",
-            status: "development",
+            status: "early",
           },
           {
             title: "Compliance evidence",
             href: "/onam-ai#agents",
             desc: "Which controls hold, and where the evidence is",
-            status: "development",
+            status: "early",
           },
         ],
       },
@@ -302,9 +302,9 @@ export const SUITE: SuiteProduct[] = [
             status: "early",
           },
           {
-            title: "Audit trail & kill switch",
+            title: "Audit trail and approval",
             href: "/onam-ai#evidence",
-            desc: "Every step recorded; autonomy capped and stoppable",
+            desc: "Every step recorded; every fix waits for a person",
             status: "early",
           },
         ],

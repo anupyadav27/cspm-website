@@ -38,7 +38,7 @@ const capabilities: Capability[] = [
   {
     icon: ShieldAlert,
     title: "Escalation paths and shadow admins",
-    body: "PassRole to an admin role, multi-hop assume-role chains, permission-boundary removal, Google Cloud service-account impersonation chains of up to 4 hops, and identities that can attach, rewrite or grant their way to admin — plus each cloud's own escalation vectors.",
+    body: "PassRole to an admin role, multi-hop assume-role chains, permission-boundary removal, Google Cloud service-account impersonation chains of up to 4 hops, and identities that can attach, rewrite or grant their way to admin, plus each cloud's own escalation vectors.",
     where:
       "AWS, Azure, GCP, OCI, IBM Cloud, Kubernetes · shadow admins on AWS, Azure, GCP and Kubernetes",
   },
@@ -51,7 +51,7 @@ const capabilities: Capability[] = [
   {
     icon: Bot,
     title: "Non-human identities",
-    body: "Roles classified by who can assume them — AWS services, execution roles, CI/CD over OIDC, EKS service accounts, cross-account principals. Managed identities, service accounts and Kubernetes service accounts are resolved like users.",
+    body: "Roles classified by who can assume them: AWS services, execution roles, CI/CD over OIDC, EKS service accounts, cross-account principals. Managed identities, service accounts and Kubernetes service accounts are resolved like users.",
     where: "AWS, Azure, GCP, Kubernetes",
   },
   {
@@ -189,7 +189,7 @@ export function CiemExtra() {
             </table>
           </div>
           <p className="mt-4 text-xs text-[#5A6A80] text-center">
-            Identity hygiene — MFA, key age, password policy, root usage — is covered on all seven
+            Identity hygiene (MFA, key age, password policy, root usage) is covered on all seven
             clouds through{" "}
             <Link to="/platform/iam" className="text-[#2563EB] hover:underline">
               IAM Security

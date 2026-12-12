@@ -54,7 +54,7 @@ const CLIPS: Clip[] = [
     label: "Dashboard",
     icon: Gauge,
     title: "Your whole cloud on one screen",
-    sub: "Risk score, engines, severity and connected clouds — 12,481 assets live",
+    sub: "Risk score, engines, severity and connected clouds: 12,481 assets live",
     nav: "dashboard",
     page: {
       title: "Dashboard",

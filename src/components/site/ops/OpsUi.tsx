@@ -47,7 +47,7 @@ export function IllustrativeFrame({
         <div aria-hidden="true">{children}</div>
       </div>
       <figcaption className="border-t border-[#E5E9F0] bg-[#F8FAFC] px-4 py-2.5 text-[12px] leading-relaxed text-[#5A6A80]">
-        {caption} Illustrative mockup drawn from the design specification with sample data — not a
+        {caption} Illustrative mockup drawn from the design specification with sample data, not a
         screenshot of a customer environment.
       </figcaption>
     </figure>
@@ -241,7 +241,7 @@ const PLAN_STEPS = [
     agent: "Automation",
     color: "#BE185D",
     skill: "build_change_artifact",
-    result: "—",
+    result: "None",
     state: "waiting",
   },
 ] as const;
@@ -368,7 +368,7 @@ export function ApprovalMock() {
         <div className="space-y-2.5 px-3 py-3 text-[12.5px]">
           <div>
             <div className="font-semibold text-[#0B1220]">
-              Restrict SSH ingress — sg-example · prod-web-tier
+              Restrict SSH ingress: sg-example · prod-web-tier
             </div>
             <div className="text-[11px] text-[#5A6A80]">
               Requested by Automation planner · task T-example
@@ -425,8 +425,8 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const AUDIT_ROWS = [
-  ["14:02:11", "you", "conversation.started", "—", "Low"],
-  ["14:02:13", "Orchestrator", "plan.created", "4 steps", "Low"],
+  ["14:02:11", "you", "conversation.started", "None", "Low"],
+  ["14:02:13", "Coordinator", "plan.created", "4 steps", "Low"],
   ["14:02:19", "Asset Agent", "tool.called · cei.query", "214 rows", "Low"],
   ["14:02:27", "Security Agent", "tool.called · cei.query", "12 rows", "Low"],
   ["14:07:40", "Automation planner", "approval.requested", "sg-example", "High"],
@@ -438,7 +438,7 @@ export function AuditMock() {
   return (
     <div className="min-w-[560px] p-4">
       <div className="mb-2 flex items-center gap-2 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-[12px] text-[#047857]">
-        <span className="font-bold">Hash chain:</span> intact — no record edited or removed
+        <span className="font-bold">Hash chain:</span> intact, no record edited or removed
       </div>
       <table className="w-full text-left text-[12px]">
         <thead className="text-[10px] uppercase tracking-widest text-[#5A6A80]">

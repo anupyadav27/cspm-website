@@ -580,7 +580,7 @@ const FIXES: Fix[] = [
   },
 ];
 
-const SUBSTEPS = ["Ticket opened", "Agent read it via MCP", "Fix drafted", "Ready for review"];
+const SUBSTEPS = ["Ticket opened", "Agent picked it up", "Fix drafted", "Ready for review"];
 
 /** t counts sub-steps: ticket = t / 4, sub-step = t % 4; 12+ is "all fixed" (held). Still: done. */
 function useFixClock(still: boolean) {
@@ -628,7 +628,7 @@ function LaptopIde({ t }: { t: number }) {
             <span
               className={`whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${done ? "bg-[#14532D] text-[#86EFAC]" : "bg-white/10 text-[#CBD5E1]"}`}
             >
-              {done ? "All fixed" : "Your agent · via MCP"}
+              {done ? "All fixed" : "Your coding agent"}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:h-[124px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -760,8 +760,8 @@ export function PlatformLayers() {
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
             SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
             shared inventory and security graph. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
-            risk, routes each finding to its owner, cuts the queue to what needs you, and raises a
-            Jira or ServiceNow ticket with an AI fix prompt. Your coding agent in VS Code reads the ticket through MCP and drafts
+            risk, identifies the owner of each finding, cuts the queue to what needs you, and raises a
+            Jira or ServiceNow ticket with an AI fix prompt. Your coding assistant in VS Code picks up the ticket and drafts
             the fix in your own code, and a person reviews every change.
           </figcaption>
 

@@ -91,7 +91,7 @@ export const articles: DocArticle[] = [
     title: `${AI_PRODUCT} overview`,
     breadcrumb: `${AI_PRODUCT} / Overview`,
     body: `
-${AI_PRODUCT} (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. An applied fix can be undone.
+${AI_PRODUCT} (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve.
 
 > **Status: Live.** ${AI_PRODUCT} works over the Onam Security inventory and findings, starting with AWS. Four agents work today: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
 
@@ -102,8 +102,8 @@ A real security question usually spans several views (posture, identity, network
 - An **orchestrator** turns your question into a visible plan and routes each step to a specialist agent.
 - **Four specialist agents** (Asset, Security, Compliance and Data), each with a declared job, permissions and limits, plus the **Automation step** that drafts and carries out an approved fix.
 - **Evidence** on every claim: the skill, query, rows and scan behind each number.
-- **Masking**: answers name the resource and the finding; secrets, keys and sensitive data values are masked.
-- **Fixes carried out after approval**: the exact change for a finding, with its undo plan, applied once a person approves it.
+- **Masking**: answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.
+- **Fixes carried out after approval**: the exact change for a finding, applied once a person approves it. Every change carries its undo plan, shown before you approve.
 - **Routing and tickets**: each finding goes to the team that owns it, with a Jira or ServiceNow ticket.
 - An **approval centre** where every proposed change is decided by a named person, diff first.
 - An **audit trail** of every turn, tool call, decision and approval, append-only and hash-chained.
@@ -120,7 +120,7 @@ The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to 
 
 ## Read next
 
-- [Concepts](/docs/operations/concepts) — agents, skills, tools, tasks, approvals, evidence
+- [Concepts](/docs/operations/concepts): agents, skills, tools, tasks, approvals, evidence
 - [The workspace](/docs/operations/workspace)
 - [The agents](/docs/operations/agents)
 - [Governance and approvals](/docs/operations/governance)
@@ -161,9 +161,9 @@ ${OPS_USE_CASES.map((u) => `| ${u.title} | ${u.agents} | ${label(u.status)} |`).
 
 ## Getting started
 
-Onam connects the agents to your Onam Security data and sets your autonomy ceiling with you. [Book a demo](/request-demo).
+Onam connects the agents to your Onam Security data and agrees the setup with you. [Book a demo](/request-demo).
 
-> Onam Agentic SOC runs only the change you approved, and you can undo it. Every change needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
+> Onam Agentic SOC runs only the change you approved. Every change carries its undo plan, shown before you approve. Every change needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
 `,
   },
   {
@@ -177,7 +177,7 @@ The words ${AI_PRODUCT} uses, each with one meaning. Permissions are only reason
 
 | Term | Meaning | Example |
 |---|---|---|
-| **Agent** | A specialist with a declared purpose, level, skills, tools and permissions — a versioned definition, not a prompt | Security Agent, L1 |
+| **Agent** | A specialist with a declared purpose, level, skills, tools and permissions: a versioned definition, not a prompt | Security Agent, L1 |
 | **Skill** | A declared, versioned capability with typed input and output, a risk level and an evidence contract | \`find_public_exposure\` |
 | **Tool** | A concrete integration that touches something outside the platform | \`cei.query\` |
 | **Permission** | Authority for one agent to perform one action on one class of resource through one tool | Security Agent may *read* findings |
@@ -211,7 +211,7 @@ An agent’s level is fixed in its definition. Promotion needs re-certification;
 
 ## Memory never holds a fact about your cloud
 
-Cloud facts change; a remembered fact goes stale silently. Agents read the current data on every turn, with its observed time. Memory holds preferences and context you give them — and never a secret.
+Cloud facts change; a remembered fact goes stale silently. Agents read the current data on every turn, with its observed time. Memory holds preferences and context you give them, and never a secret.
 `,
   },
   {
@@ -229,7 +229,7 @@ The ${AI_PRODUCT} workspace is shaped like team chat and behaves like an operati
 |---|---|
 | Every claim is inspectable | Numbers and names in an agent’s reply open the evidence: skill, query, rows, scan and time |
 | The plan is visible before it runs | A multi-step request shows its steps first, so you can stop it before it works |
-| Actions look like changes, not messages | Proposed changes are distinct cards — diff first, with explicit decision buttons |
+| Actions look like changes, not messages | Proposed changes are distinct cards: diff first, with explicit decision buttons |
 
 ## Navigation
 
@@ -238,7 +238,7 @@ The ${AI_PRODUCT} workspace is shaped like team chat and behaves like an operati
 | Needs you | Home (what is waiting, running, failed) · Approvals · Inbox |
 | Ask | Chat · Assets (the resources the agents see) · Agents (who does what, and may touch what) |
 | Run | Tasks · Workflows · Reports |
-| Govern | Knowledge (what you told the agents) · Activity (the audit trail and its chain) · Settings (autonomy, budget, kill switch) |
+| Govern | Knowledge (what you told the agents) · Activity (the audit trail and its chain) · Settings |
 
 ## Chat
 
@@ -246,7 +246,7 @@ The primary working surface. Each agent answers in its own card, marked with its
 
 ## Agents
 
-The agent directory shows each agent’s purpose, level, status and skills. An agent’s detail page lists its skills, tools, permission tuples, knowledge sources and known limits — a trust surface, so you can see exactly what it may touch.
+The agent directory shows each agent’s purpose, level, status and skills. An agent’s detail page lists its skills, tools, permission tuples, knowledge sources and known limits: a trust surface, so you can see exactly what it may touch.
 
 ## Tasks
 
@@ -254,19 +254,19 @@ Every unit of work, its state and what it is waiting on: running, waiting for ap
 
 ## Approvals
 
-The single queue where changes are decided — grouped by risk then age. Each card leads with the exact change, then blast radius, reason, rollback and impact. You can approve, reject (with a reason), modify within declared bounds, or simulate. See [Governance and approvals](/docs/operations/governance).
+The single queue where changes are decided: grouped by risk then age. Each card leads with the exact change, then blast radius, reason, rollback and impact. You can approve, reject (with a reason), modify within declared bounds, or simulate. See [Governance and approvals](/docs/operations/governance).
 
 ## Activity
 
-The audit record: query by user, agent, task, resource, action or time, with a check that the hash chain is intact — no record edited or removed.
+The audit record: query by user, agent, task, resource, action or time, with a check that the hash chain is intact, so no record was edited or removed.
 
 ## Reports
 
 A conversation or task exported with its evidence preserved.
 
-## Settings and the kill switch
+## Settings
 
-Enable or disable agents for your organisation, set the autonomy ceiling, budgets and notification routing. The kill switch stops all agent activity for your organisation; it asks you to type the organisation name and says plainly what will happen.
+Enable or disable agents for your organisation and set notification routing. Every fix waits for a person, and automatic fixes are off by default.
 `,
   },
   {
@@ -282,11 +282,11 @@ The orchestrator turns a request into a plan, routes each step to a specialist a
 
 1. Detects the intent and classifies the request.
 2. Breaks it into steps and picks the agent for each.
-3. Builds a plan and resolves dependencies — steps with no dependency run in parallel.
+3. Builds a plan and resolves dependencies: steps with no dependency run in parallel.
 4. Passes each step the previous step’s result set, so agents narrow rather than re-discover.
 5. Aggregates the answers on one canonical resource identity.
 6. Surfaces conflicts between agents to you.
-7. If an action is needed, raises it for approval — and stops there.
+7. If an action is needed, raises it for approval, and stops there.
 
 The orchestrator has **no access to security data itself**. An orchestrator that could read data would eventually answer a question on its own, unaudited and without evidence.
 
@@ -338,10 +338,10 @@ Escalation is upward-only and explicit. An investigating agent that finds someth
 
 No agent is enabled until it passes four gates, each producing a recorded artifact:
 
-1. **Scope review** — every skill, tool and permission is necessary, and the narrowest that works.
-2. **Security review** — the prompt-injection test corpus passes in full; no path to an unregistered tool; cross-customer tests pass.
-3. **Evaluation** — accuracy, groundedness, tool success and cost per task meet declared floors on test environments.
-4. **Documentation** — purpose, capabilities and known limits written for customers. An agent with no documented limits has not been examined.
+1. **Scope review**: every skill, tool and permission is necessary, and the narrowest that works.
+2. **Security review**: the prompt-injection test corpus passes in full; no path to an unregistered tool; cross-customer tests pass.
+3. **Evaluation**: accuracy, groundedness, tool success and cost per task meet declared floors on test environments.
+4. **Documentation**: purpose, capabilities and known limits written for customers. An agent with no documented limits has not been examined.
 `,
   },
   ...AGENT_DOC_SLUGS.map(agentArticle),
@@ -352,19 +352,19 @@ No agent is enabled until it passes four gates, each producing a recorded artifa
     body: `
 How ${AI_PRODUCT} decides what an agent may do, how risk is classified, and how a person approves a change before anything is applied.
 
-> The approval centre is **live**. ${AI_PRODUCT} carries out a fix in a customer cloud only after a person approves that exact change, and an applied fix can be undone. Auto-run of safe fixes is off by default.
+> The approval centre is **live**. ${AI_PRODUCT} carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.
 
 ## Principles, in priority order
 
-1. **Human in the loop** — no configuration allows a change to your cloud without a recorded human approval. There is no flag for this.
-2. **Fail safe** — on ambiguity, timeout, missing data or policy doubt, stop and report.
-3. **Least privilege** — each agent holds the narrowest scope that does its job, checked per call.
-4. **Explicit authorisation** — permission is granted to an agent, organisation, accounts, resource class, tool and action — never implied by a role.
-5. **Evidence-based** — a claim with no evidence is a defect.
+1. **Human in the loop**: no configuration allows a change to your cloud without a recorded human approval. There is no flag for this.
+2. **Fail safe**: on ambiguity, timeout, missing data or policy doubt, stop and report.
+3. **Least privilege**: each agent holds the narrowest scope that does its job, checked per call.
+4. **Explicit authorisation**: permission is granted to an agent, organisation, accounts, resource class, tool and action, never implied by a role.
+5. **Evidence-based**: a claim with no evidence is a defect.
 
 ## Permissions
 
-A permission is a tuple: agent · organisation · accounts · resource class · tool · action. The effective permission is the intersection of the agent’s grant, your own authority, your organisation’s policy and the conversation’s scope. An agent cannot exceed the person it acts for, and **no agent can ever hold the approve action** — the database refuses to record it.
+A permission is a tuple: agent · organisation · accounts · resource class · tool · action. The effective permission is the intersection of the agent’s grant, your own authority, your organisation’s policy and the conversation’s scope. An agent cannot exceed the person it acts for, and **no agent can ever hold the approve action**: the database refuses to record it.
 
 ## Risk classes
 
@@ -393,20 +393,20 @@ A change is raised one class automatically when the target is production, is on 
 
 ## The four decisions
 
-- **Approve** — records the decision and binds the change’s hash.
-- **Reject** — terminal for this change; a reason is mandatory.
-- **Modify** — change parameters within the bounds the skill declares; risk is re-classified.
-- **Simulate** — a dry run with no side effect, shown before you decide.
+- **Approve**: records the decision and binds the change’s hash.
+- **Reject**: terminal for this change; a reason is mandatory.
+- **Modify**: change parameters within the bounds the skill declares; risk is re-classified.
+- **Simulate**: a dry run with no side effect, shown before you decide.
 
-An approval link in an email or chat message only opens the workspace — it never decides.
+An approval link in an email or chat message only opens the workspace; it never decides.
 
-## Autonomy ceiling and kill switch
+## Automatic fixes off by default
 
-Your organisation sets how far agents may go: read → analyse → recommend → simulate → propose → execute. Every execute step still waits for a person’s approval. The kill switch in Settings stops all agent activity for your organisation; tasks in flight are cancelled safely and nothing already executed is reverted.
+Every fix waits for a person’s approval of that exact change, and auto-run of safe fixes is off by default.
 
 ## Audit
 
-Every agent turn, tool call, decision, approval and action is recorded with actor, time, input, output and justification — append-only and hash-chained, so an edit or deletion is detectable. The Activity screen shows whether the chain is intact.
+Every agent turn, tool call, decision, approval and action is recorded with actor, time, input, output and justification: append-only and hash-chained, so an edit or deletion is detectable. The Activity screen shows whether the chain is intact.
 `,
   },
   {
@@ -431,7 +431,7 @@ Text in your cloud (resource tags, object keys, policy descriptions, finding tit
 1. **Structured tool output only.** Free text from your cloud travels in designated fields, never spliced into instructions.
 2. **Instruction and data separated.** Untrusted content is delimited and labelled as data.
 3. **Detection.** Known patterns are quarantined and logged; the investigation continues without them.
-4. **Authorisation after the model — the decisive control.** Whatever the model was persuaded to attempt, the policy engine and tool gateway check it against the agent’s declared scope, in code.
+4. **Authorisation after the model: the decisive control.** Whatever the model was persuaded to attempt, the policy engine and tool gateway check it against the agent’s declared scope, in code.
 5. **No new instructions through tool results.** Tool output cannot introduce tools, skills or instructions.
 
 The first three reduce the chance an injection succeeds. The last two mean that when one does, nothing happens.
@@ -440,7 +440,7 @@ The first three reduce the chance an injection succeeds. The last two mean that 
 
 ## Groundedness
 
-Every factual claim cites the skill, tool, query and rows behind it. Resource, finding and account identifiers must come from a tool result. When an agent cannot ground a claim it says so — “unable to verify” is a designed answer.
+Every factual claim cites the skill, tool, query and rows behind it. Resource, finding and account identifiers must come from a tool result. When an agent cannot ground a claim it says so: “unable to verify” is a designed answer.
 
 ## Models
 
@@ -452,7 +452,7 @@ Every agent level has ceilings on tool calls and time, every task a cost ceiling
 
 ## Execution sandbox
 
-A fix runs only after a named person approves that exact change, and only that change runs. An applied fix can be undone. Auto-run of safe fixes is off by default.
+A fix runs only after a named person approves that exact change, and only that change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.
 `,
   },
   {
@@ -479,7 +479,7 @@ The block architecture of ${AI_PRODUCT}: eight blocks on the request path, a con
 
 ## The control plane
 
-Governance (kill switch, registries), the policy engine (permissions, risk class), the approval service (the human gate) and audit and evidence (append-only, hash-chained) sit beside every block. They are in the call path, not advisory: each can refuse, and a refusal stops the request.
+Governance (settings and approved agents), the policy engine (permissions, risk class), the approval service (the human gate) and audit and evidence (append-only, hash-chained) sit beside every block. They are in the call path, not advisory: each can refuse, and a refusal stops the request.
 
 ## Two paths
 

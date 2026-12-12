@@ -50,7 +50,7 @@ import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
 const FAQS = [
   {
     q: "What is Onam Agentic SOC?",
-    a: "Onam Agentic SOC is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. You ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data, cites the evidence and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix only after a person approves that exact change.",
+    a: "Onam Agentic SOC is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. You ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data, cites the evidence and masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix only after a person approves that exact change.",
   },
   {
     q: "Is Onam Agentic SOC the same as Onam AI?",
@@ -62,11 +62,11 @@ const FAQS = [
   },
   {
     q: "Will Onam Agentic SOC show secrets or sensitive data in an answer?",
-    a: "No. Answers name the resource and the finding behind them; secrets, keys and sensitive data values are masked. For data security questions it works from classifications and counts, never the content of your data.",
+    a: "No. Answers name the resource and the finding behind them; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown. For data security questions it works from classifications and counts, never the content of your data.",
   },
   {
     q: "Can Onam Agentic SOC change my cloud?",
-    a: "Only after you approve. It carries out a fix once a named person approves that exact change. It runs only the change you approved, and you can undo an applied fix. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+    a: "Only after you approve. It carries out a fix once a named person approves that exact change. It runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
   {
     q: "How is this different from the AI Assistant?",
@@ -74,11 +74,11 @@ const FAQS = [
   },
   {
     q: "Is my data used to train models?",
-    a: "No. Customer data is never used to train or fine-tune a model. Agents call approved models through one model gateway, in the region agreed with you, one customer's data per call.",
+    a: "No. Customer data is never used to train or fine-tune a model. Agents use approved models only, in the region agreed with you, one customer's data per request.",
   },
   {
     q: "What stops an agent being tricked by text in my cloud?",
-    a: "Resource tags, policy descriptions and finding text are treated as untrusted data and labelled as such. The decisive control is in code: the policy engine and tool gateway check every call against the agent's declared scope, so a persuaded model still cannot call a tool its agent does not hold.",
+    a: "Resource tags, policy descriptions and finding text are treated as untrusted data and labelled as such. The decisive control is in code: Onam checks every action against the agent's declared scope, so a persuaded model still cannot call a tool its agent does not hold.",
   },
 ];
 
@@ -101,7 +101,7 @@ const NAV = [
   { id: "problem", label: "The problem" },
   { id: "workspace", label: "The workspace" },
   { id: "agents", label: "The specialist agents" },
-  { id: "orchestrator", label: "The orchestrator" },
+  { id: "orchestrator", label: "How work is planned" },
   { id: "approvals", label: "Approval and governance" },
   { id: "evidence", label: "Evidence and audit trail" },
   { id: "security", label: "Security architecture" },
@@ -157,12 +157,13 @@ function Hero() {
               <span style={{ color: AIOPS_ON_NIGHT }}>with a person approving every change.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-night-muted text-pretty">
-              {AI_PRODUCT} (formerly Onam AI) is the AI security analyst and agentic SOC for Onam
-              Security. {AI_PRODUCT_TAGLINE} Ask about your findings, attack paths and data security
-              in plain language. It answers from your own Onam Security data, shows the evidence for
-              every number and masks sensitive values. It routes each finding to its owner, raises
-              Jira or ServiceNow tickets, and carries out the fix after a person approves that exact
-              change, with undo. Every step is recorded.
+              {AI_PRODUCT_TAGLINE} {AI_PRODUCT} (formerly Onam AI) works through your Onam
+              Security findings for you: it identifies the owner of each finding and raises a Jira or
+              ServiceNow ticket for it, and carries out the fix after a person approves that exact
+              change. Every change carries its undo plan, shown before you approve. Ask about your findings, attack paths and data security in plain
+              language: every answer shows its evidence, and it masks recognised sensitive values
+              (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.
+              Every step is recorded.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BrandButton to="/request-demo" search={{ product: "aiops" }} size="lg">
@@ -309,7 +310,7 @@ function ProblemSection() {
           </div>
           <ul className="mt-4 space-y-3 text-[15px] text-[#14532D]">
             {[
-              "Ask once; the orchestrator plans the steps across agents",
+              "Ask once; it plans the steps across agents",
               "Answers come from your Onam Security findings, not a model's recollection",
               "Every number cites the query, rows and scan time behind it",
               "Sensitive values are masked in every answer",
@@ -389,7 +390,7 @@ function WorkspaceSection() {
           ["Run", "Tasks, workflows and reports"],
           [
             "Govern",
-            "Knowledge you give the agents, the activity record, and settings including the kill switch",
+            "Knowledge you give the agents, the activity record, and your settings",
           ],
         ].map(([h, b]) => (
           <div key={h} className="rounded-xl border border-[#E5E9F0] bg-white p-4">
@@ -422,7 +423,7 @@ function AgentsSection() {
     >
       <DiagramFigure
         src="/diagrams/ops-agent-roster.svg"
-        alt="The orchestrator routes to read-and-recommend agents and proposing agents; proposals pass a human approval gate before the automation actor may execute."
+        alt="A coordinator routes to read-and-recommend agents and proposing agents; proposals pass a human approval gate before the automation actor may execute."
         caption="Who may do what. L1 agents read and recommend; L2 agents write proposals only; the L3 actor runs only from an approval record."
       />
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
@@ -488,11 +489,11 @@ function OrchestratorSection() {
   return (
     <OpsSection
       id="orchestrator"
-      eyebrow="The orchestrator"
-      title="The orchestrator routes the work and never answers on its own."
+      eyebrow="How work is planned"
+      title="One coordinator routes the work and never answers on its own."
       intro={
         <p>
-          The orchestrator turns a request into a plan: it detects the intent, picks the agents,
+          The coordinator turns a request into a plan: it detects the intent, picks the agents,
           orders the steps (in parallel where nothing depends on anything else), passes each step
           the previous step’s result, and joins the answers. It has no access to security data itself,
           so it cannot answer a question unaudited.
@@ -542,7 +543,7 @@ function OrchestratorSection() {
           ))}
           <div className="rounded-xl border-l-4 border-[#B45309] bg-[#FFFBEB] p-4 text-[14px] text-[#78350F]">
             <strong>Conflicts reach you.</strong> If one agent says “close this port” and another says
-            “a production service depends on it”, the orchestrator does not pick a winner. Both positions
+            “a production service depends on it”, the coordinator does not pick a winner. Both positions
             and their evidence are shown, and you decide. A silently resolved conflict is a wrong
             answer in a confident tone.
           </div>
@@ -616,7 +617,7 @@ function ApprovalSection() {
       <div className="mt-10">
         <DiagramFigure
           src="/diagrams/ops-read-write-paths.svg"
-          alt="The read path passes three automatic gates; the write path passes seven gates including a person approving the exact change; then it runs only the change you approved, and you can undo it."
+          alt="The read path passes three automatic gates; the write path passes seven gates including a person approving the exact change; then it runs only the change you approved, with its undo plan shown before you approve."
           caption="Reading is cheap because it is safe. Changing your cloud is deliberately expensive."
         />
       </div>
@@ -673,17 +674,17 @@ function SecuritySection() {
     {
       icon: ShieldCheck,
       title: "Prompt-injection defence in code",
-      body: "Text from your cloud is labelled as data, never as instruction. The decisive control is the policy engine and tool gateway: a persuaded model still cannot call a tool its agent does not hold.",
+      body: "Text from your cloud is labelled as data, never as instruction. The decisive control is in Onam's own checks: a persuaded model still cannot call a tool its agent does not hold.",
     },
     {
       icon: Eye,
-      title: "One model gateway",
-      body: "All inference goes through one gateway, to approved models only, in the region agreed with you. Customer data is never used to train a model.",
+      title: "Approved models only",
+      body: "Agents use approved models only, in the region agreed with you. Customer data is never used to train a model.",
     },
     {
       icon: ListChecks,
-      title: "Kill switch and budgets",
-      body: "Stop all agent activity for your organisation from settings. Every task has step, time and cost ceilings; when one is reached, the task stops and says what is left undone.",
+      title: "Nothing runs on its own",
+      body: "Every fix waits for a person, and automatic fixes are off by default.",
     },
     {
       icon: FileSearch,

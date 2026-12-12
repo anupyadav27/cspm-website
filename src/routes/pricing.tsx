@@ -50,7 +50,7 @@ import {
   SIZES,
   sizeFor,
 } from "@/data/pricing";
-import { AI_PRODUCT } from "@/data/ai-product";
+import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
 
 const COMPLETE = CLOUD_PLANS[0];
 const POSTURE = CLOUD_PLANS[1];
@@ -624,7 +624,7 @@ const comparison: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
   { label: "AI security assessment", cells: [false, true, true, true] },
   { label: "Agentless vulnerability and malware scanning", cells: [false, false, true, true] },
   { label: "Workload and container protection (CWPP)", cells: [false, false, true, true] },
-  { label: "MCP server for AI assistants, and the API", cells: [false, true, true, true] },
+  { label: "Connect your AI assistants, and the API", cells: [false, true, true, true] },
   {
     label: "SaaS security",
     cells: [false, "Included in the plan", "Included in the plan", "Included in the plan"],
@@ -941,8 +941,9 @@ function PricingPage() {
                   <StatusChip status="early" />
                 </div>
                 <p className="mt-2 text-sm text-[#475569] leading-relaxed max-w-2xl">
-                  {OPS_STATUS.early.meaning} Agents work on your Onam Security data today. No price
-                  is published.
+                  {AI_PRODUCT_TAGLINE} It works on your Onam Security findings: it identifies the
+                  owner and raises a Jira or ServiceNow ticket for it, and carries out a fix only
+                  after a person approves that exact change. Book a demo and we will quote.
                 </p>
                 <Link
                   to="/onam-ai"

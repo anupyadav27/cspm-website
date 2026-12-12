@@ -34,10 +34,10 @@
   <!-- decisions -->
   <g font-size="11">
     <text x="366" y="162" font-weight="700" fill="#334155">THE FOUR DECISIONS</text>
-    <rect x="366" y="172" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="189" fill="#0B1220"><tspan font-weight="700">Simulate</tspan> — dry run, no side effect</text>
-    <rect x="366" y="204" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="221" fill="#0B1220"><tspan font-weight="700">Modify</tspan> — within bounds, re-classified</text>
-    <rect x="366" y="236" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="253" fill="#0B1220"><tspan font-weight="700">Reject</tspan> — a reason is mandatory</text>
-    <rect x="366" y="268" width="208" height="26" rx="5" fill="#ECFDF5" stroke="#16A34A"/><text x="376" y="285" fill="#065F46"><tspan font-weight="700">Approve</tspan> — a named person</text>
+    <rect x="366" y="172" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="189" fill="#0B1220"><tspan font-weight="700">Simulate</tspan>: dry run, no side effect</text>
+    <rect x="366" y="204" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="221" fill="#0B1220"><tspan font-weight="700">Modify</tspan>: within bounds, re-classified</text>
+    <rect x="366" y="236" width="208" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="376" y="253" fill="#0B1220"><tspan font-weight="700">Reject</tspan>: a reason is mandatory</text>
+    <rect x="366" y="268" width="208" height="26" rx="5" fill="#ECFDF5" stroke="#16A34A"/><text x="376" y="285" fill="#065F46"><tspan font-weight="700">Approve</tspan>: a named person</text>
     <line x1="461" y1="130" x2="461" y2="148" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
   </g>
 

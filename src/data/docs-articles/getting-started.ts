@@ -23,7 +23,7 @@ This page explains what each part answers and how the documentation is organised
 | **${AI_PRODUCT}** | Can I ask my security data a question, get an answer I can check, and have the fix carried out once I approve it? | [${AI_PRODUCT} overview](/docs/operations/overview) |
 
 - **Onam Security** evaluates your inventory for misconfiguration, identity, data, network, workload and runtime risk, and correlates the results on one security graph. See the [Security overview](/docs/security/overview).
-- **${AI_PRODUCT}** answers questions about your findings, attack paths and data security, with evidence on every claim and sensitive values masked. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out the fix after a person approves that exact change. See [Availability](/docs/operations/availability).
+- **${AI_PRODUCT}** answers questions about your findings, attack paths and data security, with evidence behind every answer and recognised sensitive values masked. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after a person approves that exact change. See [Availability](/docs/operations/availability).
 
 ## Connect once
 

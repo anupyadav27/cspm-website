@@ -63,11 +63,11 @@ const PLATFORM_FAQ = [
   },
   {
     q: `What does ${AI_PRODUCT} do with all those alerts?`,
-    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), routes each finding to the team that owns it, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone.",
+    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), identifies the owner of each finding, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone.",
   },
   {
     q: `How do my developers fix what ${AI_PRODUCT} hands over?`,
-    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding agent in VS Code can read the ticket through the Jira or ServiceNow MCP server and draft the fix in your code. Your team reviews and merges as usual, and the next scan re-checks the resource and confirms the fix.",
+    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding assistant in VS Code can pick up the ticket and draft the fix in your code. Your team reviews and merges as usual, and the next scan re-checks the resource and confirms the fix.",
   },
   {
     q: "What does AI-SPM cover?",
@@ -102,7 +102,7 @@ const HOME_JSONLD = [
       "Cloud security: CSPM, CIEM, DSPM, CWPP, vulnerability management, AI security, attack paths, threat detection and compliance",
       "SaaS security (SSPM): Microsoft 365, Google Workspace, GitHub, Snowflake and more",
       "Code security: SAST, secrets, IaC, SCA with SBOM, and DAST",
-      `${AI_PRODUCT}: an AI security analyst and agentic SOC that answers questions about findings, attack paths and data security, masks sensitive values, routes each finding to its owner, raises Jira or ServiceNow tickets and carries out a fix after a person approves that exact change`,
+      `${AI_PRODUCT}: an AI security analyst and agentic SOC that answers questions about findings, attack paths and data security, masks recognised sensitive values, identifies the owner of each finding and raises a Jira or ServiceNow ticket for it and carries out a fix after a person approves that exact change`,
     ],
     publisher: { "@type": "Organization", name: "Onam", url: SITE_URL },
   },

@@ -101,7 +101,7 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
     reads:
       "Cloud configuration and metadata through the access described above. Posture scanning and data classification do not read the contents of your files, objects or database rows.",
     stores:
-      "Configuration and metadata from your clouds, findings, and the asset and attack-path graph — described in detail in the sections below.",
+      "Configuration and metadata from your clouds, findings, and the asset and attack-path graph, described in detail in the sections below.",
     never:
       "Posture scanning uses read permissions only. Agentless workload scanning, if you enable it, runs inside your own account.",
   },
@@ -110,11 +110,11 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
     href: "/onam-ai",
     docs: "/docs/operations/security",
     reads:
-      "Your Onam Security data. All inference goes through one model gateway: Amazon Bedrock in the region agreed with you, one customer's data per call.",
+      "Your Onam Security data. Answers are produced by Amazon Bedrock in the region agreed with you, one customer's data per request.",
     stores:
       "An append-only, hash-chained audit trail of every turn, tool call, decision and approval, and the evidence behind each claim. Sensitive values are masked in its answers.",
     never:
-      "Changes nothing in your cloud until a person approves that exact change; then it runs only that change, and you can undo it. Auto-run of safe fixes is off by default. Customer data is never used to train or fine-tune a model.",
+      "Changes nothing in your cloud until a person approves that exact change; then it runs only that change. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Customer data is never used to train or fine-tune a model.",
   },
 ];
 
@@ -125,6 +125,12 @@ const SUB_PROCESSORS: { name: string; purpose: string; location: string }[] = [
       "Hosting, databases, key management, and Amazon Bedrock in Onam's AWS account for AI features. Optional AI features that send code to a model are opt-in and off by default; a customer admin switches them on.",
     location:
       "The region agreed with each customer (US, Europe, India or other regions) to meet your compliance requirements",
+  },
+  {
+    name: "Mistral AI",
+    purpose:
+      "Fallback model provider for optional AI features, used only if the default, Amazon Bedrock in Onam's AWS account, is unavailable",
+    location: "Mistral AI's hosted API",
   },
   {
     name: "Google Workspace",
@@ -156,7 +162,7 @@ function TrustPage() {
           Security at Onam
         </h1>
         <p className="mt-4 text-[17px] leading-relaxed text-[#475569]">
-          Onam reads your cloud — its resources and configuration — so it can tell you what you
+          Onam reads your cloud (its resources and configuration) so it can tell you what you
           run and what is exposed. That makes our own security part of the product. This page explains, plainly,
           how Onam connects to your clouds, what each product reads and stores, and what we have
           and have not done yet.
@@ -277,7 +283,7 @@ function TrustPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <strong className="text-[#0B1220]">Hosting:</strong> Onam runs on AWS, in the region
-              agreed with you — US, Europe, India or other regions — so you can meet your own
+              agreed with you (US, Europe, India or other regions) so you can meet your own
               compliance requirements.
             </li>
             <li>
@@ -289,7 +295,7 @@ function TrustPage() {
               <strong className="text-[#0B1220]">Your cloud credentials:</strong> where a cloud
               needs a stored credential (for example an OCI API key or an Alibaba Cloud access key),
               it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no
-              secret — Onam assumes your role.
+              secret: Onam assumes your role.
             </li>
             <li>
               <strong className="text-[#0B1220]">Your source code (AI Code Fix only):</strong> when

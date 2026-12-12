@@ -89,7 +89,7 @@ const joinedToday = [
 ];
 
 const notYet = [
-  "Reachability — whether the vulnerable function in a dependency is actually called",
+  "Reachability: whether the vulnerable function in a dependency is actually called",
   "Tracing a runtime misconfiguration back to the template line that created it",
 ];
 
@@ -161,8 +161,8 @@ export function CodeSecurityOverviewExtra() {
               The proven findings come first
             </h2>
             <p className="mt-4 text-[#475569] leading-relaxed">
-              A scan result opens on four numbers — total findings, security issues, hotspots to
-              review and the languages found — then the security issues table, with file and line
+              A scan result opens on four numbers: total findings, security issues, hotspots to
+              review and the languages found; then the security issues table, with file and line
               for each. Hotspots have their own panel. Every finding opens to the rule's guidance
               and an AI fix prompt you can copy.
             </p>
@@ -176,7 +176,7 @@ export function CodeSecurityOverviewExtra() {
               src: "/diagrams/ui-code-sec-scan-detail.svg",
               alt: "Illustrative layout of a scan result: summary tiles for total findings, security issues, hotspots and languages, a security findings table, and a finding detail with a copyable AI fix prompt",
               caption:
-                "Illustrative — a stylised view of the layout, not a screenshot. Repository names and findings are invented.",
+                "Illustrative: a stylised view of the layout, not a screenshot. Repository names and findings are invented.",
             }}
           />
         </div>

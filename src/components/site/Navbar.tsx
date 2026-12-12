@@ -6,6 +6,7 @@ import { Logo } from "./Logo";
 import { SUITE, AIOPS_COLOR, type SuiteKey, type SuiteProduct } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { StatusBadge } from "@/components/site/ops/OpsUi";
+import { OPS_STATUS } from "@/data/operations";
 
 export { Logo } from "./Logo";
 
@@ -167,7 +168,7 @@ function SuiteTab({ p, active, onActivate }: { p: SuiteProduct; active: boolean;
               className="text-[12px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded"
               style={{ color: AIOPS_COLOR, backgroundColor: "#EEF2FF" }}
             >
-              Early
+              {OPS_STATUS.early.label}
             </span>
           )}
         </span>

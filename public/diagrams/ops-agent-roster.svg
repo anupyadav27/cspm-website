@@ -77,11 +77,11 @@
   <text x="620" y="457" font-size="10.5" fill="#065F46">the database refuses it.</text>
 
   <!-- L3 -->
-  <text x="30" y="500" font-size="11" font-weight="700" fill="#334155">L3 · ACT — only from an approval record</text>
+  <text x="30" y="500" font-size="11" font-weight="700" fill="#334155">L3 · ACT: only from an approval record</text>
   <line x1="480" y1="470" x2="480" y2="484" stroke="#64748B" stroke-width="1.5" marker-end="url(#a)"/>
   <rect x="330" y="486" width="300" height="60" rx="8" fill="#F1F5F9" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="330" y="486" width="5" height="60" fill="#BE185D"/>
   <text x="482" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1220">Automation: actor</text>
-  <text x="482" y="525" text-anchor="middle" font-size="11" fill="#475569">runs only the approved change · undo available</text>
+  <text x="482" y="525" text-anchor="middle" font-size="11" fill="#475569">runs only the approved change · undo plan first</text>
   <text x="482" y="540" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">LIVE · runs only after approval</text>
 </svg>

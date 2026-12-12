@@ -56,7 +56,7 @@ const PROBLEMS = [
 const COMPARE = [
   { name: "Wiz", href: "/compare/onam-vs-wiz.html" },
   { name: "Orca", href: "/compare/onam-vs-orca.html" },
-  { name: "Cortex Cloud", href: "/compare/onam-vs-cortex-cloud.html" },
+  { name: "Cortex Cloud", href: "/compare/onam-vs-prisma-cloud" },
   { name: "Microsoft Defender for Cloud", href: "/compare/onam-vs-defender-for-cloud.html" },
 ];
 
@@ -119,7 +119,7 @@ function WhyOnam() {
             <SectionHeading
               eyebrow="AI you can audit"
               title={`Every ${AI_PRODUCT} answer has evidence, and every change waits for a person.`}
-              lead={`Every ${AI_PRODUCT} answer links to the query and scan behind it and masks sensitive values. Every fix shows its diff and how to undo it, waits in an approval centre, and runs only after a person approves it. Autonomy is capped per organisation and can be stopped.`}
+              lead={`Every ${AI_PRODUCT} answer links to the query and scan behind it and masks recognised sensitive values. Every fix shows its diff and how to undo it, waits in an approval centre, and runs only after a person approves it. Automatic fixes are off by default.`}
             />
             <Card className="p-6">
               <div className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-500">Where each agent is today</div>
@@ -135,8 +135,8 @@ function WhyOnam() {
                 ))}
               </ul>
               <div className="mt-4 flex flex-wrap gap-4 border-t border-line pt-4 text-sm text-body">
-                <span className="inline-flex items-center gap-1.5"><FileSearch className="h-4 w-4 text-brand-500" aria-hidden /> Evidence on every claim</span>
-                <span className="inline-flex items-center gap-1.5"><Power className="h-4 w-4 text-brand-500" aria-hidden /> Kill switch</span>
+                <span className="inline-flex items-center gap-1.5"><FileSearch className="h-4 w-4 text-brand-500" aria-hidden /> Evidence on every answer</span>
+                <span className="inline-flex items-center gap-1.5"><Power className="h-4 w-4 text-brand-500" aria-hidden /> Auto-run off by default</span>
               </div>
             </Card>
           </div>

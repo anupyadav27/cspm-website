@@ -332,7 +332,7 @@ Findings appear as each domain completes, so you do not wait for the whole scan.
 
 ### Data residency and backups
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements. Databases are backed up with AWS Backup.
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements. Databases are backed up with AWS Backup.
 
 ---
 
@@ -577,7 +577,7 @@ You grant access with a template run in your own account, so you can read every 
 
 ## Data residency, backups and deletion
 
-Onam runs on AWS, in the region agreed with you — US, Europe, India or other regions — so you can meet your own compliance requirements. Databases are backed up with AWS Backup. Customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
+Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements. Databases are backed up with AWS Backup. Customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
 
 ## Frequently asked questions
 

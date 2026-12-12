@@ -256,7 +256,7 @@ export function cloudPlatformNotes(cloudName: string): PlatformNotes {
   return {
     security: `Posture, identity, attack paths, workloads and compliance for ${cloudName}. The detail is on the rest of this page.`,
     aiops: isAws
-      ? `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security findings, attack paths and data security and masks sensitive values. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix in your AWS account only after a person approves that exact change.`
+      ? `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security findings, attack paths and data security and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it.`
       : `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security findings and proposes fixes a person approves. It starts with AWS; nothing is executed in ${cloudName}.`,
   };
 }
@@ -266,7 +266,7 @@ export function industryPlatformNotes(industryName: string): PlatformNotes {
   return {
     security: `Posture, identity, data security and compliance evidence for ${who} workloads. The detail is on the rest of this page.`,
     aiops:
-      `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security data with evidence on every claim and sensitive values masked. It carries out a fix only after a person approves that exact change.`,
+      `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers questions about your Onam Security data with evidence behind every answer and recognised sensitive values masked. It carries out a fix only after a person approves that exact change.`,
   };
 }
 

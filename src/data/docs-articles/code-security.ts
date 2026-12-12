@@ -149,7 +149,7 @@ The home page has six tabs: **Overview**, **Alerts**, **Scan History**, **SAST**
 
 ![Illustrative layout of a scan result — a stylised view, not a screenshot](/diagrams/ui-code-sec-scan-detail.svg)
 
-*Illustrative — a stylised view of the layout, not a screenshot. Names and findings are invented.*
+*Illustrative: a stylised view of the layout, not a screenshot. Names and findings are invented.*
 
 A scan opens on four numbers: **Total Findings**, **Security Issues**, **Hotspots to Review** and **Languages**. Below them are a severity chart, the most-triggered rules, and two panels:
 
@@ -166,7 +166,7 @@ Each row shows severity, rule, file and line, message, language and status. Sele
 
 ![Illustrative layout of an SBOM result — a stylised view, not a screenshot](/diagrams/ui-code-sec-sbom.svg)
 
-*Illustrative — a stylised view of the layout, not a screenshot. Package names and figures are invented.*
+*Illustrative: a stylised view of the layout, not a screenshot. Package names and figures are invented.*
 
 An SBOM view shows total components, vulnerable packages, total CVEs and license types, a **Vulnerable Packages** table (package, package URL, CVE count, risk level, CVE IDs, license) and a **License Analysis** tab.
 
