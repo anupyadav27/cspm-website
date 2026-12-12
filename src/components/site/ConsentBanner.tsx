@@ -54,15 +54,15 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[#E5E9F0] bg-white/95 backdrop-blur-sm shadow-[0_-4px_24px_rgba(11,18,32,0.08)]"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-white"
     >
       <div className="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm leading-relaxed text-[#475569]">
+        <p className="text-sm leading-relaxed text-body">
           We use Google Analytics to understand which pages are useful. It sets cookies, so we only
           load it if you agree. Decline and nothing is loaded — the site works the same.{" "}
           <Link
             to="/company/privacy"
-            className="text-[#2563EB] font-semibold hover:underline whitespace-nowrap"
+            className="text-brand font-semibold hover:underline whitespace-nowrap"
           >
             Privacy Policy
           </Link>
@@ -74,14 +74,14 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => decide("denied")}
-            className="flex-1 md:flex-none px-5 py-2.5 rounded-lg border border-[#CBD5E1] text-sm font-semibold text-[#0B1220] hover:bg-[#F1F5F9] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            className="flex-1 md:flex-none px-5 py-2.5 rounded-lg border border-line text-sm font-semibold text-ink hover:bg-paper-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => decide("granted")}
-            className="flex-1 md:flex-none px-5 py-2.5 rounded-lg border border-[#CBD5E1] text-sm font-semibold text-[#0B1220] hover:bg-[#F1F5F9] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            className="flex-1 md:flex-none px-5 py-2.5 rounded-lg border border-line text-sm font-semibold text-ink hover:bg-paper-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Accept
           </button>

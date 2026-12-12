@@ -27,24 +27,24 @@ function Thanks() {
   return (
     <SiteLayout>
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center">
-        <div className="w-14 h-14 rounded-full bg-tint-blue grid place-items-center mx-auto">
-          <CheckCircle2 className="w-7 h-7 text-brand-500" />
+        <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+          <CheckCircle2 className="w-7 h-7 text-brand" />
         </div>
-        <h1 className="mt-5 font-display font-black text-ink text-3xl md:text-4xl tracking-tight">You're registered.</h1>
+        <h1 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">You're registered.</h1>
         <p className="mt-3 text-body leading-relaxed">
           We've sent you a confirmation email. Here is what happens next:
         </p>
         <ol className="mt-8 space-y-4 text-left">
           {steps.map((t, i) => (
             <li key={i} className="flex gap-4 rounded-xl bg-white ring-1 ring-line p-4">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-black text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold text-white">{i + 1}</span>
               <span className="text-sm text-body leading-relaxed">{t}</span>
             </li>
           ))}
         </ol>
         <p className="mt-8 text-sm text-body">
           While you wait, read{" "}
-          <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-600 hover:underline">
+          <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-hover hover:underline">
             how the read-only connection works
           </Link>{" "}
           or reply to the confirmation email with any question.

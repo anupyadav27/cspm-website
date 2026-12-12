@@ -167,25 +167,24 @@ const ACTIONS: [string, string, string][] = [
 function ArchitecturePage() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <div className="absolute inset-0 dot-grid opacity-60" />
+      <section className="relative overflow-hidden border-b border-line bg-white">
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 md:pt-20">
           <Link
             to="/onam-ai"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {AI_PRODUCT}
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-[#DBE7FE] bg-[#EFF4FF] px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest text-[#1D4ED8]">
+            <span className="inline-flex items-center rounded-sm border border-line bg-brand-tint px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest text-brand-hover">
               How it is designed
             </span>
             <StatusBadge status="early" />
           </div>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-black leading-[1.06] tracking-tight text-[#0B1220] md:text-[56px]">
-            Where a person approves, and <span className="gradient-text">where the agents stop</span>.
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.06] tracking-tight text-ink md:text-[56px]">
+            Where a person approves, and <span className="">where the agents stop</span>.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#475569]">
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-body">
             {AI_PRODUCT}, your AI security analyst and agentic SOC, is a governed agent platform built
             above Onam Security, which already knows your cloud. It reasons over its resolved data instead of re-scanning, every action goes
             through one controlled path, and a person sits between any recommendation and the fix
@@ -195,15 +194,15 @@ function ArchitecturePage() {
             {SPINE.map((s, i) => (
               <li key={s} className="flex items-center gap-2">
                 <span
-                  className={`rounded-lg border px-2.5 py-1.5 font-semibold ${s === "Cloud" ? "border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]" : "border-[#E5E9F0] bg-white text-[#0B1220]"}`}
+                  className={`rounded-lg border px-2.5 py-1.5 font-semibold ${s === "Cloud" ? "border-line bg-critical-tint text-critical" : "border-line bg-white text-ink"}`}
                 >
                   {s}
                 </span>
-                {i < SPINE.length - 1 && <ArrowRight className="h-3.5 w-3.5 text-[#94A3B8]" />}
+                {i < SPINE.length - 1 && <ArrowRight className="h-3.5 w-3.5 text-on-night-muted" />}
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-[13px] text-[#5A6A80]">
+          <p className="mt-3 text-[13px] text-caption">
             Each step can refuse. Nothing reaches your cloud without passing back through a person.
           </p>
         </div>
@@ -230,24 +229,24 @@ function ArchitecturePage() {
           caption="Onam Security feeds the Cloud Context layer; agents reach it only through one controlled path; they use approved models only; changes run only after a person approves them."
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
-          <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+          <div className="overflow-x-auto rounded-xl border border-line bg-white">
             <table className="w-full min-w-[560px] text-left text-[13.5px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Block</th>
                   <th className="px-3 py-2.5 font-semibold">Contains</th>
                   <th className="px-3 py-2.5 font-semibold">Must never</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F0]">
+              <tbody className="divide-y divide-line">
                 {BLOCKS.map((b) => (
                   <tr key={b.id} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-[#0B1220]">
-                      <span className="mr-1.5 font-mono text-[#2563EB]">{b.id}</span>
+                    <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-ink">
+                      <span className="mr-1.5 font-mono text-brand">{b.id}</span>
                       {b.name}
                     </td>
-                    <td className="px-3 py-2.5 text-[#475569]">{b.contains}</td>
-                    <td className="px-3 py-2.5 text-[#7F1D1D]">{b.never}</td>
+                    <td className="px-3 py-2.5 text-body">{b.contains}</td>
+                    <td className="px-3 py-2.5 text-critical">{b.never}</td>
                   </tr>
                 ))}
               </tbody>
@@ -255,17 +254,17 @@ function ArchitecturePage() {
           </div>
           <div className="space-y-3">
             {CONTROL.map((c) => (
-              <div key={c.name} className="rounded-xl border border-[#E5E9F0] bg-white p-4">
-                <div className="font-semibold text-[#0B1220]">{c.name}</div>
-                <div className="mt-1 text-[13.5px] text-[#475569]">{c.does}</div>
-                <div className="mt-1 text-[13px] text-[#7F1D1D]">
+              <div key={c.name} className="rounded-xl border border-line bg-white p-4">
+                <div className="font-semibold text-ink">{c.name}</div>
+                <div className="mt-1 text-[13.5px] text-body">{c.does}</div>
+                <div className="mt-1 text-[13px] text-critical">
                   Must never: {c.never.charAt(0).toLowerCase() + c.never.slice(1)}.
                 </div>
               </div>
             ))}
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-[#475569]">
+        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-body">
           The “must never” column is the useful one. A diagram that only says what each block does
           cannot be enforced; one that says what each block is forbidden to do becomes a review
           checklist and a set of automated build checks.
@@ -305,22 +304,22 @@ function ArchitecturePage() {
               "If a source is unavailable, the answer says which domain is missing and what is therefore unknown, instead of quietly returning less.",
             ],
           ].map(([t, b]) => (
-            <div key={t} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
-              <div className="font-display text-[16px] font-bold text-[#0B1220]">{t}</div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#475569]">{b}</p>
+            <div key={t} className="rounded-sm border border-line bg-white p-5">
+              <div className="font-display text-[16px] font-bold text-ink">{t}</div>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-body">{b}</p>
             </div>
           ))}
         </div>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+        <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full min-w-[520px] text-left text-[13.5px]">
-            <thead className="bg-[#F8FAFC] text-[#0B1220]">
+            <thead className="bg-surface text-ink">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Data source</th>
                 <th className="px-3 py-2.5 font-semibold">What agents see</th>
                 <th className="px-3 py-2.5 font-semibold">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E9F0]">
+            <tbody className="divide-y divide-line">
               {(
                 [
                   [
@@ -336,8 +335,8 @@ function ArchitecturePage() {
                 ] as const
               ).map(([src, what, st]) => (
                 <tr key={src} className="align-top">
-                  <td className="px-3 py-2.5 font-semibold text-[#0B1220]">{src}</td>
-                  <td className="px-3 py-2.5 text-[#475569]">{what}</td>
+                  <td className="px-3 py-2.5 font-semibold text-ink">{src}</td>
+                  <td className="px-3 py-2.5 text-body">{what}</td>
                   <td className="px-3 py-2.5">
                     <StatusBadge status={st} />
                   </td>
@@ -382,9 +381,9 @@ function ArchitecturePage() {
               "Every level has a ceiling on tool calls and wall-clock time, and every task a cost ceiling. Repeated identical calls are detected and the task is stopped.",
             ],
           ].map(([t, b]) => (
-            <div key={t} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
-              <div className="font-display text-[16px] font-bold text-[#0B1220]">{t}</div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#475569]">{b}</p>
+            <div key={t} className="rounded-sm border border-line bg-white p-5">
+              <div className="font-display text-[16px] font-bold text-ink">{t}</div>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-body">{b}</p>
             </div>
           ))}
         </div>
@@ -403,9 +402,9 @@ function ArchitecturePage() {
       >
         <dl className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
           {VOCAB.map(([k, v]) => (
-            <div key={k} className="rounded-xl border border-[#E5E9F0] bg-white p-4">
-              <dt className="font-semibold text-[#0B1220]">{k}</dt>
-              <dd className="mt-1 text-[13.5px] leading-relaxed text-[#475569]">{v}</dd>
+            <div key={k} className="rounded-xl border border-line bg-white p-4">
+              <dt className="font-semibold text-ink">{k}</dt>
+              <dd className="mt-1 text-[13.5px] leading-relaxed text-body">{v}</dd>
             </div>
           ))}
         </dl>
@@ -426,46 +425,46 @@ function ArchitecturePage() {
         tint
       >
         <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-          <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+          <div className="overflow-x-auto rounded-xl border border-line bg-white">
             <table className="w-full min-w-[440px] text-left text-[13.5px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Level</th>
                   <th className="px-3 py-2.5 font-semibold">Writes</th>
                   <th className="px-3 py-2.5 font-semibold">Approval</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F0]">
+              <tbody className="divide-y divide-line">
                 {OPS_LEVELS.map((l) => (
                   <tr key={l.level} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-[#0B1220]">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-ink">
                       {l.level} · {l.name}
                     </td>
-                    <td className="px-3 py-2.5 text-[#475569]">{l.writes}</td>
-                    <td className="px-3 py-2.5 text-[#475569]">{l.approval}</td>
+                    <td className="px-3 py-2.5 text-body">{l.writes}</td>
+                    <td className="px-3 py-2.5 text-body">{l.approval}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+          <div className="overflow-x-auto rounded-xl border border-line bg-white">
             <table className="w-full min-w-[440px] text-left text-[13.5px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Action</th>
                   <th className="px-3 py-2.5 font-semibold">Meaning</th>
                   <th className="px-3 py-2.5 font-semibold">Who may hold it</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F0]">
+              <tbody className="divide-y divide-line">
                 {ACTIONS.map(([a, m, w]) => (
                   <tr key={a} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12.5px] text-[#0B1220]">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12.5px] text-ink">
                       {a}
                     </td>
-                    <td className="px-3 py-2.5 text-[#475569]">{m}</td>
+                    <td className="px-3 py-2.5 text-body">{m}</td>
                     <td
-                      className={`px-3 py-2.5 ${a === "approve" ? "font-semibold text-[#7F1D1D]" : "text-[#475569]"}`}
+                      className={`px-3 py-2.5 ${a === "approve" ? "font-semibold text-critical" : "text-body"}`}
                     >
                       {w}
                     </td>
@@ -475,7 +474,7 @@ function ArchitecturePage() {
             </table>
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-[#475569]">
+        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-body">
           An agent’s level is fixed in its definition. Promotion is a governance event that needs
           re-certification: scope review, security review including the prompt-injection test
           corpus, an evaluation suite, and documentation of its limits. It is never a runtime decision.
@@ -507,17 +506,17 @@ function ArchitecturePage() {
             caption="An approval is bound to one change, expires, and is superseded if the target changes before execution."
           />
         </div>
-        <div className="mt-8 rounded-2xl border border-[#E5E9F0] bg-white p-6">
+        <div className="mt-8 rounded-sm border border-line bg-white p-6">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-display text-xl font-bold text-[#0B1220]">Carrying out an approved fix</h3>
+            <h3 className="font-display text-xl font-bold text-ink">Carrying out an approved fix</h3>
             <StatusBadge status="early" />
           </div>
-          <p className="mt-2 max-w-3xl text-[14px] text-[#475569]">
+          <p className="mt-2 max-w-3xl text-[14px] text-body">
             Live. A fix runs here only after a named person approves that exact change, and only that
             change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes
             is off by default.
           </p>
-          <ul className="mt-4 grid gap-2 text-[14px] text-[#334155] md:grid-cols-2 [&>*]:min-w-0">
+          <ul className="mt-4 grid gap-2 text-[14px] text-ink md:grid-cols-2 [&>*]:min-w-0">
             {[
               "A named person approves that exact change first",
               "Runs only the change you approved; its undo plan is shown before you approve",
@@ -525,7 +524,7 @@ function ArchitecturePage() {
               "Auto-run of safe fixes is off by default",
             ].map((t) => (
               <li key={t} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-critical" />
                 {t}
               </li>
             ))}
@@ -555,11 +554,11 @@ function ArchitecturePage() {
             "Identity and tenant come only from the Onam platform",
             "Agent records live alongside the platform’s own, under the same naming and tenancy rules",
           ].map((t, i) => (
-            <div key={t} className="rounded-2xl border border-[#E5E9F0] bg-white p-4">
-              <div className="font-mono text-[12px] font-bold text-[#2563EB]">
+            <div key={t} className="rounded-sm border border-line bg-white p-4">
+              <div className="font-mono text-[12px] font-bold text-brand">
                 Commitment {i + 1}
               </div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#334155]">{t}</p>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink">{t}</p>
             </div>
           ))}
         </div>

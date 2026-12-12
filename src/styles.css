@@ -4,41 +4,187 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Metric-matched fallback for IBM Plex Sans (28 Nov 2026). Google Fonts loads Plex with
-   display=swap; without this, text first drawn in a system font reflows when Plex arrives
-   (desktop CLS 0.107 on blog posts in v98). Values computed from IBM Plex Sans 400 (upm 1000,
-   ascent 1025, descent 275) against Arial's average lowercase width. */
+/* ─────────────────────────────────────────────────────────────────────────────────────────────
+   Field Ledger design tokens (website rebuild phase 0, 12 Dec 2026; EXEC-TASK-25c7248585).
+   Source: marketing/onam-assets/website-redesign-2026-12/BRAND-IDENTITY-DIRECTION.md, option A.
+   One brand colour (teal), warm neutrals, one status set (always with a word and a glyph),
+   an 8-step type scale, 2 px corners, rules instead of shadows, one overlay shadow.
+   Test: scripts/test-design-tokens.ts (contrast of every text/background pair, font budget,
+   no Tailwind default hex, no gradients, glows, blur or legacy glass classes).
+   ───────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* Fonts: self-hosted WOFF2, Latin only, at most 3 files and 120 KB on first view (plan C-8).
+   Sources and licences (SIL OFL 1.1): public/fonts/SOURCES.md. */
 @font-face {
-  font-family: "IBM Plex Sans Fallback";
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-display-latin.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400-latin1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
+/* Metric-matched fallbacks, so text drawn before the web font arrives does not reflow (CLS).
+   Computed 12 Dec 2026 with fontTools from the shipped files against the macOS system fonts:
+   size-adjust = frequency-weighted average lowercase advance (web font / fallback);
+   ascent/descent overrides = hhea metrics divided by size-adjust. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  font-weight: 400 700;
+  size-adjust: 97.16%;
+  ascent-override: 75.65%;
+  descent-override: 27.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Grotesk Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
-  font-weight: 100 600;
-  size-adjust: 101.57%;
-  ascent-override: 100.92%;
-  descent-override: 27.07%;
+  font-weight: 400 500;
+  size-adjust: 105.23%;
+  ascent-override: 92.80%;
+  descent-override: 24.50%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "IBM Plex Sans Fallback";
+  font-family: "Schibsted Grotesk Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
-  font-weight: 700 900;
-  size-adjust: 101.57%;
-  ascent-override: 100.92%;
-  descent-override: 27.07%;
+  font-weight: 600 900;
+  size-adjust: 105.23%;
+  ascent-override: 92.80%;
+  descent-override: 24.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Cousine");
+  size-adjust: 99.98%;
+  ascent-override: 102.52%;
+  descent-override: 27.50%;
   line-gap-override: 0%;
 }
 
+@theme {
+  /* No default Tailwind palette: a stray `text-blue-600` now produces no CSS at all. */
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Brand: Onam teal. The only brand colour. Action, links, the one highlighted phrase. */
+  --color-brand: #0B5C63;          /* 7.01:1 on paper, 7.71:1 on white, white on it 7.71:1 */
+  --color-brand-hover: #084A50;    /* hover and pressed */
+  --color-brand-on-dark: #7CC7C4;  /* brand on night, 9.46:1 */
+  --color-brand-tint: #E3EFEE;     /* selected row, focus wash; never a card fill */
+
+  /* Neutrals (warm). */
+  --color-ink: #16191A;            /* headings, primary text, 16.08:1 on paper */
+  --color-body: #45494C;           /* body text, 8.27:1 on paper */
+  --color-caption: #63676A;        /* captions and meta, 5.19:1 on paper */
+  --color-subtle: #85898A;         /* icons and non-text marks only, 3.21:1 on paper */
+  --color-line: #D9D5CC;           /* hairline rules and borders (decorative) */
+  --color-line-strong: #8C887F;    /* input and control borders, 3.21:1 on paper (WCAG 1.4.11) */
+  --color-paper: #F6F4EF;          /* default page ground */
+  --color-surface: #F6F4EF;        /* legacy name for paper, kept for existing markup */
+  --color-paper-2: #EEEBE4;        /* chips, zebra rows, an inset band on paper */
+
+  /* Night bands (hero, dark sections). */
+  --color-night: #121516;
+  --color-night-2: #1C2022;        /* raised surface on night */
+  --color-night-line: #2F3537;     /* rules on night (decorative) */
+  --color-on-night: #EDEBE6;       /* text on night, 15.40:1 */
+  --color-on-night-muted: #A7ADAE; /* secondary text on night, 8.07:1 */
+
+  /* Status set. Colour is never the only signal: every status carries a word and a glyph
+     (StatusMark.tsx): critical = filled diamond, high = filled triangle, medium = half circle,
+     low = hollow circle, pass = tick in a square. */
+  --color-critical: #B42318;
+  --color-critical-tint: #FBECE9;
+  --color-critical-on-dark: #F4978E;
+  --color-high: #B93815;
+  --color-high-tint: #FBEDE6;
+  --color-high-on-dark: #F2A37F;
+  --color-medium: #8A5A00;
+  --color-medium-tint: #F7EEDB;
+  --color-medium-on-dark: #E2B85C;
+  --color-low: #4A5A6A;
+  --color-low-tint: #ECEFF1;
+  --color-low-on-dark: #AEBBC7;
+  --color-pass: #17703A;
+  --color-pass-tint: #E7F2EA;
+  --color-pass-on-dark: #7FD09B;
+
+  /* Type: Newsreader for H1, H2 and pull quotes; Schibsted Grotesk for text and UI;
+     IBM Plex Mono for data, labels and section numbers. */
+  --font-display: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
+
+  /* 8-step scale on a 1.25 ratio from 16 px: 12, 14, 16, 18, 22, 28, 40, 56.
+     Tailwind's named sizes are folded onto it so existing markup lands on the scale. */
+  --text-xs: 12px;   --text-xs--line-height: 16px;
+  --text-sm: 14px;   --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 26px;
+  --text-lg: 18px;   --text-lg--line-height: 28px;
+  --text-xl: 22px;   --text-xl--line-height: 30px;
+  --text-2xl: 28px;  --text-2xl--line-height: 34px;
+  --text-3xl: 28px;  --text-3xl--line-height: 34px;
+  --text-4xl: 40px;  --text-4xl--line-height: 46px;
+  --text-5xl: 40px;  --text-5xl--line-height: 46px;
+  --text-6xl: 56px;  --text-6xl--line-height: 60px;
+  --text-7xl: 56px;  --text-7xl--line-height: 60px;
+  --text-8xl: 56px;  --text-8xl--line-height: 60px;
+  --text-9xl: 56px;  --text-9xl--line-height: 60px;
+
+  /* One radius. Status tags are square-cornered too. */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+
+  /* Rules, not shadows. One overlay shadow for menus and dialogs; card shadows render nothing. */
+  --shadow-overlay: 0 8px 24px rgba(22, 25, 26, .12);
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow: 0 0 #0000;
+  --shadow-md: 0 8px 24px rgba(22, 25, 26, .12);
+  --shadow-lg: 0 8px 24px rgba(22, 25, 26, .12);
+  --shadow-xl: 0 8px 24px rgba(22, 25, 26, .12);
+  --shadow-2xl: 0 8px 24px rgba(22, 25, 26, .12);
+  --inset-shadow-2xs: 0 0 #0000;
+  --inset-shadow-xs: 0 0 #0000;
+  --inset-shadow-sm: 0 0 #0000;
+  --drop-shadow-xs: 0 0 #0000;
+  --drop-shadow-sm: 0 0 #0000;
+  --drop-shadow-md: 0 0 #0000;
+  --drop-shadow-lg: 0 0 #0000;
+  --drop-shadow-xl: 0 0 #0000;
+  --drop-shadow-2xl: 0 0 #0000;
+}
+
+/* shadcn semantic tokens for the vendored components/ui, pointed at Field Ledger values. */
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -58,159 +204,89 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  /* Onam light design system */
-  --color-ink: #0B1220;
-  --color-ink-2: #1E293B;
-  --color-body: #475569;
-  --color-muted-500: #5A6A80;
-  --color-line: #E5E9F0;
-  --color-surface: #F7F9FC;
-  --color-surface-2: #F8FAFC;
-  --color-tint-blue: #EFF4FF;
-  --color-tint-green: #E7F6EF;
-  --color-tint-amber: #FEF6E0;
-  --color-tint-red: #FDECEA;
-  --color-tint-slate: #F1F5F9;
-
-  --color-navy-950: #051433;
-  --color-navy-900: #082869;
-  --color-navy-800: #0F172A;
-  --color-navy-700: #1E293B;
-  --color-navy-600: #334155;
-  --color-navy-500: #475569;
-
-  --color-brand-400: #3B82F6;
-  --color-brand-500: #2563EB;
-  --color-brand-600: #1D4ED8;
-  --color-brand-700: #1E40AF;
-
-  --color-onam-blue: #2563EB;
-  --color-onam-red: #E32D25;
-  --color-onam-amber: #F2AF04;
-  --color-onam-green: #05A052;
-  --color-onam-navy: #082869;
-
-  --color-cyan-bright: #0EA5E9;
-  --color-green-bright: #05A052;
-  --color-amber-bright: #F2AF04;
-  --color-red-bright: #E32D25;
-  --color-purple-bright: #7C3AED;
-
-  /* Website v2 (WEBSITE-V2-PLAN.md §4). Product accents, and the two greys whose
-     roles are easy to confuse: muted-500 (above) is the lightest grey allowed for
-     TEXT on white (5.51:1) and on the tinted surfaces (4.73:1 or better); subtle is for icons and borders only (2.56:1). */
-  --color-subtle: #94A3B8;
-  --color-line-strong: #CBD5E1;
-  --color-night: #0B1220;
-  --color-night-2: #121C31;
-  --color-on-night-muted: #9FB0CC;
-  --color-product-estate: #7C3AED;
-  --color-product-security: #2563EB;
-  --color-product-finops: #059669;
-  --color-product-drm: #D97706;
-  --color-product-aiops: #4F46E5;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: #FFFFFF;
-  --foreground: #0B1220;
-  --card: #FFFFFF;
-  --card-foreground: #0B1220;
-  --popover: #FFFFFF;
-  --popover-foreground: #0B1220;
-  --primary: #2563EB;
-  --primary-foreground: #ffffff;
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0B1220;
-  --muted: #F8FAFC;
-  --muted-foreground: #5A6A80;
-  --accent: #EFF4FF;
-  --accent-foreground: #1D4ED8;
-  --destructive: #E32D25;
-  --destructive-foreground: #ffffff;
-  --border: #E5E9F0;
-  --input: #E5E9F0;
-  --ring: #2563EB;
+  --radius: 2px;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-paper-2);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-caption);
+  --accent: var(--color-brand-tint);
+  --accent-foreground: var(--color-brand-hover);
+  --destructive: var(--color-critical);
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-line);
+  --input: var(--color-line-strong);
+  --ring: var(--color-brand);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body {
-    background-color: #FFFFFF;
-    color: #475569;
+    background-color: var(--color-paper);
+    color: var(--color-body);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
-    color: #0B1220;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--color-ink);
+    font-synthesis-weight: none;
   }
-}
-
-/* Headings used to colour their second half with a blue gradient. That
-   half-gradient heading is a stock template look, so the class now leaves the
-   text in the heading's own colour. Kept as a no-op so existing markup still
-   compiles. */
-@utility gradient-text {
-  color: inherit;
-}
-
-/* Legacy "glass" utility is now a light enterprise card so any component
-   still referencing it renders on the new light theme automatically. */
-@utility glass {
-  background: #FFFFFF;
-  border: 1px solid #E5E9F0;
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
-  transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
-}
-
-@utility glass-hover {
-  &:hover {
-    border-color: #CBD5E1;
-    box-shadow: 0 12px 28px rgba(16,24,40,.10);
+  h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-ink);
   }
+  ::selection { background: var(--color-brand-tint); color: var(--color-ink); }
 }
 
-@utility glass-strong {
-  background: #FFFFFF;
-  border: 1px solid #E5E9F0;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(16,24,40,.08);
+/* Type roles for the shared components (phase 2 adopts them). H1 is 34 px at 375 and 56 px
+   from 1024 px up, as set in the direction (section 3, scale). */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  @media (min-width: 1024px) { font-size: var(--text-6xl); line-height: 1.07; }
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  @media (min-width: 1024px) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); }
+}
+@utility type-h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
+@utility type-lead { font-family: var(--font-sans); font-weight: 400; font-size: var(--text-lg); line-height: var(--text-lg--line-height); }
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 
-@utility gradient-border {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid #E5E9F0;
-  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
-}
-
-@utility brand-glow {
-  box-shadow: 0 1px 2px rgba(16,24,40,.08);
-}
-
-@utility dot-grid {
-  background-image: radial-gradient(circle, rgba(37,99,235,0.10) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-@utility card-lift {
-  background: #FFFFFF;
-  border: 1px solid #E5E9F0;
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
-  transition: all .25s ease;
-  &:hover {
-    border-color: #CBD5E1;
-    box-shadow: 0 12px 28px rgba(16,24,40,.10);
-  }
-}
+/* A ruled row: the ledger pattern that replaces the floating card. */
+@utility ledger-rule { border-top: 1px solid var(--color-line); }
 
 @keyframes float-slow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 @keyframes pulse-slow { 0%,100%{opacity:.5} 50%{opacity:.9} }
@@ -245,7 +321,7 @@
 .cf-alarm { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cf-alarm 3.2s 2.2s ease-out infinite; }
 @keyframes cf-alarm { 0% { opacity: .45; transform: scale(.8); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
 .cf-out { animation: cf-out 4.5s ease-in-out infinite; }
-@keyframes cf-out { 0%, 14%, 100% { box-shadow: 0 1px 2px rgba(16,24,40,.05); transform: none; } 6% { box-shadow: 0 8px 22px rgba(37,99,235,.18); transform: translateX(3px); } }
+@keyframes cf-out { 0%, 14%, 100% { transform: none; } 6% { transform: translateX(3px); } }
 .cf-pop { animation: cf-pop .45s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes cf-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 .cf-tag { transform-box: fill-box; transform-origin: center; animation: cf-tag 3.2s 2.2s ease-in-out infinite; }
@@ -271,7 +347,7 @@
 @keyframes wyg-sort { 0% { opacity: 0; transform: translateY(var(--from)) translateX(-12px); } 35% { opacity: 1; transform: translateY(var(--from)); } 100% { opacity: 1; transform: none; } }
 .wyg-pop { animation-name: wyg-pop, wyg-lit; animation-timing-function: cubic-bezier(.3,1.4,.5,1), ease; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
 @keyframes wyg-pop { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes wyg-lit { 0%, 14% { background: #2563EB; color: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.18); } 24%, 100% { background: #fff; color: #1E293B; } }
+@keyframes wyg-lit { 0%, 14% { background: #0B5C63; color: #FFFFFF; } 24%, 100% { background: #FFFFFF; color: #16191A; } }
 .wyg-ping { animation: wyg-ping 2.4s ease-out infinite; }
 @keyframes wyg-ping { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
 .wyg-ring { animation: wyg-ring 2.4s ease-out infinite; }

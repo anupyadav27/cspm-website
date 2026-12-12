@@ -34,8 +34,8 @@ const categories: Category[] = [
   {
     title: "Product documentation",
     desc: "Start here: what each part answers, how it works, and what it does not do.",
-    color: "#7C3AED",
-    bg: "#F5F3FF",
+    color: "#084A50",
+    bg: "#E3EFEE",
     Icon: BookOpen,
     links: [
       { label: "Onam Security", to: "/docs/security/overview" },
@@ -46,8 +46,8 @@ const categories: Category[] = [
   {
     title: "Connect Your Cloud",
     desc: "Step-by-step onboarding guides for every supported cloud provider.",
-    color: "#2563EB",
-    bg: "#EFF4FF",
+    color: "#084A50",
+    bg: "#E3EFEE",
     Icon: Cloud,
     links: [
       { label: "AWS", to: "/docs/onboarding/aws" },
@@ -62,8 +62,8 @@ const categories: Category[] = [
   {
     title: "Onam Security engines",
     desc: "Deep-dives on each security engine: what it checks, how it works, and how to read results.",
-    color: "#0891B2",
-    bg: "#ECFEFF",
+    color: "#084A50",
+    bg: "#E3EFEE",
     Icon: ShieldCheck,
     links: [
       { label: "CSPM", to: "/docs/features/cspm" },
@@ -76,8 +76,8 @@ const categories: Category[] = [
   {
     title: "Onam Security architecture",
     desc: "How Onam Security scans, stores, and secures your data.",
-    color: "#05A052",
-    bg: "#E7F6EF",
+    color: "#17703A",
+    bg: "#E7F2EA",
     Icon: Layers,
     links: [
       { label: "Platform Overview", to: "/docs/architecture/overview" },
@@ -88,8 +88,8 @@ const categories: Category[] = [
   {
     title: "Compliance & Trust",
     desc: "Framework coverage and our security posture.",
-    color: "#B45309",
-    bg: "#FEF6E4",
+    color: "#8A5A00",
+    bg: "#F7EEDB",
     Icon: BadgeCheck,
     links: [
       { label: "Framework Coverage", to: "/docs/compliance/frameworks" },
@@ -159,12 +159,12 @@ function Page() {
   const latest = BLOG_POSTS.slice(0, 3);
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#0891B2" pattern="flow" icon={Library} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#084A50" pattern="flow" icon={Library} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs uppercase tracking-widest font-semibold text-[#1D4ED8] mb-3">Resources</div>
-          <h1 className="font-display font-black text-[#0B1220] text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">Resources</h1>
-          <p className="mt-4 text-lg text-[#475569] max-w-2xl">
+          <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-3">Resources</div>
+          <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">Resources</h1>
+          <p className="mt-4 text-lg text-body max-w-2xl">
             Guides, documentation and technical references for cloud and security teams, covering Onam Security
             and {AI_PRODUCT}.
           </p>
@@ -176,13 +176,13 @@ function Page() {
           href="/decks/attack-path-story.html"
           target="_blank"
           rel="noopener"
-          className="group block rounded-2xl border border-[#DBE7FE] bg-gradient-to-br from-[#0A1E4D] to-[#123A8A] p-8 md:p-10 text-white shadow-[0_8px_24px_rgba(16,24,40,.08)] hover:shadow-[0_14px_40px_rgba(16,24,40,.18)] transition"
+          className="group block rounded-sm border border-line bg-night p-8 md:p-10 text-white transition"
         >
-          <div className="text-xs uppercase tracking-widest font-semibold text-[#9FC0FF] mb-3">Interactive · New</div>
-          <h2 className="text-white font-display font-black text-2xl md:text-[32px] leading-[1.1] tracking-tight">
+          <div className="text-xs uppercase tracking-widest font-semibold text-brand-on-dark mb-3">Interactive · New</div>
+          <h2 className="text-white font-display font-semibold text-2xl md:text-[32px] leading-[1.1] tracking-tight">
             Walk through one attack path, step by step.
           </h2>
-          <p className="mt-3 text-[#CFE0FF] max-w-2xl">
+          <p className="mt-3 text-brand-on-dark max-w-2xl">
             Follow an attack path from a forgotten instance to sensitive data, and see how a single fix breaks the whole chain. An animated, self-guided walkthrough.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 font-semibold text-white">
@@ -193,23 +193,23 @@ function Page() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pt-14">
-        <div className="text-xs uppercase tracking-widest font-semibold text-[#1D4ED8] mb-2">Library</div>
-        <h2 className="font-display font-extrabold text-2xl md:text-3xl text-[#0B1220]">Whitepapers, brochures &amp; tools</h2>
-        <p className="mt-2 text-[#475569] max-w-2xl">
+        <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-2">Library</div>
+        <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Whitepapers, brochures &amp; tools</h2>
+        <p className="mt-2 text-body max-w-2xl">
           Technical whitepapers, the capabilities brochure, illustrative calculators, and short
           explainer videos, all free to download and share.
         </p>
         <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {LIBRARY.map((g) => (
-            <div key={g.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_3px_rgba(16,24,40,.04)]">
-              <h3 className="font-display font-bold text-[16px] text-[#0B1220]">{g.title}</h3>
+            <div key={g.title} className="bg-white border border-line rounded-sm p-6">
+              <h3 className="font-display font-bold text-[16px] text-ink">{g.title}</h3>
               <ul className="mt-3 space-y-1">
                 {g.items.map((it) => (
                   <li key={it.href}>
                     {it.internal ? (
                       <Link
                         to={it.href}
-                        className="group flex items-center justify-between gap-2 py-2 border-b border-[#EEF2F6] text-sm text-[#0B1220] hover:text-[#2563EB]"
+                        className="group flex items-center justify-between gap-2 py-2 border-b border-line text-sm text-ink hover:text-brand"
                       >
                         <span>{it.label}</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-100 transition" />
@@ -219,7 +219,7 @@ function Page() {
                         href={it.href}
                         target="_blank"
                         rel="noopener"
-                        className="group flex items-center justify-between gap-2 py-2 border-b border-[#EEF2F6] text-sm text-[#0B1220] hover:text-[#2563EB]"
+                        className="group flex items-center justify-between gap-2 py-2 border-b border-line text-sm text-ink hover:text-brand"
                       >
                         <span>{it.label}</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-100 transition" />
@@ -239,14 +239,14 @@ function Page() {
       <section className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 gap-6">
           {categories.map((c) => (
-            <div key={c.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-7 shadow-[0_1px_3px_rgba(16,24,40,.04)] hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition">
+            <div key={c.title} className="bg-white border border-line rounded-sm p-7 transition">
               <div className="flex items-start gap-4">
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: c.bg }}>
                   <c.Icon className="w-5 h-5" style={{ color: c.color }} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-display font-extrabold text-xl text-[#0B1220]">{c.title}</h3>
-                  <p className="text-sm text-[#475569] mt-1.5">{c.desc}</p>
+                  <h3 className="font-display font-semibold text-xl text-ink">{c.title}</h3>
+                  <p className="text-sm text-body mt-1.5">{c.desc}</p>
                 </div>
               </div>
               <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
@@ -254,7 +254,7 @@ function Page() {
                   <li key={l.to}>
                     <Link
                       to={l.to}
-                      className="group flex items-center justify-between py-2 border-b border-[#EEF2F6] text-sm text-[#0B1220] hover:text-[#2563EB]"
+                      className="group flex items-center justify-between py-2 border-b border-line text-sm text-ink hover:text-brand"
                     >
                       <span>{l.label}</span>
                       <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition" />
@@ -267,14 +267,14 @@ function Page() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC] border-y border-[#E5E9F0]">
+      <section className="bg-surface border-y border-line">
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <div className="text-xs uppercase tracking-widest font-semibold text-[#1D4ED8] mb-2">From the blog</div>
-              <h2 className="font-display font-extrabold text-2xl md:text-3xl text-[#0B1220]">Latest posts</h2>
+              <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-2">From the blog</div>
+              <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Latest posts</h2>
             </div>
-            <Link to="/resources/blog" className="text-sm font-medium text-[#2563EB] hover:underline">
+            <Link to="/resources/blog" className="text-sm font-medium text-brand hover:underline">
               View all →
             </Link>
           </div>
@@ -284,16 +284,16 @@ function Page() {
                 key={p.slug}
                 to="/resources/blog/$slug"
                 params={{ slug: p.slug }}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition"
+                className="group bg-white border border-line rounded-sm p-6 transition"
               >
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-[#EFF4FF] text-[#1D4ED8] border border-[#DBE7FE]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                   {p.category}
                 </span>
-                <h3 className="mt-3 font-display font-bold text-[17px] text-[#0B1220] leading-snug group-hover:text-[#2563EB]">
+                <h3 className="mt-3 font-display font-bold text-[17px] text-ink leading-snug group-hover:text-brand">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#475569] line-clamp-2">{p.excerpt}</p>
-                <div className="mt-4 text-xs text-[#5A6A80]">{p.date} • {p.readTime} read</div>
+                <p className="mt-2 text-sm text-body line-clamp-2">{p.excerpt}</p>
+                <div className="mt-4 text-xs text-caption">{p.date} • {p.readTime} read</div>
               </Link>
             ))}
           </div>
@@ -301,10 +301,10 @@ function Page() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-[#E5E9F0] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_1px_3px_rgba(16,24,40,.04)]">
+        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h3 className="font-display font-extrabold text-2xl text-[#0B1220]">Read the docs</h3>
-            <p className="mt-2 text-[#475569] max-w-2xl">Everything from onboarding your first account to tuning findings and hitting the API.</p>
+            <h3 className="font-display font-semibold text-2xl text-ink">Read the docs</h3>
+            <p className="mt-2 text-body max-w-2xl">Everything from onboarding your first account to tuning findings and hitting the API.</p>
           </div>
           {/* flex-wrap: the pair is 5px too wide for a 360px phone and the second
               button was cut off with no way to scroll to it. */}

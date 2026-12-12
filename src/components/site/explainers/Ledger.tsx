@@ -27,12 +27,12 @@ export function Ledger({
     <div className="my-8 grid gap-8 md:grid-cols-2 md:gap-10">
       <div>
         <h3 className="flex items-center gap-2 font-display text-[18px] font-bold text-ink">
-          <CheckCircle2 className="h-5 w-5 text-onam-green" aria-hidden /> {yesTitle}
+          <CheckCircle2 className="h-5 w-5 text-pass" aria-hidden /> {yesTitle}
         </h3>
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {yes.map((t, i) => (
-            <li key={i} className="flex gap-3 py-3 text-[15px] leading-[24px] text-navy-600">
-              <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-onam-green" aria-hidden />
+            <li key={i} className="flex gap-3 py-3 text-[15px] leading-[24px] text-body">
+              <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-pass" aria-hidden />
               <span>{renderInline(t)}</span>
             </li>
           ))}
@@ -40,12 +40,12 @@ export function Ledger({
       </div>
       <div>
         <h3 className="flex items-center gap-2 font-display text-[18px] font-bold text-ink">
-          <Circle className="h-5 w-5 text-muted-500" aria-hidden /> {noTitle}
+          <Circle className="h-5 w-5 text-caption" aria-hidden /> {noTitle}
         </h3>
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {no.map((t, i) => (
-            <li key={i} className="flex gap-3 py-3 text-[15px] leading-[24px] text-navy-600">
-              <Circle className="mt-1 h-4 w-4 shrink-0 text-muted-500" aria-hidden />
+            <li key={i} className="flex gap-3 py-3 text-[15px] leading-[24px] text-body">
+              <Circle className="mt-1 h-4 w-4 shrink-0 text-caption" aria-hidden />
               <span>{renderInline(t)}</span>
             </li>
           ))}

@@ -54,32 +54,32 @@ const COUNTRIES = [
 const expectations = [
   {
     icon: Users,
-    iconColor: "#2563EB",
+    iconColor: "#084A50",
     title: "Talk to someone who knows the product you picked",
     body: "Not a sales script. The person on the call works with that product and the problem it solves.",
   },
   {
     icon: Cloud,
-    iconColor: "#059669",
+    iconColor: "#17703A",
     title: "Your environment, if you want it",
     body: "With your OK, we look at your own cloud during the call rather than staged data. If you would rather not, we use a demo account.",
   },
   {
     icon: Timer,
-    iconColor: "#D97706",
+    iconColor: "#8A5A00",
     title: "45 minutes, focused on your situation",
     body: "No deck, no generic walkthrough. We start from the question you came with.",
   },
   {
     icon: MessageSquare,
-    iconColor: "#7C3AED",
+    iconColor: "#084A50",
     title: "Zero pressure",
     body: "If Onam isn't a fit, we'll tell you honestly.",
   },
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function RequestDemo() {
   const { product } = Route.useSearch();
@@ -147,23 +147,23 @@ function RequestDemo() {
   const errCount = Object.keys(errors).filter((k) => k !== "submit").length;
   const errText = (id: string, key: string) =>
     errors[key] && (
-      <p id={`${id}-error`} className="mt-1 text-xs text-[#C81E1E]">
+      <p id={`${id}-error`} className="mt-1 text-xs text-critical">
         {errors[key]}
       </p>
     );
-  const border = (key: string) => (errors[key] ? "border-[#E32D25]" : "border-[#CBD5E1]");
-  const optional = <span className="text-muted-500 font-normal">(optional)</span>;
+  const border = (key: string) => (errors[key] ? "border-critical" : "border-line");
+  const optional = <span className="text-caption font-normal">(optional)</span>;
 
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="grid" icon={CalendarCheck} />
+        <Backdrop tone="light" color="#084A50" pattern="grid" icon={CalendarCheck} />
         {/* Three blocks so that on a phone the form comes straight after the heading (audit F5);
             at lg the intro and the details share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-muted-500">Book a demo</div>
-            <h1 className="mt-5 font-display font-black text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Book a demo</div>
+            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               {heading}
             </h1>
             <p className="mt-5 text-lg text-body leading-relaxed">
@@ -173,21 +173,21 @@ function RequestDemo() {
             </p>
             <p className="mt-4 text-sm text-body leading-relaxed">
               Would you rather try it yourself first?{" "}
-              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="text-brand-500 font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="text-brand font-semibold hover:underline">
                 Start free
               </Link>{" "}
               on up to 25 units, with no meeting and no card.
             </p>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_28px_rgba(16,24,40,.06)] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24">
+          <div className="bg-white border border-line rounded-sm p-6 sm:p-8 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24">
             {submitted ? (
               <div className="text-center py-8" role="status">
-                <div className="w-14 h-14 rounded-full bg-tint-blue grid place-items-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7 text-brand-500" />
+                <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7 text-brand" />
                 </div>
                 {/* Same promise as the acknowledgement email (lead-inbound.ts, kind "demo"). */}
-                <h2 className="mt-5 font-display font-black text-ink text-2xl tracking-tight">
+                <h2 className="mt-5 font-display font-semibold text-ink text-2xl tracking-tight">
                   Thanks{firstName ? `, ${firstName}` : ""}. We have your request.
                 </h2>
                 <p className="mt-3 text-body leading-relaxed">
@@ -204,7 +204,7 @@ function RequestDemo() {
                   {errorSummary(errCount)}
                 </div>
                 {/* Order (owner, 14 Nov 2026): who you are, then your cloud, then optional notes. */}
-                <div className="text-xs font-bold uppercase tracking-[0.16em] text-muted-500">1 · About you</div>
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-caption">1 · About you</div>
                 <div>
                   <label htmlFor="demo-email" className="block text-sm font-semibold text-ink">Work email</label>
                   <input
@@ -261,7 +261,7 @@ function RequestDemo() {
                       value={form.title}
                       onChange={(e) => setForm({ ...form, title: e.target.value })}
                       placeholder="Head of Cloud Security"
-                      className={cn(inputCls, "border-[#CBD5E1]")}
+                      className={cn(inputCls, "border-line")}
                     />
                   </div>
                   <div>
@@ -272,7 +272,7 @@ function RequestDemo() {
                       id="demo-country"
                       value={form.country}
                       onChange={(e) => setForm({ ...form, country: e.target.value })}
-                      className={cn(inputCls, "border-[#CBD5E1]")}
+                      className={cn(inputCls, "border-line")}
                     >
                       <option value="">Select…</option>
                       {COUNTRIES.map((c) => (
@@ -282,7 +282,7 @@ function RequestDemo() {
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-500">2 · Your cloud {optional}</div>
+                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-caption">2 · Your cloud {optional}</div>
                 <fieldset>
                   <legend className="block text-sm font-semibold text-ink">Cloud provider(s)</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -295,10 +295,10 @@ function RequestDemo() {
                           aria-pressed={active}
                           onClick={() => toggleCloud(c)}
                           className={cn(
-                            "px-3 py-1.5 rounded-full text-xs font-semibold border transition",
+                            "px-3 py-1.5 rounded-sm text-xs font-semibold border transition",
                             active
-                              ? "bg-brand-500 text-white border-brand-500"
-                              : "bg-white text-ink border-[#CBD5E1] hover:border-muted-500",
+                              ? "bg-brand text-white border-brand"
+                              : "bg-white text-ink border-line hover:border-caption",
                           )}
                         >
                           {c}
@@ -315,7 +315,7 @@ function RequestDemo() {
                     id="demo-size"
                     value={form.size}
                     onChange={(e) => setForm({ ...form, size: e.target.value })}
-                    className={cn(inputCls, "border-[#CBD5E1]")}
+                    className={cn(inputCls, "border-line")}
                   >
                     <option value="">Select…</option>
                     {SIZES.map((s) => (
@@ -325,7 +325,7 @@ function RequestDemo() {
                 </div>
                 <fieldset>
                   <legend className="block text-sm font-semibold text-ink">
-                    Products to see <span className="text-muted-500 font-normal">(leave empty for both)</span>
+                    Products to see <span className="text-caption font-normal">(leave empty for both)</span>
                   </legend>
                   <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {SUITE.map((s) => {
@@ -339,13 +339,13 @@ function RequestDemo() {
                           onClick={() => toggleProduct(s.key)}
                           className={cn(
                             "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition",
-                            active ? "bg-tint-blue border-brand-500" : "bg-white border-[#CBD5E1] hover:border-muted-500",
+                            active ? "bg-brand-tint border-brand" : "bg-white border-line hover:border-caption",
                           )}
                         >
                           <Icon className="w-4 h-4 shrink-0" style={{ color: s.color }} aria-hidden />
                           <span className="font-semibold text-ink">{s.name}</span>
                           {s.badge && (
-                            <span className="ml-auto text-[12px] font-semibold text-muted-500">{s.badge}</span>
+                            <span className="ml-auto text-[12px] font-semibold text-caption">{s.badge}</span>
                           )}
                         </button>
                       );
@@ -353,7 +353,7 @@ function RequestDemo() {
                   </div>
                 </fieldset>
 
-                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-500">3 · Anything else {optional}</div>
+                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-caption">3 · Anything else {optional}</div>
                 <div>
                   <label htmlFor="demo-message" className="block text-sm font-semibold text-ink">
                     What would you like us to focus on?
@@ -364,18 +364,18 @@ function RequestDemo() {
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     rows={3}
                     placeholder="Tell us a bit about your environment or what you'd like to focus on."
-                    className={cn(inputCls, "border-[#CBD5E1]")}
+                    className={cn(inputCls, "border-line")}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full inline-flex justify-center items-center rounded-[10px] px-4 py-3 text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {sending ? "Sending…" : "Book a demo"}
                 </button>
                 {errors.submit && (
-                  <p role="alert" className="text-xs text-[#C81E1E] text-center">
+                  <p role="alert" className="text-xs text-critical text-center">
                     {errors.submit}
                   </p>
                 )}
@@ -390,7 +390,7 @@ function RequestDemo() {
                   aria-hidden="true"
                   style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
                 />
-                <p className="text-xs text-muted-500 text-center">
+                <p className="text-xs text-caption text-center">
                   By submitting, you agree to be contacted by the Onam team about the products you picked. No spam, ever.
                 </p>
               </form>
@@ -400,7 +400,7 @@ function RequestDemo() {
             {expectations.map((e) => (
               <div
                 key={e.title}
-                className="bg-white border border-line rounded-2xl p-5 flex gap-4 items-start shadow-[0_1px_2px_rgba(16,24,40,.04)]"
+                className="bg-white border border-line rounded-sm p-5 flex gap-4 items-start"
               >
                 <IconTile icon={e.icon} color={e.iconColor} />
                 <div>

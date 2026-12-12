@@ -42,8 +42,8 @@ const tools: Tool[] = [
       "Illustrative estimate, not a prediction or a benchmark. It is only as good as the data classification behind it.",
     href: "/tools/fair-exposure-calculator.html",
     Icon: Calculator,
-    color: "#2563EB",
-    bg: "#EFF4FF",
+    color: "#084A50",
+    bg: "#E3EFEE",
   },
   {
     title: "Consolidation ROI Estimator",
@@ -58,8 +58,8 @@ const tools: Tool[] = [
       "Your result depends entirely on which tools you would genuinely retire. The default inputs are illustrative.",
     href: "/tools/roi-consolidation-calculator.html",
     Icon: TrendingDown,
-    color: "#0891B2",
-    bg: "#ECFEFF",
+    color: "#084A50",
+    bg: "#E3EFEE",
   },
 ];
 
@@ -67,24 +67,24 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#0D9488" pattern="dots" icon={Calculator} />
+        <Backdrop tone="light" color="#084A50" pattern="dots" icon={Calculator} />
         <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-[#2563EB]">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-brand">
           <LockOpen className="h-3.5 w-3.5" />
           No signup. No email. No gate.
         </div>
-        <h1 className="mt-4 text-[40px] font-extrabold leading-[1.06] tracking-[-1px] text-[#0B1220] sm:text-[46px]">
+        <h1 className="mt-4 text-[40px] font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-[46px]">
           Free tools for cloud security teams
         </h1>
-        <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-[#475569]">
+        <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-body">
           Two calculators we built because our own team kept getting asked the same two questions by
           finance: what would this actually cost us if it went wrong, and what are we paying for the
           tools we already own. They run entirely in your browser — nothing you type is sent
           anywhere.
         </p>
-        <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-[#475569]">
+        <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-body">
           Both come from{" "}
-          <a href="/platform" className="font-semibold text-[#2563EB] underline">Onam Security</a>{" "}
+          <a href="/platform" className="font-semibold text-brand underline">Onam Security</a>{" "}
           work.
         </p>
       </div>
@@ -94,7 +94,7 @@ function Page() {
         {tools.map((t) => (
           <div
             key={t.title}
-            className="flex flex-col rounded-2xl border border-[#E2E8F2] bg-white p-7 transition-shadow hover:shadow-[0_8px_24px_rgba(16,24,40,.08)]"
+            className="flex flex-col rounded-sm border border-line bg-white p-7 transition-shadow"
           >
             <div
               className="flex h-11 w-11 items-center justify-center rounded-xl"
@@ -104,17 +104,17 @@ function Page() {
             </div>
 
             <div className="mt-5 flex items-center gap-3">
-              <h2 className="text-[22px] font-bold tracking-[-0.3px] text-[#0B1220]">{t.title}</h2>
-              <span className="rounded-md border border-[#E2E8F2] bg-[#F8FAFC] px-2 py-0.5 text-xs font-bold uppercase tracking-[1.5px] text-[#5C6B84]">
+              <h2 className="text-[22px] font-bold tracking-[-0.3px] text-ink">{t.title}</h2>
+              <span className="rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-bold uppercase tracking-[1.5px] text-caption">
                 {t.pill}
               </span>
             </div>
 
-            <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">{t.desc}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-body">{t.desc}</p>
 
             <ul className="mt-4 space-y-2">
               {t.points.map((p) => (
-                <li key={p} className="flex gap-2.5 text-[14px] text-[#475569]">
+                <li key={p} className="flex gap-2.5 text-[14px] text-body">
                   <span
                     className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ background: t.color }}
@@ -124,7 +124,7 @@ function Page() {
               ))}
             </ul>
 
-            <p className="mt-5 border-t border-[#E2E8F2] pt-4 text-[12.5px] italic leading-relaxed text-[#5C6B84]">
+            <p className="mt-5 border-t border-line pt-4 text-[12.5px] italic leading-relaxed text-caption">
               {t.limit}
             </p>
 
@@ -138,12 +138,12 @@ function Page() {
         ))}
       </section>
 
-      <section className="border-t border-[#E2E8F2] bg-[#F8FAFC]">
+      <section className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-[26px] font-bold tracking-[-0.5px] text-[#0B1220]">
+          <h2 className="text-[26px] font-bold tracking-[-0.5px] text-ink">
             Why these aren&rsquo;t gated
           </h2>
-          <p className="mt-3 max-w-[720px] text-[15.5px] leading-relaxed text-[#475569]">
+          <p className="mt-3 max-w-[720px] text-[15.5px] leading-relaxed text-body">
             A calculator behind an email form is worth less to you and less to us. These are useful
             on their own, they are free to share, and you can send the link to a colleague without
             signing them up for anything. If the numbers make you curious about your real

@@ -104,19 +104,19 @@ export const awsData: CloudSolutionData = {
   features: [
     {
       icon: Layers,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Organizations-aware multi-account scanning",
       body: "Onboard the AWS Organization once and every member account, current and future, is scanned automatically. SCPs, delegated admins, and OU structure are respected as first-class data.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "IAM effective-permission graph",
       body: "Onam resolves Service Control Policies, permission boundaries, identity policies, and resource policies into a single effective-access graph. See what a principal can do, as well as what each policy says.",
     },
     {
       icon: Globe2,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "S3 public-exposure chain analysis",
       body: "Every bucket is evaluated end-to-end: bucket policy, ACL, Block Public Access settings, and CloudFront origin. If any hop makes it reachable from the internet, Onam flags the full chain as well as the bucket.",
     },
@@ -206,19 +206,19 @@ export const azureData: CloudSolutionData = {
   features: [
     {
       icon: Layers,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Management-group hierarchy traversal",
       body: "Onboard at the root management group and Onam scans every descendant subscription, inherited policies, Azure Policy assignments, and lock hierarchies included. No missed subscriptions.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "Entra ID conditional access analysis",
       body: "Onam parses every conditional access policy, named location, and identity-protection rule. It surfaces gaps such as MFA-exempted accounts, legacy-auth allowances, and privileged roles without CA coverage.",
     },
     {
       icon: Network,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "NIC-level network exposure mapping",
       body: "NSG effective-rules resolution across subnet and NIC scopes, application security groups, and Azure Firewall policy, evaluated together so you see the path an attacker can take.",
     },
@@ -312,19 +312,19 @@ export const gcpData: CloudSolutionData = {
   features: [
     {
       icon: GitBranch,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Org → folder → project traversal",
       body: "Onboard once at the org node. Onam discovers every folder and project, respects Organization Policy constraints, and never misses a shadow project created by a busy team.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "IAM binding + BigQuery permission graph",
       body: "Standard and conditional IAM bindings are correlated with BigQuery dataset ACLs and column-level policy tags. See which principals are granted read access to your regulated data.",
     },
     {
       icon: Boxes,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "GKE cluster & VPC firewall depth",
       body: "Autopilot and standard clusters are audited against CIS GKE (control plane, workload identity, PodSecurity and network policies) alongside the VPC firewall rules that reach them.",
     },
@@ -413,19 +413,19 @@ export const ociData: CloudSolutionData = {
   features: [
     {
       icon: Layers,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Full compartment-tree traversal",
       body: "Onam parses every parent, child, and cross-tenancy policy statement in Oracle's policy language and evaluates them against the compartment tree, including matching conditions and where clauses.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "Autonomous Database posture",
       body: "Data Safe risk levels, private-endpoint enforcement, wallet rotation, and access-control list drift, audited continuously alongside your Autonomous DB workloads.",
     },
     {
       icon: Network,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "VCN + Security List analysis",
       body: "VCN topology, security lists, network security groups, and route tables are combined into one exposure graph so overly-permissive rules are surfaced with the resources they reach.",
     },
@@ -517,19 +517,19 @@ export const alicloudData: CloudSolutionData = {
   features: [
     {
       icon: Globe2,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "China and international regions, one engine",
       body: "China regions are scanned with the same rules as international ones, through the same read-only RAM user. Posture scanning reads configuration through Alibaba Cloud APIs; it does not read the data in your stores.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "RAM identity findings",
       body: "RAM users, roles, groups, policies and access keys are inventoried, with findings for wildcard or admin policies, RAM roles with wildcard trust or assumable without MFA, broad OSS and KMS grants, access-key rotation and console MFA.",
     },
     {
       icon: Network,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "OSS and VPC exposure",
       body: "OSS bucket ACLs and policies, security groups and VPC settings are checked by posture rules, and the findings join the same graph that attack-path analysis walks.",
     },
@@ -626,25 +626,25 @@ export const ibmData: CloudSolutionData = {
   features: [
     {
       icon: Layers,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Enterprise & account-group traversal",
       body: "Onboard once at the enterprise root. Onam discovers every account group, account, and resource group, respecting IAM inheritance and enterprise-managed policies.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "Access-group & policy graph",
       body: "IAM policies, access-group memberships, and trusted-profile claim rules are combined into one effective-access graph, so federated principals are audited end to end.",
     },
     {
       icon: Network,
-      iconColor: "#E32D25",
+      iconColor: "#B42318",
       title: "IBM Cloud network security checks",
       body: "Security groups with unrestricted inbound SSH or RDP, default security groups that allow traffic, network ACLs without default deny, VPCs without flow logs, instances with public IPs, public load balancers and HTTP listeners, plus activity events when a security group or ACL rule changes.",
     },
     {
       icon: ShieldCheck,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "Compliance for regulated workloads",
       body: "Findings on IBM Cloud are mapped to CIS IBM Cloud, NIST 800-53, ISO 27001:2022, SOC 2 and GDPR, with evidence per control and PDF or CSV export.",
     },
@@ -736,19 +736,19 @@ export const kubernetesData: CloudSolutionData = {
   features: [
     {
       icon: Cpu,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Beyond CIS: attack paths",
       body: "Privileged pods on nodes that reach the metadata service, service accounts with cluster-admin bindings, and NetworkPolicy gaps are joined into concrete attack paths instead of being left as separate findings.",
     },
     {
       icon: KeyRound,
-      iconColor: "#2563EB",
+      iconColor: "#084A50",
       title: "RBAC effective-permission graph",
       body: "Every RoleBinding, ClusterRoleBinding, and ServiceAccount is resolved into what a pod can do, including wildcard grants, secret reads, pods/exec, and the right to create pods, roles or bindings.",
     },
     {
       icon: Boxes,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "Image supply-chain analysis",
       body: "Container images are traced back to their registries and their base layers. Unscanned images and vulnerable OS packages are surfaced with the workloads that run them.",
     },

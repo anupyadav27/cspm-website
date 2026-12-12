@@ -112,14 +112,14 @@ function PlatformCTA() {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="gradient-border rounded-3xl p-8 sm:p-10 md:p-16 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+        <div className="bg-white border border-line rounded-sm p-8 sm:p-10 md:p-16 text-center">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Where to start
           </div>
-          <h2 className="mt-5 font-display font-black text-4xl md:text-5xl text-[#0B1220] tracking-tight">
-            Start with a free scan of <span className="gradient-text">one cloud account.</span>
+          <h2 className="mt-5 font-display font-semibold text-4xl md:text-5xl text-ink tracking-tight">
+            Start with a free scan of <span className="">one cloud account.</span>
           </h2>
-          <p className="mt-5 text-lg text-[#475569] max-w-2xl mx-auto">
+          <p className="mt-5 text-lg text-body max-w-2xl mx-auto">
             The scan is a one-time audit. We go through the results with you, and then you decide
             whether Onam is right for you.
           </p>

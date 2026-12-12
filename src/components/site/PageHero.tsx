@@ -17,25 +17,24 @@ export function PageHero({
     return (
       <>
         {parts[0]}
-        <span className="gradient-text">{gradientWords}</span>
+        <span className="">{gradientWords}</span>
         {parts[1]}
       </>
     );
   };
   return (
-    <section className="relative overflow-hidden bg-white border-b border-[#E5E9F0]">
-      <div className="absolute inset-0 dot-grid opacity-60" />
+    <section className="relative overflow-hidden bg-white border-b border-line">
       <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-20 text-center">
         {eyebrow && (
-          <div className="mb-4 text-sm font-semibold text-[#1D4ED8]">
+          <div className="mb-4 text-sm font-semibold text-brand-hover">
             {eyebrow}
           </div>
         )}
-        <h1 className="font-display font-black text-[#0B1220] text-5xl md:text-6xl tracking-tight max-w-4xl mx-auto leading-[1.05]">
+        <h1 className="font-display font-semibold text-ink text-5xl md:text-6xl tracking-tight max-w-4xl mx-auto leading-[1.05]">
           {renderTitle()}
         </h1>
         {subtitle && (
-          <p className="mt-6 text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
+          <p className="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
         )}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
@@ -61,14 +60,14 @@ export function StubPage({
     <>
       <PageHero eyebrow={eyebrow} title={title} subtitle={subtitle} gradientWords={gradientWords} />
       <section className="relative max-w-7xl mx-auto px-6 py-24">
-        <div className="bg-white border border-[#E5E9F0] rounded-3xl p-10 text-center shadow-[0_1px_3px_rgba(16,24,40,.06)]">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-4 bg-[#E7F6EF] text-[#047857] border border-[#BFE8D2]">
+        <div className="bg-white border border-line rounded-sm p-10 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm text-xs font-semibold uppercase tracking-widest mb-4 bg-pass-tint text-pass border border-line">
             Coming soon
           </div>
-          <h2 className="font-display font-extrabold text-2xl text-[#0B1220]">
+          <h2 className="font-display font-semibold text-2xl text-ink">
             Full page detail is on the way
           </h2>
-          <p className="text-[#475569] mt-3 max-w-xl mx-auto">
+          <p className="text-body mt-3 max-w-xl mx-auto">
             We're polishing this page. In the meantime, request a demo to see this
             capability live in Onam.
           </p>

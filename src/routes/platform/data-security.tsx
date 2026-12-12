@@ -29,7 +29,7 @@ export const Route = createFileRoute("/platform/data-security")({
 });
 
 const eyebrow =
-  "inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]";
+  "inline-flex items-center gap-2 text-sm font-semibold text-brand-hover";
 
 const reach = [
   {
@@ -137,14 +137,14 @@ function DspmDeepDive() {
       <DataSecurityFamily current="data-security" />
 
       {/* Who can reach it */}
-      <section id="who-can-reach-it" className="py-20 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="who-can-reach-it" className="py-20 border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Who and what can reach it</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Five views of access, side by side
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               A label on its own is a list. What makes it a priority is how the store can be reached
               — so each store carries all five.
             </p>
@@ -153,20 +153,20 @@ function DspmDeepDive() {
             {reach.map((r) => {
               const Icon = r.icon;
               return (
-                <div key={r.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-5">
-                  <div className="w-9 h-9 rounded-lg grid place-items-center bg-[#EFF4FF]">
-                    <Icon className="w-4 h-4 text-[#2563EB]" />
+                <div key={r.title} className="bg-white border border-line rounded-sm p-5">
+                  <div className="w-9 h-9 rounded-lg grid place-items-center bg-brand-tint">
+                    <Icon className="w-4 h-4 text-brand" />
                   </div>
-                  <div className="mt-3 font-display font-bold text-[#0B1220]">{r.title}</div>
-                  <p className="mt-2 text-sm text-[#475569] leading-relaxed">{r.body}</p>
+                  <div className="mt-3 font-display font-bold text-ink">{r.title}</div>
+                  <p className="mt-2 text-sm text-body leading-relaxed">{r.body}</p>
                 </div>
               );
             })}
           </div>
-          <p className="mt-8 max-w-3xl mx-auto text-center text-sm text-[#5A6A80] leading-relaxed">
+          <p className="mt-8 max-w-3xl mx-auto text-center text-sm text-caption leading-relaxed">
             What it does not do today: compute, for every store, the complete list of identities
             whose effective permissions allow a read. Identity-by-identity permissions are in{" "}
-            <Link to="/platform/ciem" className="text-[#2563EB] font-semibold hover:underline">
+            <Link to="/platform/ciem" className="text-brand font-semibold hover:underline">
               CIEM
             </Link>
             , on the same graph.
@@ -175,14 +175,14 @@ function DspmDeepDive() {
       </section>
 
       {/* Classification */}
-      <section id="classification" className="py-20 border-b border-[#E5E9F0] bg-white">
+      <section id="classification" className="py-20 border-b border-line bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Classification you can audit</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Every label traces back to something you can read
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               Metadata labels come from a name, a tag or a schema, so the reason is something you can read
               and change. Where you deploy Onam's DSPM scanner, sampled contents add labels the names miss.
             </p>
@@ -191,19 +191,19 @@ function DspmDeepDive() {
             <img
               src="/diagrams/dspm-catalog-mock.svg"
               alt="Illustrative mock of the DSPM data catalog: five fictional stores with their labels, the likely metadata signal, encryption, public access and governance score"
-              className="w-full h-auto rounded-xl border border-[#E5E9F0]"
+              className="w-full h-auto rounded-xl border border-line"
               loading="lazy"
               width={960}
               height={330}
             />
-            <figcaption className="mt-3 text-center text-xs text-[#5A6A80]">
+            <figcaption className="mt-3 text-center text-xs text-caption">
               Stylised illustration with fictional names — not a screenshot of the console.
             </figcaption>
           </figure>
           <div className="mt-10 grid md:grid-cols-2 gap-4">
-            <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6">
-              <div className="font-display font-bold text-[#0B1220]">What classification reads</div>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+            <div className="bg-white border border-line rounded-sm p-6">
+              <div className="font-display font-bold text-ink">What classification reads</div>
+              <ul className="mt-4 space-y-2.5 text-sm text-body">
                 {[
                   "Store names and descriptions",
                   "Tags",
@@ -212,15 +212,15 @@ function DspmDeepDive() {
                   "The metadata on posture rules that matched the store",
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5">
-                    <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-pass shrink-0 mt-0.5" />
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6">
-              <div className="font-display font-bold text-[#0B1220]">What it does not read</div>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+            <div className="bg-white border border-line rounded-sm p-6">
+              <div className="font-display font-bold text-ink">What it does not read</div>
+              <ul className="mt-4 space-y-2.5 text-sm text-body">
                 {[
                   "Objects or files in a bucket",
                   "Rows in a table",
@@ -228,12 +228,12 @@ function DspmDeepDive() {
                   "Secret values",
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5">
-                    <X className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                    <X className="w-4 h-4 text-critical shrink-0 mt-0.5" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm text-[#5A6A80] leading-relaxed">
+              <p className="mt-4 text-sm text-caption leading-relaxed">
                 The trade-off: a store named for what it holds is labelled; one named "exports" is
                 not, until you tag it.
               </p>
@@ -243,16 +243,16 @@ function DspmDeepDive() {
       </section>
 
       {/* Lineage */}
-      <section id="lineage" className="py-20 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="lineage" className="py-20 border-b border-line bg-surface">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>
               <GitBranch className="w-3.5 h-3.5" /> Data lineage
             </div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Where the data goes after it lands
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               Replication, backup, ETL writes, streaming and exports are linked into chains from the
               original source. Each hop that leaves a region or an account is flagged — the moments
               a copy escapes the controls on the original.
@@ -262,19 +262,19 @@ function DspmDeepDive() {
             <img
               src="/diagrams/dspm-lineage-chain.svg"
               alt="Illustrative lineage chain: a Kinesis stream feeds an S3 bucket, which replicates to another region and is exported to a partner account, with the cross-region and cross-account hops flagged"
-              className="w-full h-auto rounded-xl border border-[#E5E9F0]"
+              className="w-full h-auto rounded-xl border border-line"
               loading="lazy"
               width={960}
               height={400}
             />
           </figure>
-          <p className="mt-6 max-w-3xl mx-auto text-center text-sm text-[#5A6A80] leading-relaxed">
+          <p className="mt-6 max-w-3xl mx-auto text-center text-sm text-caption leading-relaxed">
             Lineage comes from the relationships the cloud's own configuration describes. A copy
             made by a script with no trace in configuration is outside its view.{" "}
             <Link
               to="/docs/$"
               params={{ _splat: "dspm/lineage" }}
-              className="text-[#2563EB] font-semibold hover:underline"
+              className="text-brand font-semibold hover:underline"
             >
               How chains are built
             </Link>
@@ -283,30 +283,30 @@ function DspmDeepDive() {
       </section>
 
       {/* Coverage */}
-      <section id="coverage" className="py-20 border-b border-[#E5E9F0] bg-white">
+      <section id="coverage" className="py-20 border-b border-line bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Coverage</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Store types analysed, cloud by cloud
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               These get the full set of DSPM checks. Other data services — DocumentDB, Neptune,
               Timestream, queues and more — are covered by the storage and database posture rules.
             </p>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E5E9F0]">
+          <div className="mt-10 overflow-x-auto rounded-sm border border-line">
             <table className="w-full text-sm">
               <tbody>
                 {coverage.map(([cloud, stores]) => (
-                  <tr key={cloud} className="border-b border-[#E5E9F0] last:border-0">
+                  <tr key={cloud} className="border-b border-line last:border-0">
                     <th
                       scope="row"
-                      className="text-left align-top px-5 py-3.5 font-display font-bold text-[#0B1220] whitespace-nowrap bg-[#F8FAFC]"
+                      className="text-left align-top px-5 py-3.5 font-display font-bold text-ink whitespace-nowrap bg-surface"
                     >
                       {cloud}
                     </th>
-                    <td className="px-5 py-3.5 text-[#475569] leading-relaxed">{stores}</td>
+                    <td className="px-5 py-3.5 text-body leading-relaxed">{stores}</td>
                   </tr>
                 ))}
               </tbody>
@@ -316,11 +316,11 @@ function DspmDeepDive() {
       </section>
 
       {/* Docs */}
-      <section id="dspm-docs" className="py-20 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="dspm-docs" className="py-20 border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Documentation</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               The detail, written down
             </h2>
           </div>
@@ -330,13 +330,13 @@ function DspmDeepDive() {
                 key={d.slug}
                 to="/docs/$"
                 params={{ _splat: d.slug }}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl p-5 hover:shadow-[0_12px_28px_rgba(16,24,40,.08)] transition-all"
+                className="group bg-white border border-line rounded-sm p-5 transition-all"
               >
-                <div className="font-display font-bold text-[#0B1220] group-hover:text-[#2563EB] transition flex items-center justify-between gap-2">
+                <div className="font-display font-bold text-ink group-hover:text-brand transition flex items-center justify-between gap-2">
                   {d.title}
-                  <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#2563EB] shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-on-night-muted group-hover:text-brand shrink-0" />
                 </div>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{d.desc}</p>
+                <p className="mt-2 text-sm text-body leading-relaxed">{d.desc}</p>
               </Link>
             ))}
           </div>

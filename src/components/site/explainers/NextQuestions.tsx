@@ -16,15 +16,15 @@ export type NextCard = { q: string; href: string; cta: boolean; preview: string 
 
 export function NextQuestions({ title, cards, renderInline }: { title?: string; cards: NextCard[]; renderInline: (s: string) => ReactNode }) {
   return (
-    <section aria-label={title || "Next questions"} className="relative -mx-4 my-12 bg-night px-5 py-8 sm:mx-0 sm:rounded-2xl sm:px-8 md:py-10">
+    <section aria-label={title || "Next questions"} className="relative -mx-4 my-12 bg-night px-5 py-8 sm:mx-0 sm:rounded-sm sm:px-8 md:py-10">
       {title && <h2 className="font-display text-[26px] font-bold leading-[32px] text-white md:text-[32px] md:leading-[38px]">{title}</h2>}
       <ul className="mt-6 grid gap-3 md:grid-cols-2">
         {cards.map((c) => (
           <li key={c.href + c.q}>
             <a
               href={c.href}
-              className={`group flex h-full min-h-11 items-start justify-between gap-4 rounded-xl p-4 ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4D8DFF] ${
-                c.cta ? "bg-brand-500 ring-brand-400 hover:bg-brand-600" : "bg-night-2 ring-white/10 hover:ring-[#4D8DFF]"
+              className={`group flex h-full min-h-11 items-start justify-between gap-4 rounded-xl p-4 ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                c.cta ? "bg-brand ring-brand hover:bg-brand-hover" : "bg-night-2 ring-white/10 hover:ring-brand"
               }`}
             >
               <span>

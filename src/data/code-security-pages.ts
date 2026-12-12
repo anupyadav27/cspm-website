@@ -21,9 +21,9 @@ export type CodeSecuritySubPage = {
   docsHref: string;
 };
 
-const violet400 = "#A78BFA";
-const blue400 = "#60A5FA";
-const orange400 = "#FB923C";
+const violet400 = "#7CC7C4";
+const blue400 = "#7CC7C4";
+const orange400 = "#F2A37F";
 
 const sharedStats = [
   { v: "SAST", l: "source code" },

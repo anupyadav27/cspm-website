@@ -53,16 +53,16 @@ function LearnIndex() {
     <SiteLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
 
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="dots" icon={GraduationCap} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#084A50" pattern="dots" icon={GraduationCap} />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Learn
           </div>
-          <h1 className="mt-6 font-display font-black text-[#0B1220] text-4xl md:text-6xl tracking-tight leading-[1.05]">
-            Cloud security terms, <span className="gradient-text">explained.</span>
+          <h1 className="mt-6 font-display font-semibold text-ink text-4xl md:text-6xl tracking-tight leading-[1.05]">
+            Cloud security terms, <span className="">explained.</span>
           </h1>
-          <p className="mt-6 text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">
             Asset inventory, posture, identity, data, workload, SaaS and code security each have their own
             vocabulary and plenty of overlapping marketing. These are vendor-neutral explanations of what each
             term covers, and what it does not.
@@ -70,37 +70,37 @@ function LearnIndex() {
         </div>
       </section>
 
-      <section className="py-20 bg-white border-b border-[#E5E9F0]">
+      <section className="py-20 bg-white border-b border-line">
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="font-display font-extrabold text-[#0B1220] text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
             Security: CSPM vs CNAPP vs CWPP vs CIEM vs DSPM vs SSPM
           </h2>
-          <p className="mt-3 text-[#475569]">
+          <p className="mt-3 text-body">
             The short version: five of these are components, and one is the umbrella.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[#E5E9F0]">
+          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="bg-[#F7F9FC]">
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-[#5A6A80]">Acronym</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-[#5A6A80]">Stands for</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-[#5A6A80]">Question it answers</th>
+                <tr className="bg-surface">
+                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Acronym</th>
+                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Stands for</th>
+                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Question it answers</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARISON.map((r) => (
-                  <tr key={r.acronym} className="border-t border-[#E5E9F0] hover:bg-[#F7F9FC] transition">
+                  <tr key={r.acronym} className="border-t border-line hover:bg-surface transition">
                     <td className="px-5 py-4">
                       <Link
                         to="/learn/$slug"
                         params={{ slug: r.slug }}
-                        className="font-display font-bold text-[#2563EB] hover:underline"
+                        className="font-display font-bold text-brand hover:underline"
                       >
                         {r.acronym}
                       </Link>
                     </td>
-                    <td className="px-5 py-4 text-sm text-[#0B1220] font-medium">{r.expands}</td>
-                    <td className="px-5 py-4 text-sm text-[#475569]">{r.scope}</td>
+                    <td className="px-5 py-4 text-sm text-ink font-medium">{r.expands}</td>
+                    <td className="px-5 py-4 text-sm text-body">{r.scope}</td>
                   </tr>
                 ))}
               </tbody>
@@ -111,7 +111,7 @@ function LearnIndex() {
 
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-extrabold text-ink text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
             All explainers, by topic
           </h2>
           {GROUPS.map((g) => {
@@ -124,21 +124,21 @@ function LearnIndex() {
                     <h3 className="font-display font-bold text-ink text-xl">{LEARN_PRODUCT_LABEL[g.product]}</h3>
                     <p className="mt-1 text-sm text-body">{g.lead}</p>
                   </div>
-                  <a href={g.href} className="text-sm font-semibold text-brand-600 hover:text-ink">
+                  <a href={g.href} className="text-sm font-semibold text-brand-hover hover:text-ink">
                     {g.cta} →
                   </a>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {articles.map((a) => (
                     <Link key={a.slug} to="/learn/$slug" params={{ slug: a.slug }} className="group">
-                      <div className="h-full bg-white border border-line rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04)] hover:shadow-[0_12px_28px_rgba(16,24,40,.10)] transition-all flex flex-col">
-                        <h4 className="font-display font-bold text-ink text-lg leading-snug group-hover:text-brand-500">
+                      <div className="h-full bg-white border border-line rounded-sm p-6 transition-all flex flex-col">
+                        <h4 className="font-display font-bold text-ink text-lg leading-snug group-hover:text-brand">
                           {a.question}
                         </h4>
                         <p className="mt-2.5 text-sm text-body leading-relaxed flex-1">{a.excerpt}</p>
                         <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
-                          <span className="text-xs font-medium text-brand-600">Read</span>
-                          <ArrowRight className="w-4 h-4 text-muted-500 group-hover:text-brand-500 group-hover:translate-x-0.5 transition" aria-hidden />
+                          <span className="text-xs font-medium text-brand-hover">Read</span>
+                          <ArrowRight className="w-4 h-4 text-caption group-hover:text-brand group-hover:translate-x-0.5 transition" aria-hidden />
                         </div>
                       </div>
                     </Link>
@@ -150,13 +150,13 @@ function LearnIndex() {
         </div>
       </section>
 
-      <section className="py-24 bg-[#F7F9FC]">
+      <section className="py-24 bg-surface">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="gradient-border rounded-3xl p-10 md:p-14 text-center">
-            <h2 className="font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">
-              See it on <span className="gradient-text">your own cloud.</span>
+          <div className="bg-white border border-line rounded-sm p-10 md:p-14 text-center">
+            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
+              See it on <span className="">your own cloud.</span>
             </h2>
-            <p className="mt-4 text-[#475569] max-w-lg mx-auto">
+            <p className="mt-4 text-body max-w-lg mx-auto">
               Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI
               security analyst. Connect a read-only role once to get started.
             </p>

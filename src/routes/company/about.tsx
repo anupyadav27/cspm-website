@@ -61,14 +61,14 @@ function AboutPage() {
           }),
         }}
       />
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="graph" icon={Compass} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#084A50" pattern="graph" icon={Compass} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">About Onam</div>
-          <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">About Onam</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
             One discovery of your cloud, answering the questions every team asks of it.
           </h1>
-          <p className="mt-6 text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">
             Security, finance and the people responsible for recovery all ask questions of the same cloud. Each used
             to buy a separate tool that discovered it again and disagreed with the others. Onam discovers your
             cloud once and answers all of them: what you run, whether it is secure, what it costs, and whether it
@@ -103,8 +103,8 @@ function AboutPage() {
               <Link key={p.key} to={p.href} className="group">
                 <Card interactive className="h-full p-5">
                   <IconTile icon={p.icon} color={p.color} />
-                  <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-500">{p.stage}</div>
-                  <div className="mt-1 font-display font-bold text-ink group-hover:text-brand-500">{p.name}</div>
+                  <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-caption">{p.stage}</div>
+                  <div className="mt-1 font-display font-bold text-ink group-hover:text-brand">{p.name}</div>
                   {p.key === "aiops" && <StatusChip status="early" className="mt-2" />}
                   <p className="mt-2 text-sm text-body leading-relaxed">{p.question}</p>
                 </Card>
@@ -114,40 +114,40 @@ function AboutPage() {
         </Container>
       </Section>
 
-      <section className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-20">
+      <section className="bg-surface border-b border-line py-20">
         <div className="max-w-3xl mx-auto px-6">
-          <h2 className="font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">How we work</h2>
-          <p className="mt-4 text-[#475569] leading-relaxed">
+          <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">How we work</h2>
+          <p className="mt-4 text-body leading-relaxed">
             Onam is a small company. Anup Yadav founded it after 20 years at HCL, Ericsson, Indiabulls, Netmagic and NTT,
             including work as a fintech security architect. Three things we hold ourselves to:
           </p>
-          <ol className="mt-8 space-y-6 list-decimal pl-5 marker:font-bold marker:text-[#0B1220]">
+          <ol className="mt-8 space-y-6 list-decimal pl-5 marker:font-bold marker:text-ink">
             {principles.map((v) => (
               <li key={v.title} className="pl-2">
-                <div className="font-display font-bold text-[#0B1220]">{v.title}</div>
-                <p className="mt-1 text-[#475569] leading-relaxed">{v.body}</p>
+                <div className="font-display font-bold text-ink">{v.title}</div>
+                <p className="mt-1 text-body leading-relaxed">{v.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="bg-white border-b border-[#E5E9F0] py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-y-8 md:divide-x divide-[#E5E9F0]">
+      <section className="bg-white border-b border-line py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-y-8 md:divide-x divide-line">
           {stats.map((s) => (
             <div key={s.label} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-              <div className="text-3xl md:text-4xl font-display font-black text-[#0B1220]">{s.value}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-[#5A6A80] font-semibold">{s.label}</div>
+              <div className="text-3xl md:text-4xl font-display font-semibold text-ink">{s.value}</div>
+              <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-[#F8FAFC] border-b border-[#E5E9F0] py-20">
+      <section className="bg-surface border-b border-line py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">Team</div>
-            <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">The people behind Onam</h2>
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">Team</div>
+            <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">The people behind Onam</h2>
           </div>
           <div className="mt-12 grid md:grid-cols-2 gap-6">
             {AUTHORS.map((p) => (
@@ -155,19 +155,19 @@ function AboutPage() {
                 key={p.slug}
                 to="/company/team/$slug"
                 params={{ slug: p.slug }}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)] flex gap-5 items-start hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition"
+                className="group bg-white border border-line rounded-sm p-6 flex gap-5 items-start transition"
               >
                 <div
-                  className="w-16 h-16 rounded-2xl grid place-items-center font-display font-black text-white text-lg shrink-0"
-                  style={{ backgroundColor: `color-mix(in srgb, ${p.color}, #0B1220 45%)` }}
+                  className="w-16 h-16 rounded-sm grid place-items-center font-display font-semibold text-white text-lg shrink-0"
+                  style={{ backgroundColor: `color-mix(in srgb, ${p.color}, #16191A 45%)` }}
                 >
                   {p.initials}
                 </div>
                 <div>
-                  <div className="font-display font-bold text-[#0B1220] text-lg group-hover:text-[#2563EB]">{p.name}</div>
-                  <div className="text-sm font-semibold text-[#2563EB]">{p.role}</div>
-                  {p.bio && <p className="mt-3 text-sm text-[#475569] leading-relaxed">{p.bio}</p>}
-                  <div className="mt-3 text-xs text-[#5A6A80]">{p.topics.join(" · ")}</div>
+                  <div className="font-display font-bold text-ink text-lg group-hover:text-brand">{p.name}</div>
+                  <div className="text-sm font-semibold text-brand">{p.role}</div>
+                  {p.bio && <p className="mt-3 text-sm text-body leading-relaxed">{p.bio}</p>}
+                  <div className="mt-3 text-xs text-caption">{p.topics.join(" · ")}</div>
                 </div>
               </Link>
             ))}
@@ -177,14 +177,14 @@ function AboutPage() {
 
       <section className="bg-white py-20">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="rounded-3xl border border-[#DBE7FE] bg-gradient-to-br from-[#EFF4FF] to-white p-10 md:p-14 text-center">
-            <h2 className="font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
+            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Book a demo
             </h2>
-            <p className="mt-4 text-[#475569] max-w-xl mx-auto">45 minutes with someone who knows the product you pick, using your own cloud if you want.</p>
+            <p className="mt-4 text-body max-w-xl mx-auto">45 minutes with someone who knows the product you pick, using your own cloud if you want.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
-              <Link to="/company/careers" className="inline-flex items-center rounded-[10px] px-5 py-3 text-sm font-semibold bg-white text-[#0B1220] border border-[#CBD5E1] hover:bg-[#F1F5F9] transition">
+              <Link to="/company/careers" className="inline-flex items-center rounded-sm px-5 py-3 text-sm font-semibold bg-white text-ink border border-line hover:bg-paper-2 transition">
                 Join the team
               </Link>
             </div>

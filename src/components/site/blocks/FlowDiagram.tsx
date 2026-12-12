@@ -105,9 +105,9 @@ function pairs(a: Box[], b: Box[]): [Box, Box][] {
 }
 
 function tone(stage: number, last: number) {
-  if (stage === last) return { fill: "#0B1220", stroke: "#0B1220", label: "#FFFFFF", sub: "#CBD5E1", badge: "#2563EB", badgeText: "#FFFFFF" };
-  if (stage === 0) return { fill: "#FFFFFF", stroke: "#CBD5E1", label: "#1E3A8A", sub: "#5A6A80", badge: "#E2E8F0", badgeText: "#334155" };
-  return { fill: "#EFF4FF", stroke: "#C7D2FE", label: "#1E3A8A", sub: "#475569", badge: "#2563EB", badgeText: "#FFFFFF" };
+  if (stage === last) return { fill: "#16191A", stroke: "#16191A", label: "#FFFFFF", sub: "#D9D5CC", badge: "#084A50", badgeText: "#FFFFFF" };
+  if (stage === 0) return { fill: "#FFFFFF", stroke: "#D9D5CC", label: "#084A50", sub: "#63676A", badge: "#D9D5CC", badgeText: "#16191A" };
+  return { fill: "#E3EFEE", stroke: "#7CC7C4", label: "#084A50", sub: "#45494C", badge: "#084A50", badgeText: "#FFFFFF" };
 }
 
 function Svg({ spec, layout, uid, className }: { spec: FlowSpec; layout: ReturnType<typeof layoutHorizontal>; uid: string; className: string }) {
@@ -118,14 +118,14 @@ function Svg({ spec, layout, uid, className }: { spec: FlowSpec; layout: ReturnT
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={spec.title} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8" />
+          <path d="M0,0 L10,5 L0,10 z" fill="#63676A" />
         </marker>
       </defs>
-      <rect width={W} height={H} rx="12" fill="#F8FAFC" />
+      <rect width={W} height={H} rx="12" fill="#EEEBE4" />
       {links.map((d, i) => (
         <g key={i}>
-          <path d={d} fill="none" stroke="#CBD5E1" strokeWidth="2" markerEnd={`url(#${arrow})`} />
-          <path d={d} fill="none" stroke="#2563EB" strokeWidth="2.25" strokeLinecap="round" className="onam-flow-dash" style={{ animationDelay: `${(i % 5) * -0.35}s` }} />
+          <path d={d} fill="none" stroke="#D9D5CC" strokeWidth="2" markerEnd={`url(#${arrow})`} />
+          <path d={d} fill="none" stroke="#084A50" strokeWidth="2.25" strokeLinecap="round" className="onam-flow-dash" style={{ animationDelay: `${(i % 5) * -0.35}s` }} />
         </g>
       ))}
       {boxes.flat().map((b, i) => {
@@ -166,9 +166,9 @@ export function FlowDiagram({ spec }: { spec: FlowSpec }) {
   if (!spec.stages.length) return null;
   return (
     <figure className="my-8">
-      <Svg spec={spec} layout={layoutHorizontal(spec)} uid={`${uid}h`} className="hidden md:block w-full h-auto rounded-xl border border-[#E5E9F0]" />
-      <Svg spec={spec} layout={layoutVertical(spec)} uid={`${uid}v`} className="md:hidden w-full h-auto rounded-xl border border-[#E5E9F0]" />
-      <figcaption className="mt-2.5 text-center text-[13px] text-[#5A6A80]">{spec.title}</figcaption>
+      <Svg spec={spec} layout={layoutHorizontal(spec)} uid={`${uid}h`} className="hidden md:block w-full h-auto rounded-xl border border-line" />
+      <Svg spec={spec} layout={layoutVertical(spec)} uid={`${uid}v`} className="md:hidden w-full h-auto rounded-xl border border-line" />
+      <figcaption className="mt-2.5 text-center text-[13px] text-caption">{spec.title}</figcaption>
       <ol className="sr-only">
         {spec.stages.map((stage, s) => (
           <li key={s}>

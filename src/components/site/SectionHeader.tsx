@@ -21,7 +21,7 @@ export function SectionHeader({
     return (
       <>
         {parts[0]}
-        <span className="gradient-text">{gradientWords}</span>
+        <span className="">{gradientWords}</span>
         {parts[1]}
       </>
     );
@@ -29,15 +29,15 @@ export function SectionHeader({
   return (
     <div className={cn("max-w-3xl", alignCls)}>
       {eyebrow && (
-        <div className="mb-3 text-sm font-semibold text-[#1D4ED8]">
+        <div className="mb-3 text-sm font-semibold text-brand-hover">
           {eyebrow}
         </div>
       )}
-      <h2 className="font-display font-bold tracking-tight text-3xl md:text-[38px] leading-[1.1] text-[#0B1220]">
+      <h2 className="font-display font-bold tracking-tight text-3xl md:text-[38px] leading-[1.1] text-ink">
         {renderTitle()}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-[17px] leading-relaxed text-[#475569]">{subtitle}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-body">{subtitle}</p>
       )}
     </div>
   );

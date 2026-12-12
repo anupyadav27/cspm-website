@@ -47,7 +47,7 @@ const AVOID = 'form button[type="submit"], [data-float-avoid], .sticky.bottom-0'
 const WHATSAPP = "919871585677";
 const SALES = "sales@onamsecurity.com";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const NAVY = "#082869";
+const NAVY = "#16191A";
 
 type Topic = { key: string; title: string; detail: string; icon: typeof Receipt };
 const TOPICS: Topic[] = [
@@ -61,7 +61,7 @@ function Mark({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
       <polygon points="40,6 48.5,40 40,74 31.5,40" fill={NAVY} />
-      <polygon points="12,40 40,31.5 68,40 40,48.5" fill="#2563EB" />
+      <polygon points="12,40 40,31.5 68,40 40,48.5" fill="#084A50" />
       <circle cx="40" cy="40" r="3" fill="#FFFFFF" />
     </svg>
   );
@@ -159,8 +159,8 @@ export function TalkToUs() {
   }
 
   const field =
-    "mt-1.5 w-full rounded-md border border-[#D6DCE5] bg-white px-3 py-2 text-sm text-[#0B1220] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]";
-  const label = "block text-[13px] font-medium text-[#334155]";
+    "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-on-night-muted focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand";
+  const label = "block text-[13px] font-medium text-ink";
 
   return (
     <div
@@ -175,10 +175,10 @@ export function TalkToUs() {
         <div
           role="dialog"
           aria-label="Talk to the Onam team"
-          className="flex max-h-[calc(100vh-6.5rem)] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-[#D6DCE5] bg-white shadow-[0_24px_64px_rgba(8,40,105,0.22)]"
+          className="flex max-h-[calc(100vh-6.5rem)] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-line bg-white"
         >
           {/* Header */}
-          <div className="relative px-6 pb-6 pt-5 text-white" style={{ background: `linear-gradient(135deg, ${NAVY} 0%, #1E3A8A 100%)` }}>
+          <div className="relative px-6 pb-6 pt-5 text-white" style={{ background: NAVY }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white">
@@ -206,15 +206,15 @@ export function TalkToUs() {
           <div className="flex-1 overflow-y-auto">
             {state === "sent" ? (
               <div className="px-6 py-10 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-[#16A34A]" />
-                <p className="mt-4 font-semibold text-[#0B1220]">Your message is with our team.</p>
-                <p className="mt-1.5 text-sm text-[#475569]">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-pass" />
+                <p className="mt-4 font-semibold text-ink">Your message is with our team.</p>
+                <p className="mt-1.5 text-sm text-body">
                   We'll reply to {form.email || "you"} within one business day.
                 </p>
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-6 text-sm font-semibold text-[#2563EB] hover:underline"
+                  className="mt-6 text-sm font-semibold text-brand hover:underline"
                 >
                   Send another message
                 </button>
@@ -225,7 +225,7 @@ export function TalkToUs() {
                   to="/start-free"
                   search={{ from: pathname } as never}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center gap-3 rounded-lg bg-[#2563EB] px-4 py-3.5 text-white hover:bg-[#1D4ED8]"
+                  className="group flex items-center gap-3 rounded-lg bg-brand px-4 py-3.5 text-white hover:bg-brand-hover"
                 >
                   <Rocket className="h-5 w-5 shrink-0" />
                   <span className="flex-1">
@@ -238,16 +238,16 @@ export function TalkToUs() {
                   to="/request-demo"
                   search={{ from: pathname } as never}
                   onClick={() => setOpen(false)}
-                  className="group mt-2 flex items-center gap-3 rounded-lg border border-[#D6DCE5] px-4 py-3 text-[#0B1220] hover:border-[#2563EB]"
+                  className="group mt-2 flex items-center gap-3 rounded-lg border border-line px-4 py-3 text-ink hover:border-brand"
                 >
-                  <MonitorPlay className="h-5 w-5 shrink-0 text-[#2563EB]" />
+                  <MonitorPlay className="h-5 w-5 shrink-0 text-brand" />
                   <span className="flex-1">
                     <span className="block text-sm font-semibold">Book a demo</span>
-                    <span className="block text-xs text-[#5A6A80]">See Onam on your own cloud estate</span>
+                    <span className="block text-xs text-caption">See Onam on your own cloud estate</span>
                   </span>
-                  <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 text-on-night-muted transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <ul className="mt-3 divide-y divide-[#EEF1F5] rounded-lg border border-[#E5E9F0]">
+                <ul className="mt-3 divide-y divide-line rounded-lg border border-line">
                   {TOPICS.map((t) => (
                     <li key={t.key}>
                       {t.key === "partner" ? (
@@ -255,31 +255,31 @@ export function TalkToUs() {
                         <Link
                           to="/partners"
                           onClick={() => setOpen(false)}
-                          className="group flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#F8FAFC]"
+                          className="group flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface"
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#EFF4FF] text-[#2563EB]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand">
                             <t.icon className="h-4 w-4" />
                           </span>
                           <span className="flex-1">
-                            <span className="block text-sm font-semibold text-[#0B1220]">{t.title}</span>
-                            <span className="block text-xs text-[#5A6A80]">{t.detail}</span>
+                            <span className="block text-sm font-semibold text-ink">{t.title}</span>
+                            <span className="block text-xs text-caption">{t.detail}</span>
                           </span>
-                          <ChevronRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB]" />
+                          <ChevronRight className="h-4 w-4 text-on-night-muted group-hover:text-brand" />
                         </Link>
                       ) : (
                       <button
                         type="button"
                         onClick={() => setTopic(t)}
-                        className="group flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#F8FAFC]"
+                        className="group flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#EFF4FF] text-[#2563EB]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand">
                           <t.icon className="h-4 w-4" />
                         </span>
                         <span className="flex-1">
-                          <span className="block text-sm font-semibold text-[#0B1220]">{t.title}</span>
-                          <span className="block text-xs text-[#5A6A80]">{t.detail}</span>
+                          <span className="block text-sm font-semibold text-ink">{t.title}</span>
+                          <span className="block text-xs text-caption">{t.detail}</span>
                         </span>
-                        <ChevronRight className="h-4 w-4 text-[#94A3B8] group-hover:text-[#2563EB]" />
+                        <ChevronRight className="h-4 w-4 text-on-night-muted group-hover:text-brand" />
                       </button>
                       )}
                     </li>
@@ -289,7 +289,7 @@ export function TalkToUs() {
                 <Link
                   to="/company/careers"
                   onClick={() => setOpen(false)}
-                  className="mt-3 flex items-center justify-between px-1 text-xs text-[#5A6A80] hover:text-[#0B1220]"
+                  className="mt-3 flex items-center justify-between px-1 text-xs text-caption hover:text-ink"
                 >
                   <span>Looking for a job? See open roles</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -300,7 +300,7 @@ export function TalkToUs() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="-mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#5A6A80] hover:text-[#0B1220]"
+                  className="-mt-1 inline-flex items-center gap-1 text-xs font-semibold text-caption hover:text-ink"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" /> All topics
                 </button>
@@ -329,9 +329,9 @@ export function TalkToUs() {
                 {/* Honeypot: hidden from people, filled by bots. */}
                 <input tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden"
                   value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
-                {error && <p className="text-xs text-[#DC2626]">{error}</p>}
+                {error && <p className="text-xs text-critical">{error}</p>}
                 {state === "error" && (
-                  <p className="text-xs text-[#DC2626]">
+                  <p className="text-xs text-critical">
                     Sorry, that didn't send. Please email <a className="underline" href={`mailto:${SALES}`}>{SALES}</a>.
                   </p>
                 )}
@@ -344,9 +344,9 @@ export function TalkToUs() {
                   {state === "sending" ? "Sending…" : "Send to our team"}
                   {state !== "sending" && <ArrowRight className="h-4 w-4" />}
                 </button>
-                <p className="text-[12px] leading-relaxed text-[#5A6A80]">
+                <p className="text-[12px] leading-relaxed text-caption">
                   We use these details only to reply to you. See our{" "}
-                  <Link to="/company/privacy" className="underline hover:text-[#0B1220]" onClick={() => setOpen(false)}>
+                  <Link to="/company/privacy" className="underline hover:text-ink" onClick={() => setOpen(false)}>
                     privacy policy
                   </Link>
                   .
@@ -356,15 +356,15 @@ export function TalkToUs() {
           </div>
 
           {/* Direct contact */}
-          <div className="flex items-center justify-between gap-3 border-t border-[#E5E9F0] bg-[#F8FAFC] px-6 py-3 text-xs">
-            <a href={`mailto:${SALES}`} className="inline-flex items-center gap-1.5 font-medium text-[#334155] hover:text-[#2563EB]">
+          <div className="flex items-center justify-between gap-3 border-t border-line bg-surface px-6 py-3 text-xs">
+            <a href={`mailto:${SALES}`} className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-brand">
               <Mail className="h-3.5 w-3.5" /> {SALES}
             </a>
             <a
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Onam team, ")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#15803D] hover:underline"
+              className="font-semibold text-pass hover:underline"
             >
               WhatsApp
             </a>
@@ -378,11 +378,11 @@ export function TalkToUs() {
         aria-expanded={open}
         aria-label={open ? "Close contact panel" : "Talk to our team"}
         tabIndex={covering ? -1 : undefined}
-        className="group inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full text-sm font-semibold text-white shadow-[0_10px_28px_rgba(8,40,105,0.35)] transition-transform hover:-translate-y-0.5 sm:h-auto sm:w-auto sm:justify-start sm:py-2 sm:pl-2 sm:pr-5"
+        className="group inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full text-sm font-semibold text-white transition-transform sm:h-auto sm:w-auto sm:justify-start sm:py-2 sm:pl-2 sm:pr-5"
         style={{ background: NAVY }}
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white">
-          {open ? <X className="h-4 w-4 text-[#082869]" /> : <Mark className="h-5 w-5" />}
+          {open ? <X className="h-4 w-4 text-ink" /> : <Mark className="h-5 w-5" />}
         </span>
         {/* Icon-only below 640px so it covers less of the page (audit F5); the aria-label names it. */}
         <span className="hidden sm:inline">{open ? "Close" : "Talk to our team"}</span>

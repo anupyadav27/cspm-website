@@ -31,9 +31,9 @@ const reasons = [
 ];
 
 const inboxes = [
-  { icon: Mail, iconColor: "#2563EB", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
-  { icon: ShieldAlert, iconColor: "#E32D25", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability — see our disclosure policy." },
-  { icon: Lock, iconColor: "#05A052", label: "Privacy", email: "hello@onamsecurity.com", note: "Data subject requests and privacy questions." },
+  { icon: Mail, iconColor: "#084A50", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
+  { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability — see our disclosure policy." },
+  { icon: Lock, iconColor: "#17703A", label: "Privacy", email: "hello@onamsecurity.com", note: "Data subject requests and privacy questions." },
 ];
 
 function ContactPage() {
@@ -77,14 +77,14 @@ function ContactPage() {
 
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="dots" icon={MessageSquare} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#084A50" pattern="dots" icon={MessageSquare} />
         <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">Contact</div>
-          <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl tracking-tight leading-[1.05]">
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Contact</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Get in touch.
           </h1>
-          <p className="mt-5 text-lg text-[#475569] max-w-2xl">
+          <p className="mt-5 text-lg text-body max-w-2xl">
             One inbox for questions, one for disclosure, one for privacy — and a form below if you'd rather write us that way.
           </p>
         </div>
@@ -92,15 +92,15 @@ function ContactPage() {
 
       <section className="bg-white py-16">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
-          <div className="bg-white border border-[#E5E9F0] rounded-2xl p-8 shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_28px_rgba(16,24,40,.06)]">
+          <div className="bg-white border border-line rounded-sm p-8">
             {submitted ? (
               <div className="text-center py-8" role="status">
-                <div className="w-14 h-14 rounded-full bg-[#EFF4FF] grid place-items-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7 text-[#2563EB]" />
+                <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7 text-brand" />
                 </div>
-                <h2 className="mt-5 font-display font-black text-[#0B1220] text-2xl tracking-tight">Message received.</h2>
+                <h2 className="mt-5 font-display font-semibold text-ink text-2xl tracking-tight">Message received.</h2>
                 {/* Same promise as the acknowledgement email (lead-inbound.ts, kind "contact"). */}
-                <p className="mt-3 text-[#475569]">
+                <p className="mt-3 text-body">
                   Thanks. Anup, Onam's founder, will reply to you himself within one working day. We have also sent
                   you a confirmation email.
                 </p>
@@ -112,19 +112,19 @@ function ContactPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-semibold text-[#0B1220]">Name</label>
+                    <label htmlFor="contact-name" className="block text-sm font-semibold text-ink">Name</label>
                     <input
                       id="contact-name"
                       {...fieldA11y("contact-name", errors.name)}
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Alex Rivera"
-                      className={cn("mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#5A6A80] focus:outline-none focus:ring-2 focus:ring-blue-500/30", errors.name ? "border-[#E32D25]" : "border-[#CBD5E1]")}
+                      className={cn("mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30", errors.name ? "border-critical" : "border-line")}
                     />
-                    {errors.name && <p id="contact-name-error" className="mt-1 text-xs text-[#C81E1E]">{errors.name}</p>}
+                    {errors.name && <p id="contact-name-error" className="mt-1 text-xs text-critical">{errors.name}</p>}
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-semibold text-[#0B1220]">Work email</label>
+                    <label htmlFor="contact-email" className="block text-sm font-semibold text-ink">Work email</label>
                     <input
                       id="contact-email"
                       {...fieldA11y("contact-email", errors.email)}
@@ -132,14 +132,14 @@ function ContactPage() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@company.com"
-                      className={cn("mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#5A6A80] focus:outline-none focus:ring-2 focus:ring-blue-500/30", errors.email ? "border-[#E32D25]" : "border-[#CBD5E1]")}
+                      className={cn("mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30", errors.email ? "border-critical" : "border-line")}
                     />
-                    {errors.email && <p id="contact-email-error" className="mt-1 text-xs text-[#C81E1E]">{errors.email}</p>}
+                    {errors.email && <p id="contact-email-error" className="mt-1 text-xs text-critical">{errors.email}</p>}
                   </div>
                 </div>
                 <fieldset>
-                  <legend className="block text-sm font-semibold text-[#0B1220]">
-                    Which product is this about? <span className="text-[#5A6A80] font-normal">(optional)</span>
+                  <legend className="block text-sm font-semibold text-ink">
+                    Which product is this about? <span className="text-caption font-normal">(optional)</span>
                   </legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {SUITE.map((p) => {
@@ -151,10 +151,10 @@ function ContactPage() {
                           aria-pressed={active}
                           onClick={() => toggleProduct(p.key)}
                           className={cn(
-                            "px-3 py-1.5 rounded-full text-xs font-semibold border transition",
+                            "px-3 py-1.5 rounded-sm text-xs font-semibold border transition",
                             active
-                              ? "bg-[#2563EB] text-white border-[#2563EB]"
-                              : "bg-white text-[#0B1220] border-[#CBD5E1] hover:border-[#5A6A80]",
+                              ? "bg-brand text-white border-brand"
+                              : "bg-white text-ink border-line hover:border-line-strong",
                           )}
                         >
                           {p.name}
@@ -164,22 +164,22 @@ function ContactPage() {
                   </div>
                 </fieldset>
                 <div>
-                  <label htmlFor="contact-reason" className="block text-sm font-semibold text-[#0B1220]">Reason</label>
+                  <label htmlFor="contact-reason" className="block text-sm font-semibold text-ink">Reason</label>
                   <select
                     id="contact-reason"
                     {...fieldA11y("contact-reason", errors.reason)}
                     value={form.reason}
                     onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                    className={cn("mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] focus:outline-none focus:ring-2 focus:ring-blue-500/30", errors.reason ? "border-[#E32D25]" : "border-[#CBD5E1]")}
+                    className={cn("mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand/30", errors.reason ? "border-critical" : "border-line")}
                   >
                     <option value="">Select one…</option>
                     {reasons.map((r) => <option key={r} value={r}>{r}</option>)}
                   </select>
-                  {errors.reason && <p id="contact-reason-error" className="mt-1 text-xs text-[#C81E1E]">{errors.reason}</p>}
+                  {errors.reason && <p id="contact-reason-error" className="mt-1 text-xs text-critical">{errors.reason}</p>}
                   {form.reason === "Partner or integration enquiry" && (
-                    <p className="mt-2 text-xs text-[#475569]">
+                    <p className="mt-2 text-xs text-body">
                       Partners: the{" "}
-                      <Link to="/partners" className="font-semibold text-[#2563EB] hover:underline">
+                      <Link to="/partners" className="font-semibold text-brand hover:underline">
                         partner request form
                       </Link>{" "}
                       asks the questions we need for a first call.
@@ -187,7 +187,7 @@ function ContactPage() {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-semibold text-[#0B1220]">Message</label>
+                  <label htmlFor="contact-message" className="block text-sm font-semibold text-ink">Message</label>
                   <textarea
                     id="contact-message"
                     {...fieldA11y("contact-message", errors.message)}
@@ -195,19 +195,19 @@ function ContactPage() {
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     rows={5}
                     placeholder="A short note about what you're looking for."
-                    className={cn("mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#5A6A80] focus:outline-none focus:ring-2 focus:ring-blue-500/30", errors.message ? "border-[#E32D25]" : "border-[#CBD5E1]")}
+                    className={cn("mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30", errors.message ? "border-critical" : "border-line")}
                   />
-                  {errors.message && <p id="contact-message-error" className="mt-1 text-xs text-[#C81E1E]">{errors.message}</p>}
+                  {errors.message && <p id="contact-message-error" className="mt-1 text-xs text-critical">{errors.message}</p>}
                 </div>
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full inline-flex justify-center items-center rounded-[10px] px-4 py-3 text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {sending ? "Sending…" : "Send message"}
                 </button>
                 {errors.submit && (
-                  <p role="alert" className="text-xs text-[#C81E1E] text-center">{errors.submit}</p>
+                  <p role="alert" className="text-xs text-critical text-center">{errors.submit}</p>
                 )}
                 {/* Honeypot: hidden from humans, irresistible to bots. */}
                 <input
@@ -231,7 +231,7 @@ function ContactPage() {
                 <a
                   key={i.email}
                   href={`mailto:${i.email}`}
-                  className="block bg-white border border-[#E5E9F0] rounded-2xl p-5 hover:border-[#2563EB] transition group"
+                  className="block bg-white border border-line rounded-sm p-5 hover:border-brand transition group"
                 >
                   <div className="flex items-start gap-4">
                     <div
@@ -244,9 +244,9 @@ function ContactPage() {
                       <Icon className="w-5 h-5" style={{ color: i.iconColor }} />
                     </div>
                     <div>
-                      <div className="text-xs uppercase tracking-widest font-bold text-[#5A6A80]">{i.label}</div>
-                      <div className="mt-1 font-display font-bold text-[#0B1220] group-hover:text-[#2563EB] transition">{i.email}</div>
-                      <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{i.note}</p>
+                      <div className="text-xs uppercase tracking-widest font-bold text-caption">{i.label}</div>
+                      <div className="mt-1 font-display font-bold text-ink group-hover:text-brand transition">{i.email}</div>
+                      <p className="mt-1.5 text-sm text-body leading-relaxed">{i.note}</p>
                     </div>
                   </div>
                 </a>

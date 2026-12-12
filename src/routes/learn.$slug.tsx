@@ -124,8 +124,8 @@ function NotFound() {
   return (
     <SiteLayout>
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h1 className="font-display font-black text-3xl text-[#0B1220]">Article not found</h1>
-        <p className="mt-3 text-[#475569]">This explainer may have been moved or renamed.</p>
+        <h1 className="font-display font-semibold text-3xl text-ink">Article not found</h1>
+        <p className="mt-3 text-body">This explainer may have been moved or renamed.</p>
         <div className="mt-6">
           <BrandButton to="/learn">Back to Learn</BrandButton>
         </div>
@@ -168,36 +168,36 @@ function LearnPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(article)) }} />
 
       <article>
-        <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
+        <section className="relative overflow-hidden border-b border-line bg-white">
           {(() => {
             const lp = learnProduct(article);
             const suite = getSuite(lp);
-            return <Backdrop tone="light" color={suite?.color ?? "#2563EB"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
+            return <Backdrop tone="light" color={suite?.color ?? "#084A50"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
-            <nav className="flex items-center gap-1.5 text-xs text-[#5A6A80] mb-6">
-              <Link to="/learn" className="hover:text-[#2563EB]">Learn</Link>
+            <nav className="flex items-center gap-1.5 text-xs text-caption mb-6">
+              <Link to="/learn" className="hover:text-brand">Learn</Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-[#0B1220]">{article.term}</span>
+              <span className="text-ink">{article.term}</span>
             </nav>
 
-            <h1 className="font-display font-black text-[#0B1220] text-3xl md:text-[44px] tracking-tight leading-[1.1]">
+            <h1 className="font-display font-semibold text-ink text-3xl md:text-[44px] tracking-tight leading-[1.1]">
               {article.question}
             </h1>
 
             {/* Snippet target: first content on the page, quotable standalone. */}
-            <div className="mt-7 rounded-2xl border border-[#DBE7FE] bg-[#F5F8FF] p-6">
-              <div className="text-[12px] font-bold uppercase tracking-widest text-[#1D4ED8] mb-2">
+            <div className="mt-7 rounded-sm border border-line bg-brand-tint p-6">
+              <div className="text-[12px] font-bold uppercase tracking-widest text-brand-hover mb-2">
                 In short
               </div>
-              <p className="text-[17px] text-[#0B1220] leading-relaxed font-medium">{article.answer}</p>
+              <p className="text-[17px] text-ink leading-relaxed font-medium">{article.answer}</p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-[#5A6A80]">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-caption">
               {(() => {
                 const author = getAuthor(article.author);
                 return author ? (
-                  <Link to="/company/team/$slug" params={{ slug: author.slug }} className="font-medium text-[#0B1220] hover:text-[#2563EB]">
+                  <Link to="/company/team/$slug" params={{ slug: author.slug }} className="font-medium text-ink hover:text-brand">
                     By {author.name}, {author.role}
                   </Link>
                 ) : null;
@@ -215,15 +215,15 @@ function LearnPage() {
         <section className="max-w-3xl mx-auto px-6 py-14">
           <Prose source={article.body} />
 
-          <div className="mt-14 pt-10 border-t border-[#E5E9F0]">
-            <h2 className="font-display font-extrabold text-2xl text-[#0B1220]">
+          <div className="mt-14 pt-10 border-t border-line">
+            <h2 className="font-display font-semibold text-2xl text-ink">
               Frequently asked questions
             </h2>
             <div className="mt-6 space-y-5">
               {article.faqs.map((f) => (
-                <div key={f.q} className="bg-white border border-[#E5E9F0] rounded-2xl p-6">
-                  <h3 className="font-display font-bold text-[17px] text-[#0B1220] leading-snug">{f.q}</h3>
-                  <p className="mt-2.5 text-[#475569] leading-relaxed">{f.a}</p>
+                <div key={f.q} className="bg-white border border-line rounded-sm p-6">
+                  <h3 className="font-display font-bold text-[17px] text-ink leading-snug">{f.q}</h3>
+                  <p className="mt-2.5 text-body leading-relaxed">{f.a}</p>
                 </div>
               ))}
             </div>
@@ -231,28 +231,28 @@ function LearnPage() {
         </section>
       </article>
 
-      <section className="bg-[#F7F9FC] border-y border-[#E5E9F0]">
+      <section className="bg-surface border-y border-line">
         <div className="max-w-7xl mx-auto px-6 py-14">
-          <h2 className="font-display font-extrabold text-2xl text-[#0B1220] mb-6">Keep reading</h2>
+          <h2 className="font-display font-semibold text-2xl text-ink mb-6">Keep reading</h2>
           <div className="grid md:grid-cols-3 gap-5">
             {others.map((a) => (
               <Link
                 key={a.slug}
                 to="/learn/$slug"
                 params={{ slug: a.slug }}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition"
+                className="group bg-white border border-line rounded-sm p-6 transition"
               >
-                <h3 className="font-display font-bold text-[17px] text-[#0B1220] leading-snug group-hover:text-[#2563EB]">
+                <h3 className="font-display font-bold text-[17px] text-ink leading-snug group-hover:text-brand">
                   {a.question}
                 </h3>
-                <p className="mt-2 text-sm text-[#475569] line-clamp-3">{a.excerpt}</p>
+                <p className="mt-2 text-sm text-body line-clamp-3">{a.excerpt}</p>
               </Link>
             ))}
           </div>
 
           {relatedDeeper.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-[#E5E9F0]">
-              <h3 className="font-display font-bold text-[15px] text-[#0B1220] mb-3">
+            <div className="mt-8 pt-6 border-t border-line">
+              <h3 className="font-display font-bold text-[15px] text-ink mb-3">
                 See how Onam does it
               </h3>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -260,7 +260,7 @@ function LearnPage() {
                   <a
                     key={r.href}
                     href={r.href}
-                    className="text-sm text-[#2563EB] hover:text-[#0B1220] underline underline-offset-4"
+                    className="text-sm text-brand hover:text-ink underline underline-offset-4"
                   >
                     {r.label}
                   </a>
@@ -272,10 +272,10 @@ function LearnPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-[#E5E9F0] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_1px_3px_rgba(16,24,40,.04)]">
+        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h2 className="font-display font-extrabold text-2xl text-[#0B1220]">See it on your own cloud</h2>
-            <p className="mt-2 text-[#475569] max-w-2xl">{cta.line}</p>
+            <h2 className="font-display font-semibold text-2xl text-ink">See it on your own cloud</h2>
+            <p className="mt-2 text-body max-w-2xl">{cta.line}</p>
           </div>
           <div className="flex gap-3 shrink-0">
             <BrandButton to="/request-demo" search={{ product: cta.demo }}>Book a demo</BrandButton>

@@ -49,7 +49,7 @@ export const SCENARIOS: Scenario[] = [
       "A defensible dollar figure for the cardholder-data path plus the single fix that cuts it most — and audit evidence from one source.",
     differentiator:
       "The path is priced in dollars, so the CISO walks into the board meeting with a number rather than a spreadsheet of criticals.",
-    accent: "#2563EB",
+    accent: "#084A50",
   },
   {
     slug: "ecommerce",
@@ -69,7 +69,7 @@ export const SCENARIOS: Scenario[] = [
       "Fix one node and the largest cluster of reachable paths is gone. Read-only connect means zero drag on the release pipeline.",
     differentiator:
       "Verified paths from the first scan, and loss estimates for the findings on them that you can track release over release.",
-    accent: "#059669",
+    accent: "#17703A",
   },
   {
     slug: "gaming",
@@ -84,7 +84,7 @@ export const SCENARIOS: Scenario[] = [
       "Rotate or scope one CI token and the riskiest deploy paths close — exposure tracked release over release.",
     differentiator:
       "Player-data and downtime exposure are priced on one graph, giving a live-ops board a single number instead of two disconnected risk stories.",
-    accent: "#7C3AED",
+    accent: "#084A50",
   },
   {
     slug: "sap-msp",
@@ -104,7 +104,7 @@ export const SCENARIOS: Scenario[] = [
       "Scope that one operator role and the largest block of cross-tenant paths collapses together — measured, not guessed.",
     differentiator:
       "The cross-tenant route is priced in dollars on one graph — the assurance number an MSP's own customers ask for.",
-    accent: "#EA580C",
+    accent: "#B42318",
   },
   {
     slug: "beauty-cpg",
@@ -123,6 +123,6 @@ export const SCENARIOS: Scenario[] = [
       "Tighten one federated identity and the SaaS-to-cloud brand-risk paths drop — visible only because SaaS and cloud share one graph.",
     differentiator:
       "SaaS (SSPM) and cloud sit on one priced graph, so brand-risk exposure is expressed in dollars rather than split across two tools.",
-    accent: "#DB2777",
+    accent: "#084A50",
   },
 ];

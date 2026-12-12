@@ -18,7 +18,7 @@ type Figure = { src: string; alt: string; caption: string };
 
 function Eyebrow({ children }: { children: string }) {
   return (
-    <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+    <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
       {children}
     </div>
   );
@@ -26,9 +26,9 @@ function Eyebrow({ children }: { children: string }) {
 
 function DiagramFigure({ fig }: { fig: Figure }) {
   return (
-    <figure className="bg-white border border-[#E5E9F0] rounded-2xl p-3 md:p-4 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+    <figure className="bg-white border border-line rounded-sm p-3 md:p-4">
       <img src={fig.src} alt={fig.alt} loading="lazy" className="w-full h-auto rounded-lg" />
-      <figcaption className="mt-3 text-sm text-[#5A6A80] text-center">{fig.caption}</figcaption>
+      <figcaption className="mt-3 text-sm text-caption text-center">{fig.caption}</figcaption>
     </figure>
   );
 }
@@ -97,15 +97,15 @@ const notYet = [
 export function CodeSecurityOverviewExtra() {
   return (
     <>
-      <section id="pipeline" className="py-24 border-b border-[#E5E9F0] bg-white">
+      <section id="pipeline" className="py-24 border-b border-line bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>From repository to reviewed fix</Eyebrow>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               One scan, five scanners,{" "}
-              <span className="gradient-text">one place to read the result</span>
+              <span className="">one place to read the result</span>
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               Static analysis, dependency analysis and IaC checks run together on every repository
               scan. Dynamic testing joins in when you give it a URL. Fixes come back as a branch,
               never as a merge.
@@ -124,12 +124,12 @@ export function CodeSecurityOverviewExtra() {
         </div>
       </section>
 
-      <section id="scanners" className="py-24 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="scanners" className="py-24 border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>What each scanner does</Eyebrow>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
-              Pick a scanner to see <span className="gradient-text">how it really works</span>
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
+              Pick a scanner to see <span className="">how it really works</span>
             </h2>
           </div>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -137,14 +137,14 @@ export function CodeSecurityOverviewExtra() {
               <Link
                 key={s.title}
                 to={s.href}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04)] hover:shadow-[0_12px_28px_rgba(16,24,40,.10)] transition-all flex flex-col"
+                className="group bg-white border border-line rounded-sm p-6 transition-all flex flex-col"
               >
-                <div className="w-10 h-10 rounded-xl grid place-items-center bg-[#EFF4FF]">
-                  <s.icon className="w-5 h-5 text-[#2563EB]" />
+                <div className="w-10 h-10 rounded-xl grid place-items-center bg-brand-tint">
+                  <s.icon className="w-5 h-5 text-brand" />
                 </div>
-                <div className="mt-4 font-display font-bold text-[#0B1220] text-lg">{s.title}</div>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed flex-1">{s.body}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB]">
+                <div className="mt-4 font-display font-bold text-ink text-lg">{s.title}</div>
+                <p className="mt-2 text-sm text-body leading-relaxed flex-1">{s.body}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                   {s.cta} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
                 </span>
               </Link>
@@ -153,20 +153,20 @@ export function CodeSecurityOverviewExtra() {
         </div>
       </section>
 
-      <section id="in-the-console" className="py-24 border-b border-[#E5E9F0] bg-white">
+      <section id="in-the-console" className="py-24 border-b border-line bg-white">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_1.4fr] gap-10 items-center">
           <div>
             <Eyebrow>In the console</Eyebrow>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               The proven findings come first
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               A scan result opens on four numbers: total findings, security issues, hotspots to
               review and the languages found; then the security issues table, with file and line
               for each. Hotspots have their own panel. Every finding opens to the rule's guidance
               and an AI fix prompt you can copy.
             </p>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               Around it: a projects view with a risk score per repository, an alerts list across
               SAST, DAST and SCA, scan history, and trend reports you can export as CSV or PDF.
             </p>
@@ -182,45 +182,45 @@ export function CodeSecurityOverviewExtra() {
         </div>
       </section>
 
-      <section id="code-and-cloud" className="py-24 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="code-and-cloud" className="py-24 border-b border-line bg-surface">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>Code and cloud</Eyebrow>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
-              What is joined today, <span className="gradient-text">and what is not yet</span>
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
+              What is joined today, <span className="">and what is not yet</span>
             </h2>
-            <p className="mt-4 text-[#475569] leading-relaxed">
+            <p className="mt-4 text-body leading-relaxed">
               Code security lives in the same platform as Onam's cloud posture, identity and data
               engines. Here is exactly how far that connection goes today.
             </p>
           </div>
           <div className="mt-12 grid md:grid-cols-2 gap-5">
-            <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6">
-              <div className="font-display font-bold text-[#0B1220] text-lg">Joined today</div>
+            <div className="bg-white border border-line rounded-sm p-6">
+              <div className="font-display font-bold text-ink text-lg">Joined today</div>
               <ul className="mt-4 space-y-3">
                 {joinedToday.map((t) => (
-                  <li key={t} className="flex gap-3 text-sm text-[#334155] leading-relaxed">
-                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#059669]" />
+                  <li key={t} className="flex gap-3 text-sm text-ink leading-relaxed">
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-pass" />
                     <span>{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6">
-              <div className="font-display font-bold text-[#0B1220] text-lg">Not yet</div>
+            <div className="bg-white border border-line rounded-sm p-6">
+              <div className="font-display font-bold text-ink text-lg">Not yet</div>
               <ul className="mt-4 space-y-3">
                 {notYet.map((t) => (
-                  <li key={t} className="flex gap-3 text-sm text-[#334155] leading-relaxed">
-                    <Minus className="w-4 h-4 mt-0.5 shrink-0 text-[#94A3B8]" />
+                  <li key={t} className="flex gap-3 text-sm text-ink leading-relaxed">
+                    <Minus className="w-4 h-4 mt-0.5 shrink-0 text-on-night-muted" />
                     <span>{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <p className="mt-8 text-center text-sm text-[#5A6A80]">
+          <p className="mt-8 text-center text-sm text-caption">
             Full detail is in the{" "}
-            <Link to={DOCS_OVERVIEW} className="text-[#2563EB] underline">
+            <Link to={DOCS_OVERVIEW} className="text-brand underline">
               Code Security documentation
             </Link>
             .
@@ -244,12 +244,12 @@ export function CodeSecuritySubPageExtra({
   label: string;
 }) {
   return (
-    <section id="diagram" className="py-24 border-b border-[#E5E9F0] bg-white">
+    <section id="diagram" className="py-24 border-b border-line bg-white">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center">
           <Eyebrow>The flow, in one picture</Eyebrow>
-          <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
-            How {label} <span className="gradient-text">fits together</span>
+          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
+            How {label} <span className="">fits together</span>
           </h2>
         </div>
         <div className="mt-12 space-y-8">
@@ -259,13 +259,13 @@ export function CodeSecuritySubPageExtra({
         <div className="mt-10 flex flex-wrap justify-center gap-3 text-sm">
           <Link
             to={docsHref}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#DBE7FE] bg-[#EFF4FF] font-semibold text-[#1D4ED8] hover:bg-[#DBE7FE] transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-line bg-brand-tint font-semibold text-brand-hover hover:bg-brand-tint transition"
           >
             Read the docs <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/platform/code-security"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#E5E9F0] bg-white font-semibold text-[#0B1220] hover:border-[#2563EB] transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-line bg-white font-semibold text-ink hover:border-brand transition"
           >
             All of Code Security <ArrowRight className="w-4 h-4" />
           </Link>

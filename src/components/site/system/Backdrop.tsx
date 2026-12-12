@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
  *   tone="night"  dark band: homepage, Why Onam, the five product pages
  *   tone="light"  tinted band: engine, solution, resource and company pages
  *
- * Layers, back to front: tint/glow in the page's colour -> a pattern that says
- * what the page is about -> an optional oversized icon, faint, on the right ->
- * a fade so the next section starts clean. Purely decorative (aria-hidden), no
+ * Layers, back to front: a flat ground (white, or night) -> a pattern that says
+ * what the page is about.
+ * Field Ledger (phase 0): no tint, glow or fade. Purely decorative (aria-hidden), no
  * text, no numbers, so nothing in it can drift from the product.
  */
 export type BackdropPattern = "graph" | "grid" | "dots" | "flow" | "rings";
@@ -78,7 +78,7 @@ function Pattern({ kind, id, stroke, opacity }: { kind: BackdropPattern; id: str
 
 export function Backdrop({
   tone = "light",
-  color = "#2563EB",
+  color = "#084A50",
   pattern = "graph",
   // The oversized faint icon watermark was removed with the colour blobs; the prop stays so callers compile.
   icon: _icon,
@@ -105,30 +105,17 @@ export function Backdrop({
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(180deg, color-mix(in srgb, ${color} 7%, #FFFFFF) 0%, #FFFFFF 85%)`,
+              background: "#FFFFFF",
             }}
           />
         </>
       )}
 
-      {/* The pattern fades out toward the content side and the bottom edge. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          maskImage: "radial-gradient(ellipse 70% 90% at 85% 20%, #000 0%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse 70% 90% at 85% 20%, #000 0%, transparent 75%)",
-        }}
-      >
+      {/* Field Ledger: the pattern sits flat, without a fade (no gradients, plan section F). */}
+      <div className="absolute inset-0">
         <Pattern kind={pattern} id={id} stroke={night ? "#FFFFFF" : color} opacity={night ? 0.09 : 0.16} />
       </div>
 
-
-      <div
-        className="absolute inset-x-0 bottom-0 h-16"
-        style={{
-          background: night ? "linear-gradient(180deg, transparent, rgba(11,18,32,.6))" : "linear-gradient(180deg, transparent, #FFFFFF)",
-        }}
-      />
     </div>
   );
 }

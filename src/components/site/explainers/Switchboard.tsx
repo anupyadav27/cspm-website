@@ -18,11 +18,11 @@ import { CheckCircle2, Circle, AlertTriangle } from "@/components/site/icons";
 export type SwitchItem = { label: string; state: "yes" | "partial" | "auto" | "no" | "info"; body: ReactNode };
 
 const STATE = {
-  yes: { Icon: CheckCircle2, word: "Covered", cls: "text-onam-green" },
-  partial: { Icon: AlertTriangle, word: "Partly covered", cls: "text-[#B45309]" },
-  auto: { Icon: AlertTriangle, word: "Partly automated", cls: "text-[#B45309]" },
-  no: { Icon: Circle, word: "Not covered today", cls: "text-muted-500" },
-  info: { Icon: CheckCircle2, word: "", cls: "text-brand-600" },
+  yes: { Icon: CheckCircle2, word: "Covered", cls: "text-pass" },
+  partial: { Icon: AlertTriangle, word: "Partly covered", cls: "text-medium" },
+  auto: { Icon: AlertTriangle, word: "Partly automated", cls: "text-medium" },
+  no: { Icon: Circle, word: "Not covered today", cls: "text-caption" },
+  info: { Icon: CheckCircle2, word: "", cls: "text-brand-hover" },
 } as const;
 
 export function Switchboard({ title, items }: { title?: string; items: SwitchItem[] }) {
@@ -36,8 +36,8 @@ export function Switchboard({ title, items }: { title?: string; items: SwitchIte
     document.getElementById(`${id}-t-${n}`)?.focus();
   }
   return (
-    <section aria-label={title || "Pick one"} className="my-8 rounded-2xl border border-line bg-white p-4 sm:p-5">
-      {title && <div className="text-[13px] font-semibold text-brand-700">{title}</div>}
+    <section aria-label={title || "Pick one"} className="my-8 rounded-sm border border-line bg-white p-4 sm:p-5">
+      {title && <div className="text-[13px] font-semibold text-brand-hover">{title}</div>}
       <div role="tablist" aria-label={title || "Pick one"} className="mt-3 flex flex-wrap gap-2" onKeyDown={onKey}>
         {items.map((it, k) => {
           const s = STATE[it.state];
@@ -52,7 +52,7 @@ export function Switchboard({ title, items }: { title?: string; items: SwitchIte
               tabIndex={k === i ? 0 : -1}
               onClick={() => setI(k)}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold transition ${
-                k === i ? "bg-ink text-white" : "bg-surface text-navy-600 ring-1 ring-line hover:ring-brand-500"
+                k === i ? "bg-ink text-white" : "bg-surface text-body ring-1 ring-line hover:ring-brand"
               }`}
             >
               <s.Icon className={`h-4 w-4 ${k === i ? "text-white" : s.cls}`} aria-hidden />

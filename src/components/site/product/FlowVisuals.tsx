@@ -7,7 +7,7 @@ import { useReducedMotion } from "./DataFlow";
  * the idea, not data: no counts, no real resource names. Animations: cf-* in src/styles.css.
  */
 
-const INK = "#0B1220";
+const INK = "#16191A";
 
 type Node = {
   x: number;
@@ -24,9 +24,9 @@ function Nodes({ nodes }: { nodes: Record<string, Node> }) {
       {Object.entries(nodes).map(([k, n]) => {
         const red = n.tone === "hot" || n.tone === "target";
         const amber = n.tone === "warn";
-        const stroke = red ? "#DC2626" : amber ? "#D97706" : INK;
-        const fill = red ? "#FEE2E2" : amber ? "#FEF3C7" : "#FFFFFF";
-        const dot = red ? "#DC2626" : amber ? "#D97706" : "#2563EB";
+        const stroke = red ? "#B42318" : amber ? "#8A5A00" : INK;
+        const fill = red ? "#FBECE9" : amber ? "#F7EEDB" : "#FFFFFF";
+        const dot = red ? "#B42318" : amber ? "#8A5A00" : "#084A50";
         return (
           <g key={k}>
             {(red || amber) && <circle cx={n.x} cy={n.y} r="22" fill={dot} className="cf-alarm" />}
@@ -38,7 +38,7 @@ function Nodes({ nodes }: { nodes: Record<string, Node> }) {
               textAnchor="middle"
               fontSize="14"
               fontWeight="700"
-              fill={red ? "#B42318" : amber ? "#92400E" : INK}
+              fill={red ? "#B42318" : amber ? "#8A5A00" : INK}
             >
               {n.label}
             </text>
@@ -72,7 +72,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#94A3B8"
+              stroke="#63676A"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -84,7 +84,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="#DC2626"
+                stroke="#B42318"
                 strokeWidth="3"
                 strokeLinecap="round"
                 className="cf-hot"
@@ -97,7 +97,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               textAnchor={e.anchor ?? "middle"}
               fontSize="13"
               fontWeight="600"
-              fill="#475569"
+              fill="#45494C"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -161,11 +161,11 @@ export function ChokePointGraph() {
           width="80"
           height="22"
           rx="11"
-          fill="#FEF3C7"
-          stroke="#D97706"
+          fill="#F7EEDB"
+          stroke="#8A5A00"
           strokeWidth="1.5"
         />
-        <text x="190" y="191" textAnchor="middle" fontSize="13" fontWeight="700" fill="#92400E">
+        <text x="190" y="191" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8A5A00">
           Choke point
         </text>
       </g>
@@ -174,9 +174,9 @@ export function ChokePointGraph() {
 }
 
 const SEV = [
-  { label: "Medium", cls: "bg-[#FEF7E0] text-[#8A6100] ring-[#F2DC9B]" },
-  { label: "High", cls: "bg-[#FFF1E6] text-[#B54708] ring-[#F9D0AE]" },
-  { label: "Critical", cls: "bg-[#FDECEA] text-[#B42318] ring-[#F5C2BD]" },
+  { label: "Medium", cls: "bg-medium-tint text-medium ring-line" },
+  { label: "High", cls: "bg-medium-tint text-high ring-line" },
+  { label: "Critical", cls: "bg-critical-tint text-critical ring-line" },
 ];
 const CONTEXT = ["Internet exposed", "On an attack path", "Valuable asset"];
 
@@ -196,7 +196,7 @@ export function SeverityRaise() {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="rounded-xl bg-surface p-3 ring-1 ring-line">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-bold uppercase tracking-wide text-muted-500">
+          <span className="text-[12px] font-bold uppercase tracking-wide text-caption">
             Example finding
           </span>
           <span
@@ -207,7 +207,7 @@ export function SeverityRaise() {
           </span>
         </div>
         <div className="mt-2 text-[14px] font-bold text-ink">Storage bucket allows public read</div>
-        <div className="mt-0.5 font-mono text-[12px] text-muted-500">FAIL · rule and resource</div>
+        <div className="mt-0.5 font-mono text-[12px] text-caption">FAIL · rule and resource</div>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {CONTEXT.map((c, k) => (
@@ -215,8 +215,8 @@ export function SeverityRaise() {
             key={c}
             className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 transition-all duration-300 ${
               step > k
-                ? "bg-[#FDECEA] text-[#B42318] ring-[#F5C2BD]"
-                : "bg-white text-muted-500 ring-line"
+                ? "bg-critical-tint text-critical ring-line"
+                : "bg-white text-caption ring-line"
             }`}
           >
             + {c}
@@ -226,11 +226,11 @@ export function SeverityRaise() {
       <div
         className={`flex flex-wrap gap-1.5 transition-opacity duration-500 ${step >= 4 ? "opacity-100" : "opacity-0"}`}
       >
-        <span className="inline-flex items-center gap-1 rounded-full bg-tint-blue px-2.5 py-1 text-[12px] font-semibold text-brand-700">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover">
           <Check className="h-3.5 w-3.5" /> Fix-by date set
         </span>
         <span
-          className={`inline-flex items-center gap-1 rounded-full bg-[#F3E8FF] px-2.5 py-1 text-[12px] font-semibold text-[#6B21A8] transition-opacity duration-500 ${step >= 5 ? "opacity-100" : "opacity-0"}`}
+          className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover transition-opacity duration-500 ${step >= 5 ? "opacity-100" : "opacity-0"}`}
         >
           <Sparkles className="h-3.5 w-3.5" /> AI fix prompt
         </span>
@@ -257,7 +257,7 @@ export function DataStoreRisk() {
               y1="110"
               x2={s.x}
               y2={s.y}
-              stroke="#94A3B8"
+              stroke="#63676A"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -269,7 +269,7 @@ export function DataStoreRisk() {
                 y1="110"
                 x2={s.x}
                 y2={s.y}
-                stroke="#DC2626"
+                stroke="#B42318"
                 strokeWidth="3"
                 strokeLinecap="round"
                 className="cf-hot"
@@ -278,13 +278,13 @@ export function DataStoreRisk() {
             )}
           </g>
         ))}
-        <circle cx="160" cy="110" r="30" fill="#DC2626" className="cf-alarm" />
-        <circle cx="160" cy="110" r="26" fill="#EFF4FF" stroke={INK} strokeWidth="2.2" />
+        <circle cx="160" cy="110" r="30" fill="#B42318" className="cf-alarm" />
+        <circle cx="160" cy="110" r="26" fill="#E3EFEE" stroke={INK} strokeWidth="2.2" />
       </svg>
       {/* HTML on top for crisp icons and the label chips */}
       <div className="absolute inset-0">
         <span
-          className="absolute grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center text-brand-600"
+          className="absolute grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center text-brand-hover"
           style={{ left: "50%", top: `${(110 / 235) * 100}%` }}
         >
           <Database className="h-6 w-6" />
@@ -296,7 +296,7 @@ export function DataStoreRisk() {
           {["PII", "PCI"].map((l, k) => (
             <span
               key={l}
-              className="cf-pop rounded-md bg-[#FDECEA] px-1.5 py-0.5 text-[12px] font-bold text-[#B42318] ring-1 ring-[#F5C2BD]"
+              className="cf-pop rounded-md bg-critical-tint px-1.5 py-0.5 text-[12px] font-bold text-critical ring-1 ring-line"
               style={{ animationDelay: `${0.6 + k * 0.25}s` }}
             >
               {l}
@@ -308,11 +308,11 @@ export function DataStoreRisk() {
           return (
             <span
               key={s.label}
-              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${"top" in s && s.top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.red ? "text-[#B42318]" : "text-ink-2"}`}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${"top" in s && s.top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.red ? "text-critical" : "text-ink"}`}
               style={{ left: `${(s.x / 320) * 100}%`, top: `${(s.y / 235) * 100}%` }}
             >
               <span
-                className={`grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ${s.red ? "ring-[#DC2626] text-[#DC2626]" : "ring-ink text-brand-600"}`}
+                className={`grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ${s.red ? "ring-critical text-critical" : "ring-ink text-brand-hover"}`}
               >
                 <Icon className="h-4 w-4" />
               </span>

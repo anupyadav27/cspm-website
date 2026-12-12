@@ -7,21 +7,21 @@ import { SERVICES, CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD as BY_CLOUD, 
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
 import { AI_PRODUCT } from "@/data/ai-product";
 
-const brand400 = "#818CF8";
-const cyan = "#22D3EE";
-const yellow = "#FACC15";
-const red400 = "#F87171";
-const orange400 = "#FB923C";
-const csmRed = "#EF4444";
-const csmPurple = "#A855F7";
-const csmAmber = "#F59E0B";
-const csmGreen = "#10B981";
-const violet400 = "#A78BFA";
-const blue400 = "#60A5FA";
-const slate300 = "#CBD5E1";
-const slate400 = "#94A3B8";
-const pink400 = "#F472B6";
-const emerald400 = "#34D399";
+const brand400 = "#7CC7C4";
+const cyan = "#7CC7C4";
+const yellow = "#E2B85C";
+const red400 = "#F4978E";
+const orange400 = "#F2A37F";
+const csmRed = "#B42318";
+const csmPurple = "#084A50";
+const csmAmber = "#8A5A00";
+const csmGreen = "#17703A";
+const violet400 = "#7CC7C4";
+const blue400 = "#7CC7C4";
+const slate300 = "#D9D5CC";
+const slate400 = "#63676A";
+const pink400 = "#7CC7C4";
+const emerald400 = "#7FD09B";
 
 export const platformPages: Record<string, ProductPageData> = {
   "code-security": {

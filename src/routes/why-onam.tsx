@@ -65,12 +65,12 @@ function WhyOnam() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-night">
-        <Backdrop tone="night" color="#2563EB" pattern="graph" />
+        <Backdrop tone="night" color="#0B5C63" pattern="graph" />
         <Container className="relative py-20 md:py-28 text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.12em] text-on-night-muted">Why Onam</div>
-          <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-black leading-[1.05] tracking-tight text-white text-balance md:text-6xl">
+          <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white text-balance md:text-6xl">
             Cloud, SaaS and code security on one graph,{" "}
-            <span className="text-[#4D8DFF]">with an AI analyst you can audit.</span>
+            <span className="text-brand-on-dark">with an AI analyst you can audit.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-on-night-muted">
             Most teams stitch this together from separate tools across {CLOUDS} clouds. Onam does it on one
@@ -98,11 +98,11 @@ function WhyOnam() {
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {PROBLEMS.map((p) => (
               <Card key={p.pain} className="flex flex-col p-6">
-                <IconTile icon={p.icon} color="#2563EB" />
+                <IconTile icon={p.icon} color="#0B5C63" />
                 <h3 className="mt-4 font-display text-lg font-bold text-ink">{p.pain}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-body">{p.detail}</p>
                 <div className="mt-5 flex gap-2 border-t border-line pt-4 text-sm font-medium text-ink">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-pass" aria-hidden />
                   {p.answer}
                 </div>
               </Card>
@@ -122,21 +122,21 @@ function WhyOnam() {
               lead={`Every ${AI_PRODUCT} answer links to the query and scan behind it and masks recognised sensitive values. Every fix shows its diff and how to undo it, waits in an approval centre, and runs only after a person approves it. Automatic fixes are off by default.`}
             />
             <Card className="p-6">
-              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-500">Where each agent is today</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-caption">Where each agent is today</div>
               <ul className="mt-3 divide-y divide-line">
                 {agents.map((a) => (
                   <li key={a.id} className="flex items-center justify-between gap-3 py-3">
                     <div>
                       <div className="text-sm font-semibold text-ink">{a.name}</div>
-                      <div className="text-xs text-muted-500">{a.question}</div>
+                      <div className="text-xs text-caption">{a.question}</div>
                     </div>
                     <StatusChip status={a.status} />
                   </li>
                 ))}
               </ul>
               <div className="mt-4 flex flex-wrap gap-4 border-t border-line pt-4 text-sm text-body">
-                <span className="inline-flex items-center gap-1.5"><FileSearch className="h-4 w-4 text-brand-500" aria-hidden /> Evidence on every answer</span>
-                <span className="inline-flex items-center gap-1.5"><Power className="h-4 w-4 text-brand-500" aria-hidden /> Auto-run off by default</span>
+                <span className="inline-flex items-center gap-1.5"><FileSearch className="h-4 w-4 text-brand" aria-hidden /> Evidence on every answer</span>
+                <span className="inline-flex items-center gap-1.5"><Power className="h-4 w-4 text-brand" aria-hidden /> Auto-run off by default</span>
               </div>
             </Card>
           </div>
@@ -163,14 +163,14 @@ function WhyOnam() {
               <a key={c.href} href={c.href} className="group">
                 <Card interactive className="flex items-center justify-between p-5">
                   <span className="font-semibold text-ink">Onam vs {c.name}</span>
-                  <ArrowRight className="h-4 w-4 text-subtle transition group-hover:text-brand-500" aria-hidden />
+                  <ArrowRight className="h-4 w-4 text-subtle transition group-hover:text-brand" aria-hidden />
                 </Card>
               </a>
             ))}
           </div>
-          <p className="mt-6 text-sm text-muted-500">
+          <p className="mt-6 text-sm text-caption">
             Comparisons cover Onam Security. {AI_PRODUCT} is best compared in a demo, on your own cloud.{" "}
-            <Link to="/pricing" className="font-semibold text-brand-500 hover:text-brand-600">
+            <Link to="/pricing" className="font-semibold text-brand hover:text-brand-hover">
               Plans and pricing →
             </Link>
           </p>
@@ -182,7 +182,7 @@ function WhyOnam() {
 
       <Section bordered={false}>
         <Container narrow className="text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink md:text-[40px]">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-[40px]">
             See it on your own cloud.
           </h2>
           <p className="mt-4 text-lg text-body">

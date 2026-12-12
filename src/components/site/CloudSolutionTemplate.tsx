@@ -58,28 +58,28 @@ const CLOUD_ACCENT: Record<string, string> = {
 
 function Hero({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
+    <section className="relative overflow-hidden border-b border-line bg-white">
       <Backdrop
         tone="light"
-        color={CLOUD_ACCENT[data.cloudName] ?? "#2563EB"}
+        color={CLOUD_ACCENT[data.cloudName] ?? "#084A50"}
         pattern="grid"
         icon={data.cloudName === "Kubernetes" ? ContainerIcon : Cloud}
       />
       <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
         <div className="mb-6 flex justify-center">
-          <span className="inline-flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-3 shadow-[0_1px_2px_rgba(16,24,40,.04),0_8px_24px_rgba(16,24,40,.06)]">
-            <CloudLogo name={data.cloudName} height={32} maxWidth={170} nameClassName="text-[16px] font-semibold text-ink-2" />
+          <span className="inline-flex items-center gap-3 rounded-sm border border-line bg-white px-5 py-3">
+            <CloudLogo name={data.cloudName} height={32} maxWidth={170} nameClassName="text-[16px] font-semibold text-ink" />
             <span aria-hidden className="h-6 w-px bg-line" />
-            <span className="inline-flex items-center gap-1.5 font-display text-[16px] font-extrabold text-[#2563EB]">
+            <span className="inline-flex items-center gap-1.5 font-display text-[16px] font-semibold text-brand">
               <CompassMark size={18} /> Onam
             </span>
           </span>
         </div>
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">{data.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{data.breadcrumb}</div>
+        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
           {data.headline}
         </h1>
-        <p className="mt-6 text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
+        <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <BrandButton to="/request-demo" size="lg">Book a live demo <ArrowRight className="w-4 h-4" /></BrandButton>
           <BrandButton href={data.docsHref} size="lg" variant="secondary">How to connect {data.cloudName}</BrandButton>
@@ -91,12 +91,12 @@ function Hero({ data }: { data: CloudSolutionData }) {
 
 function StatStrip({ stats }: { stats: CloudStat[] }) {
   return (
-    <section className="bg-white border-b border-[#E5E9F0]">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-[#E5E9F0]">
+    <section className="bg-white border-b border-line">
+      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-line">
         {stats.map((s, i) => (
           <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-            <div className="text-2xl md:text-3xl font-display font-black text-[#0B1220]">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-[#5A6A80] font-semibold">{s.label}</div>
+            <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
+            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
           </div>
         ))}
       </div>
@@ -127,23 +127,23 @@ function Frameworks({ data }: { data: CloudSolutionData }) {
 
 function SetupSteps({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="bg-[#F8FAFC] border-b border-[#E5E9F0] py-20">
+    <section className="bg-surface border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-3 text-sm font-semibold text-[#1D4ED8]">
-            <CloudLogo name={data.cloudName} height={22} maxWidth={110} nameClassName="text-sm font-semibold text-ink-2" />
+          <div className="inline-flex items-center gap-3 text-sm font-semibold text-brand-hover">
+            <CloudLogo name={data.cloudName} height={22} maxWidth={110} nameClassName="text-sm font-semibold text-ink" />
             <span aria-hidden className="h-4 w-px bg-line" />
             Onboarding
           </div>
-          <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">Connect {data.cloudName} in 3 steps</h2>
-          <p className="mt-3 text-[#475569]">From consent to your first findings, with no agents to install for posture scanning.</p>
+          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">Connect {data.cloudName} in 3 steps</h2>
+          <p className="mt-3 text-body">From consent to your first findings, with no agents to install for posture scanning.</p>
         </div>
         <div className="mt-12 grid md:grid-cols-3 gap-5">
           {data.setupSteps.map((s, i) => (
-            <div key={i} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
-              <div className="w-10 h-10 rounded-full bg-[#2563EB] text-white grid place-items-center font-display font-black">{i + 1}</div>
-              <h3 className="mt-5 font-display font-bold text-[#0B1220] text-lg">{s.title}</h3>
-              <p className="mt-2 text-sm text-[#475569] leading-relaxed">{s.body}</p>
+            <div key={i} className="bg-white border border-line rounded-sm p-6">
+              <div className="w-10 h-10 rounded-full bg-brand text-white grid place-items-center font-display font-semibold">{i + 1}</div>
+              <h3 className="mt-5 font-display font-bold text-ink text-lg">{s.title}</h3>
+              <p className="mt-2 text-sm text-body leading-relaxed">{s.body}</p>
             </div>
           ))}
         </div>
@@ -154,13 +154,13 @@ function SetupSteps({ data }: { data: CloudSolutionData }) {
 
 function Features({ data }: { data: CloudSolutionData }) {
   return (
-    <section className="bg-white border-b border-[#E5E9F0] py-20">
+    <section className="bg-white border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Differentiators
           </div>
-          <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             {data.featuresHeading}
           </h2>
         </div>
@@ -168,7 +168,7 @@ function Features({ data }: { data: CloudSolutionData }) {
           {data.features.map((f) => {
             const Icon = f.icon;
             return (
-              <div key={f.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)] hover:shadow-[0_12px_28px_rgba(16,24,40,.10)] transition-all">
+              <div key={f.title} className="bg-white border border-line rounded-sm p-6 transition-all">
                 <div
                   className="w-12 h-12 rounded-xl grid place-items-center"
                   style={{
@@ -178,8 +178,8 @@ function Features({ data }: { data: CloudSolutionData }) {
                 >
                   <Icon className="w-5 h-5" style={{ color: f.iconColor }} />
                 </div>
-                <h3 className="mt-5 font-display font-bold text-[#0B1220] text-lg">{f.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{f.body}</p>
+                <h3 className="mt-5 font-display font-bold text-ink text-lg">{f.title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{f.body}</p>
               </div>
             );
           })}
@@ -193,14 +193,14 @@ function CTA({ data }: { data: CloudSolutionData }) {
   return (
     <section className="bg-white py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-3xl border border-[#DBE7FE] bg-gradient-to-br from-[#EFF4FF] to-white p-10 md:p-14 text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-[#2563EB] text-white items-center justify-center">
+        <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
+          <div className="inline-flex w-12 h-12 rounded-xl bg-brand text-white items-center justify-center">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h2 className="mt-5 font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             See Onam on your {data.cloudName} environment
           </h2>
-          <p className="mt-4 text-[#475569] max-w-xl mx-auto">
+          <p className="mt-4 text-body max-w-xl mx-auto">
             Connect once with read-only access. Every Onam product you use works from the same discovery, so your
             accounts are connected once.
           </p>
@@ -217,22 +217,22 @@ function CTA({ data }: { data: CloudSolutionData }) {
 function RelatedReading({ items, cloudName }: { items: CloudRelated[]; cloudName: string }) {
   if (!items.length) return null;
   return (
-    <section className="py-20 bg-white border-t border-[#E5E9F0]">
+    <section className="py-20 bg-white border-t border-line">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="font-display font-extrabold text-[#0B1220] text-2xl md:text-3xl tracking-tight">
+        <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
           {cloudName} security — related reading
         </h2>
-        <p className="mt-3 text-[#475569] max-w-2xl">
+        <p className="mt-3 text-body max-w-2xl">
           How the engines behind {cloudName} coverage work, and what the categories actually mean.
         </p>
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((r) => (
             <Link key={r.href} to={r.href} className="group">
-              <div className="h-full bg-white border border-[#E5E9F0] rounded-2xl p-5 shadow-[0_1px_2px_rgba(16,24,40,.04)] hover:shadow-[0_12px_28px_rgba(16,24,40,.10)] transition-all">
-                <div className="font-display font-bold text-[#0B1220] text-[15px] group-hover:text-[#2563EB]">
+              <div className="h-full bg-white border border-line rounded-sm p-5 transition-all">
+                <div className="font-display font-bold text-ink text-[15px] group-hover:text-brand">
                   {r.label}
                 </div>
-                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{r.blurb}</p>
+                <p className="mt-1.5 text-sm text-body leading-relaxed">{r.blurb}</p>
               </div>
             </Link>
           ))}
@@ -293,10 +293,10 @@ export function AcrossThePlatform({
                 <div className="flex items-start gap-4">
                   <IconTile icon={p.icon} color={p.color} />
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-muted-500">{p.stage}</div>
+                    <div className="text-xs font-semibold uppercase tracking-widest text-caption">{p.stage}</div>
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <h3 className="font-display font-bold text-ink text-lg">
-                        <Link to={p.href} className="hover:text-brand-500">
+                        <Link to={p.href} className="hover:text-brand">
                           {p.name}
                         </Link>
                       </h3>
@@ -306,14 +306,14 @@ export function AcrossThePlatform({
                 </div>
                 <p className="mt-4 text-sm text-body leading-relaxed flex-1">{notes[key]}</p>
                 <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                  <Link to={p.href} className="inline-flex items-center gap-1 text-brand-500 hover:underline">
+                  <Link to={p.href} className="inline-flex items-center gap-1 text-brand hover:underline">
                     {key === "security" ? "All security engines" : `About ${p.name}`}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden />
                   </Link>
-                  <Link to={p.docs} className="text-body hover:text-brand-500">
+                  <Link to={p.docs} className="text-body hover:text-brand">
                     Docs
                   </Link>
-                  <Link to="/request-demo" search={{ product: key }} className="text-body hover:text-brand-500">
+                  <Link to="/request-demo" search={{ product: key }} className="text-body hover:text-brand">
                     Book a demo
                   </Link>
                 </div>

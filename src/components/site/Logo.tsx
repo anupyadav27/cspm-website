@@ -1,16 +1,210 @@
+import { createElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
-const BLUE = "#2563EB";
-const NAVY = "#082869";
+// Onam compass dial: one needle, north half solid, south half outlined (Field Ledger, approved 12 Dec 2026).
+// Three candidate drawings live below; the owner picks one at the local review.
+// To swap the mark on the site, change ACTIVE_MARK to "dial", "bearing" or "plate" (one line).
+// Favicons follow with: sh marketing/onam-assets/website-redesign-2026-12/reviews/phase0/logo/gen/swap.sh <id>
+// This mark is the company's mark only. Never use it as the AI assistant's avatar.
+export type MarkId = "dial" | "bearing" | "plate";
+export const ACTIVE_MARK: MarkId = "dial";
 
-export function CompassMark({ size = 18, className }: { size?: number; className?: string }) {
-  // "True North" mark: two-tone four-point star (navy N–S, blue E–W).
+const TEAL = "#0B5C63";
+const TEAL_ON_NIGHT = "#7CC7C4";
+const PAPER = "#F6F4EF";
+const NIGHT = "#121516";
+const INK = "#16191A";
+
+type Tone = "paper" | "night";
+type MarkEl = [
+  tag: "circle" | "line" | "polygon" | "rect",
+  id: string,
+  attrs: Record<string, string>,
+];
+
+// <generated-marks> by marketing/onam-assets/website-redesign-2026-12/reviews/phase0/logo/gen/gen.py.
+// Do not edit by hand. "M" = mark colour, "G" = ground colour.
+const MARKS: Record<MarkId, { regular: MarkEl[]; small: MarkEl[] }> = {
+  dial: {
+    regular: [
+      [
+        "circle",
+        "dial-ring",
+        { cx: "16", cy: "16", r: "13", fill: "none", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-ne",
+        { x1: "25.19", y1: "6.81", x2: "23.78", y2: "8.22", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-se",
+        { x1: "25.19", y1: "25.19", x2: "23.78", y2: "23.78", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-sw",
+        { x1: "6.81", y1: "25.19", x2: "8.22", y2: "23.78", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "tick-nw",
+        { x1: "6.81", y1: "6.81", x2: "8.22", y2: "8.22", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "polygon",
+        "needle",
+        { points: "16,7.5 19,16 16,24.5 13,16", fill: "none", stroke: "M", "stroke-width": "2" },
+      ],
+      ["polygon", "needle-north", { points: "16,7.5 19,16 13,16", fill: "M" }],
+    ],
+    small: [
+      [
+        "circle",
+        "dial-ring",
+        { cx: "16", cy: "16", r: "12.5", fill: "none", stroke: "M", "stroke-width": "3" },
+      ],
+      [
+        "polygon",
+        "needle",
+        { points: "16,8 20,16 16,24 12,16", fill: "none", stroke: "M", "stroke-width": "2.5" },
+      ],
+      ["polygon", "needle-north", { points: "16,8 20,16 12,16", fill: "M" }],
+    ],
+  },
+  bearing: {
+    regular: [
+      [
+        "circle",
+        "dial-ring",
+        { cx: "16", cy: "16", r: "13", fill: "none", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "line",
+        "index-mark",
+        { x1: "16", y1: "3", x2: "16", y2: "5.5", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "polygon",
+        "needle",
+        {
+          points: "19.44,7.69 19.7,17.53 12.56,24.31 12.3,14.47",
+          fill: "none",
+          stroke: "M",
+          "stroke-width": "2",
+        },
+      ],
+      ["polygon", "needle-north", { points: "19.44,7.69 19.7,17.53 12.3,14.47", fill: "M" }],
+    ],
+    small: [
+      [
+        "circle",
+        "dial-ring",
+        { cx: "16", cy: "16", r: "12.5", fill: "none", stroke: "M", "stroke-width": "3" },
+      ],
+      [
+        "line",
+        "index-mark",
+        { x1: "16", y1: "3.5", x2: "16", y2: "4.5", stroke: "M", "stroke-width": "3" },
+      ],
+      [
+        "polygon",
+        "needle",
+        {
+          points: "18.87,9.07 20.16,17.72 13.13,22.93 11.84,14.28",
+          fill: "none",
+          stroke: "M",
+          "stroke-width": "3",
+        },
+      ],
+      ["polygon", "needle-north", { points: "18.87,9.07 20.16,17.72 11.84,14.28", fill: "M" }],
+    ],
+  },
+  plate: {
+    regular: [
+      [
+        "rect",
+        "housing",
+        {
+          x: "2",
+          y: "2",
+          width: "28",
+          height: "28",
+          fill: "none",
+          stroke: "M",
+          "stroke-width": "2",
+        },
+      ],
+      [
+        "circle",
+        "dial-ring",
+        { cx: "16", cy: "16", r: "8.5", fill: "none", stroke: "M", "stroke-width": "2" },
+      ],
+      [
+        "polygon",
+        "needle",
+        { points: "16,6.5 20,16 16,25.5 12,16", fill: "none", stroke: "M", "stroke-width": "2" },
+      ],
+      ["polygon", "needle-north", { points: "16,6.5 20,16 12,16", fill: "M" }],
+    ],
+    small: [
+      ["rect", "housing", { x: "0", y: "0", width: "32", height: "32", fill: "M" }],
+      [
+        "polygon",
+        "needle",
+        {
+          points: "16,4.5 21.5,16 16,27.5 10.5,16",
+          fill: "none",
+          stroke: "G",
+          "stroke-width": "3",
+        },
+      ],
+      ["polygon", "needle-north", { points: "16,4.5 21.5,16 10.5,16", fill: "G" }],
+    ],
+  },
+};
+// </generated-marks>
+
+const SMALL_BELOW = 20; // px: under this the heavier "small" drawing is used
+
+export function CompassMark({
+  size = 18,
+  className,
+  tone = "paper",
+  mark = ACTIVE_MARK,
+}: {
+  size?: number;
+  className?: string;
+  tone?: Tone;
+  mark?: MarkId;
+}) {
+  const colour = tone === "night" ? TEAL_ON_NIGHT : TEAL;
+  const ground = tone === "night" ? NIGHT : PAPER;
+  const els = MARKS[mark][size < SMALL_BELOW ? "small" : "regular"];
   return (
-    <svg width={size} height={size} viewBox="0 0 80 80" className={className} aria-hidden>
-      <polygon points="40,6 48.5,40 40,74 31.5,40" fill={NAVY} />
-      <polygon points="12,40 40,31.5 68,40 40,48.5" fill={BLUE} />
-      <circle cx="40" cy="40" r="3" fill="#FFFFFF" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      className={className}
+      aria-hidden
+      focusable="false"
+    >
+      {els.map(([tag, id, attrs]) => {
+        const props: Record<string, string> = { key: id };
+        for (const [k, v] of Object.entries(attrs)) {
+          const name = k.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+          props[name] = v === "M" ? colour : v === "G" ? ground : v;
+        }
+        if (attrs.stroke && tag !== "circle") {
+          props.strokeLinecap = "square";
+          props.strokeLinejoin = "miter";
+          props.strokeMiterlimit = "10";
+        }
+        return createElement(tag, props);
+      })}
     </svg>
   );
 }
@@ -19,24 +213,25 @@ export function Logo({
   className,
   stacked = false,
   size = "md",
+  tone = "paper",
 }: {
   className?: string;
   stacked?: boolean;
   size?: "sm" | "md" | "lg";
+  tone?: Tone;
 }) {
-  const wordSize =
-    size === "lg" ? "text-2xl" : size === "sm" ? "text-base" : "text-xl";
-  const mark = size === "lg" ? 28 : size === "sm" ? 18 : 23;
+  const wordSize = size === "lg" ? "text-2xl" : size === "sm" ? "text-base" : "text-xl";
+  const mark = size === "lg" ? 28 : size === "sm" ? 20 : 24;
 
-  // Wordmark is "Onam" (owner decision 2026-10-07). Since 17 Nov 2026 Onam sells Onam
-  // Security, with Onam AI; the company stays Onam Security, Inc.
+  // Wordmark is "Onam" (owner decision 2026-10-07), set in the display face (Field Ledger: Newsreader 600).
+  // Since 17 Nov 2026 Onam sells Onam Security, with Onam AI; the company stays Onam Security, Inc.
   return (
     <Link to="/" aria-label="Onam home" className={cn("inline-flex items-center group", className)}>
       <div className={cn("flex", stacked ? "flex-col items-start gap-1" : "items-center gap-2")}>
-        <CompassMark size={mark} />
+        <CompassMark size={mark} tone={tone} />
         <span
-          className={cn("font-display font-extrabold tracking-tight leading-none", wordSize)}
-          style={{ color: BLUE }}
+          className={cn("font-display font-semibold leading-none tracking-[-0.005em]", wordSize)}
+          style={{ color: tone === "night" ? PAPER : INK }}
         >
           Onam
         </span>

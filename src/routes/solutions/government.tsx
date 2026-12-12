@@ -134,20 +134,20 @@ export const Route = createFileRoute("/solutions/government")({
   component: GovernmentPage,
 });
 
-const eyebrow = "inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]";
-const h2 = "mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight";
-const card = "bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]";
+const eyebrow = "inline-flex items-center gap-2 text-sm font-semibold text-brand-hover";
+const h2 = "mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight";
+const card = "bg-white border border-line rounded-sm p-6 ";
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-      <Backdrop tone="light" color="#4F46E5" pattern="rings" icon={Building2} />
+    <section className="relative overflow-hidden border-b border-line bg-white">
+      <Backdrop tone="light" color="#084A50" pattern="rings" icon={Building2} />
       <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">{governmentData.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{governmentData.breadcrumb}</div>
+        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
           FedRAMP ConMon tools: continuous monitoring evidence, re-checked on every scan
         </h1>
-        <p className="mt-6 text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed">
+        <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">
           Onam covers the cloud-configuration part of FedRAMP continuous monitoring: findings mapped to NIST 800-53
           Rev 5, NIST 800-171 and the FedRAMP Moderate and High baselines, re-checked on every scan across the cloud
           accounts in your boundary, with evidence your team exports into the monthly package.
@@ -163,12 +163,12 @@ function Hero() {
 
 function DirectAnswer() {
   return (
-    <section className="bg-white border-b border-[#E5E9F0] py-16">
+    <section className="bg-white border-b border-line py-16">
       <div className="max-w-3xl mx-auto px-6">
         <div className={eyebrow}>The short answer</div>
         <h2 className={h2}>What is FedRAMP ConMon (continuous monitoring)?</h2>
-        <p className="mt-5 text-lg text-[#334155] leading-relaxed">{DIRECT_ANSWER}</p>
-        <p className="mt-4 text-sm text-[#5A6A80] leading-relaxed">
+        <p className="mt-5 text-lg text-ink leading-relaxed">{DIRECT_ANSWER}</p>
+        <p className="mt-4 text-sm text-caption leading-relaxed">
           Sources: the{" "}
           <a className="underline" href="https://www.fedramp.gov/resources/documents/Continuous_Monitoring_Playbook.pdf" rel="noopener" target="_blank">
             FedRAMP Continuous Monitoring Playbook
@@ -187,12 +187,12 @@ function DirectAnswer() {
 
 function StatStrip() {
   return (
-    <section className="bg-white border-b border-[#E5E9F0]">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid divide-x divide-[#E5E9F0] grid-cols-2 md:grid-cols-4">
+    <section className="bg-white border-b border-line">
+      <div className="max-w-7xl mx-auto px-6 py-10 grid divide-x divide-line grid-cols-2 md:grid-cols-4">
         {governmentData.stats.map((s, i) => (
           <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-            <div className="text-2xl md:text-3xl font-display font-black text-[#0B1220]">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-[#5A6A80] font-semibold">{s.label}</div>
+            <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
+            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
           </div>
         ))}
       </div>
@@ -202,28 +202,28 @@ function StatStrip() {
 
 function DeliverablesTable() {
   return (
-    <section id="conmon-deliverables" className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-20 scroll-mt-20">
+    <section id="conmon-deliverables" className="bg-surface border-b border-line py-20 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
           <div className={eyebrow}>ConMon deliverables</div>
           <h2 className={h2}>FedRAMP ConMon deliverables: what Onam provides and what it does not</h2>
-          <p className="mt-4 text-[#475569] leading-relaxed">
+          <p className="mt-4 text-body leading-relaxed">
             Onam is one tool in a ConMon stack, not the whole stack. This is where it helps, deliverable by
             deliverable, and where your team, your scanners and your 3PAO still do the work.
           </p>
-          <p className="mt-3 text-[#475569] leading-relaxed">
+          <p className="mt-3 text-body leading-relaxed">
             The rows follow the Rev5 process in FedRAMP&rsquo;s legacy documentation, which FedRAMP keeps for
             reference while its Consolidated Rules for 2026 take effect (mandatory from 1 January 2027). What
             changes is in our guide to{" "}
-            <Link to="/resources/blog/$slug" params={{ slug: "fedramp-continuous-monitoring-2026" }} className="font-semibold text-[#0B1220] underline">
+            <Link to="/resources/blog/$slug" params={{ slug: "fedramp-continuous-monitoring-2026" }} className="font-semibold text-ink underline">
               FedRAMP continuous monitoring in 2026
             </Link>
             .
           </p>
         </div>
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E5E9F0] bg-white">
+        <div className="mt-10 overflow-x-auto rounded-sm border border-line bg-white">
           <table className="w-full min-w-[760px] text-sm text-left">
-            <thead className="bg-[#F1F5F9] text-[#0B1220]">
+            <thead className="bg-paper-2 text-ink">
               <tr>
                 <th scope="col" className="px-4 py-3 font-display font-bold">Deliverable</th>
                 <th scope="col" className="px-4 py-3 font-display font-bold">What FedRAMP asks</th>
@@ -231,10 +231,10 @@ function DeliverablesTable() {
                 <th scope="col" className="px-4 py-3 font-display font-bold">What Onam does not do</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E9F0] text-[#475569] align-top">
+            <tbody className="divide-y divide-line text-body align-top">
               {DELIVERABLES.map((r) => (
                 <tr key={r.deliverable}>
-                  <th scope="row" className="px-4 py-4 font-semibold text-[#0B1220]">{r.deliverable}</th>
+                  <th scope="row" className="px-4 py-4 font-semibold text-ink">{r.deliverable}</th>
                   <td className="px-4 py-4 leading-relaxed">{r.fedramp}</td>
                   <td className="px-4 py-4 leading-relaxed">{r.onam}</td>
                   <td className="px-4 py-4 leading-relaxed">{r.notOnam}</td>
@@ -250,7 +250,7 @@ function DeliverablesTable() {
 
 function UseCases() {
   return (
-    <section className="bg-white border-b border-[#E5E9F0] py-20">
+    <section className="bg-white border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
           <div className={eyebrow}>Use cases</div>
@@ -270,8 +270,8 @@ function UseCases() {
                 >
                   <Icon className="w-5 h-5" style={{ color: u.iconColor }} />
                 </div>
-                <h3 className="mt-5 font-display font-bold text-[#0B1220] text-lg">{u.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{u.body}</p>
+                <h3 className="mt-5 font-display font-bold text-ink text-lg">{u.title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{u.body}</p>
               </div>
             );
           })}
@@ -283,7 +283,7 @@ function UseCases() {
 
 function Regulations() {
   return (
-    <section className="bg-[#F8FAFC] border-b border-[#E5E9F0] py-20">
+    <section className="bg-surface border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
           <div className={eyebrow}>Compliance</div>
@@ -291,9 +291,9 @@ function Regulations() {
         </div>
         <div className="mt-10 grid md:grid-cols-2 gap-4">
           {governmentData.regulations.map((r) => (
-            <div key={r.name} className="border border-[#E5E9F0] rounded-xl p-5 bg-white">
-              <h3 className="font-display font-bold text-[#0B1220]">{r.name}</h3>
-              <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{r.note}</p>
+            <div key={r.name} className="border border-line rounded-xl p-5 bg-white">
+              <h3 className="font-display font-bold text-ink">{r.name}</h3>
+              <p className="mt-1.5 text-sm text-body leading-relaxed">{r.note}</p>
             </div>
           ))}
         </div>
@@ -304,7 +304,7 @@ function Regulations() {
 
 function WhyChoose() {
   return (
-    <section className="bg-white border-b border-[#E5E9F0] py-20">
+    <section className="bg-white border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
           <div className={eyebrow}>Why Onam</div>
@@ -312,13 +312,13 @@ function WhyChoose() {
         </div>
         <div className="mt-12 grid md:grid-cols-2 gap-4">
           {governmentData.whyChoose.map((f) => (
-            <div key={f.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 flex gap-4 items-start">
-              <div className="w-10 h-10 rounded-lg bg-[#EFF4FF] grid place-items-center shrink-0">
-                <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
+            <div key={f.title} className="bg-white border border-line rounded-sm p-6 flex gap-4 items-start">
+              <div className="w-10 h-10 rounded-lg bg-brand-tint grid place-items-center shrink-0">
+                <CheckCircle2 className="w-5 h-5 text-brand" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-[#0B1220]">{f.title}</h3>
-                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{f.body}</p>
+                <h3 className="font-display font-bold text-ink">{f.title}</h3>
+                <p className="mt-1.5 text-sm text-body leading-relaxed">{f.body}</p>
               </div>
             </div>
           ))}
@@ -331,7 +331,7 @@ function WhyChoose() {
 function Faqs() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-white border-b border-[#E5E9F0] py-20">
+    <section className="bg-white border-b border-line py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
       <div className="max-w-3xl mx-auto px-6">
         <div className="text-center">
@@ -342,22 +342,22 @@ function Faqs() {
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="bg-white border border-[#E5E9F0] rounded-xl overflow-hidden">
+              <div key={f.q} className="bg-white border border-line rounded-xl overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition"
+                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-surface transition"
                 >
-                  <span className="font-display font-semibold text-[#0B1220]">{f.q}</span>
+                  <span className="font-display font-semibold text-ink">{f.q}</span>
                   <span
                     className={cn(
-                      "shrink-0 w-7 h-7 rounded-full grid place-items-center border border-[#E5E9F0] text-[#475569] transition-transform",
-                      isOpen && "rotate-45 border-[#2563EB] text-[#2563EB] bg-[#EFF4FF]",
+                      "shrink-0 w-7 h-7 rounded-full grid place-items-center border border-line text-body transition-transform",
+                      isOpen && "rotate-45 border-brand text-brand bg-brand-tint",
                     )}
                   >
                     +
                   </span>
                 </button>
-                {isOpen && <div className="px-6 pb-6 text-[#475569] leading-relaxed">{f.a}</div>}
+                {isOpen && <div className="px-6 pb-6 text-body leading-relaxed">{f.a}</div>}
               </div>
             );
           })}
@@ -371,14 +371,14 @@ function CTA() {
   return (
     <section className="bg-white py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-3xl border border-[#DBE7FE] bg-gradient-to-br from-[#EFF4FF] to-white p-10 md:p-14 text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-[#2563EB] text-white items-center justify-center">
+        <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
+          <div className="inline-flex w-12 h-12 rounded-xl bg-brand text-white items-center justify-center">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h2 className="mt-5 font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             See Onam on your government cloud
           </h2>
-          <p className="mt-4 text-[#475569] max-w-xl mx-auto">
+          <p className="mt-4 text-body max-w-xl mx-auto">
             Security evidence mapped to your frameworks, one inventory of what you run, cost you can attribute, and a
             recovery plan you can check, all in one platform.
           </p>

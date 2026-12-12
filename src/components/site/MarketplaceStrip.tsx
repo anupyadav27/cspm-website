@@ -14,10 +14,10 @@ function Tile({ m }: { m: (typeof MARKETPLACES)[number] }) {
   const Icon = live || !m.partner ? ShoppingBag : Handshake;
   const body = (
     <>
-      <Icon className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
+      <Icon className="h-5 w-5 shrink-0 text-brand" aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block font-semibold text-ink">{live || !m.partner ? m.name : m.partner.label}</span>
-        <span className={cn("mt-0.5 inline-flex items-center gap-1 text-xs font-semibold", live ? "text-[#047857]" : "text-muted-500")}>
+        <span className={cn("mt-0.5 inline-flex items-center gap-1 text-xs font-semibold", live ? "text-pass" : "text-caption")}>
           {live ? (
             <>
               Available now <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -35,9 +35,9 @@ function Tile({ m }: { m: (typeof MARKETPLACES)[number] }) {
       </span>
     </>
   );
-  const cls = "flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4";
+  const cls = "flex items-center gap-3 rounded-sm border border-line bg-white px-5 py-4";
   return href ? (
-    <a href={href} target="_blank" rel="noopener" className={cn(cls, "transition hover:border-brand-500/40 hover:shadow-[0_12px_28px_rgba(16,24,40,.08)]")}>
+    <a href={href} target="_blank" rel="noopener" className={cn(cls, "transition hover:border-brand/40 ")}>
       {body}
     </a>
   ) : (
@@ -77,16 +77,16 @@ export function MarketplaceStrip({ tone = "white" }: { tone?: "white" | "surface
 /** One line, for the footer. */
 export function MarketplaceLine({ className }: { className?: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-500", className)}>
-      <span className="font-semibold text-ink-2">Cloud marketplaces:</span>
+    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-caption", className)}>
+      <span className="font-semibold text-ink">Cloud marketplaces:</span>
       {MARKETPLACES.map((m, i) => (
         <span key={m.key} className="inline-flex items-center gap-1">
           {m.url ? (
-            <a href={m.url} target="_blank" rel="noopener" className="inline-flex min-h-6 items-center font-medium text-brand-500 hover:text-brand-600">
+            <a href={m.url} target="_blank" rel="noopener" className="inline-flex min-h-6 items-center font-medium text-brand hover:text-brand-hover">
               {m.name}
             </a>
           ) : m.partner ? (
-            <a href={m.partner.url} target="_blank" rel="noopener" className="inline-flex min-h-6 items-center font-medium text-brand-500 hover:text-brand-600">
+            <a href={m.partner.url} target="_blank" rel="noopener" className="inline-flex min-h-6 items-center font-medium text-brand hover:text-brand-hover">
               {m.partner.label}
             </a>
           ) : (
