@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { FaqRows } from "@/components/site/ledger/RuledFaq";
 
 /**
  * :::faq Questions customers ask
@@ -9,29 +10,14 @@ import { type ReactNode } from "react";
  * :::
  *
  * Each `### ` line is a question; the markdown under it is the answer.
- * Pages that contain one also emit FAQPage JSON-LD (see faqJsonLd in Prose.tsx).
+ * Pages that contain one also emit FAQPage JSON-LD (see faqJsonLd in Prose.tsx), so this renders the ruled rows of
+ * RuledFaq without a schema block of its own (phase 2 SPEC 4: one FAQ look, one FAQPage per page).
  */
 export function FaqList({ title, items }: { title?: string; items: { q: string; a: ReactNode }[] }) {
   return (
     <section aria-label={title || "Frequently asked questions"} className="my-8">
-      {title && <h3 className="font-display font-bold text-lg text-ink mb-3">{title}</h3>}
-      <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
-        {items.map((it, i) => (
-          <details key={i} className="group" open={i === 0}>
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-[15.5px] font-semibold text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
-              <span>{it.q}</span>
-              <svg
-                aria-hidden
-                viewBox="0 0 16 16"
-                className="mt-1 h-4 w-4 shrink-0 text-caption transition-transform group-open:rotate-45"
-              >
-                <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </summary>
-            <div className="px-5 pb-1 [&_p]:text-[15px]">{it.a}</div>
-          </details>
-        ))}
-      </div>
+      {title && <h3 className="mb-3 font-display text-xl font-medium text-ink">{title}</h3>}
+      <FaqRows faqs={items} />
     </section>
   );
 }

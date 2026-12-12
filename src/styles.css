@@ -151,6 +151,8 @@
   --text-7xl: 56px;  --text-7xl--line-height: 60px;
   --text-8xl: 56px;  --text-8xl--line-height: 60px;
   --text-9xl: 56px;  --text-9xl--line-height: 60px;
+  /* H1 at 375 only (phase 2 SPEC 8.3): 34/37. */
+  --text-h1-sm: 34px; --text-h1-sm--line-height: 37px;
 
   /* One radius. Status tags are square-cornered too. */
   --radius-xs: 2px;
