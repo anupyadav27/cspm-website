@@ -111,7 +111,7 @@ const DATA = [
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 lg:py-2 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function AuditScanPage() {
   return (
@@ -120,7 +120,7 @@ function AuditScanPage() {
         <Backdrop tone="light" color="#084A50" pattern="grid" icon={ScanSearch} />
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-6 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
@@ -365,7 +365,8 @@ function AuditForm() {
   const a11y = (key: string) => fieldA11y(`audit-${key}`, errors[key]);
 
   return (
-    <div className="bg-white border border-line rounded-sm p-6 sm:p-8">
+    <div className="bg-white border border-line rounded-sm p-6 sm:p-8 lg:p-6">
+      {/* Phase 2 B1: at lg the form is tighter so its submit ends above the consent strip at 1440 x 900. Layout only. */}
       {submitted ? (
         <div className="text-center py-8" role="status">
           <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
@@ -378,7 +379,7 @@ function AuditForm() {
           </p>
         </div>
       ) : (
-        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5 lg:space-y-3" noValidate>
           <div aria-live="polite" className="sr-only">
             {errorSummary(Object.keys(errors).filter((k) => k !== "submit").length)}
           </div>
@@ -468,7 +469,7 @@ function AuditForm() {
             <textarea
               id="audit-message"
               {...field("message")}
-              rows={3}
+              rows={2}
               placeholder="Frameworks you report against, an audit coming up, or a worry you want checked."
               className={cn(inputCls, "border-line")}
             />

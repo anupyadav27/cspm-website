@@ -49,6 +49,8 @@ export function ConsentBanner() {
   const [consent, setConsent] = useState<Resolved>("unknown");
   /** Reopened from "Cookie settings": shows the current choice while it is open. */
   const [reopened, setReopened] = useState(false);
+  /** Below 768 px: whether the full wording is open (one tap from the short line). */
+  const [details, setDetails] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -104,7 +106,15 @@ export function ConsentBanner() {
   // Equal weight is a legal requirement, not a style choice: if declining is visibly
   // harder than accepting, the consent is not freely given. Both are secondary buttons.
   const choice =
-    "inline-flex h-11 min-w-[6.5rem] items-center justify-center rounded-sm border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition hover:bg-paper-2 active:bg-brand-tint focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+    "inline-flex h-11 min-w-[4.5rem] items-center justify-center rounded-sm border border-line-strong bg-white px-3 text-sm md:min-w-[6.5rem] md:px-4 font-semibold text-ink transition hover:bg-paper-2 active:bg-brand-tint focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+  const full =
+    "We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing loads. Change your mind any time in Cookie settings.";
+  const currentNote = current && (
+    <span className="ml-2 font-semibold text-ink">
+      Current choice: {current === "granted" ? "Accepted" : "Declined"}
+    </span>
+  );
 
   return (
     <section
@@ -113,26 +123,34 @@ export function ConsentBanner() {
       data-consent-banner=""
       className="fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-paper print:hidden"
     >
-      <div className="mx-auto flex max-w-[75rem] flex-col gap-2 px-4 pb-3 pt-[11px] md:flex-row md:items-center md:justify-between md:gap-6 md:py-[9.5px]">
-        <p className="text-sm text-body">
-          We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing
-          loads. Change your mind any time in Cookie settings.
-          {current && (
-            <span className="ml-2 font-semibold text-ink">
-              Current choice: {current === "granted" ? "Accepted" : "Declined"}
-            </span>
-          )}
-          <Link to="/company/privacy" className="ledger-link ml-4 hidden md:inline">
+      {/* Below 768 px (plan B1: at most 100 px at 375): one short line, then Details, Privacy policy, Decline and
+          Accept on one row. Details opens the SME's full sentence in one tap. From 768 px the full sentence shows. */}
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-1 px-4 pb-2 pt-2 md:flex-row md:items-center md:justify-between md:gap-6 md:py-[9.5px]">
+        <p className="text-sm text-body md:hidden">
+          {details ? full : "We use Google Analytics only if you accept."}
+          {currentNote}
+        </p>
+        <p className="hidden text-sm text-body md:block">
+          {full}
+          {currentNote}
+          <Link to="/company/privacy" className="ledger-link ml-4">
             Privacy policy
           </Link>
         </p>
         <div className="flex items-center justify-between gap-2 md:justify-end md:gap-3">
-          <Link
-            to="/company/privacy"
-            className="ledger-link inline-flex min-h-11 items-center text-sm md:hidden"
-          >
-            Privacy policy
-          </Link>
+          <div className="flex items-center gap-3 md:hidden">
+            <button
+              type="button"
+              aria-expanded={details}
+              onClick={() => setDetails((d) => !d)}
+              className="ledger-link inline-flex min-h-11 items-center text-sm"
+            >
+              Details
+            </button>
+            <Link to="/company/privacy" className="ledger-link inline-flex min-h-11 items-center text-sm">
+              Privacy policy
+            </Link>
+          </div>
           <div className="flex gap-2 md:gap-3">
             <button type="button" onClick={() => decide("denied")} className={choice}>
               Decline

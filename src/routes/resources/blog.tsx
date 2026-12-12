@@ -47,11 +47,12 @@ function BlogIndex() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pt-12">
-        <div className="flex flex-wrap gap-2">
+        {/* Phase 2 B1: one scrolling row on phones so the filters stay above the consent strip at 375. Layout only. */}
+        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           <button
             onClick={() => setActive(null)}
             aria-pressed={active === null}
-            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
+            className={`shrink-0 px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
               active === null
                 ? "bg-brand text-white border-brand"
                 : "bg-white text-ink border-line hover:border-line-strong"
@@ -64,7 +65,7 @@ function BlogIndex() {
               key={c}
               onClick={() => setActive(c)}
               aria-pressed={active === c}
-              className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
+              className={`shrink-0 px-3.5 py-1.5 rounded-sm text-xs font-semibold border transition ${
                 active === c
                   ? "bg-brand text-white border-brand"
                   : "bg-white text-ink border-line hover:border-line-strong"

@@ -60,6 +60,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           This website uses Google Analytics 4 to understand which pages are useful — which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
         </p>
         <p className="mt-2">
+          The cookie notice on this website reads: &ldquo;We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing loads. Change your mind any time in Cookie settings.&rdquo;
+        </p>
+        <p className="mt-2">
           <strong className="text-ink">It does not load unless you accept it.</strong> On your first visit you are asked to accept or decline, and nothing analytics-related is requested or stored before you answer. Declining is a single click, the same as accepting. If you decline, no Google Analytics script is loaded, no cookies are set, and the site works exactly as it otherwise would. Your choice is remembered in your browser's local storage, with the date you made it, and you are asked again after 12 months.
         </p>
         <p className="mt-2">
