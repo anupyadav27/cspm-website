@@ -24,7 +24,7 @@ export const Route = createFileRoute("/docs/$")({
     return seo({
       title: `${article.title} | Onam docs`,
       description:
-        article.description || descriptionFromMarkdown(article.body) || `${article.title} — Onam documentation.`,
+        article.description || descriptionFromMarkdown(article.body) || `${article.title}: Onam documentation.`,
       path: `/docs/${article.slug}`,
     });
   },

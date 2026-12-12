@@ -702,7 +702,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Onam finds AI-specific resources through read-only APIs: on AWS, SageMaker endpoints and notebooks, and Amazon Bedrock knowledge bases (inventory only); on Azure, Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces; on Google Cloud, Vertex AI endpoints, datasets and Workbench instances.",
       "In each connected Kubernetes cluster, a classifier recognises self-hosted AI (model servers, notebooks and vector databases, such as Ollama, Jupyter and Qdrant), adds it to the inventory and checks whether it is exposed without a login in front of it (shown live for a NodePort Service). Clusters are read through a read-only ServiceAccount.",
       "An AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam already builds for your container images.",
-      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
+      "Cloud AI resources are evaluated against AI-native rules, such as direct internet access and encryption on SageMaker notebooks, placement of SageMaker models in a VPC, public access and key-based sign-in on Azure AI services, and customer-managed keys on Vertex AI Workbench instances and datasets. Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Identity risk is shown where the IAM engine has recorded that identity's access.",
       "AI findings appear in an AI Security area of the console with Inventory, Findings, Compliance, Coverage and Settings tabs (the AI Overview tab is not available yet), and can be exported from the AI Security Findings tab (CSV, PDF). Onam checks configuration and does not attack-test models. Prompt-text detection is not available yet; its setting is off by default.",
     ],
@@ -800,7 +800,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "What is not discovered yet?",
-        a: "Not discovered yet: Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow; Amazon Bedrock AgentCore. Not in the AI inventory yet: Azure Machine Learning compute, Azure AI Search and Google Model Armor templates. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
+        a: "Not discovered yet: Vertex AI Agent Engine, Agent Builder and Conversational Agents, Colab Enterprise execution jobs, Document AI and Dialogflow; Amazon Bedrock AgentCore. Not in the AI inventory yet: Azure Machine Learning compute and Azure AI Search. AI services on Oracle Cloud, Alibaba Cloud and IBM Cloud are not covered. The OpenAI platform itself is not connected: use of the OpenAI API shows up only as a library in the AI bill of materials, from your container images.",
       },
       {
         q: "What does the Coverage tab tell me?",
@@ -941,14 +941,14 @@ export const platformPages: Record<string, ProductPageData> = {
     headline: "A model is only as risky as what it can reach. See the identity and the data.",
     metaDescription:
       "The identity AI runs as and AI-to-data links: SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to their identity, and the S3 buckets each Bedrock knowledge base reads from.",
-    sub: "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Guardrail checks show whether a provider guardrail is in place. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
+    sub: "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, and each Amazon Bedrock knowledge base to the S3 buckets it reads from. Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access.",
     painPoint:
       "An AI agent gets a role with administrator access just for the demo, reads a bucket nobody has classified, and nothing filters its prompts. Each setting looks harmless on its own. Together they turn a prompt-injection problem into an account takeover.",
     mechanism: [
       "Onam links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as.",
       "Identity risk is shown where the IAM engine has recorded that identity's access.",
       "For each Amazon Bedrock knowledge base, Onam records which S3 buckets it reads from, as a link from the knowledge base's configuration.",
-      "Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Onam does not send prompts to your models or call them.",
+      "Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Onam does not send prompts to your models or call them.",
     ],
     whatYouGet: [
       "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as",
@@ -1699,19 +1699,19 @@ export const platformPages: Record<string, ProductPageData> = {
     label: "AI Assistant",
     question: "Can I just ask what my security posture looks like?",
     headline: "An AI assistant that answers security questions from your own findings, with citations.",
-    sub: "The AI assistant is a multi-agent system with domain specialists (IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more). Each one can query your real findings instead of guessing from a document.",
+    sub: "The AI assistant covers IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more. It queries your real findings instead of guessing from a document.",
     painPoint:
       "The answer to 'which of our production databases are exposed to the internet and hold customer data' exists in your platform. Getting it out means knowing which console to open, which filters to combine, and how the data model joins databases to classification to network reachability. So the question gets asked in Slack, someone digs out the answer by hand, and the next person asks it again next month.",
     mechanism: [
-      "An orchestrator interprets your question and routes it to the domain specialists that can answer it, often several at once for a cross-domain question.",
-      "Each specialist queries your live findings through the same APIs the console uses, scoped to your tenant and your permissions.",
+      "The assistant interprets your question and looks across every area it touches, often several at once for a cross-domain question.",
+      "The assistant queries your live findings through the same APIs the console uses, scoped to your tenant and your permissions.",
       "Answers cite the findings they were derived from, so every claim links back to the specific resource, rule, and severity behind it.",
-      "Cross-domain questions are composed from several specialists. An exposure question, for example, joins network, data, and identity results into one answer.",
+      "Cross-domain questions are composed from several areas. An exposure question, for example, joins network, data, and identity results into one answer.",
       "The assistant reads; it does not change your cloud. Remediation is proposed as a reviewable action, never executed silently.",
     ],
     whatYouGet: [
       "Natural-language querying across every engine's findings",
-      "Domain specialists: IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security, and findings",
+      "Areas covered: IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security, and findings",
       "Cited answers: every claim links to the underlying finding",
       "Cross-domain synthesis in a single question",
       "Tenant-scoped and permission-scoped: the assistant sees only what you can see",
@@ -1734,7 +1734,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can it see other tenants' data?",
-        a: "No. Every specialist query is scoped to your tenant and to your user's permissions, using the same authorisation path as the console.",
+        a: "No. Every assistant query is scoped to your tenant and to your user's permissions, using the same authorisation path as the console.",
       },
     ],
     related: [

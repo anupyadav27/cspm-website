@@ -12,7 +12,7 @@ import { AlertTriangle, CheckCircle2, Cpu, LockOpen, Server } from "@/components
 const MODELS = [
   { name: "support-assistant", type: "Bedrock agent", seen: "Guardrail in place", status: "ok" as const },
   { name: "chat-prod", type: "Azure OpenAI deployment", seen: "Content filter in place", status: "ok" as const },
-  { name: "pricing-model", type: "Vertex AI endpoint", seen: "Model Armor in place", status: "ok" as const },
+  { name: "pricing-model", type: "Vertex AI endpoint", seen: "Guardrail in place", status: "ok" as const },
   { name: "llm-gpu", type: "Ollama on Kubernetes", seen: "Open, no login in front", status: "critical" as const },
 ];
 
@@ -82,7 +82,7 @@ export function GuardrailXray() {
         ))}
       </ul>
       <figcaption className="mt-2 text-[13px] text-on-night-muted">
-        Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam also checks whether a self-hosted server is exposed with no login in front.
+        Onam checks whether the provider guardrails are in place on your AI services. Onam also checks whether a self-hosted server is exposed with no login in front.
       </figcaption>
     </figure>
   );

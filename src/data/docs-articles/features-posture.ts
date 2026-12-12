@@ -554,7 +554,7 @@ Each incident type ships with a response playbook:
 2. **Investigation** — a linked audit-log query pulls the full event timeline for the entities involved
 3. **Remediation** — the posture findings that contributed to the incident, with fix guidance from the [CSPM](/docs/features/cspm) engine
 
-Response is guidance. Onam does not take containment actions for you: it does not quarantine roles, revoke sessions or block IP addresses. CDR's cloud access is read-only, and your team carries out the response.
+Response is guidance. Onam Security does not take containment actions for you: it does not quarantine roles, revoke sessions or block IP addresses. CDR's cloud access is read-only, and your team carries out the response.
 
 Because CDR shares the platform's asset and identity inventory, every incident is pre-enriched with posture context: the role's entitlements from [CIEM](/docs/features/ciem), the resource's exposure from [Network Security](/docs/features/network-security), and its position on any [attack path](/docs/features/attack-path).
 

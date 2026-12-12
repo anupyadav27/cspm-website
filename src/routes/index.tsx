@@ -71,7 +71,7 @@ const PLATFORM_FAQ = [
   },
   {
     q: "What does AI-SPM cover?",
-    a: "The AI in your estate: an AI inventory and an AI bill of materials built from the SBOMs of your container images, which S3 buckets your Amazon Bedrock knowledge bases read from, and, being verified, AI apps found in connected Google Workspace tenants. Self-hosted AI on Kubernetes is found and checked for exposure. Onam shows whether a provider guardrail is in place and raises findings for AI agents with admin or wide write access.",
+    a: "The AI in your estate: an AI inventory and an AI bill of materials built from the SBOMs of your container images, which S3 buckets your Amazon Bedrock knowledge bases read from, and, being verified, AI apps found in connected Google Workspace tenants. Self-hosted AI on Kubernetes is found and checked for exposure. Onam checks whether the provider guardrails are in place on your AI services and raises findings for AI agents with admin or wide write access.",
   },
   {
     q: "Which clouds, code hosts and SaaS apps does Onam connect to?",

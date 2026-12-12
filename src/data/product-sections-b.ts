@@ -610,13 +610,13 @@ export const sectionsB: Record<string, ProductSections> = {
     steps: [
       {
         title: "Route the question",
-        body: "An orchestrator interprets your question and routes it to the domain specialists that can answer it, often several at once.",
-        proof: "Specialists answer together",
+        body: "The assistant interprets your question and looks across every area it touches, often several at once.",
+        proof: "Areas answered together",
         icon: Workflow,
       },
       {
         title: "Query your live findings",
-        body: "Each specialist queries your live findings through the same APIs the console uses, scoped to your tenant and your permissions.",
+        body: "The assistant queries your live findings through the same APIs the console uses, scoped to your tenant and your permissions.",
         icon: Search,
       },
       {
@@ -626,7 +626,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "Combine across domains",
-        body: "Cross-domain questions are composed from several specialists. An exposure question joins network, data and identity results into one answer.",
+        body: "Cross-domain questions are composed from several areas. An exposure question joins network, data and identity results into one answer.",
         icon: Network,
       },
       {
@@ -648,8 +648,8 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: BadgeCheck,
       },
       {
-        title: "A specialist for each domain",
-        body: "Domain specialists for identity, network, data, threats and more, with cross-domain questions answered in a single question.",
+        title: "Every area in one place",
+        body: "Covers identity, network, data, threats and more, with cross-domain questions answered in a single question.",
         icon: Users,
         chips: ["IAM", "Compliance", "Encryption", "Network", "CDR", "Vulnerability"],
       },

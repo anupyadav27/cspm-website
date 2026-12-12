@@ -583,7 +583,7 @@ Inventory and risk checks for AI and machine-learning services on AWS, Azure and
 | Vertex AI datasets and batch prediction jobs | customer-managed keys |
 | Self-hosted AI on Kubernetes | model servers, notebooks and vector databases found in your clusters and checked for exposure; configuration rules switched on |
 | AI bill of materials | AI libraries and MCP SDKs taken from the SBOMs of your container images |
-| Guardrail checks | whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters, Google Model Armor |
+| Guardrail checks | whether the provider guardrails are in place on your AI services |
 | AI-to-data links | which S3 buckets an Amazon Bedrock knowledge base reads from |
 | AI identity links | SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts linked to the identity they run as; identity risk where the IAM engine has recorded that identity's access. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. |
 
@@ -594,7 +594,7 @@ Answers posture questions asked in plain language. Available. [Product page](/pl
 | Feature | Detail |
 | --- | --- |
 | Natural-language querying | across every engine's findings |
-| Domain specialists | IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security and findings |
+| Areas covered | IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security and findings |
 | Cited answers | every claim links to the underlying finding |
 | Cross-domain synthesis | in a single question |
 | Tenant-scoped and permission-scoped | the assistant sees only what the user can see |

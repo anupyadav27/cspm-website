@@ -59,7 +59,7 @@ export const LENSES: { id: Lens; label: string; hint: string }[] = [
   { id: "reaches", label: "What it reaches", hint: "The identity SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts run as and, for knowledge bases, the S3 buckets they read. One hop each." },
 ];
 
-export const GUARDRAIL_LINE = "Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor.";
+export const GUARDRAIL_LINE = "Onam checks whether the provider guardrails are in place on your AI services.";
 export const FRAMEWORKS =
   "OWASP Top 10 for LLM 2025 · NIST AI RMF · ISO/IEC 42001 · selected EU AI Act controls";
 

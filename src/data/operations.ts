@@ -331,7 +331,7 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Carries out a fix only after a person approves that exact change; auto-run of safe fixes is off by default.",
     question: "Apply exactly what was approved, check it worked, undo it if not.",
     purpose:
-      "Executes an approved change against an unchanged target inside an isolated sandbox, validates the result, rolls back on failure and produces the evidence package.",
+      "Carries out only the change a person approved, and an applied fix can be undone.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
       "Applies the approved artifact, nothing wider, with short-lived, scoped credentials",
@@ -350,7 +350,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "Continue past a failed validation",
     ],
     limits:
-      "Runs with a write role you create in your own cloud account, and only on an approved change. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+      "Runs only the change you approved, and you can undo it. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
 ];
 
@@ -364,7 +364,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "AI Assistant in Onam Security",
     status: "available",
     detail:
-      "Ask questions about your posture in plain language; specialists query your findings and cite them. Read-only. Part of Onam Security.",
+      "Ask questions about your posture in plain language; it queries your findings and cites them. Read-only. Part of Onam Security.",
   },
   {
     name: "Workspace",
@@ -421,7 +421,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Fix carried out after your approval",
     status: "early",
     detail:
-      "The Automation step applies the exact change a person approved, in an isolated sandbox, validates it and rolls back on failure. Auto-run of safe fixes is off by default.",
+      "The Automation step runs only the exact change a person approved, and you can undo it. Auto-run of safe fixes is off by default.",
   },
   {
     name: "Undo an applied fix",
@@ -543,7 +543,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Apply the approved change to the production security group.",
     agents: "Automation actor",
     outcome:
-      "Applied in a sandbox, validated, rolled back automatically if validation fails, with the evidence package stored.",
+      "Only the approved change runs, and an applied fix can be undone.",
     approval: "Required; two people for critical changes",
     status: "early",
   },

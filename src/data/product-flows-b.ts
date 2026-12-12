@@ -631,7 +631,7 @@ export const flowsB: Record<string, FlowData> = {
   "ai-assistant": {
     heading: "From a plain question to a cited answer",
     intro:
-      "Ask a question in plain language. Onam routes it to domain specialists that query your own findings and answer with a link to every finding behind each claim.",
+      "Ask a question in plain language. Onam queries your own findings and answers with a link to every finding behind each claim.",
     stages: ["Your findings", "Route the question", "Query and combine", "What you get"],
     inputs: [
       { label: "Posture findings", icon: "ShieldCheck", hint: "Misconfigured resources" },
@@ -644,14 +644,14 @@ export const flowsB: Record<string, FlowData> = {
     ],
     engine: {
       name: "Onam Security AI Assistant",
-      sub: "Specialists query your real findings",
+      sub: "It queries your real findings",
       steps: [
         "Route the question",
         "Query live findings",
         "Combine across domains",
         "Cite every claim",
       ],
-      footer: "Domain specialists, read-only",
+      footer: "Your findings, read-only",
     },
     visual: {
       kind: "chat",
@@ -679,7 +679,7 @@ export const flowsB: Record<string, FlowData> = {
         id: "cross",
         icon: "Workflow",
         label: "Cross-domain answers",
-        hint: "Several specialists, one answer",
+        hint: "Several areas, one answer",
         color: "#0891B2",
       },
       {
@@ -707,7 +707,7 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "The assistant is read-only. Applying a fix goes through the normal remediation workflow with human approval.",
     caption:
-      "How the Onam Security AI Assistant works: your posture, identity, network, data, vulnerability and attack path findings, scoped by your own permissions, are what the assistant reads. An orchestrator routes each question to domain specialists, which query your live findings, combine results across domains and cite every claim. In an example, a question about production databases exposed to the internet and holding customer data gets an answer that links to the findings behind it and notes that applying a fix needs human approval. The outputs are plain-language answers, cited claims, cross-domain answers, attack paths explained, remediation guidance and tenant-scoped results.",
+      "How the Onam Security AI Assistant works: your posture, identity, network, data, vulnerability and attack path findings, scoped by your own permissions, are what the assistant reads. The assistant queries your live findings, combines results across domains and cite every claim. In an example, a question about production databases exposed to the internet and holding customer data gets an answer that links to the findings behind it and notes that applying a fix needs human approval. The outputs are plain-language answers, cited claims, cross-domain answers, attack paths explained, remediation guidance and tenant-scoped results.",
   },
 
   // remediation: fix by prompt (owner rule 11 Dec 2026): rule guidance, AI fix prompt, code prompts via MCP/IDE,

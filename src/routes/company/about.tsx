@@ -14,7 +14,7 @@ export const Route = createFileRoute("/company/about")({
     seo({
       title: "About | Onam",
       description:
-        `Onam is Onam Security, cloud, SaaS and code security on one security graph, and ${AI_PRODUCT}, the AI SOC that fixes with your approval. Why we built it.`,
+        `Onam is Onam Security, cloud, SaaS and code security on one graph, and ${AI_PRODUCT}, the AI SOC that fixes with your approval. Why we built it.`,
       path: "/company/about",
     }),
   component: AboutPage,

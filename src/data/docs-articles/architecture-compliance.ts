@@ -193,7 +193,7 @@ The ten pillars above are the scoring backbone. Several further engines run on t
 | **Encryption & Key Management** | Who can decrypt our data? | AWS KMS · Azure Key Vault · GCP Cloud KMS · OCI Vault — key policy, rotation, and certificate expiry |
 | **Technology Engine** | What software is running on our hosts? | 34 technologies under CIS benchmarks — Linux, databases, web servers, virtualization, network devices |
 | **Remediation (Fix)** | How does a finding actually get resolved? | Per-resource CLI and Terraform remediation, dependency upgrade paths, and an AI fix prompt for your own assistant |
-| **AI Assistant** | Can I ask about posture in plain language? | Orchestrator plus domain specialists querying live findings, read-only and tenant-scoped |
+| **AI Assistant** | Can I ask about posture in plain language? | Queries your live findings, read-only and tenant-scoped |
 
 For the stage-by-stage walkthrough of a scan — triggers, DI phases, engine fan-out, graph build, and monitoring — see [The scan pipeline](/docs/architecture/scanning).
 

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/onam-ai/architecture")({
     seo({
       title: "How Onam Agentic SOC is designed: AI security analyst",
       description:
-        "Onam Agentic SOC architecture: orchestrator, agents, model and tool gateways, a read-only layer over Onam Security data, and human approval before any change.",
+        "Onam Agentic SOC architecture: orchestrator, agents, model and tool gateways, read-only Onam Security data, and human approval before any change.",
       path: "/onam-ai/architecture",
     }),
   component: ArchitecturePage,
@@ -513,13 +513,13 @@ function ArchitecturePage() {
             <StatusBadge status="early" />
           </div>
           <p className="mt-2 max-w-3xl text-[14px] text-[#475569]">
-            Live. A fix runs here only after a named person approves that exact change, with a write
-            role you create in your own account. An applied fix can be undone. Auto-run of safe fixes
+            Live. A fix runs here only after a named person approves that exact change, and only that
+            change runs. An applied fix can be undone. Auto-run of safe fixes
             is off by default.
           </p>
           <ul className="mt-4 grid gap-2 text-[14px] text-[#334155] md:grid-cols-2 [&>*]:min-w-0">
             {[
-              "Its own isolated namespace, the only place holding a write credential",
+              "The only place where an approved change is carried out",
               "Network egress default-deny, allowlisted to the endpoints the action declares",
               "Short-lived role scoped to the target account and operation",
               "One action per container, an ephemeral filesystem, a hard time limit",

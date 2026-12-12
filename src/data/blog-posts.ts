@@ -596,7 +596,7 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 ## Where Onam fits (that is us)
 
-Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Onam checks whether the provider guardrails are in place on your AI services. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** Onam shows whether a guardrail is in place, but it does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
 
@@ -805,7 +805,7 @@ cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,expos
 
 ## Where Onam fits (that is us)
 
-Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. AI apps found in connected Google Workspace tenants, such as Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default.
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. AI apps found in connected Google Workspace tenants, such as Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
 
@@ -991,7 +991,7 @@ Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/e
 
 ## Where Onam fits (that is us)
 
-Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
 
@@ -2159,7 +2159,7 @@ In the places the Security Hub pages we read do not describe:
 2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with 1,023 Kubernetes rule definitions (not every definition is a working check yet). Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
 3. **SaaS.** Onam runs posture checks on nine platforms: M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
 4. **Your source code.** Onam scans 13 languages with 835 rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.
-5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Guardrail checks show whether a provider guardrail is in place.
+5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Onam checks whether the provider guardrails are in place on your AI services.
 6. **Longer identity chains.** On AWS, Onam follows assume-role chains up to 12 hops. On Google Cloud, it follows service-account impersonation chains up to 4 hops.
 7. **Compliance breadth.** Onam has 144 compliance frameworks: 119 with automated checks and 25 attestation-only. Security Hub CSPM lists FSBP, CIS, PCI DSS and NIST among its standards ([Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)).
 
@@ -2186,7 +2186,7 @@ No. Onam's posture scanning connects through read-only cloud roles, and agentles
 
 ## What would make Onam the wrong choice?
 
-The honest limit: **Onam does not act for you.** Response is guidance only. Onam does not quarantine roles, revoke sessions or block IP addresses. If automated containment is the reason you run Security Hub with EventBridge, keep doing that.
+The honest limit: **Onam Security does not act for you.** Response is guidance only. Onam does not quarantine roles, revoke sessions or block IP addresses. If automated containment is the reason you run Security Hub with EventBridge, keep doing that.
 
 :::ledger
 yes: What Onam adds
@@ -4334,7 +4334,7 @@ no: What Onam does not do
 - Load-balancer, WAF, CloudFront and S3 access logs are read as context; Onam does not alert on web traffic patterns
 :::
 
-If automated containment through EventBridge or Lambda is why you run GuardDuty, keep it: Onam will tell you what to do, not do it for you.
+If automated containment through EventBridge or Lambda is why you run GuardDuty, keep it: Onam Security will tell you what to do, not do it for you.
 
 ## What to expect in the first weeks
 

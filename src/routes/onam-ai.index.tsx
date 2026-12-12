@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: "Can Onam Agentic SOC change my cloud?",
-    a: "Only after you approve. It carries out a fix once a named person approves that exact change, using a write role you create in your own account. The change runs in an isolated sandbox that validates it and rolls back on failure, and an applied fix can be undone. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+    a: "Only after you approve. It carries out a fix once a named person approves that exact change. It runs only the change you approved, and you can undo an applied fix. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
   {
     q: "How is this different from the AI Assistant?",

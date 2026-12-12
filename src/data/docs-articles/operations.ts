@@ -163,7 +163,7 @@ ${OPS_USE_CASES.map((u) => `| ${u.title} | ${u.agents} | ${label(u.status)} |`).
 
 Onam connects the agents to your Onam Security data and sets your autonomy ceiling with you. [Book a demo](/request-demo).
 
-> Carrying out a fix in your cloud uses a write role you create in your own account, and every change still needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
+> Onam Agentic SOC runs only the change you approved, and you can undo it. Every change needs a person’s approval of that exact change. Auto-run of safe fixes is off by default.
 `,
   },
   {
@@ -452,7 +452,7 @@ Every agent level has ceilings on tool calls and time, every task a cost ceiling
 
 ## Execution sandbox
 
-Approved changes run in an isolated namespace holding the only write credential: default-deny egress allowlisted per action, a short-lived role scoped to the target, one action per container, a hard time limit, and every call captured as evidence.
+A fix runs only after a named person approves that exact change, and only that change runs. An applied fix can be undone. Auto-run of safe fixes is off by default.
 `,
   },
   {

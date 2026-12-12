@@ -114,7 +114,7 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
     stores:
       "An append-only, hash-chained audit trail of every turn, tool call, decision and approval, and the evidence behind each claim. Sensitive values are masked in its answers.",
     never:
-      "Changes nothing in your cloud until a person approves that exact change; then it carries out the fix with a write role you create, and an applied fix can be undone. Auto-run of safe fixes is off by default. Customer data is never used to train or fine-tune a model.",
+      "Changes nothing in your cloud until a person approves that exact change; then it runs only that change, and you can undo it. Auto-run of safe fixes is off by default. Customer data is never used to train or fine-tune a model.",
   },
 ];
 
