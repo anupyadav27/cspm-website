@@ -690,7 +690,7 @@ const faqs = [
   },
   {
     q: `How do we get ${AI_PRODUCT}?`,
-    a: `${AI_PRODUCT}, your AI security analyst and agentic SOC, is live. Onam connects its agents to your Onam Security data. It investigates findings, routes each one to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after your team approves that exact change; blocking goes through your own tools. There is no published price; book a demo and we will quote.`,
+    a: `${AI_PRODUCT}, your AI security analyst and agentic SOC, is live. Onam connects its agents to your Onam Security data. It investigates findings, identifies the owner and raises a Jira or ServiceNow ticket for it, and carries out a fix only after your team approves that exact change; blocking goes through your own tools. There is no published price; book a demo and we will quote.`,
   },
 ];
 

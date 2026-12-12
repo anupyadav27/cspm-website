@@ -1705,14 +1705,14 @@ export const platformPages: Record<string, ProductPageData> = {
     mechanism: [
       "The assistant interprets your question and looks across every area it touches, often several at once for a cross-domain question.",
       "The assistant queries your live findings through the same APIs the console uses, scoped to your tenant and your permissions.",
-      "Answers cite the findings they were derived from, so every claim links back to the specific resource, rule, and severity behind it.",
+      "Answers cite the findings they were derived from, so every answer links back to the specific resource, rule, and severity behind it.",
       "Cross-domain questions are composed from several areas. An exposure question, for example, joins network, data, and identity results into one answer.",
       "The assistant reads; it does not change your cloud. Remediation is proposed as a reviewable action, never executed silently.",
     ],
     whatYouGet: [
       "Natural-language querying across every engine's findings",
       "Areas covered: IAM, compliance, encryption, database, container, network, CDR, risk, threat, vulnerability, data security, AI security, and findings",
-      "Cited answers: every claim links to the underlying finding",
+      "Cited answers: every answer links to the underlying finding",
       "Cross-domain synthesis in a single question",
       "Tenant-scoped and permission-scoped: the assistant sees only what you can see",
       "Attack path explanation in plain language",

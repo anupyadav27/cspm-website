@@ -188,7 +188,7 @@ function Hero() {
         </div>
         <ul className="mt-12 grid gap-3 text-[14.5px] text-white/90 sm:grid-cols-3 [&>*]:min-w-0">
           {[
-            [FileSearch, "Evidence on every claim"],
+            [FileSearch, "Every answer cites its evidence"],
             [Eye, "Sensitive values masked"],
             [Lock, "Fixes after a person approves the exact change"],
           ].map(([Icon, text]) => {
@@ -349,7 +349,7 @@ function WorkspaceSection() {
         {[
           [
             Eye,
-            "Every claim is inspectable",
+            "Every answer is inspectable",
             "Numbers and names in an agent’s reply link to the skill, query, rows and scan time that produced them.",
           ],
           [
@@ -558,11 +558,11 @@ function ApprovalSection() {
     <OpsSection
       id="approvals"
       eyebrow="Approval and governance"
-      title="No setting lets an agent skip the approval gate"
+      title="Every fix waits for a person"
       intro={
         <p>
-          There is no autonomy level, tenant setting or flag that lets an agent change your cloud
-          without a recorded human approval. Risk is assigned by policy, never by the agent, and
+          Every fix waits for a person to approve that exact change; auto-run of safe fixes is off
+          by default. Risk is assigned by policy, never by the agent, and
           can only be raised automatically, never lowered: production targets, paths to high-value assets,
           regulated data, missing rollback and bulk changes all push a change up a class.
         </p>
@@ -630,7 +630,7 @@ function EvidenceSection() {
     <OpsSection
       id="evidence"
       eyebrow="Evidence and audit trail"
-      title="Every claim links to its evidence"
+      title="Every answer cites its evidence"
       intro={
         <p>
           Every factual claim an agent makes carries the skill, the tool, the query, the rows and

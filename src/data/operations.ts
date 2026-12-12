@@ -390,7 +390,7 @@ export const OPS_FEATURES: OpsFeature[] = [
       "Answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.",
   },
   {
-    name: "Evidence on every claim",
+    name: "Every answer cites its evidence",
     status: "early",
     detail: "Each number cites the skill, tool, query, rows and scan time that produced it.",
   },
@@ -584,7 +584,7 @@ export const OPS_RISK_CLASSES: {
 
 /** docs/01 §3.1 — design commitments, stated as such. */
 export const OPS_COMMITMENTS: string[] = [
-  "No change to your cloud without a human approval recorded against a named person. There is no autonomy setting that removes it.",
+  "Every fix waits for a person to approve that exact change; auto-run of safe fixes is off by default.",
   "No data derived from another customer, ever: not in a query, a cache, a prompt, a memory or a log line.",
   "No answer it cannot ground in a tool call. “Unable to verify” is a designed answer, not an error.",
   "No agent can widen its own permissions, call an unregistered tool or use a model that is not approved.",

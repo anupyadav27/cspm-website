@@ -49,7 +49,7 @@ const PROBLEMS = [
     icon: Lock,
     pain: "AI you cannot audit",
     detail: "Automation that acts on its own is a change nobody approved and nobody can explain afterwards.",
-    answer: `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers with evidence on every claim and carries out a fix only after a person approves that exact change.`,
+    answer: `${AI_PRODUCT}, your AI security analyst and agentic SOC, answers your questions (every answer cites its evidence) and carries out a fix only after a person approves that exact change.`,
   },
 ];
 

@@ -620,7 +620,7 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: Search,
       },
       {
-        title: "Cite every claim",
+        title: "Every answer cites its evidence",
         body: "Answers cite the findings they were derived from, so each claim links to the specific resource, rule and severity behind it.",
         icon: Quote,
       },
@@ -644,7 +644,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "Answers you can check",
-        body: "Every claim links to the underlying finding. Where the data does not support an answer, the assistant says so.",
+        body: "Every answer links to the underlying finding. Where the data does not support an answer, the assistant says so.",
         icon: BadgeCheck,
       },
       {

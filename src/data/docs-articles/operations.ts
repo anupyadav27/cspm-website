@@ -91,7 +91,7 @@ export const articles: DocArticle[] = [
     title: `${AI_PRODUCT} overview`,
     breadcrumb: `${AI_PRODUCT} / Overview`,
     body: `
-${AI_PRODUCT} (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data with evidence on every claim and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve.
+${AI_PRODUCT} (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data; every answer cites its evidence, and it masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve.
 
 > **Status: Live.** ${AI_PRODUCT} works over the Onam Security inventory and findings, starting with AWS. Four agents work today: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
 
@@ -356,7 +356,7 @@ How ${AI_PRODUCT} decides what an agent may do, how risk is classified, and how 
 
 ## Principles, in priority order
 
-1. **Human in the loop**: no configuration allows a change to your cloud without a recorded human approval. There is no flag for this.
+1. **Human in the loop**: every fix waits for a person to approve that exact change; auto-run of safe fixes is off by default.
 2. **Fail safe**: on ambiguity, timeout, missing data or policy doubt, stop and report.
 3. **Least privilege**: each agent holds the narrowest scope that does its job, checked per call.
 4. **Explicit authorisation**: permission is granted to an agent, organisation, accounts, resource class, tool and action, never implied by a role.
