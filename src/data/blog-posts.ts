@@ -1,4 +1,5 @@
 import type { AuthorSlug } from "./authors";
+import { RULE_CATALOG_TOTAL, SERVICES, CSPM_POSTURE_RULES, FRAMEWORKS, SAAS_PLATFORMS, FACTS_LAST_VERIFIED, fmt } from "@/lib/product-facts";
 
 export type BlogPost = {
   slug: string;
@@ -23,7 +24,7 @@ export type BlogPost = {
 
 // Shared, fact-keyed copy (marketing/facts/product.yaml, limits.yaml; checked 27 Nov 2026).
 // Edit here once instead of in every post.
-export const ONAM_AT_A_GLANCE = "We are the newest company on this list, so here are the facts. Posture scanning connects through read-only cloud roles, and agentless workload scanning runs inside your account. Posture rules cover seven clouds (AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes): 12,912 rule definitions across 672 cloud services as the all-cloud totals, 11,856 of them CSPM posture rule definitions. These are definitions, not working checks: the catalogue includes rules that are switched off or have no check yet, and we publish the per-cloud breakdown. Engines write into one security graph, so an attack path can start in one cloud and end in another. Each finding gets a FAIR-style loss estimate for ranking (FAIR is published by The Open Group as the O-RT and O-RA standards); it is a per-finding estimate, not a price for a whole route and not a prediction. Compliance covers 144 frameworks: 119 with automated checks, 25 attestation-only. SaaS posture covers 9 platforms. These figures come from our published fact set, last checked on 27 November 2026.";
+export const ONAM_AT_A_GLANCE = `We are the newest company on this list, so here are the facts. Posture scanning connects through read-only cloud roles, and agentless workload scanning runs inside your account. Posture rules cover seven clouds (AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes): ${fmt(RULE_CATALOG_TOTAL)} rule definitions across ${fmt(SERVICES)} cloud services as the all-cloud totals, ${fmt(CSPM_POSTURE_RULES)} of them CSPM posture rule definitions. These are definitions, not working checks: the catalogue includes rules that are switched off or have no check yet, and we publish the per-cloud breakdown. Engines write into one security graph, so an attack path can start in one cloud and end in another. Each finding gets a FAIR-style loss estimate for ranking (FAIR is published by The Open Group as the O-RT and O-RA standards); it is a per-finding estimate, not a price for a whole route and not a prediction. Compliance covers ${FRAMEWORKS} frameworks: 119 with automated checks, 25 attestation-only. SaaS posture covers ${SAAS_PLATFORMS} platforms, included in the plan. These figures come from our published fact set, last checked on ${new Date(`${FACTS_LAST_VERIFIED}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`;
 
 export const ONAM_PRICES = "Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.";
 
@@ -474,7 +475,7 @@ One AI inventory across cloud AI services and self-hosted Kubernetes.
 Amazon Bedrock Guardrails, Azure AI content filters (now called guardrails in Microsoft Foundry) and Google Model Armor all screen prompts and responses for harmful content, prompt attacks and sensitive data. They differ most in where they attach. Azure puts a default content filter on every model deployment, except embedding and audio models. Bedrock and Model Armor apply only when a request names them or when you switch on central enforcement: account or organization enforcement on AWS, floor settings on Google Cloud. To prove coverage, check every deployment, agent and project with the CLI commands below.
 :::
 
-*We read each provider's own documentation and pricing pages on 28 November 2026 and link every claim to its source. Onam sells a cloud security platform; its guardrail checks are not available yet, and our section is labelled. Features marked preview were in preview on that date.*
+*We read each provider's own documentation and pricing pages on 28 November 2026 and link every claim to its source. Onam sells a cloud security platform; it shows whether a guardrail is in place but does not enforce one, and our section is labelled. Features marked preview were in preview on that date.*
 
 ## The three-way comparison
 
@@ -595,9 +596,9 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 ## Where Onam fits (that is us)
 
-Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Findings for AI agents with admin or wide write access are not available yet. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default.
 
-- **The honest limit:** guardrail checks in Onam are not available yet, and Onam does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
+- **The honest limit:** Onam shows whether a guardrail is in place, but it does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
 
 ${ONAM_PRICES}
 
@@ -631,7 +632,7 @@ CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Ve
 ### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
 Find the AI apps connected to Google Workspace and Microsoft 365, and the scopes worth a second look.
 ### See AI security in the product | /platform/ai-spm | cta
-One AI inventory across AWS, Azure and Google Cloud. Guardrail checks are not available yet.
+One AI inventory across AWS, Azure and Google Cloud. Guardrail checks show whether a provider guardrail is in place.
 :::
 `,
   },
@@ -804,7 +805,7 @@ cloud,account,region,kind,name,model,owner,identity,data_reached,guardrail,expos
 
 ## Where Onam fits (that is us)
 
-Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor) are not available yet. Findings for AI agents with admin or wide write access are not available yet. AI apps found in connected Google Workspace tenants, such as Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default.
+Onam builds this inventory for you and keeps it current. It covers managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI) in one AI inventory. It links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. AI apps found in connected Google Workspace tenants, such as Claude, appear in the same inventory (being verified). Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** Onam's AI security does not cover AI services on OCI, Alibaba Cloud or IBM Cloud. If you run AI there, those rows still come from your own scripts.
 
@@ -990,7 +991,7 @@ Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/e
 
 ## Where Onam fits (that is us)
 
-Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Guardrail checks (Bedrock Guardrails enforcement and agent guardrailConfiguration, weakened Azure content filters, Google Model Armor), and findings for AI agents with admin or wide write access, are not available yet. Prompt-text detection is not available yet; its setting is off by default.
+Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam shows whether a provider guardrail is in place: Amazon Bedrock Guardrails, Azure content filters and Google Model Armor. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Prompt-text detection is not available yet; its setting is off by default.
 
 - **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
 
@@ -1734,7 +1735,7 @@ On their own pages, as of 28 November 2026: Wiz, Orca Security, Cortex Cloud, Cr
 Microsoft's documentation describes Defender for Cloud policies across Azure, AWS and Google Cloud. We did not find OCI named for Defender for Cloud posture on the pages we read.
 
 ### Which CSPM tools support Alibaba Cloud and IBM Cloud?
-Alibaba Cloud is named by Aqua, Check Point, Cortex Cloud, Orca, Prowler, Tenable, Trend Vision One and Onam. IBM Cloud is named by Cortex Cloud (single account onboarding only) and Onam.
+Alibaba Cloud is named by Aqua, Check Point, Cortex Cloud, Orca, Prowler, Tenable, Trend Vision One and Onam. IBM Cloud is named by Cortex Cloud (single account onboarding only; [Cortex Cloud CSP onboarding](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding)) and Onam.
 
 ### Is one tool for all clouds better than each cloud's native tool?
 It depends on the questions you need answered. Native tools are deep on their own cloud. A multi-cloud platform gives one inventory, one set of rules and one graph, which matters when risk crosses from one cloud to another.
@@ -1998,7 +1999,7 @@ Every Cyera and Palo Alto Networks statement above was read on the vendor's own 
     readTime: "10 min",
     body: `
 :::answer
-The main Cyera competitors in DSPM are data security platforms (Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems, Proofpoint DSPM, BigID) and cloud or productivity platforms with a DSPM module (Palo Alto's Cortex Cloud, Wiz, Microsoft Purview). They differ most on where scanning runs, which stores they cover, and how they price.
+Cyera alternatives in DSPM include data security platforms (Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems, Proofpoint DSPM, BigID) and cloud or productivity platforms with a DSPM module (Palo Alto's Cortex Cloud, Wiz, Microsoft Purview). They differ most on where scanning runs, which stores they cover, and how they price.
 :::
 
 *Every statement about a vendor below is quoted from that vendor's own website, read on 28 November 2026, with the page linked. We have not tested these products. Onam sells a cloud security platform with a DSPM engine; where we describe it, it is labelled.*
@@ -2024,7 +2025,7 @@ The main Cyera competitors in DSPM are data security platforms (Varonis, Sentra,
 - **Which stores you need.** Compare each vendor's list against your own inventory: cloud object storage and databases, SaaS apps, file shares, data warehouses and AI services.
 - **Data security platform or one module.** Varonis, Sentra, Securiti, Concentric AI, Symmetry Systems and Proofpoint sell data security as the product. Cortex Cloud, Wiz and Purview add DSPM to a wider platform you may already license.
 - **What happens after a finding.** Some vendors list DLP, access governance, remediation or data detection and response on the same platform. Decide which of those you want from one vendor.
-- **How the price is counted.** Data volume (Sentra, Concentric AI), workloads (Cortex), users (Purview's per-user model) or a quote. The unit changes what a large data estate costs.
+- **How the price is counted.** The unit can be data volume, workloads, users or a quote; each vendor's section below quotes its own page where we found one. The unit changes what a large data estate costs.
 - **Run a proof of concept on the same data.** Plant known test records in a few stores and compare what each tool finds and labels.
 
 ## Cyera, in its own words
@@ -2085,9 +2086,9 @@ Normalyze's site now redirects to a Proofpoint page titled "Normalyze is Now Pro
 
 - **Consider it if:** you already use Proofpoint for email security, DLP or insider risk.
 
-## Also on many shortlists
+## Also worth a look
 
-**BigID** and **Rubrik DSPM** (formerly Laminar) are frequent Cyera alternatives too. We could not open their pages to quote them on 28 November 2026, so they are not described here; read [bigid.com](https://bigid.com/data-security-posture-management/) and [rubrik.com](https://www.rubrik.com/products/dspm) directly.
+**BigID** and **Rubrik DSPM** (formerly Laminar) are also Cyera alternatives. We could not open their pages to quote them on 28 November 2026, so they are not described here; read [bigid.com](https://bigid.com/data-security-posture-management/) and [rubrik.com](https://www.rubrik.com/products/dspm) directly.
 
 ## Where Onam fits (that is us)
 
@@ -2158,7 +2159,7 @@ In the places the Security Hub pages we read do not describe:
 2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with 1,023 Kubernetes rule definitions (not every definition is a working check yet). Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
 3. **SaaS.** Onam runs posture checks on nine platforms: M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
 4. **Your source code.** Onam scans 13 languages with 835 rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.
-5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Guardrail checks are not available yet.
+5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Guardrail checks show whether a provider guardrail is in place.
 6. **Longer identity chains.** On AWS, Onam follows assume-role chains up to 12 hops. On Google Cloud, it follows service-account impersonation chains up to 4 hops.
 7. **Compliance breadth.** Onam has 144 compliance frameworks: 119 with automated checks and 25 attestation-only. Security Hub CSPM lists FSBP, CIS, PCI DSS and NIST among its standards ([Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)).
 
@@ -2200,7 +2201,6 @@ no: What Onam does not do
 - Does not turn logging on for you
 - Does not put AI services on attack paths yet
 - Does not cover AI services on OCI, Alibaba Cloud or IBM Cloud
-- Does not comment on pull requests, and has no IDE plugin
 :::
 
 :::faq Frequently asked questions
@@ -2245,7 +2245,7 @@ The logs to switch on, and one attack traced from a log line to an incident.
 
 As of 23 November 2026, these cloud security posture management (CSPM) and CNAPP tools publish prices on a public page: **AWS Security Hub**, **Google Security Command Center**, **Microsoft Defender for Cloud**, **Prowler**, **Cloudanix**, **Plerion**, **Aikido** and **Onam Security**. Upwind lists per-resource prices through the AWS Security Hub Extended plan. Free options include Microsoft's Foundational CSPM, Google's Standard tier, Prowler's open-source scanner and Aikido's free Developer plan.
 
-Wiz, Orca, Palo Alto Networks Cortex Cloud, CrowdStrike Falcon Cloud Security, Sysdig, Tenable Cloud Security and Fortinet's Lacework FortiCNAPP price by quote. That is a normal way to sell enterprise software, and it says nothing about the products themselves.
+Wiz, Palo Alto Networks Cortex Cloud, CrowdStrike Falcon Cloud Security, Sysdig, Tenable Cloud Security and Fortinet's Lacework FortiCNAPP price by quote. We could not verify how Orca prices (see below). Selling by quote is a normal way to sell enterprise software, and it says nothing about the products themselves.
 
 If you would rather see findings from your own account before reading further, Onam's [free plan](/start-free?from=/resources/blog/cspm-tools-public-pricing) covers up to 25 units with no card.
 
@@ -2382,7 +2382,7 @@ Start from your own estate before comparing numbers:
 :::faq Frequently asked questions
 ### Which CSPM tools have public pricing?
 
-As of 23 November 2026 (Onam re-checked 27 November): AWS Security Hub, Google Security Command Center, Microsoft Defender for Cloud, Prowler, Cloudanix, Plerion, Aikido and Onam Security publish prices on their own pages. Upwind's per-resource prices are published on the AWS Security Hub pricing page. Wiz, Orca, Cortex Cloud, CrowdStrike, Sysdig, Tenable and FortiCNAPP price by quote.
+As of 23 November 2026 (Onam re-checked 27 November): AWS Security Hub, Google Security Command Center, Microsoft Defender for Cloud, Prowler, Cloudanix, Plerion, Aikido and Onam Security publish prices on their own pages. Upwind's per-resource prices are published on the AWS Security Hub pricing page. Wiz, Cortex Cloud, CrowdStrike, Sysdig, Tenable and FortiCNAPP price by quote; we could not verify how Orca prices.
 
 ### Is there a free CSPM tool?
 
@@ -2431,7 +2431,7 @@ Last updated 27 November 2026 (Onam's free plan; the Security Hub multicloud lin
 
 ## The short answer
 
-The main Prisma Cloud alternatives in 2026 are **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier. Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
+Prisma Cloud alternatives worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
 
 ## Prisma Cloud alternatives at a glance
 
@@ -2454,9 +2454,9 @@ The deployment and ranking columns say what each vendor's own page says, on the 
 
 The reasons are usually ordinary, and none of them is a verdict on Palo Alto Networks.
 
-- **A renewal is coming.** Prisma Cloud uses credit-based licensing, and teams often want to check how their usage maps to the price.
+- **A renewal is coming.** Palo Alto says "Prisma Cloud uses a credit-based licensing module" (source: paloaltonetworks.com/prisma/cloud, accessed 23 November 2026), and teams often want to check how their usage maps to the price.
 - **The product has a new name and a new home.** In February 2025 Palo Alto said Prisma Cloud would merge with Cortex CDR to form Cortex Cloud, with a seamless upgrade for existing customers. Even a smooth upgrade changes the console and the workflow, so many teams look at the market again.
-- **An agent rollout is on the table.** Cortex Cloud's runtime protection uses Palo Alto's agent. Some teams are happy to deploy it; others prefer to install as little as possible on workloads and want to compare first.
+- **An agent rollout is on the table.** Cortex Cloud pairs agentless scanning with "lightweight runtime agents for continuous threat monitoring and active protection" (source: paloaltonetworks.com/cortex/cloud, accessed 23 November 2026). Some teams are happy to deploy it; others prefer to install as little as possible on workloads and want to compare first.
 - **The estate changed.** A new cloud arrived, Kubernetes grew, or the board started asking for risk in money.
 
 Cortex Cloud belongs on the same shortlist. The fair way to decide is to put the same questions to every platform, including Cortex Cloud and including us.
@@ -2553,7 +2553,7 @@ ${ONAM_PRICES}
 
 - **Best for, in our view:** estates that run OCI, Alibaba Cloud or IBM Cloud alongside AWS, Azure or GCP, and teams that need to rank risk in money for a board.
 - **The honest gap:** we have no public reference customers yet, and no live runtime enforcement. API-based posture scanning cannot see inside a running process. If inline blocking is what you are buying, buy it from one of the vendors above who sells it.
-- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-cortex-cloud) page.
+- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-cortex-cloud.html) page.
 
 ## How to choose a Prisma Cloud alternative
 
@@ -2589,7 +2589,7 @@ Pick two alternatives plus Cortex Cloud and give each read-only access to the sa
 :::faq Frequently asked questions
 ### What are the best Prisma Cloud alternatives in 2026?
 
-The platforms most often compared with Prisma Cloud (now Cortex Cloud) are Wiz, Orca Security, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Sysdig Secure, Tenable One Cloud Exposure, Aqua Security, Check Point, Lacework FortiCNAPP and SentinelOne Singularity Cloud Security, with newer platforms such as Onam. "Best" depends on your clouds, the vendor you already run and whether you want an agent on workloads, so trial two or three side by side.
+The alternatives covered here for Prisma Cloud (now Cortex Cloud) are Wiz, Orca Security, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Sysdig Secure, Tenable One Cloud Exposure, Aqua Security, Check Point, Lacework FortiCNAPP and SentinelOne Singularity Cloud Security, with newer platforms such as Onam. "Best" depends on your clouds, the vendor you already run and whether you want an agent on workloads, so trial two or three side by side.
 
 ### Is Prisma Cloud now Cortex Cloud?
 
@@ -2597,7 +2597,7 @@ Yes. In February 2025 Palo Alto Networks introduced Cortex Cloud as "the next ve
 
 ### What is a cheaper alternative to Prisma Cloud?
 
-The Palo Alto pages we read show no list prices, so any comparison starts with a quote. Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free. Onam publishes $20 per unit a month for Complete, $14 for Posture and $39 per active developer for code security, and has a free plan of up to 25 units plus a free one-time audit scan ([pricing](/pricing)). The others quote on request. Compare tools on the same accounts, because a lower price only helps if it covers what you need.
+The Palo Alto pages we read show no list prices, so any comparison starts with a quote. Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Onam publishes $20 per unit a month for Complete, $14 for Posture and $39 per active developer for code security, and has a free plan of up to 25 units plus a free one-time audit scan ([pricing](/pricing)). The other pages we read showed no list prices. Compare tools on the same accounts, because a lower price only helps if it covers what you need.
 
 ### Is there an agentless alternative to Prisma Cloud?
 
@@ -2626,7 +2626,7 @@ Last updated 27 November 2026 (Onam's own figures and free plan). Every vendor p
 
 ## The short answer
 
-The main Orca Security alternatives and competitors in 2026 are **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
+Orca Security alternatives worth comparing in 2026 include **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
 
 ## Orca Security alternatives at a glance
 
@@ -2648,7 +2648,7 @@ Deployment and ranking are what each vendor's own page says, on the date given b
 
 The reasons are usually ordinary. A renewal is due and procurement wants a second quote. A new cloud arrived, perhaps with an acquisition. The team already pays an endpoint or network vendor that now sells cloud security, and someone asks whether one contract would be simpler. Finance wants a ranking it can read. Or the team wants more runtime protection this year.
 
-None of those is a verdict on Orca, which is on many cloud security shortlists for good reason. The fair way to answer them is to put the same questions to every platform, including Orca and including us.
+None of those is a verdict on Orca. The fair way to answer them is to put the same questions to every platform, including Orca and including us.
 
 ## First, be clear what you would be replacing
 
@@ -2762,11 +2762,11 @@ For the POC itself, give two vendors plus Orca read-only access to the same non-
 :::faq Frequently asked questions
 ### What are the best Orca Security alternatives in 2026?
 
-The platforms most often compared with Orca Security are Wiz, Palo Alto Networks Cortex Cloud, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Sysdig Secure, Tenable One Cloud Exposure, Upwind and Aqua Security, with SentinelOne also on many shortlists. "Best" depends on your clouds, your current security vendor and how much runtime protection you need, so run the same POC against two or three of them.
+The alternatives covered here for Orca Security are Wiz, Palo Alto Networks Cortex Cloud, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Sysdig Secure, Tenable One Cloud Exposure, Upwind and Aqua Security. "Best" depends on your clouds, your current security vendor and how much runtime protection you need, so run the same POC against two or three of them.
 
 ### Who are Orca Security's main competitors?
 
-In CNAPP and cloud security posture, Orca's main competitors include Wiz, Palo Alto Networks, Microsoft, CrowdStrike, Tenable, SentinelOne, Sysdig, Upwind and Aqua Security, along with newer platforms such as Onam. Wiz is the closest in design.
+In CNAPP and cloud security posture, platforms that compete with Orca include Wiz, Palo Alto Networks, Microsoft, CrowdStrike, Tenable, SentinelOne, Sysdig, Upwind and Aqua Security, along with newer platforms such as Onam.
 
 ### What is the difference between Orca and Wiz?
 
@@ -2774,7 +2774,7 @@ On their own pages, both describe agentless coverage, an optional runtime sensor
 
 ### Is there a cheaper or free alternative to Orca Security?
 
-We did not find Orca list prices on the pages we read, so a comparison starts with a quote. Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free. Onam publishes $20 per unit a month for Complete and $14 per unit for Posture, and has a free plan of up to 25 units (API-based scanning only) plus a free one-time audit scan. A lower price only helps if it covers what you need, so compare tools on the same accounts.
+We did not find Orca list prices on the pages we read, so a comparison starts with a quote. Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Onam publishes $20 per unit a month for Complete and $14 per unit for Posture, and has a free plan of up to 25 units (API-based scanning only) plus a free one-time audit scan. A lower price only helps if it covers what you need, so compare tools on the same accounts.
 :::
 
 ## Corrections
@@ -3486,7 +3486,7 @@ The first full scan of a mature codebase is usually discouraging. Some practical
 
 **New since 26 November 2026: the link back from runtime.** Code findings now link to the cloud workload or image built from them, with the method and confidence of the match shown. IaC matches are labelled as suggestions, because a template-to-resource match is an inference. Terraform findings are fixed by prompt, like all code findings.
 
-What Onam does not do here yet: it cannot gate a build on new findings only (a pipeline can start a scan itself and decide), and it does not comment on pull requests. For static-analysis findings in application code, [AI Code Fix](/platform/ai-code-fix) can rewrite the affected file on a separate branch for review; nothing merges itself. See [CI usage](/docs/code-security/ci).
+Onam runs pull-request checks and comments on GitHub, GitLab and Bitbucket, and can gate a merge on new findings only. For static-analysis findings in application code, [AI Code Fix](/platform/ai-code-fix) can rewrite the affected file on a separate branch for review; nothing merges itself. See [CI usage](/docs/code-security/ci).
 
 :::faq Frequently asked questions
 ### What is IaC security scanning?
@@ -3600,7 +3600,7 @@ The three-dot form compares the branch with the point where it left \`main\`, an
 
 [Onam's Code Security engine](/platform/code-security) brings static analysis (13 languages, 835 rules Onam wrote itself), dependency analysis, Terraform checks and secret detection into the same platform as its cloud posture. Code findings link to the cloud workload or image built from them, with the method and confidence shown, which is the runtime context step 4 above asks for.
 
-The honest limit on gating: Onam cannot yet gate a build on new findings only. A pipeline can start a scan itself, read the findings and decide ([CI usage](/docs/code-security/ci)). It does not comment on pull requests today. So the practical route to the baseline-and-diff pattern is to start in report-only mode, work the backlog down, and turn your own gate on once the baseline is small.
+On gating, Onam can block a merge on new findings only, and it runs pull-request checks and comments on GitHub, GitLab and Bitbucket. A pipeline can also start a scan itself, read the findings and decide ([CI usage](/docs/code-security/ci)). That gives you the baseline-and-diff pattern directly: existing findings stay in the backlog while new ones are stopped at the pull request.
 
 For static-analysis findings, [AI Code Fix](/platform/ai-code-fix) can rewrite the affected file and push it to a separate branch for your team to review; nothing merges itself.
 
@@ -3885,7 +3885,7 @@ For the background on CIEM itself, see [CIEM vs IAM security](/resources/blog/ci
 
 ## The short answer
 
-The main Wiz.io alternatives and competitors in 2026 are **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. Orca is closest to Wiz in design. Defender for Cloud has a free foundational tier. Choose by your clouds, your current security vendor and whether you need runtime blocking.
+Wiz.io alternatives worth comparing in 2026 include **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. Orca, like Wiz, is agentless first with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026). Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026). Choose by your clouds, your current security vendor and whether you need runtime blocking.
 
 ## Wiz.io alternatives and competitors at a glance
 
@@ -3921,7 +3921,7 @@ AWS Security Hub and Prowler are not in the detailed eight below. Their prices a
 
 People search for Wiz alternatives for ordinary reasons. A renewal quote landed. Google completed its acquisition of Wiz in March 2026, and some buyers with a cloud-neutrality policy want to re-check their vendor mix; Google has said Wiz will keep supporting other clouds. A second or third cloud arrived. The security team wants a ranking the finance team can read. Someone decided that runtime blocking matters, or that nothing more should be installed on workloads.
 
-None of those is a verdict on Wiz, which is on nearly every cloud security shortlist for good reason. They are questions, and the honest way to answer them is to put the same questions to every platform on the list, including Wiz and including us.
+None of those is a verdict on Wiz. They are questions, and the honest way to answer them is to put the same questions to every platform on the list, including Wiz and including us.
 
 ## First, be clear what you would be replacing
 
@@ -4043,15 +4043,15 @@ If you want to include us, start on the free plan, or ask for the free audit sca
 :::faq Frequently asked questions
 ### What are the best Wiz alternatives in 2026?
 
-The platforms most often compared with Wiz are Orca Security, Palo Alto Networks Cortex Cloud, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Tenable Cloud Security, SentinelOne Singularity Cloud Security, Sysdig Secure and Lacework FortiCNAPP. "Best" depends on your clouds, your existing security vendor and whether you need runtime blocking; run the same POC against two or three of them.
+The alternatives covered here for Wiz are Orca Security, Palo Alto Networks Cortex Cloud, Microsoft Defender for Cloud, CrowdStrike Falcon Cloud Security, Tenable Cloud Security, SentinelOne Singularity Cloud Security, Sysdig Secure and Lacework FortiCNAPP. "Best" depends on your clouds, your existing security vendor and whether you need runtime blocking; run the same POC against two or three of them.
 
 ### Who are Wiz's main competitors?
 
-In cloud security posture and CNAPP, Wiz's main competitors are Orca Security, Palo Alto Networks (Cortex Cloud), Microsoft (Defender for Cloud), CrowdStrike, Tenable, SentinelOne, Sysdig and Fortinet. Aqua Security and Check Point also appear on many shortlists, as do newer platforms such as Onam. Orca is the closest in design: agentless first, with an optional runtime sensor.
+In cloud security posture and CNAPP, platforms that compete with Wiz include Orca Security, Palo Alto Networks (Cortex Cloud), Microsoft (Defender for Cloud), CrowdStrike, Tenable, SentinelOne, Sysdig and Fortinet. Aqua Security, Check Point and newer platforms such as Onam sell in the same category. Orca is agentless first, with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026).
 
 ### What is a cheaper alternative to Wiz?
 
-Wiz does not publish list prices, so any price comparison starts with a quote. Of the platforms here, Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free, Prowler is an open-source posture scanner, and Onam publishes $20 per unit a month with CIEM and DSPM included, and has a free plan of up to 25 units plus a free one-time audit scan ([pricing](/pricing)). The others quote on request. Cheaper only helps if it covers what you need, so compare tools on the same accounts.
+Wiz does not publish list prices, so any price comparison starts with a quote. Of the platforms here, Microsoft publishes Defender for Cloud pricing and its foundational CSPM tier is free (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026), Prowler is an open-source posture scanner, and Onam publishes $20 per unit a month with CIEM and DSPM included, and has a free plan of up to 25 units plus a free one-time audit scan ([pricing](/pricing)). The other pages we read showed no list prices. Cheaper only helps if it covers what you need, so compare tools on the same accounts.
 
 ### What is the difference between Wiz and Orca?
 
@@ -4093,7 +4093,7 @@ Last updated 27 November 2026 (Onam's own figures and free plan). Cortex Cloud a
 
 ## The short answer
 
-The best CSPM tools in 2026 to shortlist are **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **Palo Alto Networks Cortex Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security** and **Sysdig Secure**, with Onam as a newer option. Most are sold as CNAPPs. Pick by your clouds, your current security vendor and whether you need runtime blocking.
+CSPM tools worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **Palo Alto Networks Cortex Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security** and **Sysdig Secure**, with Onam as a newer option. Most are sold as CNAPPs. Pick by your clouds, your current security vendor and whether you need runtime blocking.
 
 ## What a CSPM tool is, in one paragraph
 
@@ -4216,7 +4216,7 @@ Vendors' own public pages, quoted verbatim, with the address and the date read. 
 :::faq Frequently asked questions
 ### What is the best CSPM tool in 2026?
 
-There is no single best tool for every estate. Wiz, Orca Security, Microsoft Defender for Cloud, Cortex Cloud, CrowdStrike Falcon Cloud Security, Tenable Cloud Security, SentinelOne and Sysdig are the most commonly shortlisted. Pick by your clouds, your existing security vendor and whether you need runtime protection, then prove it in a POC on your own accounts.
+There is no single best tool for every estate. Wiz, Orca Security, Microsoft Defender for Cloud, Cortex Cloud, CrowdStrike Falcon Cloud Security, Tenable Cloud Security, SentinelOne and Sysdig are the tools this guide covers. Pick by your clouds, your existing security vendor and whether you need runtime protection, then prove it in a POC on your own accounts.
 
 ### What is the difference between CSPM and CNAPP?
 

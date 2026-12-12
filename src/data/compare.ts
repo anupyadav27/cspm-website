@@ -1,3 +1,4 @@
+import { RULE_CATALOG_TOTAL, SERVICES, SAAS_PLATFORMS, ENGINES, fmt } from "@/lib/product-facts";
 /**
  * Comparison pages — /compare/onam-vs-*
  *
@@ -84,7 +85,7 @@ export type VendorQuotes = {
 export const QUESTIONS: { q: string; onam: string }[] = [
   {
     q: "How many clouds get first-class treatment?",
-    onam: "Posture rules cover seven clouds through one rule engine: AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. 12,912 posture rule definitions across 672 cloud services — the all-cloud totals, not a per-cloud figure, and definitions rather than working checks. Depth is not identical everywhere: unused-permission analysis runs on AWS and Google Cloud today, and the deepest identity analysis is on AWS. Ask any vendor for the per-cloud breakdown rather than the headline number.",
+    onam: `Posture rules cover seven clouds through one rule engine: AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. ${fmt(RULE_CATALOG_TOTAL)} posture rule definitions across ${fmt(SERVICES)} cloud services: the all-cloud totals, not a per-cloud figure, and definitions rather than working checks. Depth is not identical everywhere: unused-permission analysis runs on AWS, Azure and Google Cloud, and the deepest identity analysis is on AWS. Ask any vendor for the per-cloud breakdown rather than the headline number.`,
   },
   {
     q: "Is the analysis cross-cloud, or per-cloud silos side by side?",
@@ -108,7 +109,7 @@ export const QUESTIONS: { q: string; onam: string }[] = [
   },
   {
     q: "Does coverage span code to runtime?",
-    onam: "Code Security (SAST, secrets, IaC, dependencies and DAST), posture, attack paths, identity (CIEM), data, containers and Kubernetes, SaaS posture across 9 platforms, and cloud detection and response — 30 engines on one platform. Code findings link to the cloud workload or container image built from them.",
+    onam: `Code Security (SAST, secrets, IaC, dependencies and DAST), posture, attack paths, identity (CIEM), data, containers and Kubernetes, SaaS posture across ${SAAS_PLATFORMS} platforms, and cloud detection and response: ${ENGINES} engines on one platform. Code findings link to the cloud workload or container image built from them.`,
   },
 ];
 
@@ -118,7 +119,7 @@ export const COMPETITORS: Competitor[] = [
     name: "Wiz",
     shortName: "Wiz",
     intro:
-      "Wiz is on most cloud security shortlists. If you are evaluating both, here is Wiz in its own published words, and the seven questions worth asking each of us.",
+      "If you are evaluating Wiz and Onam, here is Wiz in its own published words, and the seven questions worth asking each of us.",
     inTheirWords: [
       {
         vendor: "Wiz",
@@ -268,7 +269,7 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     honestLimit:
-      "The honest gap: Snyk is built to meet developers where they write code — in the editor and the pull request, in its own words above. Onam does not run in the editor, and our AI Code Fix pushes a branch rather than opening a pull request. If developer adoption at the keyboard is the goal, Snyk is designed for that and we are not. Our case is code, dependency and app testing in the same platform as your cloud posture, with proven findings kept apart from noise.",
+      "The honest gap: Snyk is built to meet developers where they write code, in the editor and the pull request, in its own words above. Onam has a VS Code extension and pull-request checks, but our AI Code Fix pushes a branch rather than opening a pull request. If developer adoption at the keyboard is the main goal, Snyk is built around that. Our case is code, dependency and app testing in the same platform as your cloud posture, with proven findings kept apart from noise.",
   },
   {
     slug: "onam-vs-cyera",
