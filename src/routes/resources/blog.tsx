@@ -33,14 +33,14 @@ function BlogIndex() {
 
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="flow" icon={Newspaper} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#0B5C63" pattern="flow" icon={Newspaper} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-[12px] uppercase tracking-widest font-semibold text-[#1D4ED8] mb-3">Blog</div>
-          <h1 className="font-display font-black text-[#0B1220] text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">
+          <div className="text-[12px] uppercase tracking-widest font-semibold text-brand-hover mb-3">Blog</div>
+          <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">
             The Onam blog
           </h1>
-          <p className="mt-4 text-lg text-[#475569] max-w-2xl">
+          <p className="mt-4 text-lg text-body max-w-2xl">
             Answers to the questions cloud security teams ask, with the commands and screens to check them yourself.
           </p>
         </div>
@@ -52,8 +52,8 @@ function BlogIndex() {
             onClick={() => setActive(null)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
               active === null
-                ? "bg-[#2563EB] text-white border-[#2563EB]"
-                : "bg-white text-[#0B1220] border-[#E5E9F0] hover:border-[#94A3B8]"
+                ? "bg-brand text-white border-brand"
+                : "bg-white text-ink border-line hover:border-line-strong"
             }`}
           >
             All posts
@@ -64,8 +64,8 @@ function BlogIndex() {
               onClick={() => setActive(c)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
                 active === c
-                  ? "bg-[#2563EB] text-white border-[#2563EB]"
-                  : "bg-white text-[#0B1220] border-[#E5E9F0] hover:border-[#94A3B8]"
+                  ? "bg-brand text-white border-brand"
+                  : "bg-white text-ink border-line hover:border-line-strong"
               }`}
             >
               {c}
@@ -79,28 +79,27 @@ function BlogIndex() {
           <Link
             to="/resources/blog/$slug"
             params={{ slug: featured.slug }}
-            className="group block bg-white border border-[#E5E9F0] rounded-3xl p-8 md:p-10 hover:shadow-[0_12px_36px_rgba(16,24,40,.10)] transition"
+            className="group block bg-white border border-line rounded-sm p-8 md:p-10 transition"
           >
             <div className="grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-[#EFF4FF] text-[#1D4ED8] border border-[#DBE7FE]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {featured.category}
                   </span>
-                  <span className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80]">Featured</span>
+                  <span className="text-[12px] uppercase tracking-widest font-semibold text-caption">Featured</span>
                 </div>
-                <h2 className="mt-4 font-display font-black text-[#0B1220] text-3xl md:text-4xl leading-tight tracking-tight group-hover:text-[#2563EB]">
+                <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl leading-tight tracking-tight group-hover:text-brand">
                   {featured.title}
                 </h2>
-                <p className="mt-4 text-[#475569] leading-relaxed">{featured.excerpt}</p>
-                <div className="mt-6 text-sm text-[#5A6A80]">
+                <p className="mt-4 text-body leading-relaxed">{featured.excerpt}</p>
+                <div className="mt-6 text-sm text-caption">
                   {getAuthor(featured.author)?.name ?? "Onam Security"} • {featured.date} • {featured.readTime} read
                 </div>
               </div>
-              <div className="relative aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#EFF4FF] via-white to-[#E7F6EF] border border-[#E5E9F0] overflow-hidden">
-                <div className="absolute inset-0 dot-grid opacity-40" />
+              <div className="relative aspect-[4/3] rounded-sm bg-paper-2 border border-line overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-6xl font-black font-display tracking-tight text-[#0B1220]/10 select-none">
+                  <div className="text-6xl font-semibold font-display tracking-tight text-ink/10 select-none">
                     {featured.category}
                   </div>
                 </div>
@@ -117,16 +116,16 @@ function BlogIndex() {
               key={p.slug}
               to="/resources/blog/$slug"
               params={{ slug: p.slug }}
-              className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition flex flex-col"
+              className="group bg-white border border-line rounded-sm p-6 transition flex flex-col"
             >
-              <span className="inline-flex self-start items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-[#EFF4FF] text-[#1D4ED8] border border-[#DBE7FE]">
+              <span className="inline-flex self-start items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                 {p.category}
               </span>
-              <h3 className="mt-3 font-display font-bold text-[18px] text-[#0B1220] leading-snug group-hover:text-[#2563EB]">
+              <h3 className="mt-3 font-display font-bold text-[18px] text-ink leading-snug group-hover:text-brand">
                 {p.title}
               </h3>
-              <p className="mt-2 text-sm text-[#475569] line-clamp-3 flex-1">{p.excerpt}</p>
-              <div className="mt-5 pt-4 border-t border-[#EEF2F6] text-xs text-[#5A6A80] flex items-center justify-between">
+              <p className="mt-2 text-sm text-body line-clamp-3 flex-1">{p.excerpt}</p>
+              <div className="mt-5 pt-4 border-t border-line text-xs text-caption flex items-center justify-between">
                 <span>{getAuthor(p.author)?.name ?? "Onam Security"}</span>
                 <span>{p.date} • {p.readTime}</span>
               </div>

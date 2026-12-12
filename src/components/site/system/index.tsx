@@ -80,7 +80,7 @@ export function Eyebrow({
     <div
       className={cn(
         "text-sm font-semibold",
-        onNight ? "text-on-night-muted" : "text-brand-500",
+        onNight ? "text-on-night-muted" : "text-brand",
         className,
       )}
       style={color ? { color } : undefined}
@@ -186,9 +186,9 @@ export function Card({
     <div
       style={style}
       className={cn(
-        "rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]",
+        "rounded-sm border border-line bg-white ",
         interactive &&
-          "transition hover:shadow-[0_12px_28px_rgba(16,24,40,.10)]",
+          "transition ",
         className,
       )}
     >
@@ -221,7 +221,7 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-white overflow-hidden shadow-[0_24px_64px_rgba(11,18,32,.16)]",
+        "rounded-sm border border-line bg-white overflow-hidden ",
         className,
       )}
     >
@@ -231,7 +231,7 @@ export function BrowserFrame({
           <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </span>
-        <span className="flex-1 min-w-0 truncate rounded-md bg-white border border-line px-3 py-1 text-xs text-muted-500 font-mono">
+        <span className="flex-1 min-w-0 truncate rounded-md bg-white border border-line px-3 py-1 text-xs text-caption font-mono">
           {url}
         </span>
       </div>
@@ -263,7 +263,7 @@ export function Figure({
     <figure className={cn("min-w-0", className)}>
       {children}
       {(caption || illustrative) && (
-        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-500">
+        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-caption">
           {caption && <span>{caption}</span>}
           {illustrative && <span className="text-xs">Illustrative</span>}
         </figcaption>

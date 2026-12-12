@@ -21,23 +21,23 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
   const pct = Math.round(((active + 1) / n) * 100);
 
   return (
-    <section aria-label={title || "Walkthrough"} className="my-8 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_4px_16px_rgba(16,24,40,.06)]">
-      <div className="border-b border-[#E5E9F0] bg-[#F7F9FC] px-5 pt-4 pb-3">
+    <section aria-label={title || "Walkthrough"} className="my-8 overflow-hidden rounded-sm border border-line bg-white">
+      <div className="border-b border-line bg-surface px-5 pt-4 pb-3">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1E40AF]">{title || "Walkthrough"}</span>
-          <span className="text-[12px] font-semibold text-[#5A6A80]" aria-live="polite">
+          <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">{title || "Walkthrough"}</span>
+          <span className="text-[12px] font-semibold text-caption" aria-live="polite">
             Step {active + 1} of {n}
           </span>
         </div>
         <div
-          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E9F0]"
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-sm bg-line"
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={n}
           aria-valuenow={active + 1}
           aria-label="Walkthrough progress"
         >
-          <div className="h-full rounded-full bg-[#2563EB] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-sm bg-brand transition-[width] duration-300" style={{ width: `${pct}%` }} />
         </div>
         <ol className="mt-3 flex flex-wrap gap-1.5" aria-label="Steps">
           {steps.map((s, i) => (
@@ -49,10 +49,10 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
                 aria-controls={`${id}-step-${i}`}
                 className={`h-7 min-w-7 rounded-full px-2 text-[12px] font-bold transition ${
                   i === active
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-brand text-white"
                     : i < active
-                      ? "bg-[#DBE7FE] text-[#1D4ED8]"
-                      : "bg-white text-[#5A6A80] border border-[#E5E9F0]"
+                      ? "bg-brand-tint text-brand-hover"
+                      : "bg-white text-caption border border-line"
                 }`}
                 title={s.title}
               >
@@ -71,8 +71,8 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
             className={i === active ? "" : "sr-only"}
             data-step={i + 1}
           >
-            <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-bold text-[#0B1220]">
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0B1220] text-[13px] font-black text-white">
+            <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-bold text-ink">
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-night text-[13px] font-semibold text-white">
                 {i + 1}
               </span>
               {s.title}
@@ -82,12 +82,12 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-[#EEF2F6] px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3">
         <button
           type="button"
           onClick={() => setActive((a) => Math.max(0, a - 1))}
           disabled={active === 0}
-          className="rounded-lg border border-[#E5E9F0] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#334155] transition hover:border-[#2563EB] hover:text-[#2563EB] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
         >
           ← Back
         </button>
@@ -95,7 +95,7 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
           type="button"
           onClick={() => setActive((a) => Math.min(n - 1, a + 1))}
           disabled={active === n - 1}
-          className="rounded-lg bg-[#2563EB] px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg bg-brand px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next →
         </button>

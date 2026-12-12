@@ -81,12 +81,12 @@ function Stepper({
 }) {
   const set = (n: number) => onChange(Math.max(0, Math.min(1_000_000, Math.round(n))));
   return (
-    <div className="inline-flex items-stretch rounded-lg border border-[#CBD5E1] bg-white overflow-hidden">
+    <div className="inline-flex items-stretch rounded-lg border border-line bg-white overflow-hidden">
       <button
         type="button"
         aria-label={`Fewer ${label}`}
         onClick={() => set(value - step)}
-        className="px-2.5 text-[#475569] hover:bg-[#F1F5F9]"
+        className="px-2.5 text-body hover:bg-paper-2"
       >
         <Minus className="w-3.5 h-3.5" />
       </button>
@@ -97,13 +97,13 @@ function Stepper({
         aria-label={label}
         value={value}
         onChange={(e) => set(Number(e.target.value) || 0)}
-        className="w-20 text-right px-2 py-1.5 text-sm tabular-nums text-[#0B1220] border-x border-[#E5E9F0] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500/40 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-20 text-right px-2 py-1.5 text-sm tabular-nums text-ink border-x border-line focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand/40 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
       />
       <button
         type="button"
         aria-label={`More ${label}`}
         onClick={() => set(value + step)}
-        className="px-2.5 text-[#475569] hover:bg-[#F1F5F9]"
+        className="px-2.5 text-body hover:bg-paper-2"
       >
         <Plus className="w-3.5 h-3.5" />
       </button>
@@ -118,7 +118,7 @@ let nextId = 1;
 const newId = () => nextId++;
 
 const selectCls =
-  "w-full min-w-0 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-sm text-[#0B1220] focus:outline-none focus:ring-2 focus:ring-blue-500/40";
+  "w-full min-w-0 rounded-lg border border-line bg-white px-2.5 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand/40";
 
 function RemoveButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
@@ -126,7 +126,7 @@ function RemoveButton({ onClick, label }: { onClick: () => void; label: string }
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="p-2 rounded-md text-[#94A3B8] hover:text-[#B91C1C] hover:bg-[#FEF2F2]"
+      className="p-2 rounded-md text-on-night-muted hover:text-critical hover:bg-critical-tint"
     >
       <X className="w-4 h-4" />
     </button>
@@ -147,7 +147,7 @@ function AddButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] disabled:text-[#94A3B8] disabled:cursor-not-allowed"
+      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover disabled:text-on-night-muted disabled:cursor-not-allowed"
     >
       <Plus className="w-4 h-4" /> {children}
     </button>
@@ -168,11 +168,11 @@ function SectionTitle({
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <div className="flex items-center gap-2">
-        <Icon className="w-4 h-4 text-[#2563EB]" />
-        <h3 className="font-display font-bold text-[#0B1220]">{title}</h3>
+        <Icon className="w-4 h-4 text-brand" />
+        <h3 className="font-display font-bold text-ink">{title}</h3>
       </div>
-      <span className="text-xs text-[#5A6A80] tabular-nums">{meta}</span>
-      <p className="basis-full text-xs text-[#5A6A80]">{hint}</p>
+      <span className="text-xs text-caption tabular-nums">{meta}</span>
+      <p className="basis-full text-xs text-caption">{hint}</p>
     </div>
   );
 }
@@ -216,11 +216,11 @@ function PriceCalculator() {
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
-      <div className="rounded-lg border border-[#E5E9F0] bg-white divide-y divide-[#E5E9F0]">
+      <div className="rounded-lg border border-line bg-white divide-y divide-line">
         {/* Plan */}
         <fieldset className="p-5 sm:p-6">
           <legend className="sr-only">Cloud plan</legend>
-          <div className="font-display font-bold text-[#0B1220]">1. Choose a cloud plan</div>
+          <div className="font-display font-bold text-ink">1. Choose a cloud plan</div>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">
             {CLOUD_PLANS.map((p) => (
               <label
@@ -228,8 +228,8 @@ function PriceCalculator() {
                 className={cn(
                   "cursor-pointer rounded-lg border p-4 transition",
                   plan === p.key
-                    ? "border-[#2563EB] bg-[#F5F8FF]"
-                    : "border-[#E5E9F0] hover:border-[#94A3B8]",
+                    ? "border-brand bg-brand-tint"
+                    : "border-line hover:border-line-strong",
                 )}
               >
                 <input
@@ -241,12 +241,12 @@ function PriceCalculator() {
                   className="sr-only"
                 />
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-display font-bold text-[#0B1220]">{p.name}</span>
-                  <span className="text-sm tabular-nums text-[#0B1220]">
-                    <b>{usd(p.unitPrice)}</b> <span className="text-[#5A6A80]">/ unit / month</span>
+                  <span className="font-display font-bold text-ink">{p.name}</span>
+                  <span className="text-sm tabular-nums text-ink">
+                    <b>{usd(p.unitPrice)}</b> <span className="text-caption">/ unit / month</span>
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">{p.summary}</p>
+                <p className="mt-1.5 text-xs text-body leading-relaxed">{p.summary}</p>
               </label>
             ))}
           </div>
@@ -264,7 +264,7 @@ function PriceCalculator() {
             {cloud.map((row) => {
               const r = res(row.type);
               return (
-                <li key={row.id} className="rounded-lg border border-[#EEF1F5] p-3">
+                <li key={row.id} className="rounded-lg border border-line p-3">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2">
                     <select
                       aria-label="Resource type"
@@ -293,7 +293,7 @@ function PriceCalculator() {
                       label={`Remove ${r.label}`}
                     />
                   </div>
-                  <div className="mt-1.5 flex justify-between gap-3 text-xs text-[#5A6A80]">
+                  <div className="mt-1.5 flex justify-between gap-3 text-xs text-caption">
                     <span className="truncate" title={r.examples}>
                       {r.examples}
                     </span>
@@ -311,8 +311,8 @@ function PriceCalculator() {
           >
             Add a resource type
           </AddButton>
-          <p className="mt-3 text-xs text-[#475569] leading-relaxed">
-            <b className="text-[#0B1220]">Free, never counted:</b> {FREE_RESOURCES}. They are still
+          <p className="mt-3 text-xs text-body leading-relaxed">
+            <b className="text-ink">Free, never counted:</b> {FREE_RESOURCES}. They are still
             scanned and reported.
           </p>
         </div>
@@ -325,8 +325,8 @@ function PriceCalculator() {
             meta="Included in the plan"
             hint="SaaS tenants are not counted as units and add nothing to this estimate."
           />
-          <p className="mt-3 text-xs text-[#475569] leading-relaxed">
-            <b className="text-[#0B1220]">Platforms include:</b>{" "}
+          <p className="mt-3 text-xs text-body leading-relaxed">
+            <b className="text-ink">Platforms include:</b>{" "}
             {SAAS_PLATFORMS.map((p) => p.label).join(", ")}.
           </p>
         </div>
@@ -349,25 +349,25 @@ function PriceCalculator() {
               value={Math.min(devs, 500)}
               onChange={(e) => setDevs(Number(e.target.value))}
               aria-label="Active developers"
-              className="flex-1 min-w-[160px] accent-[#2563EB]"
+              className="flex-1 min-w-[160px] accent-brand"
             />
           </div>
-          <p className="mt-3 text-xs text-[#475569]">
+          <p className="mt-3 text-xs text-body">
             SAST, dependency checks with SBOM, secrets and infrastructure-as-code checks. App
             testing (DAST) is priced on request.
           </p>
         </div>
 
         {/* Running total */}
-        <div className="sticky bottom-0 rounded-b-lg bg-[#F5F8FF] px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm">
-          <span className="text-[#0B1220]">
+        <div className="sticky bottom-0 rounded-b-lg bg-brand-tint px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm">
+          <span className="text-ink">
             <b className="tabular-nums">{num(est.units)}</b> units
-            {est.units > 0 && <span className="text-[#5A6A80]"> · {est.size.label}</span>}
-            {devs > 0 && <span className="text-[#5A6A80]"> · {devs} developers</span>}
+            {est.units > 0 && <span className="text-caption"> · {est.size.label}</span>}
+            {devs > 0 && <span className="text-caption"> · {devs} developers</span>}
           </span>
-          <span className="text-[#0B1220]">
+          <span className="text-ink">
             <b className="tabular-nums">{usd(est.monthly)}</b>{" "}
-            <span className="text-[#5A6A80]">a month after discount</span>
+            <span className="text-caption">a month after discount</span>
           </span>
         </div>
       </div>
@@ -375,10 +375,10 @@ function PriceCalculator() {
       {/* Summary */}
       <aside
         aria-live="polite"
-        className="lg:sticky lg:top-24 rounded-lg bg-[#0B1220] text-white p-6"
+        className="lg:sticky lg:top-24 rounded-lg bg-night text-white p-6"
       >
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-on-night-muted">
             <CalculatorIcon className="w-3.5 h-3.5" /> Your estimate
           </div>
           {est.units > 0 && (
@@ -391,39 +391,39 @@ function PriceCalculator() {
           )}
         </div>
         <div className="mt-4">
-          <div className="text-xs text-[#94A3B8]">Total units</div>
+          <div className="text-xs text-on-night-muted">Total units</div>
           <div className="font-display font-bold text-3xl tabular-nums">{num(est.units)}</div>
-          <div className="text-xs text-[#94A3B8] tabular-nums">
+          <div className="text-xs text-on-night-muted tabular-nums">
             Cloud {num(est.cloudUnits)} · SaaS security included
             {devs > 0 && ` · ${devs} developers`}
           </div>
         </div>
         {est.empty && (
-          <p className="mt-3 text-xs text-[#94A3B8]">
+          <p className="mt-3 text-xs text-on-night-muted">
             Add your resources on the left to see a price.
           </p>
         )}
 
         <dl className="mt-5 pt-4 border-t border-white/10 space-y-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-[#CBD5E1]">
+            <dt className="text-on-night-muted">
               {active.name}: {num(est.billed)} units × {usd(active.unitPrice)}
             </dt>
             <dd className="tabular-nums">{usd(est.listUnits)}</dd>
           </div>
           {est.minApplied && (
-            <p className="text-xs text-[#94A3B8]">Smallest bill is {MIN_UNITS} units.</p>
+            <p className="text-xs text-on-night-muted">Smallest bill is {MIN_UNITS} units.</p>
           )}
           {devs > 0 && (
             <div className="flex justify-between gap-4">
-              <dt className="text-[#CBD5E1]">
+              <dt className="text-on-night-muted">
                 Code: {devs} developers × {usd(DEV_PRICE)}
               </dt>
               <dd className="tabular-nums">{usd(est.listCode)}</dd>
             </div>
           )}
           <div className="flex justify-between gap-4 pt-2 border-t border-white/10">
-            <dt className="text-[#94A3B8]">List price</dt>
+            <dt className="text-on-night-muted">List price</dt>
             <dd className="tabular-nums">{usd(est.list)}</dd>
           </div>
           {[
@@ -433,23 +433,23 @@ function PriceCalculator() {
             .filter((x) => x.d.discount > 0)
             .map((x) => (
               <div key={x.k} className="flex justify-between gap-4">
-                <dt className="text-[#86EFAC]">
+                <dt className="text-pass-on-dark">
                   Volume discount, {x.d.level.label} ({Math.round(x.d.level.off * 1000) / 10}%
                   {x.d.capped ? ", capped" : ""})
                 </dt>
-                <dd className="tabular-nums whitespace-nowrap text-[#86EFAC]">
+                <dd className="tabular-nums whitespace-nowrap text-pass-on-dark">
                   −{usd(x.d.discount, true)}
                 </dd>
               </div>
             ))}
           {est.discount === 0 && (
             <div className="flex justify-between gap-4">
-              <dt className="text-[#94A3B8]">Volume discount</dt>
-              <dd className="tabular-nums text-[#94A3B8]">{usd(0)}</dd>
+              <dt className="text-on-night-muted">Volume discount</dt>
+              <dd className="tabular-nums text-on-night-muted">{usd(0)}</dd>
             </div>
           )}
           {(est.unitDisc.capped || est.codeDisc.capped) && (
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-on-night-muted">
               Capped: you never pay more than the price at the next volume level.
             </p>
           )}
@@ -460,18 +460,18 @@ function PriceCalculator() {
             <span className="text-sm font-semibold text-white">Total per month</span>
             <span className="font-display font-bold text-4xl tabular-nums">{usd(est.monthly)}</span>
           </div>
-          <div className="text-right text-sm text-[#CBD5E1] tabular-nums">
+          <div className="text-right text-sm text-on-night-muted tabular-nums">
             {usd(est.monthly * 12)} a year
           </div>
           {est.discount === 0 && est.units > 0 && (
-            <p className="mt-2 text-xs text-[#94A3B8]">
+            <p className="mt-2 text-xs text-on-night-muted">
               Volume discount starts at 500 units or 50 developers.
             </p>
           )}
         </div>
 
         {est.size.label === "Enterprise" && (
-          <p className="mt-4 text-xs text-[#FCD34D]">
+          <p className="mt-4 text-xs text-medium-on-dark">
             At this size an Enterprise contract usually costs less. Ask us.
           </p>
         )}
@@ -500,7 +500,7 @@ function PriceCalculator() {
             Start with a free audit scan
           </BrandButton>
         </div>
-        <p className="mt-4 text-[12px] leading-relaxed text-[#94A3B8]">
+        <p className="mt-4 text-[12px] leading-relaxed text-on-night-muted">
           List prices in US dollars, before tax. Your quote confirms the final price. Size is worked
           out from your units: {SIZES.map((s) => `${s.label} ${s.note.toLowerCase()}`).join("; ")}.
         </p>
@@ -697,8 +697,8 @@ const faqs = [
 /* ------------------------------------------------------------------- page */
 
 function CellView({ v }: { v: Cell }) {
-  if (v === true) return <Check className="w-4 h-4 text-[#2563EB]" aria-label="Included" />;
-  if (v === false) return <X className="w-4 h-4 text-[#CBD5E1]" aria-label="Not included" />;
+  if (v === true) return <Check className="w-4 h-4 text-brand" aria-label="Included" />;
+  if (v === false) return <X className="w-4 h-4 text-on-night-muted" aria-label="Not included" />;
   return <span>{v}</span>;
 }
 
@@ -709,25 +709,25 @@ function PricingPage() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="border-b border-[#E5E9F0] bg-white">
+      <section className="border-b border-line bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-24 md:pb-16">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5A6A80]">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">
             Pricing
           </div>
-          <h1 className="mt-4 max-w-3xl font-display font-bold text-[#0B1220] text-4xl sm:text-5xl tracking-tight leading-[1.08]">
+          <h1 className="mt-4 max-w-3xl font-display font-bold text-ink text-4xl sm:text-5xl tracking-tight leading-[1.08]">
             Prices you can work out before you call us
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-[#475569] leading-relaxed">
+          <p className="mt-5 max-w-2xl text-lg text-body leading-relaxed">
             Onam Security is priced per unit for cloud, with SaaS security included in the plan, and per developer for code.
             Identity (CIEM) and data (DSPM) checks are in every cloud unit, with no add-ons. Enter
             your numbers below for a monthly estimate.
           </p>
-          <div className="mt-8 flex flex-col gap-4 rounded-lg border border-[#2563EB]/30 bg-[#F5F8FF] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-lg border border-brand/30 bg-brand-tint p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="font-display font-bold text-[#0B1220]">
+              <div className="font-display font-bold text-ink">
                 Free plan: up to {FREE_UNITS} units of cloud security, free
               </div>
-              <p className="mt-1 text-sm text-[#475569] leading-relaxed">
+              <p className="mt-1 text-sm text-body leading-relaxed">
                 Cloud security through your cloud's APIs: posture (CSPM), identity (CIEM), data (DSPM) and AI (AI-SPM) checks. No agent, no card. Kubernetes,
                 data-content and vulnerability scanning are on paid plans.
               </p>
@@ -736,7 +736,7 @@ function PricingPage() {
               Start free <ArrowRight className="w-4 h-4" />
             </BrandButton>
           </div>
-          <dl className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 border border-[#E5E9F0] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[#E5E9F0]">
+          <dl className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 border border-line rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-line">
             {[
               {
                 k: "Cloud, Complete",
@@ -764,13 +764,13 @@ function PricingPage() {
               },
             ].map((x) => (
               <div key={x.k} className="p-5">
-                <dt className="text-xs font-semibold text-[#5A6A80]">{x.k}</dt>
+                <dt className="text-xs font-semibold text-caption">{x.k}</dt>
                 <dd className="mt-2">
-                  <span className="font-display font-bold text-3xl text-[#0B1220] tabular-nums">
+                  <span className="font-display font-bold text-3xl text-ink tabular-nums">
                     {x.v}
                   </span>{" "}
-                  <span className="text-sm text-[#5A6A80]">{x.u}</span>
-                  <div className="mt-1.5 text-xs text-[#475569]">{x.d}</div>
+                  <span className="text-sm text-caption">{x.u}</span>
+                  <div className="mt-1.5 text-xs text-body">{x.d}</div>
                 </dd>
               </div>
             ))}
@@ -789,13 +789,13 @@ function PricingPage() {
       {/* Calculator */}
       <section
         id="calculator"
-        className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-16 scroll-mt-20"
+        className="bg-surface border-b border-line py-16 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-[#0B1220] text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
             Price calculator
           </h2>
-          <p className="mt-2 max-w-2xl text-[#475569]">
+          <p className="mt-2 max-w-2xl text-body">
             Choose a plan, add each type of resource you run, then any developers. SaaS security is included in the plan.
             Your size and price update as you go.
           </p>
@@ -808,27 +808,27 @@ function PricingPage() {
       {/* What's included */}
       <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-[#0B1220] text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
             What each price includes
           </h2>
           <div className="mt-8 grid md:grid-cols-3 gap-5">
             {included.map((c) => (
-              <div key={c.title} className="rounded-lg border border-[#E5E9F0] p-6 flex flex-col">
-                <div className="flex items-center gap-2.5 text-[#0B1220]">
-                  <c.icon className="w-5 h-5 text-[#2563EB]" />
+              <div key={c.title} className="rounded-lg border border-line p-6 flex flex-col">
+                <div className="flex items-center gap-2.5 text-ink">
+                  <c.icon className="w-5 h-5 text-brand" />
                   <h3 className="font-display font-bold text-lg">{c.title}</h3>
                 </div>
                 <div className="mt-4">
-                  <span className="font-display font-bold text-3xl text-[#0B1220] tabular-nums">
+                  <span className="font-display font-bold text-3xl text-ink tabular-nums">
                     {c.price}
                   </span>{" "}
-                  <span className="text-sm text-[#5A6A80]">{c.unit}</span>
+                  <span className="text-sm text-caption">{c.unit}</span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#475569]">{c.sub}</p>
-                <ul className="mt-5 pt-5 border-t border-[#E5E9F0] space-y-2.5">
+                <p className="mt-1.5 text-xs text-body">{c.sub}</p>
+                <ul className="mt-5 pt-5 border-t border-line space-y-2.5">
                   {c.items.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-[#334155]">
-                      <Check className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                    <li key={f} className="flex items-start gap-2.5 text-sm text-ink">
+                      <Check className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -840,16 +840,16 @@ function PricingPage() {
       </section>
 
       {/* Enterprise */}
-      <section id="enterprise" className="bg-[#0B1220] text-white py-16 md:py-20 scroll-mt-20">
+      <section id="enterprise" className="bg-night text-white py-16 md:py-20 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#94A3B8]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-on-night-muted">
               Enterprise
             </div>
             <h2 className="mt-3 font-display font-bold text-white text-3xl md:text-4xl tracking-tight">
               One contract for large and regulated estates
             </h2>
-            <p className="mt-4 text-[#CBD5E1] leading-relaxed">
+            <p className="mt-4 text-on-night-muted leading-relaxed">
               For organisations above 10,000 units or 500 developers, regulated industries, and
               security providers who run Onam for their own clients. Everything in Complete,
               including SaaS security, plus code security in one contract, with the controls and terms your procurement
@@ -871,11 +871,11 @@ function PricingPage() {
           </div>
           <ul className="grid sm:grid-cols-2 gap-px bg-white/10 rounded-lg overflow-hidden">
             {enterprise.map((e) => (
-              <li key={e.t} className="bg-[#0B1220] p-5 flex gap-3">
-                <e.icon className="w-5 h-5 text-[#60A5FA] shrink-0 mt-0.5" />
+              <li key={e.t} className="bg-night p-5 flex gap-3">
+                <e.icon className="w-5 h-5 text-brand-on-dark shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-sm text-white">{e.t}</div>
-                  <div className="mt-0.5 text-xs text-[#94A3B8] leading-relaxed">{e.d}</div>
+                  <div className="mt-0.5 text-xs text-on-night-muted leading-relaxed">{e.d}</div>
                 </div>
               </li>
             ))}
@@ -884,26 +884,26 @@ function PricingPage() {
       </section>
 
       {/* Compare */}
-      <section className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-16">
+      <section className="bg-surface border-b border-line py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-[#0B1220] text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
             Compare plans
           </h2>
-          <p className="mt-2 text-[#475569]">
+          <p className="mt-2 text-body">
             Cloud security plans, with SaaS security included. Code security is sold separately, alone
             or with any plan.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-lg border border-[#E5E9F0] bg-white">
+          <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
             <table className="w-full text-sm min-w-[720px]">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E5E9F0] text-left">
-                  <th className="px-5 py-4 font-semibold text-[#0B1220]"> </th>
+                <tr className="bg-surface border-b border-line text-left">
+                  <th className="px-5 py-4 font-semibold text-ink"> </th>
                   {["Audit scan", "Posture", "Complete", "Enterprise"].map((h) => (
                     <th
                       key={h}
                       className={cn(
                         "px-5 py-4 font-display font-bold",
-                        h === "Complete" ? "text-[#2563EB]" : "text-[#0B1220]",
+                        h === "Complete" ? "text-brand" : "text-ink",
                       )}
                     >
                       {h}
@@ -913,10 +913,10 @@ function PricingPage() {
               </thead>
               <tbody>
                 {comparison.map((row) => (
-                  <tr key={row.label} className="border-b border-[#EEF1F5] last:border-0">
-                    <td className="px-5 py-3 font-medium text-[#0B1220]">{row.label}</td>
+                  <tr key={row.label} className="border-b border-line last:border-0">
+                    <td className="px-5 py-3 font-medium text-ink">{row.label}</td>
                     {row.cells.map((c, i) => (
-                      <td key={i} className="px-5 py-3 text-[#475569]">
+                      <td key={i} className="px-5 py-3 text-body">
                         <CellView v={c} />
                       </td>
                     ))}
@@ -930,23 +930,23 @@ function PricingPage() {
 
       <section id="aiops" className="bg-white pb-16 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="rounded-lg border border-[#E5E9F0] p-6 sm:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div className="rounded-lg border border-line p-6 sm:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
             <div className="flex items-start gap-4">
               <IconTile icon={aiops.icon} color={aiops.color} size="lg" />
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="font-display font-bold text-[#0B1220] text-2xl tracking-tight">
+                  <h2 className="font-display font-bold text-ink text-2xl tracking-tight">
                     {AI_PRODUCT}
                   </h2>
                   <StatusChip status="early" />
                 </div>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed max-w-2xl">
+                <p className="mt-2 text-sm text-body leading-relaxed max-w-2xl">
                   {OPS_STATUS.early.meaning} Agents work on your Onam Security data today. No price
                   is published.
                 </p>
                 <Link
                   to="/onam-ai"
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#2563EB] hover:underline"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
                 >
                   What {AI_PRODUCT} does <ArrowRight className="w-3.5 h-3.5" aria-hidden />
                 </Link>
@@ -968,13 +968,13 @@ function PricingPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
         />
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             <HelpCircle className="w-3.5 h-3.5" /> Pricing questions
           </div>
-          <h2 className="mt-3 font-display font-bold text-[#0B1220] text-3xl tracking-tight">
+          <h2 className="mt-3 font-display font-bold text-ink text-3xl tracking-tight">
             Things people ask before buying
           </h2>
-          <div className="mt-8 divide-y divide-[#E5E9F0] border-y border-[#E5E9F0]">
+          <div className="mt-8 divide-y divide-line border-y border-line">
             {faqs.map((f, i) => {
               const isOpen = open === i;
               return (
@@ -985,17 +985,17 @@ function PricingPage() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="w-full text-left py-5 flex items-center justify-between gap-4"
                   >
-                    <span className="font-display font-semibold text-[#0B1220]">{f.q}</span>
+                    <span className="font-display font-semibold text-ink">{f.q}</span>
                     <span
                       className={cn(
-                        "shrink-0 text-[#5A6A80] transition-transform",
-                        isOpen && "rotate-45 text-[#2563EB]",
+                        "shrink-0 text-caption transition-transform",
+                        isOpen && "rotate-45 text-brand",
                       )}
                     >
                       <Plus className="w-4 h-4" />
                     </span>
                   </button>
-                  {isOpen && <div className="pb-5 text-[#475569] leading-relaxed">{f.a}</div>}
+                  {isOpen && <div className="pb-5 text-body leading-relaxed">{f.a}</div>}
                 </div>
               );
             })}

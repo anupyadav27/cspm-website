@@ -62,7 +62,7 @@ const STEPS = [
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function StartFreePage() {
   return (
@@ -71,10 +71,10 @@ function StartFreePage() {
         <Backdrop tone="light" pattern="graph" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div>
-            <span className="inline-flex rounded-full bg-tint-blue px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-700">
+            <span className="inline-flex rounded-sm bg-brand-tint px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">
               Free plan · up to 25 units
             </span>
-            <h1 className="mt-5 font-display font-black text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               See what your auditor would flag in your cloud, before they do.
             </h1>
             <p className="mt-5 text-lg text-body leading-relaxed max-w-xl">
@@ -84,7 +84,7 @@ function StartFreePage() {
             </p>
             <a
               href="#signup"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-brand-500 px-5 text-sm font-semibold text-white lg:hidden"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-semibold text-white lg:hidden"
             >
               Start free <ArrowDown className="h-4 w-4" aria-hidden />
             </a>
@@ -93,7 +93,7 @@ function StartFreePage() {
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white ring-1 ring-line">
-                    <s.Icon className="h-5 w-5 text-brand-600" aria-hidden />
+                    <s.Icon className="h-5 w-5 text-brand-hover" aria-hidden />
                   </span>
                   <div>
                     <div className="font-display font-bold text-ink">
@@ -111,7 +111,7 @@ function StartFreePage() {
                 <ul className="mt-3 space-y-2.5">
                   {INCLUDED.map((t) => (
                     <li key={t} className="flex gap-2.5 text-sm text-body leading-relaxed">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-onam-green" aria-hidden />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pass" aria-hidden />
                       {t}
                     </li>
                   ))}
@@ -122,24 +122,24 @@ function StartFreePage() {
                 <ul className="mt-3 space-y-2.5">
                   {NOT_INCLUDED.map((t) => (
                     <li key={t} className="flex gap-2.5 text-sm text-body leading-relaxed">
-                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-500" aria-hidden />
+                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-caption" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
                 <p className="mt-3 text-sm text-body">
                   These need a scanner or access inside your environment. See{" "}
-                  <Link to="/pricing" className="text-brand-600 hover:underline">pricing</Link>.
+                  <Link to="/pricing" className="text-brand-hover hover:underline">pricing</Link>.
                 </p>
               </div>
             </div>
 
-            <div className="mt-10 rounded-2xl bg-white ring-1 ring-line p-5">
+            <div className="mt-10 rounded-sm bg-white ring-1 ring-line p-5">
               <h2 className="font-display font-bold text-ink">What is a unit?</h2>
               <p className="mt-1.5 text-sm text-body leading-relaxed">
                 The same unit the paid plans use: for example, one virtual machine is one unit, and several smaller
                 resources such as storage buckets share one. Everything else is scanned and reported at no charge.
-                The <Link to="/pricing" className="text-brand-600 hover:underline">pricing calculator</Link> shows how
+                The <Link to="/pricing" className="text-brand-hover hover:underline">pricing calculator</Link> shows how
                 your estate counts.
               </p>
             </div>
@@ -221,17 +221,17 @@ function SignUpForm() {
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm({ ...form, [key]: e.target.value }),
   });
-  const border = (key: string) => (errors[key] ? "border-[#E32D25]" : "border-[#CBD5E1]");
-  const err = (key: string) => errors[key] && <p className="mt-1 text-xs text-[#C81E1E]">{errors[key]}</p>;
+  const border = (key: string) => (errors[key] ? "border-critical" : "border-line");
+  const err = (key: string) => errors[key] && <p className="mt-1 text-xs text-critical">{errors[key]}</p>;
 
   return (
-    <div className="bg-white border border-line rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_28px_rgba(16,24,40,.06)]">
+    <div className="bg-white border border-line rounded-sm p-6 sm:p-8">
       {submitted ? (
         <div className="text-center py-8" role="status">
-          <div className="w-14 h-14 rounded-full bg-tint-blue grid place-items-center mx-auto">
-            <CheckCircle2 className="w-7 h-7 text-brand-500" />
+          <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+            <CheckCircle2 className="w-7 h-7 text-brand" />
           </div>
-          <h2 className="mt-5 font-display font-black text-ink text-2xl tracking-tight">You're registered.</h2>
+          <h2 className="mt-5 font-display font-semibold text-ink text-2xl tracking-tight">You're registered.</h2>
           <p className="mt-3 text-body leading-relaxed">
             We're creating your Onam workspace and will email your login details to{" "}
             <strong className="text-ink">{form.email}</strong>. We've also sent you a confirmation email with what
@@ -239,7 +239,7 @@ function SignUpForm() {
           </p>
           <p className="mt-4 text-sm text-body">
             While you wait: read how{" "}
-            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-600 hover:underline">
+            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-hover hover:underline">
               the read-only connection works
             </Link>
             .
@@ -248,7 +248,7 @@ function SignUpForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
           <div>
-            <h2 className="font-display font-black text-ink text-2xl tracking-tight">Start free</h2>
+            <h2 className="font-display font-semibold text-ink text-2xl tracking-tight">Start free</h2>
             <p className="mt-1 text-sm text-body">Up to 25 units. No card. We email your login.</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -290,8 +290,8 @@ function SignUpForm() {
                     aria-pressed={active}
                     onClick={() => toggleCloud(c)}
                     className={cn(
-                      "min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold border transition",
-                      active ? "bg-brand-500 text-white border-brand-500" : "bg-white text-ink border-[#CBD5E1] hover:border-muted-500",
+                      "min-h-9 px-3 py-1.5 rounded-sm text-xs font-semibold border transition",
+                      active ? "bg-brand text-white border-brand" : "bg-white text-ink border-line hover:border-caption",
                     )}
                   >
                     {c}
@@ -303,9 +303,9 @@ function SignUpForm() {
           </fieldset>
           <div>
             <label htmlFor="free-size" className="block text-sm font-semibold text-ink">
-              Roughly how many cloud resources? <span className="text-muted-500 font-normal">(optional)</span>
+              Roughly how many cloud resources? <span className="text-caption font-normal">(optional)</span>
             </label>
-            <select id="free-size" {...field("size")} className={cn(inputCls, "border-[#CBD5E1]")}>
+            <select id="free-size" {...field("size")} className={cn(inputCls, "border-line")}>
               <option value="">Select…</option>
               {RESOURCES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -313,11 +313,11 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={sending}
-            className="w-full inline-flex justify-center items-center rounded-[10px] px-4 py-3 text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {sending ? "Sending…" : "Start free"}
           </button>
-          {errors.submit && <p className="text-xs text-[#C81E1E] text-center">{errors.submit}</p>}
+          {errors.submit && <p className="text-xs text-critical text-center">{errors.submit}</p>}
           <input
             type="text"
             name="website"
@@ -328,7 +328,7 @@ function SignUpForm() {
             aria-hidden="true"
             style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
           />
-          <p className="text-xs text-muted-500 text-center">
+          <p className="text-xs text-caption text-center">
             By registering, you agree to the <Link to="/company/terms" className="underline">terms</Link> and to be contacted by Onam
             about your account. No spam.
           </p>
@@ -346,21 +346,21 @@ function TrustBox() {
     { Icon: Lock, t: "30 days, then gone", d: "If you leave, your data is kept for 30 days after deactivation." },
   ];
   return (
-    <div className="rounded-2xl bg-white ring-1 ring-line p-5">
+    <div className="rounded-sm bg-white ring-1 ring-line p-5">
       <div className="flex items-center gap-2 font-display font-bold text-ink">
-        <ShieldCheck className="h-5 w-5 text-brand-600" aria-hidden /> Before you connect
+        <ShieldCheck className="h-5 w-5 text-brand-hover" aria-hidden /> Before you connect
       </div>
       <ul className="mt-3 space-y-3">
         {items.map((x) => (
           <li key={x.t} className="flex gap-3">
-            <x.Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-500" aria-hidden />
+            <x.Icon className="mt-0.5 h-4 w-4 shrink-0 text-caption" aria-hidden />
             <div className="text-sm leading-relaxed">
               <span className="font-semibold text-ink">{x.t}.</span> <span className="text-body">{x.d}</span>
             </div>
           </li>
         ))}
       </ul>
-      <Link to="/trust" className="mt-3 inline-block text-sm font-semibold text-brand-600 hover:underline">
+      <Link to="/trust" className="mt-3 inline-block text-sm font-semibold text-brand-hover hover:underline">
         How we handle your data
       </Link>
     </div>

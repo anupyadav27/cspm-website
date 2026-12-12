@@ -83,10 +83,10 @@ const NOT_COVERED = [
 ];
 
 const RECEIVE = [
-  { icon: FileSearch, color: "#2563EB", title: "A findings report", body: "Every risk ranked, with the exact setting and its fix, and a fix order for this week, 30 days and 90 days. You keep the report." },
-  { icon: ScanSearch, color: "#7C3AED", title: "Attack paths", body: "How two or more findings combine into a route, and which single fix breaks it. Routes are worked out from configuration, not tested." },
-  { icon: KeyRound, color: "#059669", title: "Identity and data views", body: "Who can reach what, and where sensitive data appears to sit, from metadata." },
-  { icon: ClipboardCheck, color: "#D97706", title: "Framework mapping", body: "For the frameworks you name. Controls with no automated check are marked for manual review." },
+  { icon: FileSearch, color: "#0B5C63", title: "A findings report", body: "Every risk ranked, with the exact setting and its fix, and a fix order for this week, 30 days and 90 days. You keep the report." },
+  { icon: ScanSearch, color: "#0B5C63", title: "Attack paths", body: "How two or more findings combine into a route, and which single fix breaks it. Routes are worked out from configuration, not tested." },
+  { icon: KeyRound, color: "#17703A", title: "Identity and data views", body: "Who can reach what, and where sensitive data appears to sit, from metadata." },
+  { icon: ClipboardCheck, color: "#8A5A00", title: "Framework mapping", body: "For the frameworks you name. Controls with no automated check are marked for manual review." },
 ];
 
 const STEPS = [
@@ -110,19 +110,19 @@ const DATA = [
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function AuditScanPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="grid" icon={ScanSearch} />
+        <Backdrop tone="light" color="#0B5C63" pattern="grid" icon={ScanSearch} />
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-muted-500">Free audit scan, with a readout</div>
-            <h1 className="mt-5 font-display font-black text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
+            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bigger estate or regulated? We'll run the scan with you.
             </h1>
             <p className="mt-5 text-lg text-body leading-relaxed">
@@ -131,9 +131,9 @@ function AuditScanPage() {
               roles, and go through what we found with you. There is no charge and no commitment. You keep the
               findings report.
             </p>
-            <div className="mt-6 rounded-xl border border-line bg-[#F7F9FC] px-4 py-3 text-sm text-body leading-relaxed">
+            <div className="mt-6 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-body leading-relaxed">
               <strong className="text-ink">Under 25 units?</strong>{" "}
-              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="text-brand-500 font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="text-brand font-semibold hover:underline">
                 Start free
               </Link>{" "}
               and see your own results without a meeting. No card.
@@ -148,7 +148,7 @@ function AuditScanPage() {
             <ul className="mt-4 space-y-2.5">
               {COVERS.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-brand-500" aria-hidden />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-brand" aria-hidden />
                   <span>{c}</span>
                 </li>
               ))}
@@ -158,7 +158,7 @@ function AuditScanPage() {
             <ul className="mt-4 space-y-2.5">
               {NOT_COVERED.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
-                  <Ban className="w-4 h-4 mt-0.5 shrink-0 text-muted-500" aria-hidden />
+                  <Ban className="w-4 h-4 mt-0.5 shrink-0 text-caption" aria-hidden />
                   <span>{c}</span>
                 </li>
               ))}
@@ -168,12 +168,12 @@ function AuditScanPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC] border-b border-line">
+      <section className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-          <h2 className="font-display font-black text-ink text-3xl tracking-tight">What you receive</h2>
+          <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">What you receive</h2>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {RECEIVE.map((r) => (
-              <div key={r.title} className="bg-white border border-line rounded-2xl p-5">
+              <div key={r.title} className="bg-white border border-line rounded-sm p-5">
                 <IconTile icon={r.icon} color={r.color} />
                 <div className="mt-4 font-display font-bold text-ink">{r.title}</div>
                 <p className="mt-1.5 text-sm text-body leading-relaxed">{r.body}</p>
@@ -191,14 +191,14 @@ function AuditScanPage() {
 
       <section className="bg-white border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-          <h2 className="font-display font-black text-ink text-3xl tracking-tight">What access we need</h2>
+          <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">What access we need</h2>
           <p className="mt-3 text-body max-w-3xl leading-relaxed">
             You run a template we give you, in your own account. Posture scanning connects through read-only
             cloud roles and changes nothing in your cloud. For Kubernetes, we agree access at the scoping call.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
+          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
             <table className="w-full text-sm text-left">
-              <thead className="bg-[#F7F9FC] text-ink">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Cloud</th>
                   <th className="px-4 py-3 font-semibold">What you create</th>
@@ -221,14 +221,14 @@ function AuditScanPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC] border-b border-line">
+      <section className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-2 gap-12">
           <div>
-            <h2 className="font-display font-black text-ink text-3xl tracking-tight">How it works</h2>
+            <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">How it works</h2>
             <ol className="mt-8 space-y-5">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand-500 text-white grid place-items-center text-sm font-bold">
+                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <div>
@@ -240,8 +240,8 @@ function AuditScanPage() {
             </ol>
           </div>
           <div>
-            <h2 className="font-display font-black text-ink text-3xl tracking-tight flex items-center gap-3">
-              <Lock className="w-6 h-6 text-brand-500" aria-hidden /> How we handle your data
+            <h2 className="font-display font-semibold text-ink text-3xl tracking-tight flex items-center gap-3">
+              <Lock className="w-6 h-6 text-brand" aria-hidden /> How we handle your data
             </h2>
             <ul className="mt-8 space-y-3">
               {DATA.map((d) => (
@@ -252,7 +252,7 @@ function AuditScanPage() {
             </ul>
             <p className="mt-4 text-sm text-body">
               More detail in the{" "}
-              <Link to="/trust" className="text-brand-500 font-semibold hover:underline">
+              <Link to="/trust" className="text-brand font-semibold hover:underline">
                 Trust Center
               </Link>
               .
@@ -263,8 +263,8 @@ function AuditScanPage() {
 
       <section className="bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-          <div className="border border-line rounded-2xl p-6 sm:p-8 flex gap-5 items-start">
-            <IconTile icon={Handshake} color="#2563EB" />
+          <div className="border border-line rounded-sm p-6 sm:p-8 flex gap-5 items-start">
+            <IconTile icon={Handshake} color="#0B5C63" />
             <div>
               <h2 className="font-display font-bold text-ink text-xl">After the readout</h2>
               <p className="mt-2 text-sm text-body leading-relaxed">
@@ -278,11 +278,11 @@ function AuditScanPage() {
               </p>
               <p className="mt-3 text-sm text-body">
                 Prefer a conversation first?{" "}
-                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="text-brand-500 font-semibold hover:underline">
+                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="text-brand font-semibold hover:underline">
                   Book a demo
                 </Link>{" "}
                 or see{" "}
-                <Link to="/pricing" className="text-brand-500 font-semibold hover:underline">
+                <Link to="/pricing" className="text-brand font-semibold hover:underline">
                   pricing
                 </Link>
                 .
@@ -353,10 +353,10 @@ function AuditForm() {
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm({ ...form, [key]: e.target.value }),
   });
-  const border = (key: string) => (errors[key] ? "border-[#E32D25]" : "border-[#CBD5E1]");
+  const border = (key: string) => (errors[key] ? "border-critical" : "border-line");
   const err = (key: string) =>
     errors[key] && (
-      <p id={`audit-${key}-error`} className="mt-1 text-xs text-[#C81E1E]">
+      <p id={`audit-${key}-error`} className="mt-1 text-xs text-critical">
         {errors[key]}
       </p>
     );
@@ -364,13 +364,13 @@ function AuditForm() {
   const a11y = (key: string) => fieldA11y(`audit-${key}`, errors[key]);
 
   return (
-    <div className="bg-white border border-line rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_28px_rgba(16,24,40,.06)]">
+    <div className="bg-white border border-line rounded-sm p-6 sm:p-8">
       {submitted ? (
         <div className="text-center py-8" role="status">
-          <div className="w-14 h-14 rounded-full bg-tint-blue grid place-items-center mx-auto">
-            <CheckCircle2 className="w-7 h-7 text-brand-500" />
+          <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+            <CheckCircle2 className="w-7 h-7 text-brand" />
           </div>
-          <h2 className="mt-5 font-display font-black text-ink text-2xl tracking-tight">Thank you. We have it.</h2>
+          <h2 className="mt-5 font-display font-semibold text-ink text-2xl tracking-tight">Thank you. We have it.</h2>
           <p className="mt-3 text-body leading-relaxed">
             Anup, our founder, will reply within one working day to set up a short scoping call. We have also
             sent you a confirmation email.
@@ -382,7 +382,7 @@ function AuditForm() {
             {errorSummary(Object.keys(errors).filter((k) => k !== "submit").length)}
           </div>
           <div>
-            <h2 className="font-display font-black text-ink text-2xl tracking-tight">Request your audit scan</h2>
+            <h2 className="font-display font-semibold text-ink text-2xl tracking-tight">Request your audit scan</h2>
             <p className="mt-1 text-sm text-body">One cloud account, once, at no charge.</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -405,9 +405,9 @@ function AuditForm() {
             </div>
             <div>
               <label htmlFor="audit-title" className="block text-sm font-semibold text-ink">
-                Job title <span className="text-muted-500 font-normal">(optional)</span>
+                Job title <span className="text-caption font-normal">(optional)</span>
               </label>
-              <input id="audit-title" {...field("title")} placeholder="Head of Cloud Security" className={cn(inputCls, "border-[#CBD5E1]")} />
+              <input id="audit-title" {...field("title")} placeholder="Head of Cloud Security" className={cn(inputCls, "border-line")} />
             </div>
           </div>
           <div>
@@ -431,8 +431,8 @@ function AuditForm() {
                     {...(c === CLOUDS[0] ? a11y("clouds") : {})}
                     onClick={() => toggleCloud(c)}
                     className={cn(
-                      "px-3 py-1.5 rounded-full text-xs font-semibold border transition",
-                      active ? "bg-brand-500 text-white border-brand-500" : "bg-white text-ink border-[#CBD5E1] hover:border-muted-500",
+                      "px-3 py-1.5 rounded-sm text-xs font-semibold border transition",
+                      active ? "bg-brand text-white border-brand" : "bg-white text-ink border-line hover:border-caption",
                     )}
                   >
                     {c}
@@ -462,25 +462,25 @@ function AuditForm() {
           </div>
           <div>
             <label htmlFor="audit-message" className="block text-sm font-semibold text-ink">
-              Anything we should know? <span className="text-muted-500 font-normal">(optional)</span>
+              Anything we should know? <span className="text-caption font-normal">(optional)</span>
             </label>
             <textarea
               id="audit-message"
               {...field("message")}
               rows={3}
               placeholder="Frameworks you report against, an audit coming up, or a worry you want checked."
-              className={cn(inputCls, "border-[#CBD5E1]")}
+              className={cn(inputCls, "border-line")}
             />
           </div>
           <button
             type="submit"
             disabled={sending}
-            className="w-full inline-flex justify-center items-center rounded-[10px] px-4 py-3 text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {sending ? "Sending…" : "Request the audit scan"}
           </button>
           {errors.submit && (
-            <p role="alert" className="text-xs text-[#C81E1E] text-center">
+            <p role="alert" className="text-xs text-critical text-center">
               {errors.submit}
             </p>
           )}
@@ -495,7 +495,7 @@ function AuditForm() {
             aria-hidden="true"
             style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
           />
-          <p className="text-xs text-muted-500 text-center">
+          <p className="text-xs text-caption text-center">
             By submitting, you agree to be contacted by Onam about the audit scan. No spam.
           </p>
         </form>

@@ -77,15 +77,15 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-black gradient-text">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-[#0B1220]">Page not found</h2>
-        <p className="mt-2 text-sm text-[#5A6A80]">
+        <h1 className="text-7xl font-semibold">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-ink">Page not found</h2>
+        <p className="mt-2 text-sm text-caption">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-[10px] bg-[#2563EB] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]"
+            className="inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
             Go home
           </Link>
@@ -104,10 +104,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-[#0B1220]">
+        <h1 className="text-xl font-semibold tracking-tight text-ink">
           This page didn't load
         </h1>
-        <p className="mt-2 text-sm text-[#5A6A80]">
+        <p className="mt-2 text-sm text-caption">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -116,13 +116,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-[10px] bg-[#2563EB] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]"
+            className="inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#0B1220] transition-colors hover:bg-[#F1F5F9]"
+            className="inline-flex items-center justify-center rounded-sm border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
           >
             Go home
           </a>
@@ -180,11 +180,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Field Ledger fonts are self-hosted (public/fonts, @font-face in styles.css). Only the text
+      // face is preloaded; the display and mono faces load when the first heading or label renders.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        rel: "preload",
+        href: "/fonts/schibsted-grotesk-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
     ],
     // Consent-free providers only (Plausible). GA4 is cookie-setting, so it is

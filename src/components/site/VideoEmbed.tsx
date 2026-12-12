@@ -31,7 +31,7 @@ export function VideoFacade({ video }: { video: Video }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div
-      className={`relative ${video.vertical ? "mx-auto aspect-[9/16] max-w-[340px]" : "aspect-video"} w-full overflow-hidden rounded-2xl border border-line bg-[#0B1220] shadow-[0_1px_2px_rgba(16,24,40,.04),0_8px_24px_rgba(16,24,40,.08)]`}
+      className={`relative ${video.vertical ? "mx-auto aspect-[9/16] max-w-[340px]" : "aspect-video"} w-full overflow-hidden rounded-sm border border-line bg-night `}
     >
       {playing ? (
         <iframe
@@ -47,7 +47,7 @@ export function VideoFacade({ video }: { video: Video }) {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/50"
+          className="group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/50"
           aria-label={`Play video: ${video.title}`}
         >
           <img
@@ -61,7 +61,7 @@ export function VideoFacade({ video }: { video: Video }) {
           />
           <span className="absolute inset-0 bg-black/20 transition group-hover:bg-black/10" />
           <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg transition group-hover:scale-105">
-            <Play className="ml-1 h-7 w-7 fill-[#0B1220] text-[#0B1220]" aria-hidden />
+            <Play className="ml-1 h-7 w-7 fill-ink text-ink" aria-hidden />
           </span>
         </button>
       )}
@@ -78,7 +78,7 @@ export function VideoCaption({ video }: { video: Video }) {
         href={playlistUrl(video.playlist)}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-brand-500 hover:text-brand-600 underline underline-offset-2"
+        className="font-medium text-brand hover:text-brand-hover underline underline-offset-2"
       >
         {video.playlist.name}
       </a>

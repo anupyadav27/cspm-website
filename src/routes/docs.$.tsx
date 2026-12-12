@@ -35,8 +35,8 @@ export const Route = createFileRoute("/docs/$")({
 function DocNotFound() {
   return (
     <div className="py-20 text-center">
-      <h1 className="font-display font-black text-3xl text-[#0B1220]">Page not found</h1>
-      <p className="mt-3 text-[#475569]">This documentation page doesn't exist yet.</p>
+      <h1 className="font-display font-semibold text-3xl text-ink">Page not found</h1>
+      <p className="mt-3 text-body">This documentation page doesn't exist yet.</p>
       <div className="mt-6">
         <BrandButton to="/docs">Back to docs</BrandButton>
       </div>
@@ -105,37 +105,37 @@ function DocArticle() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(docJsonLd(article)) }}
       />
       <div className="flex-1 min-w-0 pb-16">
-        <nav className="flex items-center gap-1.5 text-xs text-[#5A6A80] mb-4">
-          <Link to="/docs" className="hover:text-[#2563EB]">Docs</Link>
+        <nav className="flex items-center gap-1.5 text-xs text-caption mb-4">
+          <Link to="/docs" className="hover:text-brand">Docs</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#0B1220]">{productBreadcrumb(article.slug, article.breadcrumb)}</span>
+          <span className="text-ink">{productBreadcrumb(article.slug, article.breadcrumb)}</span>
         </nav>
         {!hero && (
-          <h1 className="font-display font-black text-[#0B1220] text-3xl md:text-[40px] tracking-tight leading-[1.1]">
+          <h1 className="font-display font-semibold text-ink text-3xl md:text-[40px] tracking-tight leading-[1.1]">
             {article.title}
           </h1>
         )}
         <Prose source={article.body} />
 
-        <div className="mt-16 pt-8 border-t border-[#E5E9F0] grid sm:grid-cols-2 gap-4">
+        <div className="mt-16 pt-8 border-t border-line grid sm:grid-cols-2 gap-4">
           {prev ? (
             <Link
               to="/docs/$"
               params={{ _splat: prev.slug }}
-              className="group bg-white border border-[#E5E9F0] rounded-xl p-4 hover:border-[#2563EB] transition"
+              className="group bg-white border border-line rounded-xl p-4 hover:border-brand transition"
             >
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80]">Previous</div>
-              <div className="mt-1 font-semibold text-[#0B1220] group-hover:text-[#2563EB]">{prev.title}</div>
+              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption">Previous</div>
+              <div className="mt-1 font-semibold text-ink group-hover:text-brand">{prev.title}</div>
             </Link>
           ) : <span />}
           {next ? (
             <Link
               to="/docs/$"
               params={{ _splat: next.slug }}
-              className="group bg-white border border-[#E5E9F0] rounded-xl p-4 hover:border-[#2563EB] transition text-right"
+              className="group bg-white border border-line rounded-xl p-4 hover:border-brand transition text-right"
             >
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80]">Next</div>
-              <div className="mt-1 font-semibold text-[#0B1220] group-hover:text-[#2563EB]">{next.title}</div>
+              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption">Next</div>
+              <div className="mt-1 font-semibold text-ink group-hover:text-brand">{next.title}</div>
             </Link>
           ) : <span />}
         </div>
@@ -144,13 +144,13 @@ function DocArticle() {
       {headings.length > 0 && (
         <aside className="hidden xl:block w-56 shrink-0">
           <div className="sticky top-24">
-            <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-3">On this page</div>
-            <ul className="space-y-1.5 border-l border-[#E5E9F0] pl-4">
+            <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">On this page</div>
+            <ul className="space-y-1.5 border-l border-line pl-4">
               {headings.map((h) => (
                 <li key={h.id}>
                   <a
                     href={`#${slugifyHeading(h.text)}`}
-                    className="text-sm text-[#475569] hover:text-[#2563EB] leading-snug block"
+                    className="text-sm text-body hover:text-brand leading-snug block"
                   >
                     {h.text}
                   </a>

@@ -48,13 +48,13 @@ function DocsHome() {
 
   return (
     <div className="pb-16">
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-white px-6 py-12 md:px-10 md:py-16">
-        <Backdrop tone="light" color="#2563EB" pattern="flow" icon={BookOpen} />
+      <div className="relative overflow-hidden rounded-sm border border-line bg-white px-6 py-12 md:px-10 md:py-16">
+        <Backdrop tone="light" color="#0B5C63" pattern="flow" icon={BookOpen} />
         <div className="relative">
-          <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-600 mb-3">
+          <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-3">
             Documentation
           </div>
-          <h1 className="font-display font-black text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+          <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Onam documentation
           </h1>
           <p className="mt-4 text-lg text-body max-w-2xl">
@@ -63,7 +63,7 @@ function DocsHome() {
             <Link
               to="/docs/$"
               params={{ _splat: "getting-started/introduction" }}
-              className="text-brand-600 underline underline-offset-4 hover:text-ink"
+              className="text-brand-hover underline underline-offset-4 hover:text-ink"
             >
               introduction
             </Link>
@@ -72,7 +72,7 @@ function DocsHome() {
         </div>
       </div>
 
-      <h2 className="mt-12 font-display font-extrabold text-2xl text-ink">Docs by product</h2>
+      <h2 className="mt-12 font-display font-semibold text-2xl text-ink">Docs by product</h2>
       <div className="mt-6 grid md:grid-cols-2 gap-5">
         {SUITE.map((p) => {
           const d = PRODUCT_DOCS[p.key];
@@ -91,7 +91,7 @@ function DocsHome() {
                     <h3 className="font-display font-bold text-lg text-ink">{p.name}</h3>
                     {p.key === "aiops" && <StatusChip status="early" />}
                   </div>
-                  <div className="text-xs text-muted-500 mt-0.5">{p.stage}</div>
+                  <div className="text-xs text-caption mt-0.5">{p.stage}</div>
                 </div>
               </div>
               <p className="mt-4 text-[15px] text-ink font-medium leading-snug">{p.question}</p>
@@ -101,7 +101,7 @@ function DocsHome() {
                     <Link
                       to="/docs/$"
                       params={{ _splat: k.slug }}
-                      className="group flex items-center justify-between py-1.5 text-sm text-navy-600 hover:text-brand-600"
+                      className="group flex items-center justify-between py-1.5 text-sm text-body hover:text-brand-hover"
                     >
                       <span>{k.title}</span>
                       <ArrowRight
@@ -116,25 +116,25 @@ function DocsHome() {
                 <Link
                   to="/docs/$"
                   params={{ _splat: d.overview }}
-                  className="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-ink"
+                  className="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-brand-hover hover:text-ink"
                 >
                   Start with the {p.short} overview <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
-                {count !== null && <span className="text-xs text-muted-500">{count} pages</span>}
+                {count !== null && <span className="text-xs text-caption">{count} pages</span>}
               </div>
             </Card>
           );
         })}
       </div>
 
-      <div className="mt-12 bg-gradient-to-br from-tint-blue to-white border border-line rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+      <div className="mt-12 bg-white border border-line rounded-sm p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
         <div className="flex items-start gap-4 flex-1">
-          <IconTile icon={Cloud} color="#2563EB" />
+          <IconTile icon={Cloud} color="#0B5C63" />
           <div>
-            <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-600 mb-1">
+            <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-1">
               Every product starts here
             </div>
-            <h2 className="font-display font-extrabold text-xl text-ink">
+            <h2 className="font-display font-semibold text-xl text-ink">
               Connect your first cloud
             </h2>
             <p className="mt-1.5 text-sm text-body max-w-xl">
@@ -148,7 +148,7 @@ function DocsHome() {
       </div>
 
       <div className="mt-12">
-        <h2 className="font-display font-extrabold text-2xl text-ink">Trust & reference</h2>
+        <h2 className="font-display font-semibold text-2xl text-ink">Trust & reference</h2>
         <div className="mt-6 grid sm:grid-cols-3 gap-5">
           {shared.map((sec) => (
             <Card key={sec.heading} className="p-5">
@@ -159,7 +159,7 @@ function DocsHome() {
                     <Link
                       to="/docs/$"
                       params={{ _splat: it.slug }}
-                      className="block py-1 text-sm text-navy-600 hover:text-brand-600"
+                      className="block py-1 text-sm text-body hover:text-brand-hover"
                     >
                       {it.title}
                     </Link>

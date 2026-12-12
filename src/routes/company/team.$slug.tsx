@@ -59,7 +59,7 @@ function NotFound() {
   return (
     <SiteLayout>
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h1 className="font-display font-black text-3xl text-[#0B1220]">Person not found</h1>
+        <h1 className="font-display font-semibold text-3xl text-ink">Person not found</h1>
         <div className="mt-6">
           <BrandButton to="/company/about">Meet the team</BrandButton>
         </div>
@@ -79,29 +79,29 @@ function AuthorPage() {
     <SiteLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(author)) }} />
 
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
+      <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color={author.color} pattern="dots" icon={UserRound} />
         <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-14 md:pt-20 md:pb-16">
-          <nav className="flex items-center gap-1.5 text-xs text-[#5A6A80] mb-8">
-            <Link to="/company/about" className="hover:text-[#2563EB]">About</Link>
+          <nav className="flex items-center gap-1.5 text-xs text-caption mb-8">
+            <Link to="/company/about" className="hover:text-brand">About</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#0B1220]">{author.name}</span>
+            <span className="text-ink">{author.name}</span>
           </nav>
 
           <div className="flex gap-6 items-start">
             <div
-              className="w-20 h-20 rounded-2xl grid place-items-center font-display font-black text-white text-2xl shrink-0"
+              className="w-20 h-20 rounded-sm grid place-items-center font-display font-semibold text-white text-2xl shrink-0"
               style={{ backgroundColor: author.color }}
             >
               {author.initials}
             </div>
             <div>
-              <h1 className="font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">{author.name}</h1>
-              <div className="mt-1 text-base font-semibold text-[#2563EB]">{author.role}, Onam</div>
-              {author.bio && <p className="mt-4 text-[#475569] leading-relaxed">{author.bio}</p>}
+              <h1 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">{author.name}</h1>
+              <div className="mt-1 text-base font-semibold text-brand">{author.role}, Onam</div>
+              {author.bio && <p className="mt-4 text-body leading-relaxed">{author.bio}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 {author.topics.map((t) => (
-                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-[#EFF4FF] text-[#1D4ED8] border border-[#DBE7FE]">
+                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {t}
                   </span>
                 ))}
@@ -111,7 +111,7 @@ function AuthorPage() {
                   href={author.linkedin}
                   rel="me noopener"
                   target="_blank"
-                  className="mt-5 inline-flex items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold bg-white text-[#0B1220] border border-[#CBD5E1] hover:bg-[#F1F5F9] transition"
+                  className="mt-5 inline-flex items-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold bg-white text-ink border border-line hover:bg-paper-2 transition"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>
@@ -125,14 +125,14 @@ function AuthorPage() {
         <section className="max-w-3xl mx-auto px-6 py-14 space-y-12">
           {explainers.length > 0 && (
             <div>
-              <h2 className="font-display font-extrabold text-2xl text-[#0B1220] mb-5">Explainers</h2>
+              <h2 className="font-display font-semibold text-2xl text-ink mb-5">Explainers</h2>
               <ul className="space-y-3">
                 {explainers.map((a) => (
                   <li key={a.slug}>
-                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-[#0B1220] hover:text-[#2563EB]">
+                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-ink hover:text-brand">
                       {a.question}
                     </Link>
-                    <div className="text-sm text-[#5A6A80]">{a.readTime} read</div>
+                    <div className="text-sm text-caption">{a.readTime} read</div>
                   </li>
                 ))}
               </ul>
@@ -140,14 +140,14 @@ function AuthorPage() {
           )}
           {wrote.length > 0 && (
             <div>
-              <h2 className="font-display font-extrabold text-2xl text-[#0B1220] mb-5">Articles</h2>
+              <h2 className="font-display font-semibold text-2xl text-ink mb-5">Articles</h2>
               <ul className="space-y-3">
                 {wrote.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-[#0B1220] hover:text-[#2563EB]">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
                       {p.title}
                     </Link>
-                    <div className="text-sm text-[#5A6A80]">{p.date} • {p.readTime}</div>
+                    <div className="text-sm text-caption">{p.date} • {p.readTime}</div>
                   </li>
                 ))}
               </ul>
@@ -155,14 +155,14 @@ function AuthorPage() {
           )}
           {reviewed.length > 0 && (
             <div>
-              <h2 className="font-display font-extrabold text-2xl text-[#0B1220] mb-5">Reviewed</h2>
+              <h2 className="font-display font-semibold text-2xl text-ink mb-5">Reviewed</h2>
               <ul className="space-y-3">
                 {reviewed.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-[#0B1220] hover:text-[#2563EB]">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
                       {p.title}
                     </Link>
-                    <div className="text-sm text-[#5A6A80]">{p.date}</div>
+                    <div className="text-sm text-caption">{p.date}</div>
                   </li>
                 ))}
               </ul>
@@ -171,24 +171,24 @@ function AuthorPage() {
         </section>
       )}
 
-      <section className="bg-[#F7F9FC] border-y border-[#E5E9F0]">
+      <section className="bg-surface border-y border-line">
         <div className="max-w-7xl mx-auto px-6 py-12">
-          <h2 className="font-display font-extrabold text-xl text-[#0B1220] mb-5">Also at Onam</h2>
+          <h2 className="font-display font-semibold text-xl text-ink mb-5">Also at Onam</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {others.map((a) => (
-              <Link key={a.slug} to="/company/team/$slug" params={{ slug: a.slug }} className="group bg-white border border-[#E5E9F0] rounded-2xl p-5 flex gap-4 items-center hover:shadow-[0_8px_24px_rgba(16,24,40,.08)] transition">
-                <div className="w-12 h-12 rounded-xl grid place-items-center font-display font-black text-white shrink-0" style={{ backgroundColor: a.color }}>
+              <Link key={a.slug} to="/company/team/$slug" params={{ slug: a.slug }} className="group bg-white border border-line rounded-sm p-5 flex gap-4 items-center transition">
+                <div className="w-12 h-12 rounded-xl grid place-items-center font-display font-semibold text-white shrink-0" style={{ backgroundColor: a.color }}>
                   {a.initials}
                 </div>
                 <div>
-                  <div className="font-display font-bold text-[#0B1220] group-hover:text-[#2563EB]">{a.name}</div>
-                  <div className="text-xs font-semibold text-[#2563EB]">{a.role}</div>
+                  <div className="font-display font-bold text-ink group-hover:text-brand">{a.name}</div>
+                  <div className="text-xs font-semibold text-brand">{a.role}</div>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="mt-6 text-sm text-[#5A6A80]">
-            Canonical profile: <a href={authorUrl(author)} className="text-[#2563EB]">{authorUrl(author)}</a>
+          <div className="mt-6 text-sm text-caption">
+            Canonical profile: <a href={authorUrl(author)} className="text-brand">{authorUrl(author)}</a>
           </div>
         </div>
       </section>

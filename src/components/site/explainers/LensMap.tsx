@@ -38,10 +38,10 @@ import {
  */
 
 const STATUS: Record<Status, { ring: string; chip: string; Icon: typeof Circle; word: string }> = {
-  found: { ring: "ring-[#4D8DFF]/50", chip: "bg-[#4D8DFF]/15 text-[#BFD3FF]", Icon: CheckCircle2, word: "Found" },
-  ok: { ring: "ring-[#34D399]/60", chip: "bg-[#34D399]/15 text-[#A7F3D0]", Icon: CheckCircle2, word: "OK" },
-  warn: { ring: "ring-[#FBBF24]/70", chip: "bg-[#FBBF24]/15 text-[#FDE68A]", Icon: AlertTriangle, word: "Finding" },
-  critical: { ring: "ring-[#F87171]", chip: "bg-[#F87171]/20 text-[#FECACA]", Icon: LockOpen, word: "Critical finding" },
+  found: { ring: "ring-brand/50", chip: "bg-brand/15 text-brand-on-dark", Icon: CheckCircle2, word: "Found" },
+  ok: { ring: "ring-pass/60", chip: "bg-pass-on-dark/15 text-pass-on-dark", Icon: CheckCircle2, word: "OK" },
+  warn: { ring: "ring-medium/70", chip: "bg-medium-on-dark/15 text-medium-on-dark", Icon: AlertTriangle, word: "Finding" },
+  critical: { ring: "ring-critical", chip: "bg-critical-on-dark/20 text-critical-on-dark", Icon: LockOpen, word: "Critical finding" },
 };
 
 function nodeIcon(n: EstateNode) {
@@ -63,7 +63,7 @@ function badgeFor(n: EstateNode, lens: Lens): EstateCheck | null {
 function Badge({ c }: { c: EstateCheck }) {
   const s = STATUS[c.status];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-semibold leading-[18px] ${s.chip}`}>
+    <span className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[12px] font-semibold leading-[18px] ${s.chip}`}>
       <s.Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
       {c.label}
     </span>
@@ -75,7 +75,7 @@ function ReachChips({ n }: { n: EstateNode }) {
     return (
       <span className="flex flex-wrap gap-1">
         {n.ingredients.map((i) => (
-          <span key={i} className="rounded-full bg-white/8 px-2 py-0.5 text-[12px] font-semibold text-[#DCE6F7] ring-1 ring-white/15">
+          <span key={i} className="rounded-sm bg-white/8 px-2 py-0.5 text-[12px] font-semibold text-on-night ring-1 ring-white/15">
             {i}
           </span>
         ))}
@@ -90,12 +90,12 @@ function ReachChips({ n }: { n: EstateNode }) {
   return (
     <span className="flex flex-wrap gap-1">
       {n.runsAs && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#C7D2E4]/12 px-2 py-0.5 text-[12px] font-semibold text-[#E2E8F0]">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-line/12 px-2 py-0.5 text-[12px] font-semibold text-on-night">
           <KeyRound className="h-3.5 w-3.5" aria-hidden /> runs as <span className="font-mono font-medium">{n.runsAs.name}</span>
         </span>
       )}
       {n.reads && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#38BDF8]/15 px-2 py-0.5 text-[12px] font-semibold text-[#BAE6FD]">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-on-dark/15 px-2 py-0.5 text-[12px] font-semibold text-brand-on-dark">
           <Database className="h-3.5 w-3.5" aria-hidden /> reads <span className="font-mono font-medium">{n.reads.name}</span>
         </span>
       )}
@@ -162,7 +162,7 @@ function Panel({ n, onClose, headingRef }: { n: EstateNode; onClose: () => void;
       )}
       <a
         href={n.deepLink.href}
-        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-[#8FB5FF] hover:text-white"
+        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-brand-on-dark hover:text-white"
       >
         Read more: {n.deepLink.question} <ArrowRight className="h-4 w-4" aria-hidden />
       </a>
@@ -240,14 +240,14 @@ export function LensMap() {
   return (
     <figure
       ref={rootRef}
-      className={`ex-map rounded-2xl bg-night-2 p-3 ring-1 ring-white/10 shadow-[0_24px_64px_rgba(0,0,0,.35)] sm:p-4 ${armed ? "ex-armed" : ""} ${entered ? "ex-entered" : ""}`}
+      className={`ex-map rounded-sm bg-night-2 p-3 ring-1 ring-white/10  sm:p-4 ${armed ? "ex-armed" : ""} ${entered ? "ex-entered" : ""}`}
       onKeyDown={(e) => {
         if (e.key === "Escape" && sel) close();
       }}
     >
       <div className="flex items-center justify-between gap-3 px-1">
         <span className="text-[13px] font-bold text-white">AI estate</span>
-        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
+        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
       </div>
 
       <div role="tablist" aria-label="Look at the estate by" className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-night p-1" onKeyDown={onTabKey}>
@@ -262,7 +262,7 @@ export function LensMap() {
             tabIndex={lens === l.id ? 0 : -1}
             onClick={() => setLens(l.id)}
             className={`min-h-11 rounded-full px-2 text-[13px] font-semibold leading-[16px] transition-colors duration-200 ${
-              lens === l.id ? "bg-[#4D8DFF]/20 text-white ring-2 ring-[#4D8DFF]" : "text-on-night-muted hover:text-white"
+              lens === l.id ? "bg-brand/20 text-white ring-2 ring-brand" : "text-on-night-muted hover:text-white"
             }`}
           >
             {l.label}
@@ -296,11 +296,11 @@ export function LensMap() {
                           setSel(isSel ? null : n.id);
                         }}
                         style={{ animationDelay: `${(LANES.findIndex((l) => l.id === lane.id) * 3 + i) * 90}ms` }}
-                        className={`ex-node group flex min-h-11 w-full items-start gap-2.5 rounded-xl bg-night px-3 py-1.5 text-left ring-1 transition duration-200 hover:ring-2 hover:ring-[#4D8DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF] ${
-                          isSel ? "ring-2 ring-[#4D8DFF]" : b ? STATUS[b.status].ring : "ring-white/10"
+                        className={`ex-node group flex min-h-11 w-full items-start gap-2.5 rounded-xl bg-night px-3 py-1.5 text-left ring-1 transition duration-200 hover:ring-2 hover:ring-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                          isSel ? "ring-2 ring-brand" : b ? STATUS[b.status].ring : "ring-white/10"
                         } ${dim ? "ex-dim" : ""}`}
                       >
-                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#8FB5FF]" aria-hidden />
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-on-dark" aria-hidden />
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-baseline gap-x-2">
                             <span className="font-mono text-[13px] font-medium text-white">{n.name}</span>
@@ -322,7 +322,7 @@ export function LensMap() {
                             )}
                           </span>
                           {n.loophole && lens === "exposed" && (
-                            <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-[#F87171]/10 px-1.5 py-0.5 text-[12px] font-semibold text-[#FECACA] ring-1 ring-dashed ring-[#F87171]/50">
+                            <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-critical-on-dark/10 px-1.5 py-0.5 text-[12px] font-semibold text-critical-on-dark ring-1 ring-dashed ring-critical/50">
                               Loophole: “testing, back Monday”
                             </span>
                           )}

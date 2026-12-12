@@ -33,22 +33,22 @@ export type IndustrySolutionData = {
 
 /** Banner watermark and tint per industry. */
 const INDUSTRY_BANNER: Record<string, { icon: LucideIcon; color: string }> = {
-  "Financial Services": { icon: Landmark, color: "#2563EB" },
-  Healthcare: { icon: HeartPulse, color: "#0D9488" },
-  Government: { icon: Building2, color: "#4F46E5" },
+  "Financial Services": { icon: Landmark, color: "#0B5C63" },
+  Healthcare: { icon: HeartPulse, color: "#0B5C63" },
+  Government: { icon: Building2, color: "#0B5C63" },
 };
 
 function Hero({ data }: { data: IndustrySolutionData }) {
-  const banner = INDUSTRY_BANNER[data.industryName] ?? { icon: Building2, color: "#2563EB" };
+  const banner = INDUSTRY_BANNER[data.industryName] ?? { icon: Building2, color: "#0B5C63" };
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
+    <section className="relative overflow-hidden border-b border-line bg-white">
       <Backdrop tone="light" color={banner.color} pattern="rings" icon={banner.icon} />
       <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">{data.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{data.breadcrumb}</div>
+        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
           {data.headline}
         </h1>
-        <p className="mt-6 text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
+        <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <BrandButton to="/request-demo" size="lg">Book a live demo <ArrowRight className="w-4 h-4" /></BrandButton>
           <BrandButton href="#platform" size="lg" variant="secondary">See the whole platform</BrandButton>
@@ -60,12 +60,12 @@ function Hero({ data }: { data: IndustrySolutionData }) {
 
 function StatStrip({ stats }: { stats: IndustryStat[] }) {
   return (
-    <section className="bg-white border-b border-[#E5E9F0]">
-      <div className={cn("max-w-7xl mx-auto px-6 py-10 grid divide-x divide-[#E5E9F0]", stats.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-2 md:grid-cols-4")}>
+    <section className="bg-white border-b border-line">
+      <div className={cn("max-w-7xl mx-auto px-6 py-10 grid divide-x divide-line", stats.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-2 md:grid-cols-4")}>
         {stats.map((s, i) => (
           <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-            <div className="text-2xl md:text-3xl font-display font-black text-[#0B1220]">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-[#5A6A80] font-semibold">{s.label}</div>
+            <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
+            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
           </div>
         ))}
       </div>
@@ -75,13 +75,13 @@ function StatStrip({ stats }: { stats: IndustryStat[] }) {
 
 function UseCases({ data }: { data: IndustrySolutionData }) {
   return (
-    <section className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-20">
+    <section className="bg-surface border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Use cases
           </div>
-          <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             What {data.industryName.toLowerCase()} teams solve with Onam Security
           </h2>
         </div>
@@ -89,7 +89,7 @@ function UseCases({ data }: { data: IndustrySolutionData }) {
           {data.useCases.map((u) => {
             const Icon = u.icon;
             return (
-              <div key={u.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
+              <div key={u.title} className="bg-white border border-line rounded-sm p-6">
                 <div
                   className="w-12 h-12 rounded-xl grid place-items-center"
                   style={{
@@ -99,8 +99,8 @@ function UseCases({ data }: { data: IndustrySolutionData }) {
                 >
                   <Icon className="w-5 h-5" style={{ color: u.iconColor }} />
                 </div>
-                <h3 className="mt-5 font-display font-bold text-[#0B1220] text-lg">{u.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{u.body}</p>
+                <h3 className="mt-5 font-display font-bold text-ink text-lg">{u.title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{u.body}</p>
               </div>
             );
           })}
@@ -122,25 +122,25 @@ function Regulations({ data }: { data: IndustrySolutionData }) {
 
 function WhyChoose({ data }: { data: IndustrySolutionData }) {
   return (
-    <section className="bg-[#F8FAFC] border-b border-[#E5E9F0] py-20">
+    <section className="bg-surface border-b border-line py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Why Onam
           </div>
-          <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             Why Onam fits {data.industryName.toLowerCase()}
           </h2>
         </div>
         <div className="mt-12 grid md:grid-cols-2 gap-4">
           {data.whyChoose.map((f) => (
-            <div key={f.title} className="bg-white border border-[#E5E9F0] rounded-2xl p-6 flex gap-4 items-start">
-              <div className="w-10 h-10 rounded-lg bg-[#EFF4FF] grid place-items-center shrink-0">
-                <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
+            <div key={f.title} className="bg-white border border-line rounded-sm p-6 flex gap-4 items-start">
+              <div className="w-10 h-10 rounded-lg bg-brand-tint grid place-items-center shrink-0">
+                <CheckCircle2 className="w-5 h-5 text-brand" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-[#0B1220]">{f.title}</h3>
-                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{f.body}</p>
+                <h3 className="font-display font-bold text-ink">{f.title}</h3>
+                <p className="mt-1.5 text-sm text-body leading-relaxed">{f.body}</p>
               </div>
             </div>
           ))}
@@ -154,14 +154,14 @@ function CTA({ data }: { data: IndustrySolutionData }) {
   return (
     <section className="bg-white py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-3xl border border-[#DBE7FE] bg-gradient-to-br from-[#EFF4FF] to-white p-10 md:p-14 text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-[#2563EB] text-white items-center justify-center">
+        <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
+          <div className="inline-flex w-12 h-12 rounded-xl bg-brand text-white items-center justify-center">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h2 className="mt-5 font-display font-black text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             See Onam on your {data.industryName.toLowerCase()} cloud
           </h2>
-          <p className="mt-4 text-[#475569] max-w-xl mx-auto">
+          <p className="mt-4 text-body max-w-xl mx-auto">
             Security evidence mapped to your frameworks, one inventory of what you run, cost you can attribute, and a
             recovery plan you can check, all in one platform.
           </p>

@@ -92,7 +92,7 @@ function MegaWrap({ id, open, wide, children }: { id: string; open: boolean; wid
         open ? "opacity-100 translate-y-0 pointer-events-auto visible" : "opacity-0 -translate-y-1 pointer-events-none invisible",
       )}
     >
-      <div className="bg-white rounded-2xl border border-[#E5E9F0] shadow-[0_18px_48px_rgba(16,24,40,.14)] p-6">
+      <div className="bg-white rounded-sm border border-line p-6">
         {children}
       </div>
     </div>
@@ -118,7 +118,7 @@ function TriggerBtn({
       onClick={onToggle}
       className={cn(
         "flex items-center gap-1 text-sm font-medium transition-colors py-2",
-        open ? "text-[#2563EB]" : "text-[#334155] hover:text-[#2563EB]",
+        open ? "text-brand" : "text-ink hover:text-brand",
       )}
     >
       {label}
@@ -141,7 +141,7 @@ function SuiteTab({ p, active, onActivate }: { p: SuiteProduct; active: boolean;
       aria-current={active ? "true" : undefined}
       className={cn(
         "relative flex items-start gap-3 p-3 rounded-xl border transition",
-        active ? "bg-[#F5F8FF] border-[#C7D7FE]" : "border-[#E5E9F0] hover:border-[#C7D7FE]",
+        active ? "bg-brand-tint border-line" : "border-line hover:border-line",
       )}
     >
       <span
@@ -159,13 +159,13 @@ function SuiteTab({ p, active, onActivate }: { p: SuiteProduct; active: boolean;
         <Icon className="w-[18px] h-[18px]" style={{ color: p.color }} />
       </span>
       <span className="min-w-0">
-        <span className="block text-[12px] uppercase tracking-wider font-semibold text-[#5A6A80]">{p.stage}</span>
-        <span className="flex items-center gap-1.5 text-sm font-bold text-[#0B1220]">
+        <span className="block text-[12px] uppercase tracking-wider font-semibold text-caption">{p.stage}</span>
+        <span className="flex items-center gap-1.5 text-sm font-bold text-ink">
           {p.name}
           {p.badge && (
             <span
               className="text-[12px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded"
-              style={{ color: AIOPS_COLOR, backgroundColor: "#EEF2FF" }}
+              style={{ color: AIOPS_COLOR, backgroundColor: "#E3EFEE" }}
             >
               Early
             </span>
@@ -179,24 +179,24 @@ function SuiteTab({ p, active, onActivate }: { p: SuiteProduct; active: boolean;
 function SuitePanel({ p }: { p: SuiteProduct }) {
   const cols = p.groups.length >= 6 ? "grid-cols-6" : p.groups.length === 5 ? "grid-cols-5" : p.groups.length === 2 ? "grid-cols-2" : "grid-cols-1";
   return (
-    <div className="mt-4 grid grid-cols-[250px_1fr] gap-6 pt-5 border-t border-[#E5E9F0]">
-      <div className="pr-6 border-r border-[#E5E9F0]">
-        <div className="text-sm font-semibold text-[#0B1220] leading-snug">{p.question}</div>
-        <p className="mt-2 text-xs text-[#5A6A80] leading-relaxed">{p.blurb}</p>
+    <div className="mt-4 grid grid-cols-[250px_1fr] gap-6 pt-5 border-t border-line">
+      <div className="pr-6 border-r border-line">
+        <div className="text-sm font-semibold text-ink leading-snug">{p.question}</div>
+        <p className="mt-2 text-xs text-caption leading-relaxed">{p.blurb}</p>
         <div className="mt-4 flex flex-col gap-2">
-          <Link to={p.href} className="text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+          <Link to={p.href} className="text-sm font-semibold text-brand hover:text-brand-hover">
             Explore {p.name} →
           </Link>
-          <Link to={p.docs} className="text-sm font-medium text-[#334155] hover:text-[#2563EB]">
+          <Link to={p.docs} className="text-sm font-medium text-ink hover:text-brand">
             Documentation →
           </Link>
         </div>
         {p.agent && (
-          <Link to={p.agent.href} className="mt-4 block rounded-lg border border-[#E0E7FF] bg-[#F8F9FF] p-2.5 hover:border-[#C7D2FE] transition">
+          <Link to={p.agent.href} className="mt-4 block rounded-lg border border-line bg-surface p-2.5 hover:border-line transition">
             <span className="block text-[12px] uppercase tracking-wider font-bold" style={{ color: AIOPS_COLOR }}>
               Ask it with
             </span>
-            <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#0B1220]">
+            <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink">
               {p.agent.name} <StatusBadge status={p.agent.status} />
             </span>
           </Link>
@@ -205,7 +205,7 @@ function SuitePanel({ p }: { p: SuiteProduct }) {
       <div className={cn("grid gap-5", cols)}>
         {p.groups.map((g) => (
           <div key={g.heading}>
-            <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-3">{g.heading}</div>
+            <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">{g.heading}</div>
             <div className={cn("gap-x-6", p.groups.length === 1 ? "grid grid-cols-2 gap-y-1" : "space-y-1")}>
               {g.items.map((i) => (
                 <MenuLink key={i.title + i.href} item={i} status={i.status} />
@@ -220,12 +220,12 @@ function SuitePanel({ p }: { p: SuiteProduct }) {
 
 function MenuLink({ item, status }: { item: MenuItem; status?: SuiteProduct["groups"][number]["items"][number]["status"] }) {
   return (
-    <Link to={item.href} className="block p-2 -mx-2 rounded-lg hover:bg-[#F5F8FF] transition group">
-      <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#0B1220] group-hover:text-[#2563EB] transition">
+    <Link to={item.href} className="block p-2 -mx-2 rounded-lg hover:bg-brand-tint transition group">
+      <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-brand transition">
         {item.title}
         {status && status !== "early" && <StatusBadge status={status} />}
       </div>
-      <div className="text-xs text-[#5A6A80] mt-0.5">{item.desc}</div>
+      <div className="text-xs text-caption mt-0.5">{item.desc}</div>
     </Link>
   );
 }
@@ -287,7 +287,7 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white border-b",
-        scrolled ? "border-[#E5E9F0] shadow-[0_1px_3px_rgba(16,24,40,.06)]" : "border-transparent",
+        scrolled ? "border-line " : "border-transparent",
       )}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -325,7 +325,7 @@ export function Navbar() {
             <MegaWrap id="menu-solutions" open={open === "solutions"}>
               <div className="grid grid-cols-2 gap-8 w-[640px]" onClick={() => setOpen(null)}>
                 <div>
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-3">
+                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">
                     By cloud
                   </div>
                   <div className="space-y-1">
@@ -333,7 +333,7 @@ export function Navbar() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-3">
+                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">
                     By industry
                   </div>
                   <div className="space-y-1">
@@ -344,7 +344,7 @@ export function Navbar() {
             </MegaWrap>
           </div>
 
-          <Link to="/why-onam" className="px-3 py-2 text-sm font-medium text-[#334155] hover:text-[#2563EB] transition">
+          <Link to="/why-onam" className="px-3 py-2 text-sm font-medium text-ink hover:text-brand transition">
             Why Onam
           </Link>
 
@@ -352,8 +352,8 @@ export function Navbar() {
               SMB buyers look for the price before they book anything. */}
           <Link
             to="/pricing"
-            className="px-3 py-2 text-sm font-medium text-[#334155] hover:text-[#2563EB] transition"
-            activeProps={{ className: "text-[#2563EB]" }}
+            className="px-3 py-2 text-sm font-medium text-ink hover:text-brand transition"
+            activeProps={{ className: "text-brand" }}
           >
             Pricing
           </Link>
@@ -370,7 +370,7 @@ export function Navbar() {
               <div className="grid grid-cols-3 gap-8 w-[840px] max-w-[calc(100vw-3rem)]" onClick={() => setOpen(null)}>
                 {resourceGroups.map((g) => (
                   <div key={g.heading}>
-                    <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-3">{g.heading}</div>
+                    <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">{g.heading}</div>
                     <div className="space-y-1">
                       {g.items.map((i) => <MenuLink key={i.href} item={i} />)}
                     </div>
@@ -398,29 +398,29 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4">
-          <Link to="/docs" className="text-sm font-medium text-[#334155] hover:text-[#2563EB] transition">
+          <Link to="/docs" className="text-sm font-medium text-ink hover:text-brand transition">
             Docs
           </Link>
           <a
             href="https://app.onamsecurity.com/ui/dashboard"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-[#334155] hover:text-[#2563EB] transition"
+            className="text-sm font-medium text-ink hover:text-brand transition"
           >
             Log in
           </a>
           <Link
             to="/request-demo"
-            className="text-sm font-semibold px-4 py-2 rounded-[10px] border border-[#CBD5E1] text-[#0B1220] hover:border-[#2563EB] hover:text-[#2563EB] transition"
+            className="text-sm font-semibold px-4 py-2 rounded-sm border border-line text-ink hover:border-brand hover:text-brand transition"
           >
             Book a demo
           </Link>
-          <StartFreeLink className="text-sm font-semibold px-4 py-2 rounded-[10px] bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition" />
+          <StartFreeLink className="text-sm font-semibold px-4 py-2 rounded-sm bg-brand text-white hover:bg-brand-hover transition" />
         </div>
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 text-[#0B1220]"
+          className="lg:hidden p-2 text-ink"
           aria-label="Menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -428,18 +428,18 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E5E9F0] max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="lg:hidden bg-white border-t border-line max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="p-6 space-y-6">
             <Link
               to="/pricing"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-[10px] border border-[#E5E9F0] px-4 py-3 text-sm font-bold text-[#0B1220]"
+              className="flex items-center justify-between rounded-sm border border-line px-4 py-3 text-sm font-bold text-ink"
             >
-              Pricing <span className="text-xs font-medium text-[#5A6A80]">Public prices · free plan</span>
+              Pricing <span className="text-xs font-medium text-caption">Public prices · free plan</span>
             </Link>
             <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-2">Products</div>
-              <div className="divide-y divide-[#E5E9F0] border-y border-[#E5E9F0]">
+              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">Products</div>
+              <div className="divide-y divide-line border-y border-line">
                 {SUITE.map((p) => {
                   const open = mobileProduct === p.key;
                   const Icon = p.icon;
@@ -452,26 +452,26 @@ export function Navbar() {
                       >
                         <Icon className="w-5 h-5 shrink-0" style={{ color: p.color }} />
                         <span className="flex-1 min-w-0">
-                          <span className="block text-sm font-bold text-[#0B1220]">{p.name}</span>
-                          <span className="block text-xs text-[#5A6A80]">{p.stage}</span>
+                          <span className="block text-sm font-bold text-ink">{p.name}</span>
+                          <span className="block text-xs text-caption">{p.stage}</span>
                         </span>
                         {p.badge && <StatusBadge status="early" />}
-                        <ChevronDown className={cn("w-4 h-4 text-[#5A6A80] transition-transform", open && "rotate-180")} />
+                        <ChevronDown className={cn("w-4 h-4 text-caption transition-transform", open && "rotate-180")} />
                       </button>
                       {open && (
                         <div className="pb-4 pl-8 space-y-3">
-                          <Link to={p.href} onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-[#2563EB]">
+                          <Link to={p.href} onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-brand">
                             Explore {p.name} →
                           </Link>
                           {p.groups.map((g) => (
                             <div key={g.heading}>
-                              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-1">{g.heading}</div>
+                              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-1">{g.heading}</div>
                               {g.items.map((i) => (
                                 <Link
                                   key={i.title + i.href}
                                   to={i.href}
                                   onClick={() => setMobileOpen(false)}
-                                  className="flex flex-wrap items-center gap-2 text-sm text-[#0B1220] py-1.5"
+                                  className="flex flex-wrap items-center gap-2 text-sm text-ink py-1.5"
                                 >
                                   {i.title}
                                   {i.status && i.status !== "early" && <StatusBadge status={i.status} />}
@@ -487,51 +487,51 @@ export function Navbar() {
               </div>
             </div>
             <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-2">By cloud</div>
+              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">By cloud</div>
               <div className="grid grid-cols-2 gap-1">
                 {solutionsClouds.map((i) => (
-                  <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="text-sm text-[#0B1220] py-1.5">
+                  <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="text-sm text-ink py-1.5">
                     {i.title}
                   </Link>
                 ))}
               </div>
             </div>
             <div>
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-2">By industry</div>
+              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-2">By industry</div>
               {solutionsIndustries.map((i) => (
-                <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-[#0B1220] py-1.5">
+                <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-ink py-1.5">
                   {i.title}
                 </Link>
               ))}
             </div>
-            <div className="pt-4 border-t border-[#E5E9F0] space-y-2">
+            <div className="pt-4 border-t border-line space-y-2">
               {[...resourceGroups, { heading: "Company", items: companyItems }].map((g) => (
                 <div key={g.heading} className="pb-2">
-                  <div className="text-[12px] uppercase tracking-widest font-semibold text-[#5A6A80] mb-1">{g.heading}</div>
+                  <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-1">{g.heading}</div>
                   {g.items.map((i) => (
-                    <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-[#0B1220] py-1.5">
+                    <Link key={i.href} to={i.href} onClick={() => setMobileOpen(false)} className="block text-sm text-ink py-1.5">
                       {i.title}
                     </Link>
                   ))}
                 </div>
               ))}
-              <Link to="/why-onam" onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-[#0B1220] py-1.5">Why Onam</Link>
+              <Link to="/why-onam" onClick={() => setMobileOpen(false)} className="block text-sm font-semibold text-ink py-1.5">Why Onam</Link>
               <a
                 href="https://app.onamsecurity.com/ui/dashboard"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sm text-[#0B1220] py-1.5"
+                className="block text-sm text-ink py-1.5"
               >
                 Log in
               </a>
               <StartFreeLink
                 onClick={() => setMobileOpen(false)}
-                className="block text-center text-sm font-semibold px-4 py-3 rounded-[10px] bg-[#2563EB] text-white mt-3"
+                className="block text-center text-sm font-semibold px-4 py-3 rounded-sm bg-brand text-white mt-3"
               />
               <Link
                 to="/request-demo"
                 onClick={() => setMobileOpen(false)}
-                className="block text-center text-sm font-semibold px-4 py-3 rounded-[10px] border border-[#CBD5E1] text-[#0B1220] mt-2"
+                className="block text-center text-sm font-semibold px-4 py-3 rounded-sm border border-line text-ink mt-2"
               >
                 Book a demo
               </Link>

@@ -39,11 +39,11 @@ export function ResourceSignup() {
 
   if (state === "done") {
     return (
-      <div className="rounded-2xl border border-[#DBE7FE] bg-[#F5F8FF] p-6 flex items-start gap-3">
-        <CheckCircle2 className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+      <div className="rounded-sm border border-line bg-brand-tint p-6 flex items-start gap-3">
+        <CheckCircle2 className="w-5 h-5 text-brand shrink-0 mt-0.5" />
         <div>
-          <div className="font-display font-bold text-[#0B1220]">You're on the list.</div>
-          <p className="mt-1 text-sm text-[#475569]">
+          <div className="font-display font-bold text-ink">You're on the list.</div>
+          <p className="mt-1 text-sm text-body">
             We'll send new research as it's published — no more than monthly, and nothing else.
           </p>
         </div>
@@ -52,12 +52,12 @@ export function ResourceSignup() {
   }
 
   return (
-    <div className="rounded-2xl border border-[#E5E9F0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+    <div className="rounded-sm border border-line bg-white p-6">
       <div className="flex items-center gap-2">
-        <Mail className="w-4 h-4 text-[#2563EB]" />
-        <div className="font-display font-bold text-[#0B1220]">Get new research by email</div>
+        <Mail className="w-4 h-4 text-brand" />
+        <div className="font-display font-bold text-ink">Get new research by email</div>
       </div>
-      <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
+      <p className="mt-1.5 text-sm text-body leading-relaxed">
         Everything above is free to download, no form required. If you'd like the next whitepaper
         when it lands, leave an address.
       </p>
@@ -74,8 +74,8 @@ export function ResourceSignup() {
           aria-invalid={state === "error" || undefined}
           aria-describedby={state === "error" ? "resource-signup-error" : undefined}
           className={cn(
-            "flex-1 rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#5A6A80] focus:outline-none focus:ring-2 focus:ring-blue-500/30",
-            state === "error" ? "border-[#E32D25]" : "border-[#CBD5E1]",
+            "flex-1 rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30",
+            state === "error" ? "border-critical" : "border-line",
           )}
         />
         {/* Honeypot — hidden from humans. */}
@@ -92,13 +92,13 @@ export function ResourceSignup() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex justify-center items-center rounded-[10px] px-4 py-2.5 text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+          className="inline-flex justify-center items-center rounded-sm px-4 py-2.5 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
         >
           {state === "sending" ? "Adding…" : "Keep me posted"}
         </button>
       </form>
       {state === "error" && (
-        <p id="resource-signup-error" role="alert" className="mt-2 text-xs text-[#C81E1E]">
+        <p id="resource-signup-error" role="alert" className="mt-2 text-xs text-critical">
           That didn't go through. Check the address, or email sales@onamsecurity.com.
         </p>
       )}

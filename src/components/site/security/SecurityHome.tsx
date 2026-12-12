@@ -93,19 +93,19 @@ export function FAQSection({
   subtitle = "Coverage, deployment and how Onam Security compares with other tools.",
 }: { items?: { q: string; a: string }[]; subtitle?: string }) {
   return (
-    <section className="py-24 border-b border-[#E5E9F0] bg-[#F8FAFC]">
+    <section className="py-24 border-b border-line bg-surface">
       <div className="max-w-4xl mx-auto px-6">
         <SectionHeader eyebrow="FAQ" title="Frequently asked questions"
                        subtitle={subtitle}
                        gradientWords="questions" />
         <div className="mt-12 space-y-3">
           {items.map((f) => (
-            <details key={f.q} className="group bg-white rounded-2xl border border-[#E5E9F0] shadow-[0_1px_2px_rgba(16,24,40,.04)] open:shadow-[0_4px_12px_rgba(16,24,40,.06)]">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 text-[15px] font-semibold text-[#0B1220] [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group bg-white rounded-sm border border-line">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <ArrowRight className="w-4 h-4 shrink-0 text-[#5A6A80] transition-transform group-open:rotate-90" />
+                <ArrowRight className="w-4 h-4 shrink-0 text-caption transition-transform group-open:rotate-90" />
               </summary>
-              <div className="px-6 pb-5 text-sm leading-relaxed text-[#475569]">{f.a}</div>
+              <div className="px-6 pb-5 text-sm leading-relaxed text-body">{f.a}</div>
             </details>
           ))}
         </div>
@@ -135,12 +135,12 @@ export function OutcomeStrip() {
     { value: String(FRAMEWORKS), label: "compliance frameworks" },
   ];
   return (
-    <section className="bg-[#F8FAFC] border-y border-[#E5E9F0]">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#E5E9F0]">
+    <section className="bg-surface border-y border-line">
+      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-line">
         {items.map((i, idx) => (
           <div key={i.label} className={cn("px-6", idx === 0 && "pl-0", idx === items.length - 1 && "pr-0")}>
-            <div className="font-display font-black text-3xl md:text-4xl text-[#0B1220]">{i.value}</div>
-            <div className="text-xs md:text-sm text-[#5A6A80] mt-1">{i.label}</div>
+            <div className="font-display font-semibold text-3xl md:text-4xl text-ink">{i.value}</div>
+            <div className="text-xs md:text-sm text-caption mt-1">{i.label}</div>
           </div>
         ))}
       </div>
@@ -156,21 +156,21 @@ export function CloudBar() {
     { name: "Google Cloud", color: "#4285F4" },
     { name: "Oracle Cloud", color: "#F80000" },
     { name: "Alibaba Cloud", color: "#FF6A00" },
-    { name: "IBM Cloud", color: "#054ADA" },
+    { name: "IBM Cloud", color: "#0B5C63" },
     { name: "Kubernetes", color: "#326CE5" },
   ];
   return (
-    <section className="py-16 border-b border-[#E5E9F0] bg-white">
+    <section className="py-16 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6 text-center">
-        <div className="text-xs uppercase tracking-widest text-[#5A6A80] font-semibold">
+        <div className="text-xs uppercase tracking-widest text-caption font-semibold">
           Supported clouds
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {clouds.map((c) => (
             <div key={c.name}
-              className="group bg-white border border-[#E5E9F0] rounded-xl px-5 py-3 flex items-center gap-2 hover:border-[#CBD5E1] hover:shadow-[0_6px_16px_rgba(16,24,40,.08)] transition"
+              className="group bg-white border border-line rounded-xl px-5 py-3 flex items-center gap-2 hover:border-line transition"
             >
-              <CloudLogo name={c.name} height={28} maxWidth={130} nameClassName="text-sm font-semibold text-[#334155]" />
+              <CloudLogo name={c.name} height={28} maxWidth={130} nameClassName="text-sm font-semibold text-ink" />
             </div>
           ))}
         </div>
@@ -190,19 +190,19 @@ export function HowItWorks() {
       body: "Critical findings first. Each finding says what it is, why it matters, which compliance frameworks it affects, the fix guidance for its rule, and an AI fix prompt that drafts the CLI command, Terraform change or console steps." },
   ];
   return (
-    <section className="bg-[#F7F9FC] py-24 border-b border-[#E5E9F0]">
+    <section className="bg-surface py-24 border-b border-line">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           eyebrow="How it works"
           title="How does Onam Security work?"
           subtitle="Three steps: connect a read-only role, we scan, and you get a ranked list."
         />
-        <ol className="mt-12 grid md:grid-cols-3 gap-x-10 gap-y-8 border-t border-[#E5E9F0] pt-8">
+        <ol className="mt-12 grid md:grid-cols-3 gap-x-10 gap-y-8 border-t border-line pt-8">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <div className="font-mono text-sm text-[#5A6A80]">Step {i + 1}</div>
-              <h3 className="mt-2 font-display font-bold text-xl text-[#0B1220] tracking-tight">{s.title}</h3>
-              <p className="mt-3 text-[#475569] leading-relaxed">{s.body}</p>
+              <div className="font-mono text-sm text-caption">Step {i + 1}</div>
+              <h3 className="mt-2 font-display font-bold text-xl text-ink tracking-tight">{s.title}</h3>
+              <p className="mt-3 text-body leading-relaxed">{s.body}</p>
             </li>
           ))}
         </ol>
@@ -229,11 +229,11 @@ type Sev = "critical" | "high" | "medium" | "info" | "success";
  * If you add a severity, check the pair — `text` must clear 4.5:1 on `tint`.
  */
 const sevStyle: Record<Sev, { color: string; text: string; tint: string; label: string }> = {
-  critical: { color: "#E32D25", text: "#A81E18", tint: "#FDECEA", label: "CRITICAL" },  // 6.41:1
-  high:     { color: "#F2AF04", text: "#8A5A00", tint: "#FEF6E0", label: "HIGH" },      // 5.50:1
-  medium:   { color: "#2563EB", text: "#1D4ED8", tint: "#EFF4FF", label: "MEDIUM" },    // 6.08:1
-  info:     { color: "#334155", text: "#334155", tint: "#F1F5F9", label: "INFO" },      // 9.45:1
-  success:  { color: "#05A052", text: "#046C37", tint: "#E7F6EF", label: "OK" },        // 5.87:1
+  critical: { color: "#B42318", text: "#B42318", tint: "#FBECE9", label: "CRITICAL" },  // 6.41:1
+  high:     { color: "#8A5A00", text: "#8A5A00", tint: "#F7EEDB", label: "HIGH" },      // 5.50:1
+  medium:   { color: "#0B5C63", text: "#084A50", tint: "#E3EFEE", label: "MEDIUM" },    // 6.08:1
+  info:     { color: "#16191A", text: "#16191A", tint: "#EEEBE4", label: "INFO" },      // 9.45:1
+  success:  { color: "#17703A", text: "#17703A", tint: "#E7F2EA", label: "OK" },        // 5.87:1
 };
 
 function SevChip({ sev, children }: { sev: Sev; children?: ReactNode }) {
@@ -332,7 +332,7 @@ export function ProductDemo() {
   const Icon = t.icon;
 
   return (
-    <section className="relative py-24 border-b border-[#E5E9F0] bg-white">
+    <section className="relative py-24 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           eyebrow="See the platform"
@@ -348,8 +348,8 @@ export function ProductDemo() {
             effect, desktop-only. */}
         <div className="mt-10 grid lg:grid-cols-[240px_1fr] gap-6">
           {/* Tab rail */}
-          <div className="min-w-0 rounded-2xl border border-[#E5E9F0] bg-white p-2 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
-            <div className="text-[12px] uppercase tracking-widest text-[#5A6A80] font-bold px-3 pt-2 pb-1">
+          <div className="min-w-0 rounded-sm border border-line bg-white p-2">
+            <div className="text-[12px] uppercase tracking-widest text-caption font-bold px-3 pt-2 pb-1">
               Product tour
             </div>
             <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 p-1">
@@ -363,11 +363,11 @@ export function ProductDemo() {
                     className={cn(
                       "flex items-center gap-2.5 px-3 py-2 rounded-lg text-left transition whitespace-nowrap lg:whitespace-normal shrink-0 lg:shrink",
                       active
-                        ? "bg-[#EFF4FF] text-[#1D4ED8]"
-                        : "text-[#334155] hover:bg-[#F5F8FF]",
+                        ? "bg-brand-tint text-brand-hover"
+                        : "text-ink hover:bg-brand-tint",
                     )}
                   >
-                    <T className={cn("w-4 h-4", active ? "text-[#2563EB]" : "text-[#94A3B8]")} />
+                    <T className={cn("w-4 h-4", active ? "text-brand" : "text-on-night-muted")} />
                     <span className="text-sm font-medium">{tab.label}</span>
                   </button>
                 );
@@ -376,13 +376,13 @@ export function ProductDemo() {
           </div>
 
           {/* Frame */}
-          <div className="min-w-0 rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_18px_48px_rgba(16,24,40,.10)] overflow-hidden">
+          <div className="min-w-0 rounded-sm border border-line bg-white overflow-hidden">
             {/* Fake browser bar */}
-            <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E5E9F0]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E32D25]/70" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F2AF04]/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#05A052]/80" />
-              <div className="mx-auto flex items-center gap-1.5 text-xs text-[#5A6A80] font-mono">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-surface border-b border-line">
+              <span className="w-2.5 h-2.5 rounded-full bg-critical/70" />
+              <span className="w-2.5 h-2.5 rounded-full bg-medium/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-pass/80" />
+              <div className="mx-auto flex items-center gap-1.5 text-xs text-caption font-mono">
                 <Lock className="w-3 h-3" />
                 app.onam.cloud / {t.key}
               </div>
@@ -394,18 +394,18 @@ export function ProductDemo() {
                 min-width:auto and will push its container wider instead of
                 letting the text ellipsis. shrink-0 keeps the icon and the
                 severity chip at their natural size while the caption gives way. */}
-            <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-[#E5E9F0] bg-white">
+            <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-line bg-white">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 shrink-0 rounded-lg bg-[#EFF4FF] grid place-items-center">
-                  <Icon className="w-4 h-4 text-[#2563EB]" />
+                <div className="w-8 h-8 shrink-0 rounded-lg bg-brand-tint grid place-items-center">
+                  <Icon className="w-4 h-4 text-brand" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#0B1220]">{t.label}</div>
-                  <div className="text-[12px] text-[#5A6A80] max-w-md truncate">{t.caption}</div>
+                  <div className="text-sm font-semibold text-ink">{t.label}</div>
+                  <div className="text-[12px] text-caption max-w-md truncate">{t.caption}</div>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <div className="hidden md:flex items-center gap-1.5 text-xs text-[#5A6A80] px-2.5 py-1 rounded-md border border-[#E5E9F0] bg-white">
+                <div className="hidden md:flex items-center gap-1.5 text-xs text-caption px-2.5 py-1 rounded-md border border-line bg-white">
                   <Search className="w-3 h-3" /> Search resources
                 </div>
                 <SevChip sev={t.badge.sev}>{t.badge.text}</SevChip>
@@ -419,7 +419,7 @@ export function ProductDemo() {
                 unreachable-clipping, since the panel clips to its radius. The
                 inner min-w is what gives the mock room to keep its desktop
                 layout instead of collapsing into an unreadable stack. */}
-            <div className="p-6 bg-[#FAFBFD] min-h-[520px] overflow-x-auto">
+            <div className="p-6 bg-surface min-h-[520px] overflow-x-auto">
               <div role="img" aria-label={`Recreation of the Onam console with sample data: ${t.label}. ${t.caption}`} className="min-w-[680px] lg:min-w-0">
                 <div aria-hidden="true">{t.view()}</div>
               </div>
@@ -435,10 +435,10 @@ export function ProductDemo() {
 
 function Panel({ title, right, children, className }: { title?: string; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={cn("bg-white border border-[#E5E9F0] rounded-xl shadow-[0_1px_2px_rgba(16,24,40,.04)]", className)}>
+    <div className={cn("bg-white border border-line rounded-xl ", className)}>
       {(title || right) && (
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E9F0]">
-          {title && <div className="text-sm font-semibold text-[#0B1220]">{title}</div>}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+          {title && <div className="text-sm font-semibold text-ink">{title}</div>}
           {right}
         </div>
       )}
@@ -450,19 +450,19 @@ function Panel({ title, right, children, className }: { title?: string; right?: 
 function StatTile({ label, value, sev, hint }: { label: string; value: string; sev: Sev; hint?: string }) {
   const s = sevStyle[sev];
   return (
-    <div className="rounded-xl border border-[#E5E9F0] bg-white p-4">
+    <div className="rounded-xl border border-line bg-white p-4">
       <div className="flex items-center justify-between">
-        <div className="text-[11px] uppercase tracking-widest text-[#5A6A80] font-semibold">{label}</div>
+        <div className="text-[11px] uppercase tracking-widest text-caption font-semibold">{label}</div>
         <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />
       </div>
-      <div className="mt-2 text-3xl font-display font-black" style={{ color: s.color }}>{value}</div>
-      {hint && <div className="mt-1 text-[11px] text-[#5A6A80]">{hint}</div>}
+      <div className="mt-2 text-3xl font-display font-semibold" style={{ color: s.color }}>{value}</div>
+      {hint && <div className="mt-1 text-[11px] text-caption">{hint}</div>}
     </div>
   );
 }
 
 function Row({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-[100px_1fr_auto] items-center gap-3 py-2.5 border-b border-[#E5E9F0] last:border-0 text-sm">{children}</div>;
+  return <div className="grid grid-cols-[100px_1fr_auto] items-center gap-3 py-2.5 border-b border-line last:border-0 text-sm">{children}</div>;
 }
 
 /* --------- 1. Overview --------- */
@@ -474,15 +474,15 @@ function ViewOverview() {
       <StatTile label="Medium" value="319" sev="medium" hint="stable" />
 
       <div className="md:col-span-2">
-        <Panel title="Posture score: 30 days" right={<span className="text-xs text-[#047857] font-semibold">+6.2</span>}>
+        <Panel title="Posture score: 30 days" right={<span className="text-xs text-pass font-semibold">+6.2</span>}>
           <div className="flex items-end gap-2 h-40">
             {[42, 48, 45, 52, 55, 58, 54, 62, 60, 65, 68, 72].map((h, i) => (
-              <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: "linear-gradient(to top, #2563EB, #93C5FD)" }} />
+              <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: "#0B5C63" }} />
             ))}
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <div className="text-[11px] text-[#5A6A80]">Trailing 30d</div>
-            <div><span className="text-3xl font-display font-black text-[#0B1220]">72</span><span className="text-[#5A6A80] text-sm font-semibold">/100</span></div>
+            <div className="text-[11px] text-caption">Trailing 30d</div>
+            <div><span className="text-3xl font-display font-semibold text-ink">72</span><span className="text-caption text-sm font-semibold">/100</span></div>
           </div>
         </Panel>
       </div>
@@ -498,10 +498,10 @@ function ViewOverview() {
             { n: "Code Security", ok: false },
           ].map((e) => (
             <div key={e.n} className="flex items-center justify-between">
-              <span className="text-[#334155]">{e.n}</span>
+              <span className="text-ink">{e.n}</span>
               {e.ok
-                ? <span className="text-[11px] font-bold uppercase text-[#047857] flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#05A052]" />running</span>
-                : <span className="text-[11px] font-bold uppercase text-[#B45309] flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#F2AF04]" />syncing</span>}
+                ? <span className="text-[11px] font-bold uppercase text-pass flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-pass" />running</span>
+                : <span className="text-[11px] font-bold uppercase text-medium flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-medium" />syncing</span>}
             </div>
           ))}
         </div>
@@ -517,10 +517,10 @@ function ViewOverview() {
             <Row key={i}>
               <SevChip sev={f.s} />
               <div className="min-w-0">
-                <div className="font-mono text-xs text-[#0B1220] truncate">{f.r}</div>
-                <div className="text-[#475569] text-sm">{f.d}</div>
+                <div className="font-mono text-xs text-ink truncate">{f.r}</div>
+                <div className="text-body text-sm">{f.d}</div>
               </div>
-              <div className="text-[11px] text-[#5A6A80]">{f.fw}</div>
+              <div className="text-[11px] text-caption">{f.fw}</div>
             </Row>
           ))}
         </Panel>
@@ -545,19 +545,19 @@ function ViewOnboarding() {
             <li key={s.n} className="flex items-start gap-3">
               <div className={cn(
                 "w-8 h-8 rounded-full grid place-items-center text-xs font-bold shrink-0",
-                s.done ? "bg-[#05A052] text-white" : "bg-[#EFF4FF] text-[#2563EB] border border-[#DBE7FE]",
+                s.done ? "bg-pass text-white" : "bg-brand-tint text-brand border border-line",
               )}>
                 {s.done ? <Check className="w-4 h-4" /> : s.n}
               </div>
-              <div className="flex-1 pb-3 border-b border-[#E5E9F0] last:border-0 last:pb-0">
-                <div className="font-semibold text-[#0B1220]">{s.t}</div>
-                <div className="text-sm text-[#475569] mt-0.5">{s.d}</div>
+              <div className="flex-1 pb-3 border-b border-line last:border-0 last:pb-0">
+                <div className="font-semibold text-ink">{s.t}</div>
+                <div className="text-sm text-body mt-0.5">{s.d}</div>
               </div>
             </li>
           ))}
         </ol>
-        <div className="mt-4 rounded-lg border border-[#E5E9F0] bg-[#F8FAFC] p-3 font-mono text-[11px] text-[#334155] leading-relaxed">
-          <div className="text-[#5A6A80]"># Terraform snippet</div>
+        <div className="mt-4 rounded-lg border border-line bg-surface p-3 font-mono text-[11px] text-ink leading-relaxed">
+          <div className="text-caption"># Terraform snippet</div>
           module "onam" {"{"} <br/>
           &nbsp;&nbsp;source = "onam-security/reader/aws"<br/>
           &nbsp;&nbsp;external_id = "onam-{"<tenant>"}"<br/>
@@ -575,19 +575,19 @@ function ViewOnboarding() {
           ].map((c) => (
             <div key={c.n}>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-[#334155]">{c.n}</span>
-                <span className="text-[#0B1220] font-semibold">{c.v}</span>
+                <span className="text-ink">{c.n}</span>
+                <span className="text-ink font-semibold">{c.v}</span>
               </div>
-              <div className="mt-1.5 h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: `${c.pct}%`, backgroundColor: c.pct === 100 ? "#05A052" : "#F2AF04" }} />
+              <div className="mt-1.5 h-1.5 rounded-full bg-paper-2 overflow-hidden">
+                <div className="h-full rounded-sm" style={{ width: `${c.pct}%`, backgroundColor: c.pct === 100 ? "#17703A" : "#8A5A00" }} />
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-5 pt-4 border-t border-[#E5E9F0] text-xs text-[#5A6A80]">
-          <div className="flex items-center gap-1.5"><Check className="w-3 h-3 text-[#05A052]" /> Read-only roles for posture scanning</div>
-          <div className="flex items-center gap-1.5 mt-1"><Check className="w-3 h-3 text-[#05A052]" /> No long-lived credentials</div>
-          <div className="flex items-center gap-1.5 mt-1"><Check className="w-3 h-3 text-[#05A052]" /> Agentless workload scanning in your account</div>
+        <div className="mt-5 pt-4 border-t border-line text-xs text-caption">
+          <div className="flex items-center gap-1.5"><Check className="w-3 h-3 text-pass" /> Read-only roles for posture scanning</div>
+          <div className="flex items-center gap-1.5 mt-1"><Check className="w-3 h-3 text-pass" /> No long-lived credentials</div>
+          <div className="flex items-center gap-1.5 mt-1"><Check className="w-3 h-3 text-pass" /> Agentless workload scanning in your account</div>
         </div>
       </Panel>
     </div>
@@ -608,14 +608,14 @@ function ViewFindings() {
   return (
     <Panel title="847 findings, prioritised by real risk"
            right={<div className="flex gap-1 text-[11px]">
-             <span className="px-2 py-1 rounded bg-[#FDECEA] text-[#E32D25] font-bold">12 CRIT</span>
-             <span className="px-2 py-1 rounded bg-[#FEF6E0] text-[#B45309] font-bold">84 HIGH</span>
-             <span className="px-2 py-1 rounded bg-[#EFF4FF] text-[#2563EB] font-bold">319 MED</span>
+             <span className="px-2 py-1 rounded bg-critical-tint text-critical font-bold">12 CRIT</span>
+             <span className="px-2 py-1 rounded bg-medium-tint text-medium font-bold">84 HIGH</span>
+             <span className="px-2 py-1 rounded bg-brand-tint text-brand font-bold">319 MED</span>
            </div>}>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[10px] uppercase tracking-widest text-[#5A6A80]">
+            <tr className="text-[10px] uppercase tracking-widest text-caption">
               <th className="text-left px-3 py-2 font-semibold">Severity</th>
               <th className="text-left px-3 py-2 font-semibold">Resource</th>
               <th className="text-left px-3 py-2 font-semibold">Finding</th>
@@ -626,14 +626,14 @@ function ViewFindings() {
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={i} className="border-t border-[#E5E9F0] hover:bg-[#F8FAFC] transition">
+              <tr key={i} className="border-t border-line hover:bg-surface transition">
                 <td className="px-3 py-2.5"><SevChip sev={r.s} /></td>
-                <td className="px-3 py-2.5 font-mono text-xs text-[#0B1220]">{r.r}</td>
-                <td className="px-3 py-2.5 text-[#334155]">{r.d}</td>
-                <td className="px-3 py-2.5 text-xs text-[#5A6A80]">{r.fw}</td>
-                <td className="px-3 py-2.5 text-xs text-[#334155]">{r.eng}</td>
+                <td className="px-3 py-2.5 font-mono text-xs text-ink">{r.r}</td>
+                <td className="px-3 py-2.5 text-ink">{r.d}</td>
+                <td className="px-3 py-2.5 text-xs text-caption">{r.fw}</td>
+                <td className="px-3 py-2.5 text-xs text-ink">{r.eng}</td>
                 <td className="px-3 py-2.5 text-right">
-                  <button className="text-[11px] font-semibold text-[#2563EB] px-2 py-1 rounded border border-[#DBE7FE] bg-[#EFF4FF] hover:bg-[#DBE7FE] transition">
+                  <button className="text-[11px] font-semibold text-brand px-2 py-1 rounded border border-line bg-brand-tint hover:bg-brand-tint transition">
                     Remediate →
                   </button>
                 </td>
@@ -658,12 +658,12 @@ function ViewAttackPath() {
   return (
     <Panel title="3 attack paths reach production data"
            right={<SevChip sev="critical">MITRE T1078 → T1068 → T1552 → T1552.001</SevChip>}>
-      <div className="relative h-[380px] w-full overflow-hidden rounded-lg bg-[#F8FAFC] border border-[#E5E9F0]">
+      <div className="relative h-[380px] w-full overflow-hidden rounded-lg bg-surface border border-line">
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="none">
           <defs>
             <linearGradient id="edge1" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#E32D25" stopOpacity="0.5" />
-              <stop offset="1" stopColor="#E32D25" stopOpacity="0.9" />
+              <stop offset="0" stopColor="#B42318" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#B42318" stopOpacity="0.9" />
             </linearGradient>
           </defs>
           <path d="M 90 220 C 180 220 180 120 260 120 C 380 120 380 220 480 220 C 580 220 580 220 700 220" stroke="url(#edge1)" strokeWidth="2" fill="none" strokeDasharray="6 5" />
@@ -674,16 +674,16 @@ function ViewAttackPath() {
           const s = sevStyle[n.sev];
           return (
             <div key={i} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: n.x, top: n.y }}>
-              <div className="w-16 h-16 rounded-xl grid place-items-center border bg-white shadow-[0_4px_12px_rgba(16,24,40,.10)]"
+              <div className="w-16 h-16 rounded-xl grid place-items-center border bg-white"
                    style={{ borderColor: s.color + "60", backgroundColor: s.tint }}>
                 <I className="w-6 h-6" />
               </div>
-              <div className="mt-2 text-[11px] text-[#334155] text-center whitespace-nowrap font-semibold bg-white px-2 py-0.5 rounded border border-[#E5E9F0]">{n.label}</div>
+              <div className="mt-2 text-[11px] text-ink text-center whitespace-nowrap font-semibold bg-white px-2 py-0.5 rounded border border-line">{n.label}</div>
             </div>
           );
         })}
-        <div className="absolute bottom-3 right-3 bg-white rounded-lg px-3 py-2 text-xs text-[#334155] border border-[#E5E9F0] shadow-sm">
-          <span className="text-[#E32D25] font-bold">3 attack paths</span> reach prod-postgres
+        <div className="absolute bottom-3 right-3 bg-white rounded-lg px-3 py-2 text-xs text-ink border border-line shadow-sm">
+          <span className="text-critical font-bold">3 attack paths</span> reach prod-postgres
         </div>
       </div>
     </Panel>
@@ -706,11 +706,11 @@ function ViewIAM() {
       <StatTile label="Admin wildcards" value="3" sev="critical" />
 
       <div className="md:col-span-3">
-        <Panel title="Overprivileged identities" right={<span className="text-xs text-[#5A6A80]">30-day behavior baseline</span>}>
+        <Panel title="Overprivileged identities" right={<span className="text-xs text-caption">30-day behavior baseline</span>}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[10px] uppercase tracking-widest text-[#5A6A80]">
+                <tr className="text-[10px] uppercase tracking-widest text-caption">
                   <th className="text-left px-3 py-2 font-semibold">Principal</th>
                   <th className="text-left px-3 py-2 font-semibold">Type</th>
                   <th className="text-left px-3 py-2 font-semibold">Effective access</th>
@@ -720,12 +720,12 @@ function ViewIAM() {
               </thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={i} className="border-t border-[#E5E9F0]">
-                    <td className="px-3 py-2.5 font-mono text-xs text-[#0B1220]">{r.p}</td>
-                    <td className="px-3 py-2.5 text-[#334155]">{r.type}</td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-[#334155]">{r.access}</td>
+                  <tr key={i} className="border-t border-line">
+                    <td className="px-3 py-2.5 font-mono text-xs text-ink">{r.p}</td>
+                    <td className="px-3 py-2.5 text-ink">{r.type}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-ink">{r.access}</td>
                     <td className="px-3 py-2.5"><SevChip sev={r.risk} /></td>
-                    <td className="px-3 py-2.5 text-[#475569]">{r.note}</td>
+                    <td className="px-3 py-2.5 text-body">{r.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -749,29 +749,29 @@ function ViewNetwork() {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       <Panel title="VPC topology: us-east-1">
-        <div className="relative h-[300px] rounded-lg bg-[#F8FAFC] border border-[#E5E9F0] p-4">
-          <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-[#5A6A80] font-bold">Internet</div>
-          <div className="absolute inset-6 rounded-md border-2 border-dashed border-[#CBD5E1] p-3">
-            <div className="text-[10px] uppercase tracking-widest text-[#5A6A80] font-bold">VPC prod / 10.0.0.0/16</div>
+        <div className="relative h-[300px] rounded-lg bg-surface border border-line p-4">
+          <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest text-caption font-bold">Internet</div>
+          <div className="absolute inset-6 rounded-md border-2 border-dashed border-line p-3">
+            <div className="text-[10px] uppercase tracking-widest text-caption font-bold">VPC prod / 10.0.0.0/16</div>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-white border border-[#E5E9F0] p-3">
-                <div className="text-[10px] uppercase text-[#5A6A80] font-bold">public subnet</div>
+              <div className="rounded-lg bg-white border border-line p-3">
+                <div className="text-[10px] uppercase text-caption font-bold">public subnet</div>
                 <div className="mt-2 flex flex-wrap gap-1">
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FDECEA] text-[#E32D25]">bastion</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EFF4FF] text-[#2563EB]">alb</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-critical-tint text-critical">bastion</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-tint text-brand">alb</span>
                 </div>
               </div>
-              <div className="rounded-lg bg-white border border-[#E5E9F0] p-3">
-                <div className="text-[10px] uppercase text-[#5A6A80] font-bold">private subnet</div>
+              <div className="rounded-lg bg-white border border-line p-3">
+                <div className="text-[10px] uppercase text-caption font-bold">private subnet</div>
                 <div className="mt-2 flex flex-wrap gap-1">
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155]">web x4</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FDECEA] text-[#E32D25]">mysql</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FDECEA] text-[#E32D25]">redis</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-paper-2 text-ink">web x4</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-critical-tint text-critical">mysql</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-critical-tint text-critical">redis</span>
                 </div>
               </div>
             </div>
           </div>
-          <div className="absolute bottom-3 right-3 text-[11px] text-[#E32D25] font-bold flex items-center gap-1">
+          <div className="absolute bottom-3 right-3 text-[11px] text-critical font-bold flex items-center gap-1">
             <AlertTriangle className="w-3 h-3" /> 7 internet-exposed
           </div>
         </div>
@@ -782,10 +782,10 @@ function ViewNetwork() {
           <Row key={i}>
             <SevChip sev={e.sev} />
             <div>
-              <div className="font-mono text-xs text-[#0B1220]">{e.r}</div>
-              <div className="text-[#475569] text-sm">{e.p}</div>
+              <div className="font-mono text-xs text-ink">{e.r}</div>
+              <div className="text-body text-sm">{e.p}</div>
             </div>
-            <div className="text-xs text-[#334155] font-mono">{e.target}</div>
+            <div className="text-xs text-ink font-mono">{e.target}</div>
           </Row>
         ))}
       </Panel>
@@ -811,16 +811,16 @@ function ViewDetection() {
 
       <div className="md:col-span-4">
         <Panel title="Detections from the latest scan"
-               right={<span className="text-[11px] text-[#047857] font-semibold flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#05A052]" /> CloudTrail + VPC Flow Logs</span>}>
+               right={<span className="text-[11px] text-pass font-semibold flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-pass" /> CloudTrail + VPC Flow Logs</span>}>
           {alerts.map((a, i) => (
-            <div key={i} className="flex items-start gap-3 py-2.5 border-b border-[#E5E9F0] last:border-0">
-              <div className="w-14 shrink-0 text-[11px] text-[#5A6A80] font-mono pt-0.5">{a.t}</div>
+            <div key={i} className="flex items-start gap-3 py-2.5 border-b border-line last:border-0">
+              <div className="w-14 shrink-0 text-[11px] text-caption font-mono pt-0.5">{a.t}</div>
               <SevChip sev={a.sev} />
               <div className="flex-1 min-w-0">
-                <div className="text-[11px] text-[#2563EB] font-semibold font-mono">{a.tech}</div>
-                <div className="text-sm text-[#334155] mt-0.5">{a.d}</div>
+                <div className="text-[11px] text-brand font-semibold font-mono">{a.tech}</div>
+                <div className="text-sm text-ink mt-0.5">{a.d}</div>
               </div>
-              <button className="text-[11px] font-semibold text-[#2563EB] px-2 py-1 rounded border border-[#DBE7FE] bg-[#EFF4FF] hover:bg-[#DBE7FE] transition shrink-0">
+              <button className="text-[11px] font-semibold text-brand px-2 py-1 rounded border border-line bg-brand-tint hover:bg-brand-tint transition shrink-0">
                 Investigate
               </button>
             </div>
@@ -851,7 +851,7 @@ function ViewContainer() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[10px] uppercase tracking-widest text-[#5A6A80]">
+                <tr className="text-[10px] uppercase tracking-widest text-caption">
                   <th className="text-left px-3 py-2 font-semibold">CVE</th>
                   <th className="text-left px-3 py-2 font-semibold">Package</th>
                   <th className="text-left px-3 py-2 font-semibold">Image</th>
@@ -862,22 +862,22 @@ function ViewContainer() {
               </thead>
               <tbody>
                 {cves.map((c, i) => (
-                  <tr key={i} className="border-t border-[#E5E9F0]">
-                    <td className="px-3 py-2.5 font-mono text-xs text-[#0B1220]">{c.cve}</td>
-                    <td className="px-3 py-2.5 text-[#334155]">{c.pkg}</td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-[#475569]">{c.img}</td>
+                  <tr key={i} className="border-t border-line">
+                    <td className="px-3 py-2.5 font-mono text-xs text-ink">{c.cve}</td>
+                    <td className="px-3 py-2.5 text-ink">{c.pkg}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-body">{c.img}</td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center gap-2">
-                        <div className="w-20 h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
-                          <div className="h-full rounded-full bg-[#E32D25]" style={{ width: `${c.epss * 100}%` }} />
+                        <div className="w-20 h-1.5 rounded-full bg-paper-2 overflow-hidden">
+                          <div className="h-full rounded-sm bg-critical" style={{ width: `${c.epss * 100}%` }} />
                         </div>
-                        <span className="text-[11px] text-[#334155] font-mono">{c.epss.toFixed(2)}</span>
+                        <span className="text-[11px] text-ink font-mono">{c.epss.toFixed(2)}</span>
                       </div>
                     </td>
                     <td className="px-3 py-2.5">
                       {c.exploit
-                        ? <span className="text-[10px] font-bold uppercase text-[#E32D25] bg-[#FDECEA] px-2 py-0.5 rounded">Active</span>
-                        : <span className="text-[10px] font-bold uppercase text-[#5A6A80] bg-[#F1F5F9] px-2 py-0.5 rounded">None</span>}
+                        ? <span className="text-[10px] font-bold uppercase text-critical bg-critical-tint px-2 py-0.5 rounded">Active</span>
+                        : <span className="text-[10px] font-bold uppercase text-caption bg-paper-2 px-2 py-0.5 rounded">None</span>}
                     </td>
                     <td className="px-3 py-2.5"><SevChip sev={c.sev} /></td>
                   </tr>
@@ -904,18 +904,18 @@ function ViewCompliance() {
   return (
     <div className="grid md:grid-cols-3 gap-4">
       {fw.map((f) => (
-        <div key={f.n} className="rounded-xl border border-[#E5E9F0] bg-white p-5">
+        <div key={f.n} className="rounded-xl border border-line bg-white p-5">
           <div className="flex items-center justify-between">
-            <div className="font-semibold text-[#0B1220]">{f.n}</div>
-            <div className="text-2xl font-display font-black text-[#0B1220]">{f.p}%</div>
+            <div className="font-semibold text-ink">{f.n}</div>
+            <div className="text-2xl font-display font-semibold text-ink">{f.p}%</div>
           </div>
-          <div className="mt-3 h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
-            <div className="h-full rounded-full" style={{
+          <div className="mt-3 h-2 rounded-full bg-paper-2 overflow-hidden">
+            <div className="h-full rounded-sm" style={{
               width: `${f.p}%`,
-              backgroundColor: f.p >= 85 ? "#05A052" : f.p >= 75 ? "#F2AF04" : "#E32D25",
+              backgroundColor: f.p >= 85 ? "#17703A" : f.p >= 75 ? "#8A5A00" : "#B42318",
             }} />
           </div>
-          <div className="mt-3 flex items-center justify-between text-[11px] text-[#5A6A80]">
+          <div className="mt-3 flex items-center justify-between text-[11px] text-caption">
             <span>Evidence from the latest scan</span>
             <span>{Math.round(f.p * 3.2)} / {320} controls</span>
           </div>
@@ -924,10 +924,10 @@ function ViewCompliance() {
       <div className="md:col-span-3">
         <Panel title="One finding · six frameworks"
                right={<SevChip sev="medium">Cross-mapped</SevChip>}>
-          <div className="text-sm text-[#0B1220] font-semibold">rds::prod-postgres — Encryption at rest disabled</div>
+          <div className="text-sm text-ink font-semibold">rds::prod-postgres — Encryption at rest disabled</div>
           <div className="mt-3 flex flex-wrap gap-2">
             {["PCI-DSS 3.4", "HIPAA §164.312(a)(2)(iv)", "SOC 2 CC6.7", "CIS AWS 2.3.1", "ISO 27001 A.10.1.1", "NIST SC-28"].map((c) => (
-              <span key={c} className="text-[11px] font-medium text-[#334155] bg-[#F1F5F9] border border-[#E5E9F0] px-2 py-1 rounded">{c}</span>
+              <span key={c} className="text-[11px] font-medium text-ink bg-paper-2 border border-line px-2 py-1 rounded">{c}</span>
             ))}
           </div>
         </Panel>
@@ -957,7 +957,7 @@ function ViewData() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[10px] uppercase tracking-widest text-[#5A6A80]">
+                <tr className="text-[10px] uppercase tracking-widest text-caption">
                   <th className="text-left px-3 py-2 font-semibold">Bucket</th>
                   <th className="text-left px-3 py-2 font-semibold">Exposure</th>
                   <th className="text-left px-3 py-2 font-semibold">PII</th>
@@ -967,16 +967,16 @@ function ViewData() {
               </thead>
               <tbody>
                 {buckets.map((b, i) => (
-                  <tr key={i} className="border-t border-[#E5E9F0]">
-                    <td className="px-3 py-2.5 font-mono text-xs text-[#0B1220]">{b.b}</td>
-                    <td className="px-3 py-2.5 text-[#334155]">{b.exposure}</td>
-                    <td className="px-3 py-2.5 text-[#334155]">{b.pii ? b.pii.toLocaleString() : "—"}</td>
+                  <tr key={i} className="border-t border-line">
+                    <td className="px-3 py-2.5 font-mono text-xs text-ink">{b.b}</td>
+                    <td className="px-3 py-2.5 text-ink">{b.exposure}</td>
+                    <td className="px-3 py-2.5 text-ink">{b.pii ? b.pii.toLocaleString() : "—"}</td>
                     <td className="px-3 py-2.5">
                       <div className="flex flex-wrap gap-1">
                         {b.types.map((t) => (
-                          <span key={t} className="text-[10px] font-medium text-[#E32D25] bg-[#FDECEA] px-1.5 py-0.5 rounded">{t}</span>
+                          <span key={t} className="text-[10px] font-medium text-critical bg-critical-tint px-1.5 py-0.5 rounded">{t}</span>
                         ))}
-                        {b.types.length === 0 && <span className="text-[11px] text-[#5A6A80]">none</span>}
+                        {b.types.length === 0 && <span className="text-[11px] text-caption">none</span>}
                       </div>
                     </td>
                     <td className="px-3 py-2.5"><SevChip sev={b.sev} /></td>
@@ -1003,20 +1003,20 @@ function ViewRisk() {
   return (
     <div className="grid md:grid-cols-3 gap-4">
       <div className="md:col-span-2">
-        <Panel title="Top exposures by annual loss expectancy" right={<span className="text-[11px] text-[#5A6A80]">FAIR model · 90% CI</span>}>
+        <Panel title="Top exposures by annual loss expectancy" right={<span className="text-[11px] text-caption">FAIR model · 90% CI</span>}>
           {items.map((r, i) => {
             const maxAle = 9_000_000;
             return (
-              <div key={i} className="py-3 border-b border-[#E5E9F0] last:border-0">
+              <div key={i} className="py-3 border-b border-line last:border-0">
                 <div className="flex items-center justify-between text-sm">
-                  <div className="font-semibold text-[#0B1220]">{r.s}</div>
-                  <div className="font-mono text-[#0B1220] font-semibold">{fmt(r.ale[0])} – {fmt(r.ale[1])}</div>
+                  <div className="font-semibold text-ink">{r.s}</div>
+                  <div className="font-mono text-ink font-semibold">{fmt(r.ale[0])} – {fmt(r.ale[1])}</div>
                 </div>
-                <div className="mt-2 h-2 rounded-full bg-[#F1F5F9] overflow-hidden relative">
-                  <div className="absolute h-full rounded-full"
-                       style={{ left: `${(r.ale[0] / maxAle) * 100}%`, width: `${((r.ale[1] - r.ale[0]) / maxAle) * 100}%`, background: "linear-gradient(to right, #F2AF04, #E32D25)" }} />
+                <div className="mt-2 h-2 rounded-full bg-paper-2 overflow-hidden relative">
+                  <div className="absolute h-full rounded-sm"
+                       style={{ left: `${(r.ale[0] / maxAle) * 100}%`, width: `${((r.ale[1] - r.ale[0]) / maxAle) * 100}%`, background: "#B42318" }} />
                 </div>
-                <div className="mt-1.5 text-[11px] text-[#475569]">Fix → <span className="text-[#2563EB] font-semibold">{r.fix}</span></div>
+                <div className="mt-1.5 text-[11px] text-body">Fix → <span className="text-brand font-semibold">{r.fix}</span></div>
               </div>
             );
           })}
@@ -1024,20 +1024,20 @@ function ViewRisk() {
       </div>
 
       <Panel title="Portfolio ALE">
-        <div className="text-[11px] uppercase tracking-widest text-[#5A6A80] font-bold">Total 12-mo exposure</div>
-        <div className="mt-2 text-4xl font-display font-black text-[#0B1220]">$14.7M</div>
-        <div className="text-xs text-[#5A6A80] mt-1">Range $4.3M – $28.9M · 90% CI</div>
+        <div className="text-[11px] uppercase tracking-widest text-caption font-bold">Total 12-mo exposure</div>
+        <div className="mt-2 text-4xl font-display font-semibold text-ink">$14.7M</div>
+        <div className="text-xs text-caption mt-1">Range $4.3M – $28.9M · 90% CI</div>
 
-        <div className="mt-5 pt-5 border-t border-[#E5E9F0] space-y-2">
-          <div className="flex items-center justify-between text-sm"><span className="text-[#475569]">Data breach</span><span className="font-mono text-[#0B1220] font-semibold">$8.2M</span></div>
-          <div className="flex items-center justify-between text-sm"><span className="text-[#475569]">Account takeover</span><span className="font-mono text-[#0B1220] font-semibold">$3.8M</span></div>
-          <div className="flex items-center justify-between text-sm"><span className="text-[#475569]">Business disruption</span><span className="font-mono text-[#0B1220] font-semibold">$2.1M</span></div>
-          <div className="flex items-center justify-between text-sm"><span className="text-[#475569]">Compliance fines</span><span className="font-mono text-[#0B1220] font-semibold">$0.6M</span></div>
+        <div className="mt-5 pt-5 border-t border-line space-y-2">
+          <div className="flex items-center justify-between text-sm"><span className="text-body">Data breach</span><span className="font-mono text-ink font-semibold">$8.2M</span></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-body">Account takeover</span><span className="font-mono text-ink font-semibold">$3.8M</span></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-body">Business disruption</span><span className="font-mono text-ink font-semibold">$2.1M</span></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-body">Compliance fines</span><span className="font-mono text-ink font-semibold">$0.6M</span></div>
         </div>
 
-        <div className="mt-5 pt-5 border-t border-[#E5E9F0] rounded-lg bg-[#E7F6EF] p-3">
-          <div className="text-[11px] uppercase tracking-widest text-[#047857] font-bold">If top 4 fixed</div>
-          <div className="text-lg font-display font-black text-[#047857] mt-1">−$5.4M ALE</div>
+        <div className="mt-5 pt-5 border-t border-line rounded-lg bg-pass-tint p-3">
+          <div className="text-[11px] uppercase tracking-widest text-pass font-bold">If top 4 fixed</div>
+          <div className="text-lg font-display font-semibold text-pass mt-1">−$5.4M ALE</div>
         </div>
       </Panel>
     </div>
@@ -1102,7 +1102,7 @@ export function PlatformPillars() {
     },
   ];
   return (
-    <section className="py-24 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+    <section className="py-24 border-b border-line bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           eyebrow="Inside Onam Security"
@@ -1113,16 +1113,16 @@ export function PlatformPillars() {
         <div className="mt-14 grid md:grid-cols-2 gap-x-10 gap-y-10">
           {groups.map((g) => (
             <div key={g.heading} className="min-w-0">
-              <h3 className="text-[12px] uppercase tracking-widest font-bold text-[#5A6A80]">{g.heading}</h3>
-              <ul className="mt-3 divide-y divide-[#E5E9F0] border-y border-[#E5E9F0]">
+              <h3 className="text-[12px] uppercase tracking-widest font-bold text-caption">{g.heading}</h3>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
                 {g.items.map((p) => (
                   <li key={p.title}>
                     <Link to={p.to} className="group flex items-start justify-between gap-4 py-3">
                       <span className="min-w-0">
-                        <span className="block font-semibold text-[#0B1220] group-hover:text-[#2563EB] transition">{p.title}</span>
-                        <span className="block text-sm text-[#475569]">{p.q}</span>
+                        <span className="block font-semibold text-ink group-hover:text-brand transition">{p.title}</span>
+                        <span className="block text-sm text-body">{p.q}</span>
                       </span>
-                      <span className="shrink-0 text-right text-xs font-mono text-[#2563EB] pt-0.5">{p.metric}</span>
+                      <span className="shrink-0 text-right text-xs font-mono text-brand pt-0.5">{p.metric}</span>
                     </Link>
                   </li>
                 ))}
@@ -1148,15 +1148,15 @@ export function StatsSection() {
   // "10,000+ security rules" and the coverage figures were understatements of
   // the same kind fixed in the strip above.
   const stats = [
-    { v: fmt(RULE_CATALOG_TOTAL), label: "security rules", sub: "Across posture, network, data, code, identity", accent: "#2563EB" },
-    { v: fmt(SERVICES), label: "cloud services covered", sub: "Listed in every connected account", accent: "#E32D25" },
-    { v: String(FRAMEWORKS), label: "compliance frameworks", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#05A052" },
-    { v: String(ENGINES), label: "detection & analysis engines", sub: "All on the same data model", accent: "#F2AF04" },
-    { v: String(CLOUDS), label: "cloud providers", sub: "AWS · Azure · GCP · OCI · AliCloud · IBM · Kubernetes", accent: "#7C3AED" },
-    { v: String(SAAS_PLATFORMS), label: "SaaS platforms", sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more", accent: "#0EA5E9" },
+    { v: fmt(RULE_CATALOG_TOTAL), label: "security rules", sub: "Across posture, network, data, code, identity", accent: "#0B5C63" },
+    { v: fmt(SERVICES), label: "cloud services covered", sub: "Listed in every connected account", accent: "#B42318" },
+    { v: String(FRAMEWORKS), label: "compliance frameworks", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#17703A" },
+    { v: String(ENGINES), label: "detection & analysis engines", sub: "All on the same data model", accent: "#8A5A00" },
+    { v: String(CLOUDS), label: "cloud providers", sub: "AWS · Azure · GCP · OCI · AliCloud · IBM · Kubernetes", accent: "#0B5C63" },
+    { v: String(SAAS_PLATFORMS), label: "SaaS platforms", sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more", accent: "#0B5C63" },
   ];
   return (
-    <section className="relative py-24 border-b border-[#E5E9F0] bg-[#F8FAFC]">
+    <section className="relative py-24 border-b border-line bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         {/* Was "These are aggregate outcomes across the Onam customer base."
             Nothing here is a customer outcome, and nothing in the claims library
@@ -1167,13 +1167,13 @@ export function StatsSection() {
                        subtitle="Each figure below comes from our product fact sheet. None of them is an estimate." />
         <div className="mt-16 grid grid-cols-2 lg:grid-cols-3 gap-6">
           {stats.map((s) => (
-            <div key={s.label} className="bg-white rounded-2xl p-6 border border-[#E5E9F0] shadow-[0_1px_2px_rgba(16,24,40,.04)]">
-              <div className="font-display font-black text-5xl md:text-6xl leading-none text-[#0B1220]">
+            <div key={s.label} className="bg-white rounded-sm p-6 border border-line">
+              <div className="font-display font-semibold text-5xl md:text-6xl leading-none text-ink">
                 {s.v}
               </div>
               <div className="mt-1 h-1 w-10 rounded-full" style={{ backgroundColor: s.accent }} />
-              <div className="mt-4 text-sm font-semibold text-[#0B1220]">{s.label}</div>
-              <div className="mt-1 text-xs text-[#5A6A80]">{s.sub}</div>
+              <div className="mt-4 text-sm font-semibold text-ink">{s.label}</div>
+              <div className="mt-1 text-xs text-caption">{s.sub}</div>
             </div>
           ))}
         </div>
@@ -1189,16 +1189,16 @@ export function ComplianceSection() {
     "HIPAA", "GDPR", "SOC 2", "FedRAMP", "CIS Kubernetes", "MITRE ATT&CK", "CSA CCM v4",
   ];
   return (
-    <section className="py-24 border-b border-[#E5E9F0] bg-white">
+    <section className="py-24 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader eyebrow="Compliance" title="Ready for your next audit"
                        subtitle="Evidence for 144 frameworks, 119 with automated checks, kept up to date with each scan and exported in one click."
                        gradientWords="next audit" />
         <div className="mt-12 flex flex-wrap gap-3 justify-center max-w-4xl mx-auto">
           {frameworks.map((f) => (
-            <div key={f} className="bg-white border border-[#E5E9F0] rounded-xl px-4 py-2.5 flex items-center gap-2 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
-              <FileCheck className="w-4 h-4 text-[#05A052]" />
-              <span className="text-sm font-semibold text-[#0B1220]">{f}</span>
+            <div key={f} className="bg-white border border-line rounded-xl px-4 py-2.5 flex items-center gap-2">
+              <FileCheck className="w-4 h-4 text-pass" />
+              <span className="text-sm font-semibold text-ink">{f}</span>
             </div>
           ))}
         </div>
@@ -1218,31 +1218,31 @@ export function Differentiator() {
     { area: "Code + Runtime", alts: ["Runtime only", "One or the other", "Neither"], onam: "SAST · DAST · SCA · IaC · runtime" },
   ];
   return (
-    <section className="py-24 border-b border-[#E5E9F0] bg-white">
+    <section className="py-24 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader eyebrow="Why Onam Security" title="Onam Security vs. the alternatives"
                        subtitle="How Onam Security compares with native cloud tools, single-layer products and manual audits."
                        gradientWords="the alternatives" />
         <div className="mt-14 overflow-x-auto">
-          <div className="min-w-[860px] bg-white rounded-2xl border border-[#E5E9F0] overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,.04)]">
-            <div className="grid grid-cols-5 bg-[#F8FAFC] border-b border-[#E5E9F0]">
-              <div className="px-5 py-4 text-[12px] uppercase tracking-widest text-[#5A6A80] font-bold">Capability</div>
-              <div className="px-5 py-4 text-sm font-semibold text-[#334155]">Native cloud tools</div>
-              <div className="px-5 py-4 text-sm font-semibold text-[#334155]">Single-layer point tools</div>
-              <div className="px-5 py-4 text-sm font-semibold text-[#334155]">Manual audits / pen tests</div>
-              <div className="px-5 py-4 text-sm font-bold text-[#2563EB] bg-[#EFF4FF]">Onam</div>
+          <div className="min-w-[860px] bg-white rounded-sm border border-line overflow-hidden">
+            <div className="grid grid-cols-5 bg-surface border-b border-line">
+              <div className="px-5 py-4 text-[12px] uppercase tracking-widest text-caption font-bold">Capability</div>
+              <div className="px-5 py-4 text-sm font-semibold text-ink">Native cloud tools</div>
+              <div className="px-5 py-4 text-sm font-semibold text-ink">Single-layer point tools</div>
+              <div className="px-5 py-4 text-sm font-semibold text-ink">Manual audits / pen tests</div>
+              <div className="px-5 py-4 text-sm font-bold text-brand bg-brand-tint">Onam</div>
             </div>
             {rows.map((r) => (
-              <div key={r.area} className="grid grid-cols-5 border-b border-[#E5E9F0] last:border-0">
-                <div className="px-5 py-4 text-sm font-semibold text-[#0B1220]">{r.area}</div>
+              <div key={r.area} className="grid grid-cols-5 border-b border-line last:border-0">
+                <div className="px-5 py-4 text-sm font-semibold text-ink">{r.area}</div>
                 {r.alts.map((a, i) => (
-                  <div key={i} className="px-5 py-4 text-sm text-[#475569] flex items-start gap-2">
-                    <X className="w-4 h-4 text-[#E32D25] shrink-0 mt-0.5" />
+                  <div key={i} className="px-5 py-4 text-sm text-body flex items-start gap-2">
+                    <X className="w-4 h-4 text-critical shrink-0 mt-0.5" />
                     <span>{a}</span>
                   </div>
                 ))}
-                <div className="px-5 py-4 text-sm text-[#0B1220] bg-[#F5F8FF] flex items-start gap-2 font-medium">
-                  <Check className="w-4 h-4 text-[#05A052] shrink-0 mt-0.5" />
+                <div className="px-5 py-4 text-sm text-ink bg-brand-tint flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-pass shrink-0 mt-0.5" />
                   <span>{r.onam}</span>
                 </div>
               </div>
@@ -1258,25 +1258,25 @@ export function Differentiator() {
 export function TrustBar() {
   const items = [
     {
-      icon: <CheckCircle2 className="w-4 h-4 text-[#05A052]" />,
+      icon: <CheckCircle2 className="w-4 h-4 text-pass" />,
       label: `${CLOUDS} clouds supported`,
     },
     {
-      icon: <FileCheck className="w-4 h-4 text-[#05A052]" />,
+      icon: <FileCheck className="w-4 h-4 text-pass" />,
       label: `${FRAMEWORKS} frameworks mapped`,
     },
-    { icon: <Lock className="w-4 h-4 text-[#2563EB]" />, label: "Read-only posture scanning" },
+    { icon: <Lock className="w-4 h-4 text-brand" />, label: "Read-only posture scanning" },
     {
-      icon: <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />,
+      icon: <CheckCircle2 className="w-4 h-4 text-brand" />,
       label: "Agentless workload scanning in your account",
     },
-    { icon: <ScanLine className="w-4 h-4 text-[#5A6A80]" />, label: "Delete access anytime" },
+    { icon: <ScanLine className="w-4 h-4 text-caption" />, label: "Delete access anytime" },
   ];
   return (
-    <section className="py-14 border-b border-[#E5E9F0] bg-[#F8FAFC]">
+    <section className="py-14 border-b border-line bg-surface">
       <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-4 md:gap-8">
         {items.map((i, idx) => (
-          <div key={idx} className="flex items-center gap-2 text-sm text-[#334155]">
+          <div key={idx} className="flex items-center gap-2 text-sm text-ink">
             {i.icon}
             <span className="font-medium">{i.label}</span>
           </div>
@@ -1291,15 +1291,15 @@ export function FinalCTA() {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="gradient-border rounded-3xl p-10 md:p-16 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+        <div className="bg-white border border-line rounded-sm p-10 md:p-16 text-center">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Free audit scan
           </div>
-          <h2 className="mt-5 font-display font-black text-4xl md:text-5xl text-[#0B1220] tracking-tight">
+          <h2 className="mt-5 font-display font-semibold text-4xl md:text-5xl text-ink tracking-tight">
             Book a scan of one account and{" "}
-            <span className="gradient-text">see what to fix first.</span>
+            <span className="">see what to fix first.</span>
           </h2>
-          <p className="mt-5 text-lg text-[#475569] max-w-2xl mx-auto">
+          <p className="mt-5 text-lg text-body max-w-2xl mx-auto">
             We scan one cloud account once through a read-only role, at no charge. You get the
             findings ranked by the route an attacker would take, and a 45-minute readout with our
             team.
@@ -1308,9 +1308,9 @@ export function FinalCTA() {
             <BrandButton to="/audit-scan" size="lg">Book the audit scan →</BrandButton>
             <BrandButton to="/company/contact" size="lg" variant="secondary">Talk to us</BrandButton>
           </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#5A6A80]">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-caption">
             <span>Read-only posture scanning</span>
-            <span className="w-1 h-1 rounded-full bg-[#CBD5E1]" />
+            <span className="w-1 h-1 rounded-full bg-line" />
             <span>Delete access anytime</span>
           </div>
         </div>

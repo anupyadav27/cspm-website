@@ -26,7 +26,7 @@ const members: {
     key: "data-security",
     href: "/platform/data-security",
     icon: Database,
-    color: "#F59E0B",
+    color: "#8A5A00",
     name: "DSPM — Data Security",
     asks: "What data do we hold, where, and how exposed is it?",
     covers: "Every kind of store: buckets, databases, warehouses, streams, Kubernetes secrets.",
@@ -37,7 +37,7 @@ const members: {
     key: "database-security",
     href: "/platform/database-security",
     icon: HardDrive,
-    color: "#FB923C",
+    color: "#F2A37F",
     name: "Database Security",
     asks: "Is each database hardened, private, audited and backed up?",
     covers: "Managed and self-hosted databases, down to CIS benchmarks for the engine itself.",
@@ -48,7 +48,7 @@ const members: {
     key: "encryption",
     href: "/platform/encryption",
     icon: Lock,
-    color: "#EAB308",
+    color: "#8A5A00",
     name: "Encryption & Keys",
     asks: "Is it encrypted, with a key we control, and who does the key let in?",
     covers: "KMS keys, vaults, certificates and secrets managers across every cloud.",
@@ -58,16 +58,16 @@ const members: {
 
 export function DataSecurityFamily({ current }: { current: Key }) {
   return (
-    <section id="data-family" className="py-20 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+    <section id="data-family" className="py-20 border-b border-line bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Three pages, one data picture
           </div>
-          <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
             DSPM, Database Security and Encryption share one scan
           </h2>
-          <p className="mt-4 text-[#475569] leading-relaxed">
+          <p className="mt-4 text-body leading-relaxed">
             They answer different questions about the same data. DSPM decides what is sensitive; the
             other two use that label to rank what they find.
           </p>
@@ -80,10 +80,10 @@ export function DataSecurityFamily({ current }: { current: Key }) {
               <div
                 key={m.key}
                 className={cn(
-                  "bg-white rounded-2xl p-6 border flex flex-col",
+                  "bg-white rounded-sm p-6 border flex flex-col",
                   here
-                    ? "border-[#2563EB] shadow-[0_0_0_3px_rgba(37,99,235,.10)]"
-                    : "border-[#E5E9F0]",
+                    ? "border-brand "
+                    : "border-line",
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -93,28 +93,28 @@ export function DataSecurityFamily({ current }: { current: Key }) {
                   >
                     <Icon className="w-5 h-5" style={{ color: m.color }} />
                   </div>
-                  <div className="font-display font-bold text-[#0B1220]">{m.name}</div>
+                  <div className="font-display font-bold text-ink">{m.name}</div>
                   {here && (
-                    <span className="ml-auto text-[12px] font-bold uppercase tracking-widest text-[#2563EB]">
+                    <span className="ml-auto text-[12px] font-bold uppercase tracking-widest text-brand">
                       You are here
                     </span>
                   )}
                 </div>
-                <p className="mt-4 text-[#0B1220] font-semibold leading-snug">{m.asks}</p>
-                <dl className="mt-3 space-y-2 text-sm text-[#475569] leading-relaxed flex-1">
+                <p className="mt-4 text-ink font-semibold leading-snug">{m.asks}</p>
+                <dl className="mt-3 space-y-2 text-sm text-body leading-relaxed flex-1">
                   <div>
-                    <dt className="inline font-semibold text-[#334155]">Covers: </dt>
+                    <dt className="inline font-semibold text-ink">Covers: </dt>
                     <dd className="inline">{m.covers}</dd>
                   </div>
                   <div>
-                    <dt className="inline font-semibold text-[#334155]">Gives you: </dt>
+                    <dt className="inline font-semibold text-ink">Gives you: </dt>
                     <dd className="inline">{m.gives}</dd>
                   </div>
                 </dl>
                 {!here && (
                   <Link
                     to={m.href}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:gap-2.5 transition-all"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all"
                   >
                     Go to {m.name} <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -123,12 +123,12 @@ export function DataSecurityFamily({ current }: { current: Key }) {
             );
           })}
         </div>
-        <p className="mt-8 text-center text-sm text-[#5A6A80]">
+        <p className="mt-8 text-center text-sm text-caption">
           How the labels pass between them is set out in the{" "}
           <Link
             to="/docs/$"
             params={{ _splat: "dspm/overview" }}
-            className="text-[#2563EB] font-semibold hover:underline"
+            className="text-brand font-semibold hover:underline"
           >
             DSPM documentation
           </Link>

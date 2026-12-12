@@ -108,7 +108,7 @@ const LINES: Line[] = [
     name: "Code security",
     href: "/platform/code-security",
     icon: FileCode2,
-    color: "#0E7490",
+    color: "#084A50",
     points: [
       { label: "SAST", icon: ScanSearch },
       { label: "Secrets", icon: KeyRound },
@@ -122,7 +122,7 @@ const LINES: Line[] = [
     name: "Cloud security",
     href: "/platform/cnapp",
     icon: Cloud,
-    color: "#1D4ED8",
+    color: "#084A50",
     points: [
       { label: "CSPM", icon: ShieldCheck },
       { label: "CIEM", icon: Users },
@@ -138,7 +138,7 @@ const LINES: Line[] = [
     name: "SaaS security",
     href: "/platform/saas-security",
     icon: AppWindow,
-    color: "#6D28D9",
+    color: "#084A50",
     points: [
       { label: "Posture", icon: ShieldHalf },
       { label: "Admin roles", icon: UserRound },
@@ -150,7 +150,7 @@ const LINES: Line[] = [
     name: "AI security (AI-SPM)",
     href: "/platform/ai-spm",
     icon: Cpu,
-    color: "#BE185D",
+    color: "#084A50",
     points: [
       { label: "AI inventory", icon: Boxes },
       { label: "AI-BOM", icon: Package },
@@ -184,8 +184,8 @@ const THREATS: Threat[] = [
   { title: "Guest user with admin rights", sev: "High", owner: "IT team" },
 ];
 const SEV: Record<Threat["sev"], string> = {
-  Critical: "bg-[#FEF3F2] text-[#B42318] ring-[#FECDCA]",
-  High: "bg-[#FFFAEB] text-[#B54708] ring-[#FEDF89]",
+  Critical: "bg-critical-tint text-critical ring-line",
+  High: "bg-medium-tint text-high ring-line",
 };
 
 /* ---------------------------------------------------------------- the AI clock */
@@ -217,19 +217,19 @@ type Wire = {
 type Drawn = { d: string; color: string; delay: number; label?: string; lx?: number; ly?: number };
 
 const WIRES: Wire[] = [
-  { from: "src-code", to: "line-code", color: "#0E7490", delay: 0 },
-  { from: "src-cloud", to: "line-cloud", color: "#1D4ED8", delay: 0.5 },
-  { from: "src-saas", to: "line-saas", color: "#6D28D9", delay: 1 },
-  { from: "src-cloud", to: "line-ai", color: "#BE185D", delay: 1.4 },
-  { from: "line-code", to: "ai", color: "#0E7490", delay: 0.3, ty: 0.2 },
-  { from: "line-cloud", to: "ai", color: "#1D4ED8", delay: 0.8, ty: 0.4 },
-  { from: "line-saas", to: "ai", color: "#6D28D9", delay: 1.3, ty: 0.6 },
-  { from: "line-ai", to: "ai", color: "#BE185D", delay: 1.7, ty: 0.8 },
-  { from: "ai", to: "ide", color: "#2563EB", delay: 0.2, kind: "down" },
+  { from: "src-code", to: "line-code", color: "#084A50", delay: 0 },
+  { from: "src-cloud", to: "line-cloud", color: "#084A50", delay: 0.5 },
+  { from: "src-saas", to: "line-saas", color: "#084A50", delay: 1 },
+  { from: "src-cloud", to: "line-ai", color: "#084A50", delay: 1.4 },
+  { from: "line-code", to: "ai", color: "#084A50", delay: 0.3, ty: 0.2 },
+  { from: "line-cloud", to: "ai", color: "#084A50", delay: 0.8, ty: 0.4 },
+  { from: "line-saas", to: "ai", color: "#084A50", delay: 1.3, ty: 0.6 },
+  { from: "line-ai", to: "ai", color: "#084A50", delay: 1.7, ty: 0.8 },
+  { from: "ai", to: "ide", color: "#0B5C63", delay: 0.2, kind: "down" },
   {
     from: "ide",
     to: "done",
-    color: "#16A34A",
+    color: "#17703A",
     delay: 0.4,
     kind: "under",
     label: "Fixes go back to where they live",
@@ -320,10 +320,10 @@ function ColHead({
     <div className={`flex items-end justify-between gap-3 ${className}`}>
       <div>
         <div className="flex items-baseline gap-2">
-          <span className="font-mono text-[13px] text-muted-500">{n}</span>
+          <span className="font-mono text-[13px] text-caption">{n}</span>
           <span className="font-display text-[19px] font-semibold text-ink">{title}</span>
         </div>
-        <div className="text-[13.5px] text-muted-500">{sub}</div>
+        <div className="text-[13.5px] text-caption">{sub}</div>
       </div>
       {children}
     </div>
@@ -344,7 +344,7 @@ function AppLogo({ item }: { item: SliderItem }) {
         decoding="async"
       />
       {!item.wordmark && (
-        <span className="text-[12px] font-medium leading-tight text-ink-2">{item.name}</span>
+        <span className="text-[12px] font-medium leading-tight text-ink">{item.name}</span>
       )}
     </span>
   );
@@ -374,7 +374,7 @@ function SourceSection({
       <div className="mb-2 flex items-center gap-2">
         <Icon className="h-4 w-4" style={{ color }} />
         <span className="text-[14px] font-semibold text-ink">{name}</span>
-        <span className="text-[13px] text-muted-500">{hint}</span>
+        <span className="text-[13px] text-caption">{hint}</span>
       </div>
       {children}
     </div>
@@ -387,10 +387,6 @@ function SaasMarquee({ still }: { still: boolean }) {
   return (
     <div
       className="group relative overflow-hidden"
-      style={{
-        maskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)",
-        WebkitMaskImage: "linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)",
-      }}
     >
       <span className="sr-only">{SAAS_APPS.map((a) => a.name).join(", ")}</span>
       <ul className={`flex w-max gap-1.5 ${still ? "" : "saas-marquee"}`} aria-hidden>
@@ -409,7 +405,7 @@ function LineCard({ line }: { line: Line }) {
     <Link
       to={line.href}
       data-port={`line-${line.id}`}
-      className={`group relative flex flex-col justify-center rounded-lg border border-line bg-white px-4 py-3 transition hover:border-[#98A2B3] lg:col-start-2 ${ROW[line.id]}`}
+      className={`group relative flex flex-col justify-center rounded-lg border border-line bg-white px-4 py-3 transition hover:border-line-strong lg:col-start-2 ${ROW[line.id]}`}
     >
       <div className="flex items-center gap-2.5">
         <span
@@ -421,13 +417,13 @@ function LineCard({ line }: { line: Line }) {
         <span className="font-display text-[16px] font-semibold text-ink group-hover:underline">
           {line.name}
         </span>
-        <ArrowRight className="ml-auto h-4 w-4 text-muted-500" />
+        <ArrowRight className="ml-auto h-4 w-4 text-caption" />
       </div>
       <ul className="mt-2.5 flex flex-wrap gap-1.5">
         {line.points.map((p) => (
           <li
             key={p.label}
-            className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-[12.5px] font-medium text-ink-2"
+            className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-[12.5px] font-medium text-ink"
           >
             <p.icon className="h-3.5 w-3.5 shrink-0" style={{ color: line.color }} />
             {p.label}
@@ -447,7 +443,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
       <ol className="relative grid grid-cols-5">
         <span className="absolute left-[10%] right-[10%] top-[15px] h-0.5 bg-line" aria-hidden />
         <span
-          className="absolute left-[10%] top-[15px] h-0.5 bg-[#2563EB] transition-[width] duration-700 ease-out"
+          className="absolute left-[10%] top-[15px] h-0.5 bg-brand transition-[width] duration-700 ease-out"
           style={{ width: `${(step / 4) * 80}%` }}
           aria-hidden
         />
@@ -459,16 +455,16 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
               <span
                 className={`grid h-8 w-8 place-items-center rounded-full border-2 transition-colors duration-500 ${
                   on
-                    ? "border-[#2563EB] bg-[#2563EB] text-white"
+                    ? "border-brand bg-brand text-white"
                     : done
-                      ? "border-[#2563EB] bg-white text-[#2563EB]"
-                      : "border-line bg-white text-muted-500"
+                      ? "border-brand bg-white text-brand"
+                      : "border-line bg-white text-caption"
                 }`}
               >
                 {done && !on ? <Check className="h-4 w-4" /> : <st.icon className="h-4 w-4" />}
               </span>
               <span
-                className={`mt-1.5 text-[12.5px] leading-tight ${on ? "font-semibold text-ink" : "text-ink-2"}`}
+                className={`mt-1.5 text-[12.5px] leading-tight ${on ? "font-semibold text-ink" : "text-ink"}`}
               >
                 {st.name}
               </span>
@@ -476,9 +472,9 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
           );
         })}
       </ol>
-      <p className="mt-2.5 flex h-8 items-center gap-2 overflow-hidden whitespace-nowrap rounded-md bg-surface px-3 text-[13px] text-ink-2">
+      <p className="mt-2.5 flex h-8 items-center gap-2 overflow-hidden whitespace-nowrap rounded-md bg-surface px-3 text-[13px] text-ink">
         <span
-          className={`h-2 w-2 shrink-0 rounded-full bg-[#2563EB] ${still ? "" : "animate-pulse motion-reduce:animate-none"}`}
+          className={`h-2 w-2 shrink-0 rounded-full bg-brand ${still ? "" : "animate-pulse motion-reduce:animate-none"}`}
           aria-hidden
         />
         <span className="truncate">
@@ -494,7 +490,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
 function Handover({ step, still }: { step: number; still: boolean }) {
   const s = still ? 4 : step;
   const ready = s >= 3;
-  const th = "px-3 py-1.5 text-left text-[12px] font-semibold text-muted-500";
+  const th = "px-3 py-1.5 text-left text-[12px] font-semibold text-caption";
   const td = "px-3 py-1.5 align-middle";
   return (
     <div className="overflow-hidden rounded-md border border-line" aria-hidden>
@@ -522,10 +518,10 @@ function Handover({ step, still }: { step: number; still: boolean }) {
                   <td className={`${td} font-medium leading-snug text-ink sm:truncate`}>
                     {t.title}
                   </td>
-                  <td className={`${td} hidden truncate text-ink-2 sm:table-cell`}>{t.owner}</td>
+                  <td className={`${td} hidden truncate text-ink sm:table-cell`}>{t.owner}</td>
                   <td className={td}>
                     <span
-                      className="inline-flex items-center gap-1 font-medium text-[#1D4ED8] transition-opacity duration-500"
+                      className="inline-flex items-center gap-1 font-medium text-brand-hover transition-opacity duration-500"
                       style={{ opacity: s >= 4 ? 1 : 0 }}
                     >
                       <Check className="h-3.5 w-3.5" /> Raised
@@ -534,14 +530,14 @@ function Handover({ step, still }: { step: number; still: boolean }) {
                 </>
               ) : (
                 <td colSpan={4} className="px-3">
-                  <span className="block h-3 w-3/4 animate-pulse rounded bg-[#EAECF0] motion-reduce:animate-none" />
+                  <span className="block h-3 w-3/4 animate-pulse rounded bg-paper-2 motion-reduce:animate-none" />
                 </td>
               )}
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="border-t border-line bg-surface px-3 py-1.5 text-[12.5px] text-muted-500">
+      <div className="border-t border-line bg-surface px-3 py-1.5 text-[12.5px] text-caption">
         Set aside for later: low-risk findings.
       </div>
     </div>
@@ -552,7 +548,7 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
   return (
     <div
       data-port="ai"
-      className="relative flex flex-col overflow-hidden rounded-xl border border-[#D0D5DD] bg-white shadow-[0_12px_32px_rgba(16,24,40,.10)] lg:col-start-3 lg:row-span-3 lg:row-start-2"
+      className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white lg:col-start-3 lg:row-span-3 lg:row-start-2"
     >
       <div className="flex items-center gap-3 bg-ink px-4 py-2 text-white">
         <span className="grid h-8 w-8 place-items-center rounded-md bg-white">
@@ -571,7 +567,7 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
         <section>
           <div className="mb-2 flex items-baseline justify-between gap-2">
             <h3 className="text-[14px] font-semibold text-ink">Hands you the real threats</h3>
-            <span className="text-[12.5px] text-muted-500">True positives only</span>
+            <span className="text-[12.5px] text-caption">True positives only</span>
           </div>
           <Handover step={step} still={still} />
         </section>
@@ -621,15 +617,15 @@ function useFixClock(still: boolean) {
 function Developer({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 112" className={`dev-bob ${className}`} aria-hidden>
-      <path d="M2 112 C4 84 24 70 60 70 C96 70 116 84 118 112 Z" fill="#334155" />
-      <path d="M44 72 C50 80 70 80 76 72" fill="none" stroke="#1E293B" strokeWidth="3" />
-      <rect x="52" y="56" width="16" height="14" rx="3" fill="#B9825A" />
-      <ellipse cx="36.5" cy="40" rx="5" ry="7" fill="#B9825A" />
-      <ellipse cx="83.5" cy="40" rx="5" ry="7" fill="#B9825A" />
-      <circle cx="60" cy="36" r="24" fill="#1E293B" />
-      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#64748B" strokeWidth="4" />
-      <rect x="29" y="34" width="8" height="14" rx="3" fill="#475569" />
-      <rect x="83" y="34" width="8" height="14" rx="3" fill="#475569" />
+      <path d="M2 112 C4 84 24 70 60 70 C96 70 116 84 118 112 Z" fill="#16191A" />
+      <path d="M44 72 C50 80 70 80 76 72" fill="none" stroke="#16191A" strokeWidth="3" />
+      <rect x="52" y="56" width="16" height="14" rx="3" fill="#8A5A00" />
+      <ellipse cx="36.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
+      <ellipse cx="83.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
+      <circle cx="60" cy="36" r="24" fill="#16191A" />
+      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#63676A" strokeWidth="4" />
+      <rect x="29" y="34" width="8" height="14" rx="3" fill="#45494C" />
+      <rect x="83" y="34" width="8" height="14" rx="3" fill="#45494C" />
     </svg>
   );
 }
@@ -642,21 +638,21 @@ function LaptopIde({ t }: { t: number }) {
   const cur = FIXES[Math.min(ticket, 2)];
   return (
     <div className="relative" aria-hidden>
-      <div className="rounded-t-xl border border-[#1F2937] bg-[#1F2937] p-1.5 pb-2">
-        <div className="overflow-hidden rounded-md bg-[#0F172A] text-[12.5px] text-[#CBD5E1]">
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#111827] px-3 py-1.5 text-[12px] text-[#9CA3AF]">
+      <div className="rounded-t-xl border border-night-line bg-night-2 p-1.5 pb-2">
+        <div className="overflow-hidden rounded-md bg-night text-[12.5px] text-on-night-muted">
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-night px-3 py-1.5 text-[12px] text-on-night-muted">
             <span className="flex items-center gap-1.5 truncate">
               <Terminal className="h-3.5 w-3.5 shrink-0" /> VS Code · your repository
             </span>
             <span
-              className={`whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${done ? "bg-[#14532D] text-[#86EFAC]" : "bg-white/10 text-[#CBD5E1]"}`}
+              className={`whitespace-nowrap rounded px-1.5 py-0.5 font-semibold ${done ? "bg-pass text-pass-on-dark" : "bg-white/10 text-on-night-muted"}`}
             >
               {done ? "All fixed" : "Your agent · via MCP"}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:h-[124px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="border-b border-white/10 p-2 sm:border-b-0 sm:border-r">
-              <div className="mb-1 px-1 text-[12px] text-[#9CA3AF]">Tickets from {AI_PRODUCT}</div>
+              <div className="mb-1 px-1 text-[12px] text-on-night-muted">Tickets from {AI_PRODUCT}</div>
               <ul className="space-y-0.5">
                 {FIXES.map((f, k) => {
                   const fixed = k < ticket;
@@ -667,19 +663,19 @@ function LaptopIde({ t }: { t: number }) {
                       className={`flex items-center gap-1.5 rounded px-1.5 py-[3px] transition-colors duration-300 ${now ? "bg-white/10 text-white" : ""}`}
                     >
                       {fixed ? (
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-pass-on-dark" />
                       ) : now ? (
-                        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#60A5FA] motion-reduce:animate-none" />
+                        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand-on-dark motion-reduce:animate-none" />
                       ) : (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#F87171]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-critical-on-dark" />
                       )}
                       <span
-                        className={`min-w-0 flex-1 truncate ${fixed ? "text-[#94A3B8] line-through" : ""}`}
+                        className={`min-w-0 flex-1 truncate ${fixed ? "text-on-night-muted line-through" : ""}`}
                       >
                         {f.title}
                       </span>
                       <span
-                        className={`shrink-0 text-[12px] ${fixed ? "text-[#4ADE80]" : now ? "text-[#93C5FD]" : "text-[#F87171]"}`}
+                        className={`shrink-0 text-[12px] ${fixed ? "text-pass-on-dark" : now ? "text-brand-on-dark" : "text-critical-on-dark"}`}
                       >
                         {fixed ? "Fixed" : now ? "Fixing" : "Open"}
                       </span>
@@ -691,28 +687,28 @@ function LaptopIde({ t }: { t: number }) {
             <div className="h-[124px] overflow-hidden p-2 sm:h-auto">
               {done ? (
                 <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-[#14532D]">
-                    <Check className="h-4 w-4 text-[#86EFAC]" />
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-pass">
+                    <Check className="h-4 w-4 text-pass-on-dark" />
                   </span>
                   <span className="text-[13.5px] font-semibold text-white">All fixed</span>
-                  <span className="text-[12px] text-[#9CA3AF]">
+                  <span className="text-[12px] text-on-night-muted">
                     Ready for your review and merge
                   </span>
                 </div>
               ) : (
                 <>
-                  <div className="mb-1 truncate px-1 text-[12px] text-[#9CA3AF]">{cur.title}</div>
+                  <div className="mb-1 truncate px-1 text-[12px] text-on-night-muted">{cur.title}</div>
                   <ol className="space-y-0.5 px-1">
                     {SUBSTEPS.map((x, k) => (
                       <li
                         key={x}
-                        className={`flex items-center gap-1.5 ${k < sub ? "text-[#CBD5E1]" : k === sub ? "text-white" : "text-[#64748B]"}`}
+                        className={`flex items-center gap-1.5 ${k < sub ? "text-on-night-muted" : k === sub ? "text-white" : "text-caption"}`}
                       >
                         {k < sub ? (
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-pass-on-dark" />
                         ) : (
                           <span
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${k === sub ? "bg-[#60A5FA]" : "bg-[#475569]"}`}
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${k === sub ? "bg-brand-on-dark" : "bg-body"}`}
                           />
                         )}
                         {x}
@@ -721,10 +717,10 @@ function LaptopIde({ t }: { t: number }) {
                   </ol>
                   {sub >= 2 ? (
                     <div className="cf-pop mt-1.5 font-mono text-[12px]">
-                      <div className="truncate rounded-sm bg-[#3B1219] px-1.5 text-[#FDA4AF]">
+                      <div className="truncate rounded-sm bg-night-2 px-1.5 text-critical-on-dark">
                         - {cur.minus}
                       </div>
-                      <div className="mt-0.5 truncate rounded-sm bg-[#0F2E1D] px-1.5 text-[#86EFAC]">
+                      <div className="mt-0.5 truncate rounded-sm bg-night-2 px-1.5 text-pass-on-dark">
                         + {cur.plus}
                       </div>
                     </div>
@@ -737,8 +733,8 @@ function LaptopIde({ t }: { t: number }) {
           </div>
         </div>
       </div>
-      <div className="mx-auto h-2 w-[106%] -translate-x-[3%] rounded-b-lg bg-[#9CA3AF]" />
-      <div className="mx-auto h-1 w-24 rounded-b bg-[#6B7280]" />
+      <div className="mx-auto h-2 w-[106%] -translate-x-[3%] rounded-b-lg bg-subtle" />
+      <div className="mx-auto h-1 w-24 rounded-b bg-caption" />
     </div>
   );
 }
@@ -752,7 +748,7 @@ function DevBox({ t }: { t: number }) {
     >
       <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
         <h3 className="text-[14px] font-semibold text-ink">Your developer fixes them</h3>
-        <span className="text-[12.5px] text-muted-500">A person reviews every change</span>
+        <span className="text-[12.5px] text-caption">A person reviews every change</span>
       </div>
       <div className="relative pb-1 sm:pl-16">
         <LaptopIde t={t} />
@@ -778,7 +774,7 @@ export function PlatformLayers() {
     <section id="platform" className="relative scroll-mt-20 border-b border-line bg-white">
       <div className="absolute inset-x-0 top-0 h-24 bg-night md:h-40" aria-hidden />
       <div className="relative mx-auto -mt-16 max-w-7xl px-4 pb-16 sm:px-6 md:-mt-24 md:pb-20">
-        <figure className="relative rounded-2xl border border-line bg-white p-4 shadow-[0_16px_48px_rgba(11,18,32,.14)] sm:p-6 lg:px-8 lg:pb-3 lg:pt-5">
+        <figure className="relative rounded-sm border border-line bg-white p-4 sm:p-6 lg:px-8 lg:pb-3 lg:pt-5">
           <figcaption className="sr-only">
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
             SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
@@ -809,7 +805,7 @@ export function PlatformLayers() {
                     markerHeight="7"
                     orient="auto-start-reverse"
                   >
-                    <path d="M0 0 L10 5 L0 10 z" fill="#16A34A" />
+                    <path d="M0 0 L10 5 L0 10 z" fill="#17703A" />
                   </marker>
                 </defs>
                 {links.map((l, k) => (
@@ -830,8 +826,8 @@ export function PlatformLayers() {
                           width="256"
                           height="26"
                           rx="13"
-                          fill="#ECFDF3"
-                          stroke="#16A34A"
+                          fill="#E7F2EA"
+                          stroke="#17703A"
                         />
                         <text
                           x={l.lx}
@@ -839,7 +835,7 @@ export function PlatformLayers() {
                           textAnchor="middle"
                           fontSize="13"
                           fontWeight="600"
-                          fill="#067647"
+                          fill="#17703A"
                         >
                           ← {l.label}
                         </text>
@@ -873,7 +869,7 @@ export function PlatformLayers() {
                 icon={GitBranch}
                 name="Code"
                 hint="repositories"
-                color="#0E7490"
+                color="#084A50"
               >
                 <ul className="grid grid-cols-3 gap-1.5">
                   {CODE_HOSTS.map((c) => (
@@ -888,7 +884,7 @@ export function PlatformLayers() {
                 icon={Cloud}
                 name="Cloud"
                 hint="accounts and clusters"
-                color="#1D4ED8"
+                color="#084A50"
               >
                 <ul className="grid grid-cols-3 gap-1.5">
                   {CLOUDS.map((c) => (
@@ -898,7 +894,7 @@ export function PlatformLayers() {
                         height={20}
                         maxWidth={96}
                         stack
-                        nameClassName="text-[12px] font-medium leading-tight text-ink-2"
+                        nameClassName="text-[12px] font-medium leading-tight text-ink"
                       />
                     </li>
                   ))}
@@ -909,14 +905,14 @@ export function PlatformLayers() {
                 icon={AppWindow}
                 name="SaaS"
                 hint="apps your teams use"
-                color="#6D28D9"
+                color="#084A50"
               >
                 <SaasMarquee still={still} />
               </SourceSection>
               <div
                 data-port="done"
                 className={`flex items-center gap-2 rounded-b-lg px-3 py-2.5 text-[13px] font-semibold transition-colors duration-500 ${
-                  fixDone ? "bg-[#ECFDF3] text-[#067647]" : "text-muted-500"
+                  fixDone ? "bg-pass-tint text-pass" : "text-caption"
                 }`}
               >
                 <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -933,14 +929,14 @@ export function PlatformLayers() {
             />
             <div
               data-frame
-              className="-m-2.5 hidden rounded-xl border border-dashed border-[#B2CCFF] bg-[#F5F8FF] lg:col-start-2 lg:row-span-5 lg:row-start-2 lg:block"
+              className="-m-2.5 hidden rounded-xl border border-dashed border-line bg-brand-tint lg:col-start-2 lg:row-span-5 lg:row-start-2 lg:block"
               aria-hidden
             />
             {LINES.map((l) => (
               <LineCard key={l.id} line={l} />
             ))}
             <div className="relative flex items-center gap-2.5 rounded-lg bg-ink px-3.5 py-2.5 text-[13px] text-white lg:col-start-2 lg:row-start-6 lg:self-end">
-              <Layers className="h-4 w-4 shrink-0 text-[#B2CCFF]" />
+              <Layers className="h-4 w-4 shrink-0 text-brand-on-dark" />
               <span>
                 <b className="font-semibold">Foundation:</b> one inventory, one security graph
               </span>
@@ -957,7 +953,7 @@ export function PlatformLayers() {
                 type="button"
                 onClick={() => setStopped((v) => !v)}
                 aria-pressed={stopped}
-                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-[12.5px] font-medium text-navy-600 hover:bg-surface hover:text-ink"
+                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-[12.5px] font-medium text-body hover:bg-surface hover:text-ink"
               >
                 {stopped ? "Play animation" : "Pause animation"}
               </button>

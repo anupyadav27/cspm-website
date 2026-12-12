@@ -92,12 +92,12 @@ function useLinks(row: React.RefObject<HTMLDivElement | null>, spec: FlowSpec) {
         if (a)
           links.push({
             d: curve(a, engine),
-            color: inp.accent ? "#0891B2" : "#3B82F6",
+            color: inp.accent ? "#0B5C63" : "#0B5C63",
             delay: k * 0.33,
           });
       });
-      links.push({ d: curve(engine, visual), color: "#2563EB", delay: 0.2 });
-      links.push({ d: curve(engine, visual), color: "#2563EB", delay: 1.1 });
+      links.push({ d: curve(engine, visual), color: "#0B5C63", delay: 0.2 });
+      links.push({ d: curve(engine, visual), color: "#0B5C63", delay: 1.1 });
       spec.outputs.forEach((o, k) => {
         const b = at(`out-${o.id}`);
         if (b) links.push({ d: curve(visual, b), color: o.color, delay: 0.4 + k * 0.3 });
@@ -118,7 +118,7 @@ function useLinks(row: React.RefObject<HTMLDivElement | null>, spec: FlowSpec) {
 
 function StageLabel({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-navy-600">
+    <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-body">
       <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[12px] text-white">
         {n}
       </span>
@@ -130,7 +130,7 @@ function StageLabel({ n, children }: { n: number; children: ReactNode }) {
 function DownFlow() {
   return (
     <div className="flex justify-center py-3 @4xl:hidden" aria-hidden>
-      <span className="cf-down h-10 w-0.5 rounded bg-[repeating-linear-gradient(180deg,#3B82F6_0_6px,transparent_6px_12px)] bg-[length:2px_24px]" />
+      <span className="h-10 w-0 border-l-2 border-dashed border-brand" />
     </div>
   );
 }
@@ -145,12 +145,12 @@ function Engine({ engine, reduced }: { engine: FlowSpec["engine"]; reduced: bool
   return (
     <div
       data-port="engine"
-      className="relative rounded-2xl bg-night p-5 text-white shadow-[0_20px_50px_rgba(11,18,32,.25)] ring-1 ring-[#1E2A44]"
+      className="relative rounded-sm bg-night p-5 text-white ring-1 ring-night-line"
     >
       <div className="flex items-center gap-2">
         <span className="relative flex h-2.5 w-2.5" aria-hidden>
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#60A5FA] opacity-70 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#60A5FA]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-sm bg-brand-on-dark opacity-70 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-on-dark" />
         </span>
         <span className="font-display text-[16px] font-bold">{engine.name}</span>
       </div>
@@ -161,8 +161,8 @@ function Engine({ engine, reduced }: { engine: FlowSpec["engine"]; reduced: bool
             key={s}
             className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-semibold transition-all duration-500 ${
               k === i && !reduced
-                ? "bg-[#2563EB] text-white shadow-[0_0_0_4px_rgba(37,99,235,.25)]"
-                : "bg-white/[0.05] text-[#DCE6F7]"
+                ? "bg-brand text-white "
+                : "bg-white/[0.05] text-on-night"
             }`}
           >
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/15 text-[12px]">
@@ -184,34 +184,34 @@ function Input({ inp, k }: { inp: FlowInput; k: number }) {
     return (
       <li
         data-port={`in-${k}`}
-        className="flex min-h-11 flex-col justify-center rounded-xl bg-[#ECFEFF] px-3 py-1.5 leading-tight ring-1 ring-[#A5F3FC]"
+        className="flex min-h-11 flex-col justify-center rounded-xl bg-brand-tint px-3 py-1.5 leading-tight ring-1 ring-line"
       >
-        <span className="text-[13px] font-semibold text-[#0E7490]">{inp.label}</span>
-        {inp.hint && <span className="text-[12px] font-medium text-[#155E75]">{inp.hint}</span>}
+        <span className="text-[13px] font-semibold text-brand-hover">{inp.label}</span>
+        {inp.hint && <span className="text-[12px] font-medium text-brand-hover">{inp.hint}</span>}
       </li>
     );
   return (
     <li
       data-port={`in-${k}`}
-      className="flex min-h-11 items-center gap-2.5 rounded-xl bg-white px-3 py-1.5 shadow-[0_1px_2px_rgba(16,24,40,.05)] ring-1 ring-line"
+      className="flex min-h-11 items-center gap-2.5 rounded-xl bg-white px-3 py-1.5 ring-1 ring-line"
     >
       {logo ? (
         <CloudLogo
           name={inp.label}
           height={18}
           maxWidth={92}
-          nameClassName="text-[13px] font-semibold text-ink-2"
+          nameClassName="text-[13px] font-semibold text-ink"
         />
       ) : (
         <>
           {Icon && (
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-tint-blue text-brand-600">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand-hover">
               <Icon className="h-4 w-4" />
             </span>
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block text-[13.5px] font-semibold text-ink-2">{inp.label}</span>
-            {inp.hint && <span className="block text-[12px] text-muted-500">{inp.hint}</span>}
+            <span className="block text-[13.5px] font-semibold text-ink">{inp.label}</span>
+            {inp.hint && <span className="block text-[12px] text-caption">{inp.hint}</span>}
           </span>
         </>
       )}
@@ -225,13 +225,13 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
   const reduced = useReducedMotion();
 
   return (
-    <figure className="@container relative my-10 overflow-hidden rounded-3xl border border-line p-5 sm:p-8">
+    <figure className="@container relative my-10 overflow-hidden rounded-sm border border-line p-5 sm:p-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(#D5DFEE 1px, transparent 1.2px) 0 0/18px 18px, linear-gradient(180deg,#FBFCFF,#F4F7FC)",
+            "#F6F4EF",
         }}
       />
       <figcaption className="sr-only">{spec.caption}</figcaption>
@@ -294,7 +294,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
           <StageLabel n={3}>{spec.stages[2]}</StageLabel>
           <div
             data-port="visual"
-            className="mx-auto max-w-[400px] rounded-2xl bg-white p-4 @4xl:max-w-none shadow-[0_10px_30px_rgba(16,24,40,.08)] ring-1 ring-line"
+            className="mx-auto max-w-[400px] rounded-sm bg-white p-4 @4xl:max-w-none ring-1 ring-line"
           >
             {spec.visual}
             <p
@@ -321,7 +321,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
                 <li
                   key={o.id}
                   data-port={`out-${o.id}`}
-                  className="cf-out flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-[0_1px_2px_rgba(16,24,40,.05)] ring-1 ring-line"
+                  className="cf-out flex items-center gap-3 rounded-xl bg-white px-3 py-2 ring-1 ring-line"
                   style={{ animationDelay: `${0.8 + k * 0.45}s` }}
                 >
                   <span
@@ -332,7 +332,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
                   </span>
                   <span className="min-w-0 leading-tight">
                     <span className="block text-[14px] font-bold text-ink">{o.label}</span>
-                    <span className="block text-[12px] text-muted-500">{o.hint}</span>
+                    <span className="block text-[12px] text-caption">{o.hint}</span>
                   </span>
                 </li>
               );
@@ -341,7 +341,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
         </div>
       </div>
 
-      <p className="relative mt-6 text-center text-[13px] text-muted-500">{spec.footnote}</p>
+      <p className="relative mt-6 text-center text-[13px] text-caption">{spec.footnote}</p>
     </figure>
   );
 }
@@ -352,7 +352,7 @@ export function WholePicture({ spec }: { spec: FlowSpec }) {
     <section id="architecture" className="border-b border-line bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold text-brand-700">The whole picture</p>
+          <p className="text-sm font-semibold text-brand-hover">The whole picture</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink md:text-[44px] md:leading-[1.1]">
             {spec.heading}
           </h2>

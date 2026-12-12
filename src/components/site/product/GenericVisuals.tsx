@@ -54,11 +54,11 @@ export type VisualSpec =
   | { kind: "diff"; file: string; lines: { op: "-" | "+" | " "; text: string }[]; badge: string }
   | { kind: "chat"; question: string; answer: string };
 
-const INK = "#0B1220";
+const INK = "#16191A";
 const TONE = {
-  normal: { stroke: INK, fill: "#FFFFFF", dot: "#2563EB", text: INK },
-  warn: { stroke: "#D97706", fill: "#FEF3C7", dot: "#D97706", text: "#92400E" },
-  hot: { stroke: "#DC2626", fill: "#FEE2E2", dot: "#DC2626", text: "#B42318" },
+  normal: { stroke: INK, fill: "#FFFFFF", dot: "#0B5C63", text: INK },
+  warn: { stroke: "#8A5A00", fill: "#F7EEDB", dot: "#8A5A00", text: "#8A5A00" },
+  hot: { stroke: "#B42318", fill: "#FBECE9", dot: "#B42318", text: "#B42318" },
 };
 
 function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
@@ -80,7 +80,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#94A3B8"
+              stroke="#85898A"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -91,7 +91,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#DC2626"
+              stroke="#B42318"
               strokeWidth="3"
               strokeLinecap="round"
               className="cf-hot"
@@ -103,7 +103,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               textAnchor="middle"
               fontSize="13"
               fontWeight="600"
-              fill="#475569"
+              fill="#45494C"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -145,8 +145,8 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
             width="96"
             height="22"
             rx="11"
-            fill="#FEF3C7"
-            stroke="#D97706"
+            fill="#F7EEDB"
+            stroke="#8A5A00"
             strokeWidth="1.5"
           />
           <text
@@ -155,7 +155,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
             textAnchor="middle"
             fontSize="12"
             fontWeight="700"
-            fill="#92400E"
+            fill="#8A5A00"
           >
             {v.tag.label}
           </text>
@@ -166,10 +166,10 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
 }
 
 const SEV = {
-  Low: "bg-[#EFF4FF] text-[#1D4ED8] ring-[#C7D7FE]",
-  Medium: "bg-[#FEF7E0] text-[#8A6100] ring-[#F2DC9B]",
-  High: "bg-[#FFF1E6] text-[#B54708] ring-[#F9D0AE]",
-  Critical: "bg-[#FDECEA] text-[#B42318] ring-[#F5C2BD]",
+  Low: "bg-brand-tint text-brand-hover ring-line",
+  Medium: "bg-medium-tint text-medium ring-line",
+  High: "bg-medium-tint text-high ring-line",
+  Critical: "bg-critical-tint text-critical ring-line",
 } as const;
 const ORDER = ["Low", "Medium", "High", "Critical"] as const;
 
@@ -194,7 +194,7 @@ function Finding({ v }: { v: Extract<VisualSpec, { kind: "finding" }> }) {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="rounded-xl bg-surface p-3 ring-1 ring-line">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-bold uppercase tracking-wide text-muted-500">
+          <span className="text-[12px] font-bold uppercase tracking-wide text-caption">
             Example finding
           </span>
           <span
@@ -212,8 +212,8 @@ function Finding({ v }: { v: Extract<VisualSpec, { kind: "finding" }> }) {
             key={c}
             className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 transition-all duration-300 ${
               t > k
-                ? "bg-[#FDECEA] text-[#B42318] ring-[#F5C2BD]"
-                : "bg-white text-muted-500 ring-line"
+                ? "bg-critical-tint text-critical ring-line"
+                : "bg-white text-caption ring-line"
             }`}
           >
             + {c}
@@ -224,7 +224,7 @@ function Finding({ v }: { v: Extract<VisualSpec, { kind: "finding" }> }) {
         {v.outcomes.map((o, k) => (
           <span
             key={o}
-            className={`inline-flex items-center gap-1 rounded-full bg-tint-blue px-2.5 py-1 text-[12px] font-semibold text-brand-700 transition-opacity duration-500 ${
+            className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover transition-opacity duration-500 ${
               t > v.context.length + k ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -255,7 +255,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
               y1="110"
               x2={SAT[k].x}
               y2={SAT[k].y}
-              stroke="#94A3B8"
+              stroke="#85898A"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -267,7 +267,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
                 y1="110"
                 x2={SAT[k].x}
                 y2={SAT[k].y}
-                stroke="#DC2626"
+                stroke="#B42318"
                 strokeWidth="3"
                 strokeLinecap="round"
                 className="cf-hot"
@@ -277,13 +277,13 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
           </g>
         ))}
         {v.around.some((s) => s.flag) && (
-          <circle cx="160" cy="110" r="30" fill="#DC2626" className="cf-alarm" />
+          <circle cx="160" cy="110" r="30" fill="#B42318" className="cf-alarm" />
         )}
-        <circle cx="160" cy="110" r="26" fill="#EFF4FF" stroke={INK} strokeWidth="2.2" />
+        <circle cx="160" cy="110" r="26" fill="#E3EFEE" stroke={INK} strokeWidth="2.2" />
       </svg>
       <div className="absolute inset-0">
         <span
-          className="absolute grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center text-brand-600"
+          className="absolute grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center text-brand-hover"
           style={{ left: "50%", top: `${(110 / 235) * 100}%` }}
         >
           <Center className="h-6 w-6" />
@@ -302,7 +302,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
             {v.chips.slice(0, 1).map((l, k) => (
               <span
                 key={l}
-                className={`cf-pop whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-bold ring-1 ${l === "Example" ? "bg-white text-muted-500 ring-line" : "bg-[#FDECEA] text-[#B42318] ring-[#F5C2BD]"}`}
+                className={`cf-pop whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-bold ring-1 ${l === "Example" ? "bg-white text-caption ring-line" : "bg-critical-tint text-critical ring-line"}`}
                 style={{ animationDelay: `${0.6 + k * 0.25}s` }}
               >
                 {l}
@@ -315,11 +315,11 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
           return (
             <span
               key={s.label}
-              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${SAT[k].top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.flag ? "text-[#B42318]" : "text-ink-2"}`}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${SAT[k].top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.flag ? "text-critical" : "text-ink"}`}
               style={{ left: `${(SAT[k].x / 320) * 100}%`, top: `${(SAT[k].y / 235) * 100}%` }}
             >
               <span
-                className={`grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ${s.flag ? "text-[#DC2626] ring-[#DC2626]" : "text-brand-600 ring-ink"}`}
+                className={`grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ${s.flag ? "text-critical ring-critical" : "text-brand-hover ring-ink"}`}
               >
                 <Icon className="h-4 w-4" />
               </span>
@@ -332,7 +332,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
   );
 }
 
-const BAR = { normal: "#2563EB", warn: "#D97706", hot: "#DC2626" };
+const BAR = { normal: "#0B5C63", warn: "#8A5A00", hot: "#B42318" };
 
 function Bars({ v }: { v: Extract<VisualSpec, { kind: "bars" }> }) {
   const t = useTicker(1, 1400, 3);
@@ -340,16 +340,16 @@ function Bars({ v }: { v: Extract<VisualSpec, { kind: "bars" }> }) {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-bold text-ink">{v.title}</span>
-        <span className="rounded bg-surface px-1.5 text-[12px] font-semibold text-muted-500 ring-1 ring-line">
+        <span className="rounded bg-surface px-1.5 text-[12px] font-semibold text-caption ring-1 ring-line">
           Example
         </span>
       </div>
       {v.rows.slice(0, 5).map((r) => (
         <div key={r.label}>
-          <div className="text-[12.5px] font-semibold text-ink-2">{r.label}</div>
-          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#EEF2F7]">
+          <div className="text-[12.5px] font-semibold text-ink">{r.label}</div>
+          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-paper-2">
             <div
-              className="h-full rounded-full transition-[width] duration-1000 ease-out"
+              className="h-full rounded-sm transition-[width] duration-1000 ease-out"
               style={{
                 width: `${t ? Math.max(4, Math.min(100, r.value)) : 4}%`,
                 background: BAR[r.tone ?? "normal"],
@@ -366,12 +366,12 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
   const t = useTicker(v.lines.length + 1, 650, 4);
   return (
     <div
-      className="overflow-hidden rounded-xl bg-night font-mono text-[12px] ring-1 ring-[#1E2A44]"
+      className="overflow-hidden rounded-xl bg-night font-mono text-[12px] ring-1 ring-night-line"
       aria-hidden
     >
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 text-on-night-muted">
         <span className="truncate">{v.file}</span>
-        <span className="rounded bg-white/10 px-1.5 text-[12px] text-[#DCE6F7]">Example</span>
+        <span className="rounded bg-white/10 px-1.5 text-[12px] text-on-night">Example</span>
       </div>
       <div className="space-y-0.5 p-3">
         {v.lines.map((l, k) => (
@@ -379,10 +379,10 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
             key={k}
             className={`whitespace-pre-wrap break-all rounded px-1.5 py-0.5 transition-opacity duration-300 ${
               l.op === "-"
-                ? "bg-[#7F1D1D]/50 text-[#FECACA]"
+                ? "bg-critical/50 text-critical-on-dark"
                 : l.op === "+"
-                  ? "bg-[#14532D]/50 text-[#BBF7D0]"
-                  : "text-[#CBD5E1]"
+                  ? "bg-pass/50 text-pass-on-dark"
+                  : "text-on-night-muted"
             } ${t > k ? "opacity-100" : "opacity-0"}`}
           >
             {l.op === " " ? "  " : `${l.op} `}
@@ -391,7 +391,7 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
         ))}
       </div>
       <div
-        className={`border-t border-white/10 px-3 py-2 text-[12px] font-semibold text-[#6EE7B7] transition-opacity duration-500 ${t > v.lines.length ? "opacity-100" : "opacity-0"}`}
+        className={`border-t border-white/10 px-3 py-2 text-[12px] font-semibold text-pass-on-dark transition-opacity duration-500 ${t > v.lines.length ? "opacity-100" : "opacity-0"}`}
       >
         ✓ {v.badge}
       </div>
@@ -405,19 +405,19 @@ function Chat({ v }: { v: Extract<VisualSpec, { kind: "chat" }> }) {
   return (
     <div className="space-y-3 py-1" aria-hidden>
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand-600 px-3 py-2 text-[13px] font-semibold text-white">
+        <div className="max-w-[85%] rounded-sm rounded-br-md bg-brand-hover px-3 py-2 text-[13px] font-semibold text-white">
           {v.question}
         </div>
       </div>
       <div className="flex items-start gap-2">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night text-[#93C5FD]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night text-brand-on-dark">
           <Icons.Sparkles className="h-4 w-4" />
         </span>
-        <div className="min-h-[64px] max-w-[85%] rounded-2xl rounded-tl-md bg-surface px-3 py-2 text-[13px] leading-relaxed text-ink-2 ring-1 ring-line">
-          {t < 2 ? <span className="text-muted-500">…</span> : words.slice(0, t - 1).join(" ")}
+        <div className="min-h-[64px] max-w-[85%] rounded-sm rounded-tl-md bg-surface px-3 py-2 text-[13px] leading-relaxed text-ink ring-1 ring-line">
+          {t < 2 ? <span className="text-caption">…</span> : words.slice(0, t - 1).join(" ")}
         </div>
       </div>
-      <div className="text-right text-[12px] font-semibold text-muted-500">Example</div>
+      <div className="text-right text-[12px] font-semibold text-caption">Example</div>
     </div>
   );
 }

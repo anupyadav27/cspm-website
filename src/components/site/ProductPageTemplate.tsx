@@ -96,14 +96,14 @@ function splitBullet(b: string): { title: string; desc: string } {
 function Hero({ data }: { data: ProductPageData }) {
   const ctx = useEngineContext(data);
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
+    <section className="relative overflow-hidden border-b border-line bg-white">
       
       <div className="relative max-w-6xl mx-auto px-6 pt-24 pb-16 md:pt-28 md:pb-20">
         {ctx.isEngine && (
           <nav aria-label="Breadcrumb" className="-mt-12 mb-10 flex">
-            <ol className="flex items-center gap-1.5 text-sm text-muted-500">
+            <ol className="flex items-center gap-1.5 text-sm text-caption">
               <li>
-                <Link to="/platform" className="font-medium hover:text-brand-500 transition">
+                <Link to="/platform" className="font-medium hover:text-brand transition">
                   Onam Security
                 </Link>
               </li>
@@ -117,11 +117,11 @@ function Hero({ data }: { data: ProductPageData }) {
           </nav>
         )}
         <div className="max-w-3xl">
-        <p className="text-[15px] font-semibold text-[#1D4ED8]">{data.question}</p>
-        <h1 className="mt-3 font-display font-bold text-[#0B1220] text-4xl md:text-5xl tracking-tight leading-[1.1]">
+        <p className="text-[15px] font-semibold text-brand-hover">{data.question}</p>
+        <h1 className="mt-3 font-display font-bold text-ink text-4xl md:text-5xl tracking-tight leading-[1.1]">
           {data.headline}
         </h1>
-        <p className="mt-6 text-lg text-[#475569] leading-relaxed">{data.sub}</p>
+        <p className="mt-6 text-lg text-body leading-relaxed">{data.sub}</p>
         </div>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <BrandButton to="/start-free" search={{ from: pathnameForCta() }} size="lg">Start free <ArrowRight className="w-4 h-4" /></BrandButton>
@@ -129,11 +129,11 @@ function Hero({ data }: { data: ProductPageData }) {
           <BrandButton to={ctx.docsHref} size="lg" variant="secondary">Read the docs</BrandButton>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-6 border-t border-[#E5E9F0] pt-6">
+        <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-6 border-t border-line pt-6">
           {(data.stats ?? defaultStats).map((s) => (
             <div key={s.l} className="pr-6">
-              <dt className="order-2 text-sm text-[#5A6A80] mt-1">{s.l}</dt>
-              <dd className="text-2xl font-display font-bold text-[#0B1220]">{s.v}</dd>
+              <dt className="order-2 text-sm text-caption mt-1">{s.l}</dt>
+              <dd className="text-2xl font-display font-bold text-ink">{s.v}</dd>
             </div>
           ))}
         </dl>
@@ -150,11 +150,11 @@ function Hero({ data }: { data: ProductPageData }) {
 function StickyNav({ data, hideDemo }: { data: ProductPageData; hideDemo: boolean }) {
   const visible = anchors.filter((a) => !(hideDemo && a.id === "live-demo"));
   return (
-    <div className="sticky top-16 z-30 bg-white/90 backdrop-blur-xl border-b border-[#E5E9F0]">
+    <div className="sticky top-16 z-30 bg-white border-b border-line">
       <div className="max-w-7xl mx-auto px-6 h-12 flex items-center justify-center gap-1 overflow-x-auto">
         {visible.map((a) => (
           <a key={a.id} href={`#${a.id}`}
-             className="px-3 py-1.5 text-xs md:text-sm font-medium text-[#5A6A80] hover:text-[#2563EB] transition whitespace-nowrap">
+             className="px-3 py-1.5 text-xs md:text-sm font-medium text-caption hover:text-brand transition whitespace-nowrap">
             {a.label}
           </a>
         ))}
@@ -167,30 +167,30 @@ function WhyItMatters({ data }: { data: ProductPageData }) {
   const [first, ...rest] = data.painPoint.split(/(?<=[.!?])\s+/);
   const risk = data.risk;
   return (
-    <section id="why-it-matters" className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-24">
+    <section id="why-it-matters" className="bg-surface border-b border-line py-24">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-5 gap-10">
         <div className={risk ? "lg:col-span-3" : "lg:col-span-5 max-w-3xl"}>
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Why this matters
           </div>
-          <h2 className="mt-2 font-display font-bold text-[#0B1220] text-2xl md:text-3xl leading-tight tracking-tight">
+          <h2 className="mt-2 font-display font-bold text-ink text-2xl md:text-3xl leading-tight tracking-tight">
             {first}
           </h2>
-          <p className="mt-5 text-[#475569] leading-relaxed text-base">{rest.join(" ")}</p>
+          <p className="mt-5 text-body leading-relaxed text-base">{rest.join(" ")}</p>
         </div>
         {risk && <div className="lg:col-span-2">
-          <div className="h-full bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
+          <div className="h-full bg-white border border-line rounded-sm p-6">
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-[#FDECEA]">
-                <AlertTriangle className="w-5 h-5 text-[#E32D25]" />
+              <div className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-critical-tint">
+                <AlertTriangle className="w-5 h-5 text-critical" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-[#0B1220] text-lg">{risk.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{risk.body}</p>
+                <h3 className="font-display font-bold text-ink text-lg">{risk.title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{risk.body}</p>
               </div>
             </div>
-            <div className="mt-6 pt-5 border-t border-[#E5E9F0] flex items-center gap-2 text-xs text-[#475569]">
-              <span className="inline-flex w-2 h-2 rounded-full bg-[#E32D25]" />
+            <div className="mt-6 pt-5 border-t border-line flex items-center gap-2 text-xs text-body">
+              <span className="inline-flex w-2 h-2 rounded-full bg-critical" />
               <span className="font-medium">{risk.tagline}</span>
             </div>
           </div>
@@ -202,23 +202,23 @@ function WhyItMatters({ data }: { data: ProductPageData }) {
 
 function HowItWorks({ data }: { data: ProductPageData }) {
   return (
-    <section id="how-it-works" className="py-24 border-b border-[#E5E9F0] bg-white">
+    <section id="how-it-works" className="py-24 border-b border-line bg-white">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+        <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
           How it works
         </div>
-        <h2 className="mt-2 font-display font-bold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+        <h2 className="mt-2 font-display font-bold text-ink text-3xl md:text-4xl tracking-tight">
           How {data.label} works
         </h2>
       </div>
       <div className="mt-10 max-w-4xl mx-auto px-6">
-        <ol className="divide-y divide-[#E5E9F0] border-y border-[#E5E9F0]">
+        <ol className="divide-y divide-line border-y border-line">
           {data.mechanism.map((step, i) => (
             <li key={i} className="py-5 flex gap-5 items-start">
-              <div className="w-6 shrink-0 pt-1.5 font-mono text-sm text-[#5A6A80]">
+              <div className="w-6 shrink-0 pt-1.5 font-mono text-sm text-caption">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <p className="text-[#334155] leading-relaxed pt-1.5">{step}</p>
+              <p className="text-ink leading-relaxed pt-1.5">{step}</p>
             </li>
           ))}
         </ol>
@@ -229,13 +229,13 @@ function HowItWorks({ data }: { data: ProductPageData }) {
 
 function WhatYouGet({ data }: { data: ProductPageData }) {
   return (
-    <section id="what-you-get" className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-24">
+    <section id="what-you-get" className="bg-surface border-b border-line py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             What you get
           </div>
-          <h2 className="mt-2 font-display font-bold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-2 font-display font-bold text-ink text-3xl md:text-4xl tracking-tight">
             What you see in the console
           </h2>
         </div>
@@ -243,20 +243,20 @@ function WhatYouGet({ data }: { data: ProductPageData }) {
         {data.chips && data.chips.length > 0 && (
           <div className="mt-10 flex flex-wrap gap-2 justify-center">
             {data.chips.map((c) => (
-              <span key={c} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0B1220] bg-white border border-[#E5E9F0]">
+              <span key={c} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-ink bg-white border border-line">
                 {c}
               </span>
             ))}
           </div>
         )}
 
-        <dl className="mt-12 max-w-5xl mx-auto bg-white border border-[#E5E9F0] rounded-2xl divide-y divide-[#E5E9F0]">
+        <dl className="mt-12 max-w-5xl mx-auto bg-white border border-line rounded-sm divide-y divide-line">
           {data.whatYouGet.map((b) => {
             const { title, desc } = splitBullet(b);
             return (
               <div key={b} className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-1 md:gap-8 px-6 py-5">
-                <dt className="font-display font-bold text-[#0B1220] leading-snug">{title}</dt>
-                <dd className="text-sm text-[#475569] leading-relaxed">{desc}</dd>
+                <dt className="font-display font-bold text-ink leading-snug">{title}</dt>
+                <dd className="text-sm text-body leading-relaxed">{desc}</dd>
               </div>
             );
           })}
@@ -271,14 +271,14 @@ function CtaAndRelated({ data }: { data: ProductPageData }) {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.4fr_1fr] gap-8">
-        <div className="gradient-border rounded-3xl p-10 md:p-12">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+        <div className="bg-white border border-line rounded-sm p-10 md:p-12">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Next step
           </div>
-          <h2 className="mt-2 font-display font-bold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+          <h2 className="mt-2 font-display font-bold text-ink text-3xl md:text-4xl tracking-tight">
             See {data.label} {data.ctaWhere ?? "on your own cloud"}
           </h2>
-          <p className="mt-4 text-[#475569] max-w-lg">
+          <p className="mt-4 text-body max-w-lg">
             {data.ctaLine ?? "Book a 30-minute demo. We walk through it on sample data, or on one of your accounts if you want to connect it."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -287,15 +287,15 @@ function CtaAndRelated({ data }: { data: ProductPageData }) {
           </div>
         </div>
 
-        <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)] flex flex-col">
-          <div className="text-[12px] uppercase tracking-widest text-[#5A6A80] font-bold">Related capabilities</div>
-          <div className="mt-5 divide-y divide-[#E5E9F0] flex-1">
+        <div className="bg-white border border-line rounded-sm p-6 flex flex-col">
+          <div className="text-[12px] uppercase tracking-widest text-caption font-bold">Related capabilities</div>
+          <div className="mt-5 divide-y divide-line flex-1">
             {data.related.map((r) => (
               <Link key={r.href} to={r.href} className="group flex items-center justify-between py-3.5 gap-4 first:pt-0">
-                <span className="text-sm font-medium text-[#0B1220] group-hover:text-[#2563EB] transition">
+                <span className="text-sm font-medium text-ink group-hover:text-brand transition">
                   {r.label}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition" />
+                <ArrowRight className="w-4 h-4 text-on-night-muted group-hover:text-brand group-hover:translate-x-0.5 transition" />
               </Link>
             ))}
           </div>

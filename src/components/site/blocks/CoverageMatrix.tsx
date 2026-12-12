@@ -62,16 +62,16 @@ export function parseMatrix(title: string, body: string): MatrixSpec {
 }
 
 const STYLE: Record<CellState, { label: string; icon: string; cls: string }> = {
-  yes: { label: "Covered", icon: "✓", cls: "bg-[#DCFCE7] text-[#166534] border-[#86EFAC]" },
-  partial: { label: "Partial", icon: "◐", cls: "bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]" },
-  no: { label: "Not covered", icon: "✗", cls: "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]" },
-  planned: { label: "Planned", icon: "◷", cls: "bg-[#EDE9FE] text-[#5B21B6] border-[#C4B5FD]" },
+  yes: { label: "Covered", icon: "✓", cls: "bg-pass-tint text-pass border-line" },
+  partial: { label: "Partial", icon: "◐", cls: "bg-medium-tint text-medium border-line" },
+  no: { label: "Not covered", icon: "✗", cls: "bg-paper-2 text-body border-line" },
+  planned: { label: "Planned", icon: "◷", cls: "bg-brand-tint text-brand-hover border-line" },
 };
 
 function Pill({ state }: { state: CellState }) {
   const s = STYLE[state];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${s.cls}`}>
+    <span className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${s.cls}`}>
       <span aria-hidden>{s.icon}</span>
       {s.label}
     </span>
@@ -91,9 +91,9 @@ export function CoverageMatrix({
   return (
     <figure className="my-8">
       {spec.title && (
-        <figcaption className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#1E40AF]">{spec.title}</figcaption>
+        <figcaption className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">{spec.title}</figcaption>
       )}
-      <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
@@ -101,7 +101,7 @@ export function CoverageMatrix({
                 <th
                   key={i}
                   scope="col"
-                  className={`border-b border-[#E5E9F0] bg-[#F7F9FC] px-3 py-2.5 font-semibold text-[#0B1220] ${i === 0 ? "text-left min-w-[160px]" : "text-center min-w-[110px]"}`}
+                  className={`border-b border-line bg-surface px-3 py-2.5 font-semibold text-ink ${i === 0 ? "text-left min-w-[160px]" : "text-center min-w-[110px]"}`}
                 >
                   {renderInline(h)}
                 </th>
@@ -110,19 +110,19 @@ export function CoverageMatrix({
           </thead>
           <tbody>
             {spec.rows.map((r, i) => (
-              <tr key={i} className="odd:bg-white even:bg-[#FBFCFE]">
-                <th scope="row" className="border-b border-[#EEF2F6] px-3 py-2.5 text-left align-top font-medium text-[#0B1220]">
+              <tr key={i} className="odd:bg-white even:bg-surface">
+                <th scope="row" className="border-b border-line px-3 py-2.5 text-left align-top font-medium text-ink">
                   {renderInline(r.label)}
                 </th>
                 {r.cells.map((c, j) => (
-                  <td key={j} className="border-b border-[#EEF2F6] px-3 py-2.5 text-center align-top">
+                  <td key={j} className="border-b border-line px-3 py-2.5 text-center align-top">
                     {c.state ? (
                       <>
                         <Pill state={c.state} />
-                        {c.note && <div className="mt-1 text-[12px] leading-snug text-[#5A6A80]">{renderInline(c.note)}</div>}
+                        {c.note && <div className="mt-1 text-[12px] leading-snug text-caption">{renderInline(c.note)}</div>}
                       </>
                     ) : (
-                      <span className="text-[#334155]">{renderInline(c.raw)}</span>
+                      <span className="text-ink">{renderInline(c.raw)}</span>
                     )}
                   </td>
                 ))}
@@ -132,8 +132,8 @@ export function CoverageMatrix({
         </table>
       </div>
       {used.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#5A6A80]" aria-label="Legend">
-          <span className="font-semibold text-[#475569]">Legend</span>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-caption" aria-label="Legend">
+          <span className="font-semibold text-body">Legend</span>
           {used.map((k) => (
             <Pill key={k} state={k} />
           ))}

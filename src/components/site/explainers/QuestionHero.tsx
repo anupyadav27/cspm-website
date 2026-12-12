@@ -40,7 +40,7 @@ export function QuestionHero({
   const night = variant === "night";
   return (
     <header
-      className={`relative isolate overflow-hidden -mx-4 sm:mx-0 sm:rounded-2xl ${
+      className={`relative isolate overflow-hidden -mx-4 sm:mx-0 sm:rounded-sm ${
         night ? "bg-night text-white" : "bg-surface text-ink border border-line"
       } px-5 py-7 sm:px-8 md:py-8`}
     >
@@ -50,17 +50,17 @@ export function QuestionHero({
           {pill && (
             <span
               className={`inline-flex items-center rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] ${
-                night ? "bg-white/10 text-[#BFD3FF] ring-1 ring-white/15" : "bg-tint-blue text-brand-700"
+                night ? "bg-white/10 text-brand-on-dark ring-1 ring-white/15" : "bg-brand-tint text-brand-hover"
               }`}
             >
               {pill}
             </span>
           )}
           {eyebrow && (
-            <p className={`mt-4 text-[15px] font-semibold ${night ? "text-[#BFD3FF]" : "text-brand-700"}`}>{eyebrow}</p>
+            <p className={`mt-4 text-[15px] font-semibold ${night ? "text-brand-on-dark" : "text-brand-hover"}`}>{eyebrow}</p>
           )}
           <h1
-            className={`mt-3 font-display font-black tracking-tight text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] ${
+            className={`mt-3 font-display font-semibold tracking-tight text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] ${
               night ? "text-white" : "text-ink"
             }`}
           >
@@ -81,7 +81,7 @@ export function QuestionHero({
                 <li
                   key={c}
                   className={`rounded-full px-3 py-1 text-[13px] font-semibold ${
-                    night ? "bg-night-2 text-[#DCE6F7] ring-1 ring-white/10" : "bg-white text-navy-600 ring-1 ring-line"
+                    night ? "bg-night-2 text-on-night ring-1 ring-white/10" : "bg-white text-body ring-1 ring-line"
                   }`}
                 >
                   {c}
@@ -94,7 +94,7 @@ export function QuestionHero({
               {cta && (
                 <a
                   href={cta.href}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-500 px-5 text-[15px] font-semibold text-white transition hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4D8DFF]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   {cta.label} <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>

@@ -62,12 +62,12 @@ const COUNTRIES = [
 ];
 
 const WHO = [
-  { icon: Cloud, color: "#2563EB", title: "Cloud and IT service providers", body: "You build and run cloud for clients. Show them what is still exposed, with the fix for each item, at handover and every month after." },
-  { icon: ShieldCheck, color: "#7C3AED", title: "Security service providers", body: "You run a SOC or MDR service. Add the cloud settings a SOC never gets an alert for: open storage, unused admin roles, risky paths to data." },
-  { icon: Building2, color: "#059669", title: "System integrators and consultancies", body: "You deliver audits, migrations and compliance projects. Use Onam's findings and framework mapping as evidence in your work." },
-  { icon: Network, color: "#D97706", title: "Resellers and distributors", body: "You sell security to a client base. Published unit prices keep quotes simple." },
-  { icon: Plug, color: "#0891B2", title: "Technology partners", body: "Your product sits next to cloud security: ticketing, SIEM, identity, hosting. Talk to us about an integration." },
-  { icon: Users, color: "#DB2777", title: "Referral partners", body: "You advise companies that run in the cloud. Introduce them, and we take it from there with you." },
+  { icon: Cloud, color: "#0B5C63", title: "Cloud and IT service providers", body: "You build and run cloud for clients. Show them what is still exposed, with the fix for each item, at handover and every month after." },
+  { icon: ShieldCheck, color: "#0B5C63", title: "Security service providers", body: "You run a SOC or MDR service. Add the cloud settings a SOC never gets an alert for: open storage, unused admin roles, risky paths to data." },
+  { icon: Building2, color: "#17703A", title: "System integrators and consultancies", body: "You deliver audits, migrations and compliance projects. Use Onam's findings and framework mapping as evidence in your work." },
+  { icon: Network, color: "#8A5A00", title: "Resellers and distributors", body: "You sell security to a client base. Published unit prices keep quotes simple." },
+  { icon: Plug, color: "#0B5C63", title: "Technology partners", body: "Your product sits next to cloud security: ticketing, SIEM, identity, hosting. Talk to us about an integration." },
+  { icon: Users, color: "#0B5C63", title: "Referral partners", body: "You advise companies that run in the cloud. Introduce them, and we take it from there with you." },
 ];
 
 const OFFER = [
@@ -106,17 +106,17 @@ const FAQS = [
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function PartnersPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="grid" icon={Handshake} />
+        <Backdrop tone="light" color="#0B5C63" pattern="grid" icon={Handshake} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-muted-500">Partners</div>
-            <h1 className="mt-5 font-display font-black text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Partners</div>
+            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bring cloud security to your clients, with Onam behind you.
             </h1>
             <p className="mt-5 text-lg text-body leading-relaxed">
@@ -135,18 +135,18 @@ function PartnersPage() {
             <ul className="mt-4 space-y-2.5">
               {OFFER.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-brand-500" aria-hidden />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-brand" aria-hidden />
                   <span>{c}</span>
                 </li>
               ))}
             </ul>
             <p className="mt-5 text-sm text-body">
               See{" "}
-              <Link to="/pricing" className="text-brand-500 font-semibold hover:underline">
+              <Link to="/pricing" className="text-brand font-semibold hover:underline">
                 pricing
               </Link>{" "}
               and the{" "}
-              <Link to="/platform" className="text-brand-500 font-semibold hover:underline">
+              <Link to="/platform" className="text-brand font-semibold hover:underline">
                 platform
               </Link>
               .
@@ -155,12 +155,12 @@ function PartnersPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC] border-b border-line">
+      <section className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-          <h2 className="font-display font-black text-ink text-3xl tracking-tight">Who we work with</h2>
+          <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">Who we work with</h2>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {WHO.map((r) => (
-              <div key={r.title} className="bg-white border border-line rounded-2xl p-5">
+              <div key={r.title} className="bg-white border border-line rounded-sm p-5">
                 <IconTile icon={r.icon} color={r.color} />
                 <h3 className="mt-4 font-display font-bold text-ink">{r.title}</h3>
                 <p className="mt-1.5 text-sm text-body leading-relaxed">{r.body}</p>
@@ -172,11 +172,11 @@ function PartnersPage() {
 
       <section className="bg-white border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-          <h2 className="font-display font-black text-ink text-3xl tracking-tight">How it works</h2>
+          <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">How it works</h2>
           <ol className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span className="w-8 h-8 shrink-0 rounded-full bg-brand-500 text-white grid place-items-center text-sm font-bold">
+                <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold">
                   {i + 1}
                 </span>
                 <div>
@@ -189,13 +189,13 @@ function PartnersPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC]">
+      <section className="bg-surface">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
-          <h2 className="font-display font-black text-ink text-3xl tracking-tight">Partner questions</h2>
+          <h2 className="font-display font-semibold text-ink text-3xl tracking-tight">Partner questions</h2>
           <div className="mt-8 space-y-4">
             {FAQS.map((f) => (
-              <div key={f.q} className="bg-white border border-line rounded-2xl p-5">
+              <div key={f.q} className="bg-white border border-line rounded-sm p-5">
                 <h3 className="font-display font-bold text-ink">{f.q}</h3>
                 <p className="mt-2 text-sm text-body leading-relaxed">{f.a}</p>
               </div>
@@ -264,23 +264,23 @@ function PartnerForm() {
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm({ ...form, [key]: e.target.value }),
   });
-  const border = (key: string) => (errors[key] ? "border-[#E32D25]" : "border-[#CBD5E1]");
+  const border = (key: string) => (errors[key] ? "border-critical" : "border-line");
   const err = (key: string) =>
     errors[key] && (
-      <p id={`partner-${key}-error`} className="mt-1 text-xs text-[#C81E1E]">
+      <p id={`partner-${key}-error`} className="mt-1 text-xs text-critical">
         {errors[key]}
       </p>
     );
   const a11y = (key: string) => fieldA11y(`partner-${key}`, errors[key]);
 
   return (
-    <div className="bg-white border border-line rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_28px_rgba(16,24,40,.06)]">
+    <div className="bg-white border border-line rounded-sm p-6 sm:p-8">
       {submitted ? (
         <div className="text-center py-8" role="status">
-          <div className="w-14 h-14 rounded-full bg-tint-blue grid place-items-center mx-auto">
-            <CheckCircle2 className="w-7 h-7 text-brand-500" />
+          <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
+            <CheckCircle2 className="w-7 h-7 text-brand" />
           </div>
-          <h2 className="mt-5 font-display font-black text-ink text-2xl tracking-tight">Thank you. We have it.</h2>
+          <h2 className="mt-5 font-display font-semibold text-ink text-2xl tracking-tight">Thank you. We have it.</h2>
           <p className="mt-3 text-body leading-relaxed">
             Anup, our founder, will reply within one working day to set up a call. We have also sent you a
             confirmation email.
@@ -292,7 +292,7 @@ function PartnerForm() {
             {errorSummary(Object.keys(errors).filter((k) => k !== "submit").length)}
           </div>
           <div>
-            <h2 className="font-display font-black text-ink text-2xl tracking-tight">Send a partner request</h2>
+            <h2 className="font-display font-semibold text-ink text-2xl tracking-tight">Send a partner request</h2>
             <p className="mt-1 text-sm text-body">Takes about two minutes. We agree the model with you on a call.</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -315,17 +315,17 @@ function PartnerForm() {
             </div>
             <div>
               <label htmlFor="partner-companyUrl" className="block text-sm font-semibold text-ink">
-                Company website <span className="text-muted-500 font-normal">(optional)</span>
+                Company website <span className="text-caption font-normal">(optional)</span>
               </label>
-              <input id="partner-companyUrl" {...field("companyUrl")} type="url" autoComplete="url" placeholder="https://acme.com" className={cn(inputCls, "border-[#CBD5E1]")} />
+              <input id="partner-companyUrl" {...field("companyUrl")} type="url" autoComplete="url" placeholder="https://acme.com" className={cn(inputCls, "border-line")} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label htmlFor="partner-title" className="block text-sm font-semibold text-ink">
-                Job title <span className="text-muted-500 font-normal">(optional)</span>
+                Job title <span className="text-caption font-normal">(optional)</span>
               </label>
-              <input id="partner-title" {...field("title")} autoComplete="organization-title" placeholder="Head of Partnerships" className={cn(inputCls, "border-[#CBD5E1]")} />
+              <input id="partner-title" {...field("title")} autoComplete="organization-title" placeholder="Head of Partnerships" className={cn(inputCls, "border-line")} />
             </div>
             <div>
               <label htmlFor="partner-country" className="block text-sm font-semibold text-ink">Country</label>
@@ -346,16 +346,16 @@ function PartnerForm() {
           </div>
           <div>
             <label htmlFor="partner-size" className="block text-sm font-semibold text-ink">
-              How many clients run in the cloud? <span className="text-muted-500 font-normal">(optional)</span>
+              How many clients run in the cloud? <span className="text-caption font-normal">(optional)</span>
             </label>
-            <select id="partner-size" {...field("size")} className={cn(inputCls, "border-[#CBD5E1]")}>
+            <select id="partner-size" {...field("size")} className={cn(inputCls, "border-line")}>
               <option value="">Select…</option>
               {CLIENTS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
           <fieldset>
             <legend className="block text-sm font-semibold text-ink">
-              Which clouds do your clients use? <span className="text-muted-500 font-normal">(optional)</span>
+              Which clouds do your clients use? <span className="text-caption font-normal">(optional)</span>
             </legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {CLOUDS.map((c) => {
@@ -367,8 +367,8 @@ function PartnerForm() {
                     aria-pressed={active}
                     onClick={() => toggleCloud(c)}
                     className={cn(
-                      "min-h-6 px-3 py-1.5 rounded-full text-xs font-semibold border transition",
-                      active ? "bg-brand-500 text-white border-brand-500" : "bg-white text-ink border-[#CBD5E1] hover:border-muted-500",
+                      "min-h-6 px-3 py-1.5 rounded-sm text-xs font-semibold border transition",
+                      active ? "bg-brand text-white border-brand" : "bg-white text-ink border-line hover:border-caption",
                     )}
                   >
                     {c}
@@ -379,25 +379,25 @@ function PartnerForm() {
           </fieldset>
           <div>
             <label htmlFor="partner-message" className="block text-sm font-semibold text-ink">
-              What do you have in mind? <span className="text-muted-500 font-normal">(optional)</span>
+              What do you have in mind? <span className="text-caption font-normal">(optional)</span>
             </label>
             <textarea
               id="partner-message"
               {...field("message")}
               rows={3}
               placeholder="Your services, the clients you'd offer it to, or how you'd like to work together."
-              className={cn(inputCls, "border-[#CBD5E1]")}
+              className={cn(inputCls, "border-line")}
             />
           </div>
           <button
             type="submit"
             disabled={sending}
-            className="w-full inline-flex justify-center items-center rounded-[10px] px-4 py-3 text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-[0_1px_2px_rgba(16,24,40,.06),0_4px_10px_rgba(37,99,235,.20)] transition disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {sending ? "Sending…" : "Send partner request"}
           </button>
           {errors.submit && (
-            <p role="alert" className="text-xs text-[#C81E1E] text-center">
+            <p role="alert" className="text-xs text-critical text-center">
               {errors.submit}
             </p>
           )}
@@ -412,7 +412,7 @@ function PartnerForm() {
             aria-hidden="true"
             style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
           />
-          <p className="text-xs text-muted-500 text-center">
+          <p className="text-xs text-caption text-center">
             By submitting, you agree to be contacted by Onam about a partnership. No spam.
           </p>
         </form>

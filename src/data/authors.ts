@@ -38,7 +38,7 @@ export const AUTHORS: Author[] = [
     name: "Anup Yadav",
     role: "Founder & CEO",
     initials: "AY",
-    color: "#2563EB",
+    color: "#0B5C63",
     metaDescription:
       "Anup Yadav: 20 years in cloud security at HCL, Ericsson, Indiabulls, Netmagic and NTT; former fintech security architect; founder and CEO of Onam Security.",
     bio: "20 years in cloud security and infrastructure at HCL, Ericsson, Indiabulls, Netmagic and NTT. Former fintech security architect. Led incident response across AWS and Azure multi-cloud.",
@@ -56,7 +56,7 @@ export const AUTHORS: Author[] = [
     name: "Poonam Yadav",
     role: "Head of Engineering",
     initials: "PY",
-    color: "#05A052",
+    color: "#17703A",
     metaDescription:
       "Poonam Yadav, Head of Engineering at Onam Security, writes about CIEM, Kubernetes security, and data and code security.",
     topics: ["Identity and entitlements (CIEM)", "Kubernetes security", "Data and code security"],
@@ -66,7 +66,7 @@ export const AUTHORS: Author[] = [
     name: "Ajay Chaudhary",
     role: "COO",
     initials: "AC",
-    color: "#F2AF04",
+    color: "#8A5A00",
     metaDescription:
       "Ajay Chaudhary runs operations and go-to-market at Onam Security: customer success, partnerships and the business side of the company.",
     bio: "Operations and go-to-market leader with experience scaling B2B SaaS companies. Runs customer success, partnerships, and the business side of Onam so the engineering team can stay heads-down on the platform.",

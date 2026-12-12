@@ -71,7 +71,7 @@ export function CoverageMap({
     <section className="border-b border-line bg-surface py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold text-brand-700">Coverage</p>
+          <p className="text-sm font-semibold text-brand-hover">Coverage</p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">{heading}</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-body">
             Every service below is scanned continuously. Posture scanning connects through read-only cloud roles;
@@ -79,7 +79,7 @@ export function CoverageMap({
           </p>
         </div>
         <ul
-          className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,.04)]"
+          className="mt-10 divide-y divide-line overflow-hidden rounded-sm border border-line bg-white"
           aria-label={`${cloudName} services by area`}
         >
           {groups.map(({ cat, items }) => {
@@ -87,7 +87,7 @@ export function CoverageMap({
             return (
               <li key={cat.key} className="grid gap-3 px-5 py-4 md:grid-cols-[260px_minmax(0,1fr)] md:items-center md:gap-6 md:px-6">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-tint-blue text-brand-600">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-hover">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-[16px] font-bold text-ink">{cat.label}</h3>
@@ -96,7 +96,7 @@ export function CoverageMap({
                   {items.map((s) => (
                     <li
                       key={s}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-[14px] font-medium text-ink-2 ring-1 ring-line"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-[14px] font-medium text-ink ring-1 ring-line"
                     >
                       {CLOUD_SERVICE_ICONS[`${cloudName}::${s}`] ? (
                         <img
@@ -108,7 +108,7 @@ export function CoverageMap({
                           className="h-5 w-5 shrink-0"
                         />
                       ) : (
-                        <Check className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-hidden />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-brand-hover" aria-hidden />
                       )}
                       {s}
                     </li>
@@ -119,7 +119,7 @@ export function CoverageMap({
           })}
         </ul>
         {plusNote && (
-          <p className="mt-5 rounded-2xl border border-dashed border-line-strong bg-white/60 px-5 py-4 text-[14.5px] leading-relaxed text-body">
+          <p className="mt-5 rounded-sm border border-dashed border-line-strong bg-white/60 px-5 py-4 text-[14.5px] leading-relaxed text-body">
             <span className="font-semibold text-ink">Also checked: </span>
             {plusNote}
           </p>
@@ -163,24 +163,24 @@ export function FrameworkWall({
     <section className="border-b border-line bg-white py-20 md:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] lg:gap-14">
         <div>
-          <p className="text-sm font-semibold text-brand-700">Compliance</p>
+          <p className="text-sm font-semibold text-brand-hover">Compliance</p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">{heading}</h2>
           <p className="mt-4 text-[16px] leading-relaxed text-body">{lead}</p>
-          <div className="mt-8 rounded-2xl bg-night p-6 text-white">
-            <div className="font-display text-[44px] font-black leading-none">{fmt(FRAMEWORKS)}</div>
+          <div className="mt-8 rounded-sm bg-night p-6 text-white">
+            <div className="font-display text-[44px] font-semibold leading-none">{fmt(FRAMEWORKS)}</div>
             <div className="mt-2 text-[15px] font-semibold">compliance frameworks in Onam</div>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
-              <span className="rounded-full bg-white/10 px-3 py-1 ring-1 ring-white/15">119 with automated checks</span>
-              <span className="rounded-full bg-white/10 px-3 py-1 ring-1 ring-white/15">25 attestation-only</span>
+              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">119 with automated checks</span>
+              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">25 attestation-only</span>
             </div>
             <Link
               to="/platform/compliance"
-              className="mt-6 inline-flex min-h-6 items-center gap-1.5 text-[14px] font-semibold text-[#BFD3FF] hover:text-white"
+              className="mt-6 inline-flex min-h-6 items-center gap-1.5 text-[14px] font-semibold text-brand-on-dark hover:text-white"
             >
               See how compliance works <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <p className="mt-4 text-[13px] leading-relaxed text-muted-500">
+          <p className="mt-4 text-[13px] leading-relaxed text-caption">
             Mapping shows which findings affect each control. It is evidence for your audit, not a certification.
           </p>
         </div>
@@ -188,7 +188,7 @@ export function FrameworkWall({
           {frameworks.map((f) => {
             const m = frameworkMeta(f.name);
             return (
-              <li key={f.name} className="flex gap-4 rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+              <li key={f.name} className="flex gap-4 rounded-sm border border-line bg-white p-5">
                 {m.logo ? (
                   <div aria-hidden className="grid h-14 w-24 shrink-0 place-items-center self-start rounded-xl border border-line bg-white p-2">
                     <img
@@ -202,19 +202,19 @@ export function FrameworkWall({
                 ) : (
                   <div
                     aria-hidden
-                    className="grid h-14 w-24 shrink-0 place-items-center self-start rounded-xl border border-line bg-white px-1 text-center font-display text-[15px] font-black leading-tight tracking-tight text-ink"
+                    className="grid h-14 w-24 shrink-0 place-items-center self-start rounded-xl border border-line bg-white px-1 text-center font-display text-[15px] font-semibold leading-tight tracking-tight text-ink"
                   >
                     {m.badge}
                   </div>
                 )}
                 <div className="min-w-0">
                   <h3 className="font-display text-[16px] font-bold leading-snug text-ink">{f.name}</h3>
-                  <p className="mt-0.5 text-[13px] text-muted-500">
+                  <p className="mt-0.5 text-[13px] text-caption">
                     {m.kind}
                     {m.issuer && ` · ${m.issuer}`}
                   </p>
                   {f.note && <p className="mt-2 text-[14px] leading-relaxed text-body">{f.note}</p>}
-                  <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#E7F6EE] px-2 py-0.5 text-[12px] font-bold text-[#0F6B3D]">
+                  <p className="mt-2 inline-flex items-center gap-1 rounded-sm bg-pass-tint px-2 py-0.5 text-[12px] font-bold text-pass">
                     <Check className="h-3 w-3" aria-hidden /> Automated checks
                   </p>
                 </div>

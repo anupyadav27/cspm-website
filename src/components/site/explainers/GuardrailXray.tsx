@@ -17,9 +17,9 @@ const MODELS = [
 ];
 
 const LOOK = {
-  ok: { Icon: CheckCircle2, cls: "text-[#A7F3D0]", ring: "ring-[#34D399]/60" },
-  warn: { Icon: AlertTriangle, cls: "text-[#FDE68A]", ring: "ring-[#FBBF24]/70" },
-  critical: { Icon: LockOpen, cls: "text-[#FECACA]", ring: "ring-[#F87171]" },
+  ok: { Icon: CheckCircle2, cls: "text-pass-on-dark", ring: "ring-pass/60" },
+  warn: { Icon: AlertTriangle, cls: "text-medium-on-dark", ring: "ring-medium/70" },
+  critical: { Icon: LockOpen, cls: "text-critical-on-dark", ring: "ring-critical" },
   na: { Icon: Cpu, cls: "text-on-night-muted", ring: "ring-white/20" },
 };
 
@@ -27,17 +27,17 @@ export function GuardrailXray() {
   const [pct, setPct] = useState(55);
   const id = useId();
   return (
-    <figure className="my-8 overflow-hidden rounded-2xl bg-night p-4 text-white sm:p-6">
+    <figure className="my-8 overflow-hidden rounded-sm bg-night p-4 text-white sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[13px] font-bold">Guardrail X-ray</span>
-        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
+        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
       </div>
       <div className="relative mt-4" aria-hidden>
         {/* Plain view */}
         <ul className="grid gap-2 sm:grid-cols-2">
           {MODELS.map((m) => (
             <li key={m.name} className="flex min-h-[72px] items-center gap-3 rounded-xl bg-night-2 px-3 py-2 ring-1 ring-white/10">
-              {m.type.includes("Ollama") ? <Server className="h-5 w-5 text-[#8FB5FF]" /> : <Cpu className="h-5 w-5 text-[#8FB5FF]" />}
+              {m.type.includes("Ollama") ? <Server className="h-5 w-5 text-brand-on-dark" /> : <Cpu className="h-5 w-5 text-brand-on-dark" />}
               <span>
                 <span className="block font-mono text-[13px]">{m.name}</span>
                 <span className="block text-[12px] text-on-night-muted">{m.type}</span>
@@ -50,7 +50,7 @@ export function GuardrailXray() {
           {MODELS.map((m) => {
             const L = LOOK[m.status];
             return (
-              <li key={m.name} className={`flex min-h-[72px] items-center gap-3 rounded-xl bg-[#0E2A5C] px-3 py-2 ring-2 ${L.ring}`}>
+              <li key={m.name} className={`flex min-h-[72px] items-center gap-3 rounded-xl bg-night px-3 py-2 ring-2 ${L.ring}`}>
                 <L.Icon className={`h-5 w-5 ${L.cls}`} />
                 <span>
                   <span className="block font-mono text-[13px]">{m.name}</span>
@@ -60,7 +60,7 @@ export function GuardrailXray() {
             );
           })}
         </ul>
-        <div className="pointer-events-none absolute inset-y-[-6px] w-0.5 bg-[#4D8DFF]" style={{ left: `${pct}%` }} />
+        <div className="pointer-events-none absolute inset-y-[-6px] w-0.5 bg-brand" style={{ left: `${pct}%` }} />
       </div>
       <label htmlFor={id} className="mt-4 block text-[13px] font-semibold text-on-night-muted">
         Drag to see what Onam sees
@@ -72,7 +72,7 @@ export function GuardrailXray() {
         max={100}
         value={pct}
         onChange={(e) => setPct(Number(e.target.value))}
-        className="mt-1 h-11 w-full cursor-ew-resize accent-[#4D8DFF]"
+        className="mt-1 h-11 w-full cursor-ew-resize accent-brand-on-dark"
       />
       <ul className="sr-only">
         {MODELS.map((m) => (

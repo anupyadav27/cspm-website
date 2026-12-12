@@ -134,25 +134,25 @@ function OnamAiPage() {
 }
 
 /** AI product indigo, lightened to read as text on the night band. */
-const AIOPS_ON_NIGHT = "color-mix(in srgb, #4F46E5 50%, #FFFFFF)";
+const AIOPS_ON_NIGHT = "color-mix(in srgb, #0B5C63 50%, #FFFFFF)";
 
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-night">
-      <Backdrop tone="night" color="#4F46E5" pattern="grid" />
+      <Backdrop tone="night" color="#0B5C63" pattern="grid" />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest"
+                className="inline-flex items-center rounded-sm border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[12px] font-bold uppercase tracking-widest"
                 style={{ color: AIOPS_ON_NIGHT }}
               >
                 {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
             </div>
-            <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] tracking-tight text-white text-balance md:text-5xl lg:text-[52px]">
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white text-balance md:text-5xl lg:text-[52px]">
               Your AI security analyst,{" "}
               <span style={{ color: AIOPS_ON_NIGHT }}>with a person approving every change.</span>
             </h1>
@@ -205,7 +205,7 @@ function Hero() {
         </ul>
         <nav
           aria-label="On this page"
-          className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+          className="mt-6 rounded-sm border border-white/10 bg-white/[0.04] p-5"
         >
           <p className="text-[12px] font-bold uppercase tracking-[1.5px] text-on-night-muted">
             On this page
@@ -213,7 +213,7 @@ function Hero() {
           <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[14.5px] sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {NAV.map((n) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} className="text-[#A9C4FF] hover:text-white hover:underline">
+                <a href={`#${n.id}`} className="text-brand-on-dark hover:text-white hover:underline">
                   {n.label}
                 </a>
               </li>
@@ -241,25 +241,25 @@ function TodaySection() {
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
         {STATUS_ORDER.map((st) => (
-          <div key={st} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
+          <div key={st} className="rounded-sm border border-line bg-white p-5">
             <StatusBadge status={st} />
-            <p className="mt-3 text-[13px] leading-relaxed text-[#5A6A80]">
+            <p className="mt-3 text-[13px] leading-relaxed text-caption">
               {OPS_STATUS[st].meaning}
             </p>
             <ul className="mt-4 space-y-3">
               {OPS_FEATURES.filter((f) => f.status === st).map((f) => (
                 <li key={f.name}>
-                  <div className="text-[14px] font-semibold text-[#0B1220]">{f.name}</div>
-                  <div className="text-[13px] leading-relaxed text-[#475569]">{f.detail}</div>
+                  <div className="text-[14px] font-semibold text-ink">{f.name}</div>
+                  <div className="text-[13px] leading-relaxed text-body">{f.detail}</div>
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-      <p className="mt-6 text-[13.5px] text-[#5A6A80]">
+      <p className="mt-6 text-[13.5px] text-caption">
         Looking for the assistant you can use right now?{" "}
-        <Link to="/platform/ai-assistant" className="font-semibold text-[#2563EB] hover:underline">
+        <Link to="/platform/ai-assistant" className="font-semibold text-brand hover:underline">
           AI Assistant in Onam Security
         </Link>
         .
@@ -284,11 +284,11 @@ function ProblemSection() {
       }
     >
       <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-6">
-          <div className="text-[12px] font-bold uppercase tracking-widest text-[#B91C1C]">
+        <div className="rounded-sm border border-line bg-critical-tint p-6">
+          <div className="text-[12px] font-bold uppercase tracking-widest text-critical">
             Today, by hand
           </div>
-          <ul className="mt-4 space-y-3 text-[15px] text-[#7F1D1D]">
+          <ul className="mt-4 space-y-3 text-[15px] text-critical">
             {[
               "Five views, several filters, one spreadsheet join",
               "Skilled work that ties up a senior engineer",
@@ -297,17 +297,17 @@ function ProblemSection() {
               "The fix happens out of band, unlogged",
             ].map((t) => (
               <li key={t} className="flex gap-2.5">
-                <X className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-critical" />
                 {t}
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-6">
-          <div className="text-[12px] font-bold uppercase tracking-widest text-[#15803D]">
+        <div className="rounded-sm border border-line bg-pass-tint p-6">
+          <div className="text-[12px] font-bold uppercase tracking-widest text-pass">
             With {AI_PRODUCT}
           </div>
-          <ul className="mt-4 space-y-3 text-[15px] text-[#14532D]">
+          <ul className="mt-4 space-y-3 text-[15px] text-pass">
             {[
               "Ask once; the orchestrator plans the steps across agents",
               "Answers come from your Onam Security findings, not a model's recollection",
@@ -316,14 +316,14 @@ function ProblemSection() {
               "Each fix comes with its diff and undo plan; it runs after a person approves it",
             ].map((t) => (
               <li key={t} className="flex gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-pass" />
                 {t}
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-[#5A6A80]">
+      <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-caption">
         {AI_PRODUCT} reads the Onam Security inventory and findings, on AWS first.
       </p>
     </OpsSection>
@@ -364,12 +364,12 @@ function WorkspaceSection() {
         ].map(([Icon, title, body]) => {
           const I = Icon as typeof Eye;
           return (
-            <div key={title as string} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
-              <I className="h-5 w-5 text-[#2563EB]" />
-              <div className="mt-3 font-display text-lg font-bold text-[#0B1220]">
+            <div key={title as string} className="rounded-sm border border-line bg-white p-5">
+              <I className="h-5 w-5 text-brand" />
+              <div className="mt-3 font-display text-lg font-bold text-ink">
                 {title as string}
               </div>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#475569]">{body as string}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-body">{body as string}</p>
             </div>
           );
         })}
@@ -382,7 +382,7 @@ function WorkspaceSection() {
           <WorkspaceMock />
         </IllustrativeFrame>
       </div>
-      <div className="mt-6 grid gap-3 text-[14px] text-[#475569] sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
+      <div className="mt-6 grid gap-3 text-[14px] text-body sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
         {[
           ["Needs you", "Home, the approval queue and your inbox"],
           ["Ask", "Chat, the assets the agents see, and the agent directory"],
@@ -392,8 +392,8 @@ function WorkspaceSection() {
             "Knowledge you give the agents, the activity record, and settings including the kill switch",
           ],
         ].map(([h, b]) => (
-          <div key={h} className="rounded-xl border border-[#E5E9F0] bg-white p-4">
-            <div className="text-[12px] font-bold uppercase tracking-widest text-[#2563EB]">
+          <div key={h} className="rounded-xl border border-line bg-white p-4">
+            <div className="text-[12px] font-bold uppercase tracking-widest text-brand">
               {h}
             </div>
             <div className="mt-1">{b}</div>
@@ -429,52 +429,52 @@ function AgentsSection() {
         {OPS_AGENTS.map((a) => (
           <article
             key={a.id}
-            className="flex flex-col rounded-2xl border border-[#E5E9F0] bg-white p-5"
+            className="flex flex-col rounded-sm border border-line bg-white p-5"
             style={{ borderTop: `3px solid ${a.color}` }}
           >
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-lg font-bold text-[#0B1220]">{a.name}</h3>
+              <h3 className="font-display text-lg font-bold text-ink">{a.name}</h3>
               <StatusBadge status={a.status} />
             </div>
-            <div className="mt-1 text-[12px] font-semibold text-[#5A6A80]">
+            <div className="mt-1 text-[12px] font-semibold text-caption">
               {a.level} · {a.levelName} · {a.authority}
             </div>
-            <p className="mt-3 text-[14px] italic text-[#334155]">“{a.question}”</p>
-            <ul className="mt-3 space-y-1.5 text-[13.5px] text-[#475569]">
+            <p className="mt-3 text-[14px] italic text-ink">“{a.question}”</p>
+            <ul className="mt-3 space-y-1.5 text-[13.5px] text-body">
               {a.does.slice(0, 3).map((d) => (
                 <li key={d} className="flex gap-2">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16A34A]" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pass" />
                   {d}
                 </li>
               ))}
             </ul>
-            <div className="mt-3 text-[12px] font-bold uppercase tracking-widest text-[#5A6A80]">
+            <div className="mt-3 text-[12px] font-bold uppercase tracking-widest text-caption">
               Tools
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {a.tools.slice(0, 5).map((t) => (
                 <span
                   key={t}
-                  className="rounded bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[12px] text-[#334155]"
+                  className="rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[12px] text-ink"
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <div className="mt-3 text-[13px] text-[#7F1D1D]">
+            <div className="mt-3 text-[13px] text-critical">
               <span className="font-semibold">Never:</span>{" "}
               {a.never[0].charAt(0).toLowerCase() + a.never[0].slice(1)}.
             </div>
-            <div className="mt-auto pt-4 text-[12.5px] text-[#5A6A80]">{a.statusNote}</div>
+            <div className="mt-auto pt-4 text-[12.5px] text-caption">{a.statusNote}</div>
           </article>
         ))}
       </div>
-      <p className="mt-6 text-[14px] text-[#475569]">
+      <p className="mt-6 text-[14px] text-body">
         Full definitions (skills, tools, permissions and known limits for every agent) are in the{" "}
         <Link
           to="/docs/$"
           params={{ _splat: "operations/agents" }}
-          className="font-semibold text-[#2563EB] hover:underline"
+          className="font-semibold text-brand hover:underline"
         >
           agent reference
         </Link>
@@ -532,15 +532,15 @@ function OrchestratorSection() {
               "Give me the exposure summary for the board.",
             ],
           ].map(([k, d, ex]) => (
-            <div key={k} className="rounded-xl border border-[#E5E9F0] bg-white p-4">
+            <div key={k} className="rounded-xl border border-line bg-white p-4">
               <div className="flex flex-wrap items-baseline gap-2">
-                <span className="font-semibold text-[#0B1220]">{k}</span>
-                <span className="text-[13px] text-[#5A6A80]">{d}</span>
+                <span className="font-semibold text-ink">{k}</span>
+                <span className="text-[13px] text-caption">{d}</span>
               </div>
-              <div className="mt-1 text-[13.5px] italic text-[#334155]">“{ex}”</div>
+              <div className="mt-1 text-[13.5px] italic text-ink">“{ex}”</div>
             </div>
           ))}
-          <div className="rounded-xl border-l-4 border-[#B45309] bg-[#FFFBEB] p-4 text-[14px] text-[#78350F]">
+          <div className="rounded-xl border-l-4 border-medium bg-medium-tint p-4 text-[14px] text-medium">
             <strong>Conflicts reach you.</strong> If one agent says “close this port” and another says
             “a production service depends on it”, the orchestrator does not pick a winner. Both positions
             and their evidence are shown, and you decide. A silently resolved conflict is a wrong
@@ -575,29 +575,29 @@ function ApprovalSection() {
           <ApprovalMock />
         </IllustrativeFrame>
         <div>
-          <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
+          <div className="overflow-x-auto rounded-xl border border-line bg-white">
             <table className="w-full min-w-[420px] text-left text-[13.5px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Risk</th>
                   <th className="px-3 py-2.5 font-semibold">Who must approve</th>
                   <th className="px-3 py-2.5 font-semibold">For example</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F0]">
+              <tbody className="divide-y divide-line">
                 {OPS_RISK_CLASSES.map((r) => (
                   <tr key={r.cls} className="align-top">
                     <td className="px-3 py-2.5 font-semibold" style={{ color: r.color }}>
                       {r.cls}
                     </td>
-                    <td className="px-3 py-2.5 text-[#334155]">{r.approval}</td>
-                    <td className="px-3 py-2.5 text-[#475569]">{r.examples}</td>
+                    <td className="px-3 py-2.5 text-ink">{r.approval}</td>
+                    <td className="px-3 py-2.5 text-body">{r.examples}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <ul className="mt-5 space-y-2.5 text-[14px] text-[#334155]">
+          <ul className="mt-5 space-y-2.5 text-[14px] text-ink">
             {[
               "An approval binds to the change’s hash, so approving one change cannot authorise another.",
               "The target is re-read just before execution; if it drifted, the approval is superseded.",
@@ -606,7 +606,7 @@ function ApprovalSection() {
               "Review time is measured, so rubber-stamping becomes visible to admins.",
             ].map((t) => (
               <li key={t} className="flex gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-pass" />
                 {t}
               </li>
             ))}
@@ -708,25 +708,25 @@ function SecuritySection() {
         {items.map((it) => {
           const I = it.icon;
           return (
-            <div key={it.title} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
-              <I className="h-5 w-5 text-[#2563EB]" />
-              <div className="mt-3 font-display text-[17px] font-bold text-[#0B1220]">
+            <div key={it.title} className="rounded-sm border border-line bg-white p-5">
+              <I className="h-5 w-5 text-brand" />
+              <div className="mt-3 font-display text-[17px] font-bold text-ink">
                 {it.title}
               </div>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#475569]">{it.body}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-body">{it.body}</p>
             </div>
           );
         })}
       </div>
-      <div className="mt-8 rounded-2xl border border-[#082869] bg-[#082869] p-6 text-white md:p-8">
-        <div className="text-[12px] font-bold uppercase tracking-widest text-[#93B4F8]">
+      <div className="mt-8 rounded-sm border border-ink bg-night p-6 text-white md:p-8">
+        <div className="text-[12px] font-bold uppercase tracking-widest text-brand-on-dark">
           Five things it will never do
         </div>
         <ol className="mt-4 grid gap-3 text-[15px] md:grid-cols-2 [&>*]:min-w-0">
           {OPS_COMMITMENTS.map((c, i) => (
             <li key={c} className="flex gap-3">
-              <span className="font-mono text-[#93B4F8]">{i + 1}</span>
-              <span className="text-[#E2E8F0]">{c}</span>
+              <span className="font-mono text-brand-on-dark">{i + 1}</span>
+              <span className="text-on-night">{c}</span>
             </li>
           ))}
         </ol>
@@ -756,19 +756,19 @@ function UseCasesSection() {
     >
       <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
         {OPS_USE_CASES.map((u) => (
-          <div key={u.title} className="rounded-2xl border border-[#E5E9F0] bg-white p-5">
+          <div key={u.title} className="rounded-sm border border-line bg-white p-5">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="font-display text-[17px] font-bold text-[#0B1220]">{u.title}</h3>
+              <h3 className="font-display text-[17px] font-bold text-ink">{u.title}</h3>
               <StatusBadge status={u.status} />
             </div>
-            <p className="mt-2 text-[14px] italic text-[#334155]">“{u.ask}”</p>
+            <p className="mt-2 text-[14px] italic text-ink">“{u.ask}”</p>
             <dl className="mt-3 grid grid-cols-[88px_1fr] gap-x-3 gap-y-1.5 text-[13.5px] [&>*]:min-w-0">
-              <dt className="text-[#5A6A80]">Agents</dt>
-              <dd className="text-[#0B1220]">{u.agents}</dd>
-              <dt className="text-[#5A6A80]">You get</dt>
-              <dd className="text-[#475569]">{u.outcome}</dd>
-              <dt className="text-[#5A6A80]">Approval</dt>
-              <dd className="text-[#475569]">{u.approval}</dd>
+              <dt className="text-caption">Agents</dt>
+              <dd className="text-ink">{u.agents}</dd>
+              <dt className="text-caption">You get</dt>
+              <dd className="text-body">{u.outcome}</dd>
+              <dt className="text-caption">Approval</dt>
+              <dd className="text-body">{u.approval}</dd>
             </dl>
           </div>
         ))}
@@ -780,16 +780,16 @@ function UseCasesSection() {
 function FaqSection() {
   return (
     <OpsSection id="faq" eyebrow="Questions" title="Common questions">
-      <div className="max-w-3xl divide-y divide-[#E5E9F0] rounded-2xl border border-[#E5E9F0] bg-white">
+      <div className="max-w-3xl divide-y divide-line rounded-sm border border-line bg-white">
         {FAQS.map((f) => (
           <details key={f.q} className="group p-5">
-            <summary className="cursor-pointer list-none font-semibold text-[#0B1220] marker:hidden">
+            <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
               <span className="flex items-center justify-between gap-4">
                 {f.q}
-                <span className="text-[#5A6A80] transition group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="text-caption transition group-open:rotate-45" aria-hidden="true">+</span>
               </span>
             </summary>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-[#475569]">{f.a}</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-body">{f.a}</p>
           </details>
         ))}
       </div>
@@ -801,11 +801,11 @@ function FinalCta() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="gradient-border rounded-3xl p-8 text-center md:p-14">
-          <h2 className="font-display text-3xl font-black tracking-tight text-[#0B1220] md:text-4xl">
-            See the AI SOC that <span className="gradient-text">fixes, with your approval.</span>
+        <div className="bg-white border border-line rounded-sm p-8 text-center md:p-14">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            See the AI SOC that <span className="">fixes, with your approval.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[#475569]">
+          <p className="mx-auto mt-4 max-w-xl text-body">
             {AI_PRODUCT} starts on AWS with your Onam Security data. It answers, routes and raises
             tickets, and carries out a fix only after you approve that exact change.
           </p>

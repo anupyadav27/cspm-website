@@ -4,7 +4,7 @@ import { Footer } from "./Footer";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-white text-[#475569] overflow-x-hidden">
+    <div className="min-h-screen bg-white text-body overflow-x-hidden">
       <Navbar />
       <main className="pt-16">{children}</main>
       <Footer />

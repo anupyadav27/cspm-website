@@ -9,19 +9,19 @@ import { AI_PRODUCT } from "@/data/ai-product";
 type CardDef = { name: string; href: string; blurb: string; color: string; abbr: string };
 
 const clouds: CardDef[] = [
-  { name: "Amazon Web Services", href: "/solutions/aws", blurb: "Posture, identity and attack paths across every AWS account and region — plus the per-account architecture view.", color: "#F2AF04", abbr: "AWS" },
-  { name: "Microsoft Azure", href: "/solutions/azure", blurb: "Every subscription, tenant, and Entra ID policy — mapped.", color: "#2563EB", abbr: "AZ" },
-  { name: "Google Cloud", href: "/solutions/gcp", blurb: "Org-wide traversal from IAM to BigQuery to GKE.", color: "#05A052", abbr: "GCP" },
-  { name: "Oracle Cloud (OCI)", href: "/solutions/oci", blurb: "Compartment-tree depth for regulated enterprise workloads.", color: "#E32D25", abbr: "OCI" },
-  { name: "Alibaba Cloud", href: "/solutions/alicloud", blurb: "RAM, OSS, RDS, and VPC coverage across China and international.", color: "#F2AF04", abbr: "ALI" },
-  { name: "IBM Cloud", href: "/solutions/ibm", blurb: "Enterprise workloads on IBM Cloud FS Framework and NIST 800-53.", color: "#2563EB", abbr: "IBM" },
-  { name: "Kubernetes", href: "/solutions/kubernetes", blurb: "EKS, AKS, GKE, and self-managed clusters — agentless.", color: "#05A052", abbr: "K8s" },
+  { name: "Amazon Web Services", href: "/solutions/aws", blurb: "Posture, identity and attack paths across every AWS account and region — plus the per-account architecture view.", color: "#8A5A00", abbr: "AWS" },
+  { name: "Microsoft Azure", href: "/solutions/azure", blurb: "Every subscription, tenant, and Entra ID policy — mapped.", color: "#0B5C63", abbr: "AZ" },
+  { name: "Google Cloud", href: "/solutions/gcp", blurb: "Org-wide traversal from IAM to BigQuery to GKE.", color: "#17703A", abbr: "GCP" },
+  { name: "Oracle Cloud (OCI)", href: "/solutions/oci", blurb: "Compartment-tree depth for regulated enterprise workloads.", color: "#B42318", abbr: "OCI" },
+  { name: "Alibaba Cloud", href: "/solutions/alicloud", blurb: "RAM, OSS, RDS, and VPC coverage across China and international.", color: "#8A5A00", abbr: "ALI" },
+  { name: "IBM Cloud", href: "/solutions/ibm", blurb: "Enterprise workloads on IBM Cloud FS Framework and NIST 800-53.", color: "#0B5C63", abbr: "IBM" },
+  { name: "Kubernetes", href: "/solutions/kubernetes", blurb: "EKS, AKS, GKE, and self-managed clusters — agentless.", color: "#17703A", abbr: "K8s" },
 ];
 
 const industries: CardDef[] = [
-  { name: "Financial services", href: "/solutions/financial", blurb: "PCI-DSS, SOX, SOC 2, ISO 27001 evidence, plus recovery plans you can check.", color: "#2563EB", abbr: "FSI" },
-  { name: "Healthcare", href: "/solutions/healthcare", blurb: "HIPAA controls mapped, with evidence per control, and one inventory of what you run.", color: "#E32D25", abbr: "HC" },
-  { name: "Government", href: "/solutions/government", blurb: "FedRAMP, NIST 800-53 and 800-171 evidence, with cost and recovery on the same platform.", color: "#05A052", abbr: "GOV" },
+  { name: "Financial services", href: "/solutions/financial", blurb: "PCI-DSS, SOX, SOC 2, ISO 27001 evidence, plus recovery plans you can check.", color: "#0B5C63", abbr: "FSI" },
+  { name: "Healthcare", href: "/solutions/healthcare", blurb: "HIPAA controls mapped, with evidence per control, and one inventory of what you run.", color: "#B42318", abbr: "HC" },
+  { name: "Government", href: "/solutions/government", blurb: "FedRAMP, NIST 800-53 and 800-171 evidence, with cost and recovery on the same platform.", color: "#17703A", abbr: "GOV" },
 ];
 
 const cloudIcons: Record<string, typeof Cloud> = {
@@ -33,7 +33,7 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
   return (
     <Link
       to={item.href}
-      className="group bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)] hover:shadow-[0_12px_28px_rgba(16,24,40,.10)] transition-all flex flex-col"
+      className="group bg-white border border-line rounded-sm p-6 transition-all flex flex-col"
     >
       {cloudLogoKey(item.name) ? (
         <div className="flex h-11 items-center">
@@ -50,12 +50,12 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
         >
           <Icon className="w-5 h-5" style={{ color: item.color }} />
         </div>
-        <div className="text-xs font-bold uppercase tracking-widest text-[#5A6A80]">{item.abbr}</div>
+        <div className="text-xs font-bold uppercase tracking-widest text-caption">{item.abbr}</div>
       </div>
       )}
-      <h3 className="mt-5 font-display font-bold text-[#0B1220] text-lg">{item.name}</h3>
-      <p className="mt-2 text-sm text-[#475569] leading-relaxed flex-1">{item.blurb}</p>
-      <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB]">
+      <h3 className="mt-5 font-display font-bold text-ink text-lg">{item.name}</h3>
+      <p className="mt-2 text-sm text-body leading-relaxed flex-1">{item.blurb}</p>
+      <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
         Learn more <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
       </div>
     </Link>
@@ -76,14 +76,14 @@ export const Route = createFileRoute("/solutions/")({
 function SolutionsIndex() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#2563EB" pattern="grid" icon={Globe} />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#0B5C63" pattern="grid" icon={Globe} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#5A6A80]">Solutions</div>
-          <h1 className="mt-5 font-display font-black text-[#0B1220] text-5xl md:text-6xl tracking-tight leading-[1.05]">
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Solutions</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-5xl md:text-6xl tracking-tight leading-[1.05]">
             Onam on every cloud, for every industry.
           </h1>
-          <p className="mt-6 text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">
             Onam Security (cloud, SaaS and code security) with {AI_PRODUCT}, your AI security analyst, connected once
             with read-only access. Each page shows what Onam does on that cloud or for that industry, and where
             coverage stops today.
@@ -91,13 +91,13 @@ function SolutionsIndex() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9FC] border-b border-[#E5E9F0] py-20">
+      <section className="bg-surface border-b border-line py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
               By cloud
             </div>
-            <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Deep coverage for every cloud you run
             </h2>
           </div>
@@ -110,10 +110,10 @@ function SolutionsIndex() {
       <section className="bg-white py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
               By industry
             </div>
-            <h2 className="mt-4 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               Built for the frameworks your industry lives by
             </h2>
           </div>

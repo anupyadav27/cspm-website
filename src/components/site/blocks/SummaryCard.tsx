@@ -22,32 +22,32 @@ export function parseCardRows(body: string): { label: string; text: string }[] {
   return rows;
 }
 
-const ACCENTS = ["#2563EB", "#0EA5E9", "#16A34A", "#7C3AED"];
+const ACCENTS = ["#0B5C63", "#0B5C63", "#17703A", "#0B5C63"];
 
 export function SummaryCard({ title, rows }: { title: string; rows: { label: string; content: ReactNode }[] }) {
   return (
     <section
       aria-label={title}
-      className="my-8 overflow-hidden rounded-2xl border border-[#C7D2FE] bg-gradient-to-br from-[#EFF4FF] via-white to-white shadow-[0_8px_24px_rgba(37,99,235,.08)]"
+      className="my-8 overflow-hidden rounded-sm border border-line bg-white"
     >
-      <div className="flex items-center gap-2 border-b border-[#DBE7FE] bg-[#0B1220] px-5 py-3">
-        <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[#60A5FA]" />
+      <div className="flex items-center gap-2 border-b border-line bg-night px-5 py-3">
+        <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-brand-on-dark" />
         <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-white">{title}</span>
       </div>
-      <dl className="divide-y divide-[#E5E9F0]">
+      <dl className="divide-y divide-line">
         {rows.map((r, i) => (
           <div key={i} className="grid gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <dt className="flex items-start gap-2 text-[13px] font-bold uppercase tracking-wide text-[#0B1220]">
+            <dt className="flex items-start gap-2 text-[13px] font-bold uppercase tracking-wide text-ink">
               <span
                 aria-hidden
-                className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] font-black text-white"
+                className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold text-white"
                 style={{ background: ACCENTS[i % ACCENTS.length] }}
               >
                 {i + 1}
               </span>
               {r.label}
             </dt>
-            <dd className="text-[15.5px] leading-[1.65] text-[#334155]">{r.content}</dd>
+            <dd className="text-[15.5px] leading-[1.65] text-ink">{r.content}</dd>
           </div>
         ))}
       </dl>

@@ -91,21 +91,21 @@ const coverage: { row: string; marks: Mark[] }[] = [
   },
 ];
 
-const eyebrow = "inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]";
+const eyebrow = "inline-flex items-center gap-2 text-sm font-semibold text-brand-hover";
 const cardCls =
-  "bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]";
+  "bg-white border border-line rounded-sm p-6 ";
 
 export function CiemExtra() {
   return (
     <>
-      <section id="capabilities" className="py-24 border-b border-[#E5E9F0] bg-[#F7F9FC]">
+      <section id="capabilities" className="py-24 border-b border-line bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Capability by capability</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-4xl md:text-5xl tracking-tight">
-              What CIEM works out, <span className="gradient-text">and where</span>
+            <h2 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight">
+              What CIEM works out, <span className="">and where</span>
             </h2>
-            <p className="mt-5 text-[#475569] leading-relaxed">
+            <p className="mt-5 text-body leading-relaxed">
               Each card says which clouds it runs on today. AWS has the deepest coverage; we would
               rather say that than let a checkmark imply otherwise.
             </p>
@@ -113,12 +113,12 @@ export function CiemExtra() {
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {capabilities.map((c) => (
               <div key={c.title} className={cardCls}>
-                <div className="w-10 h-10 rounded-xl grid place-items-center bg-[#ECFEFF]">
-                  <c.icon className="w-5 h-5 text-[#0891B2]" />
+                <div className="w-10 h-10 rounded-xl grid place-items-center bg-brand-tint">
+                  <c.icon className="w-5 h-5 text-brand" />
                 </div>
-                <h3 className="mt-4 font-display font-bold text-[#0B1220] text-lg">{c.title}</h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">{c.body}</p>
-                <p className="mt-4 pt-3 border-t border-[#E5E9F0] text-xs font-semibold text-[#334155]">
+                <h3 className="mt-4 font-display font-bold text-ink text-lg">{c.title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{c.body}</p>
+                <p className="mt-4 pt-3 border-t border-line text-xs font-semibold text-ink">
                   {c.where}
                 </p>
               </div>
@@ -126,18 +126,18 @@ export function CiemExtra() {
             <Link
               to="/docs/$"
               params={{ _splat: "ciem/overview" }}
-              className={`${cardCls} group flex flex-col justify-between hover:border-[#2563EB] transition`}
+              className={`${cardCls} group flex flex-col justify-between hover:border-brand transition`}
             >
               <div>
-                <h3 className="font-display font-bold text-[#0B1220] text-lg">
+                <h3 className="font-display font-bold text-ink text-lg">
                   Read the CIEM docs
                 </h3>
-                <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                <p className="mt-2 text-sm text-body leading-relaxed">
                   How effective permissions are computed, every finding type, the right-sizing
                   workflow and per-cloud notes.
                 </p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB]">
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                 Open the docs{" "}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
               </span>
@@ -146,17 +146,17 @@ export function CiemExtra() {
         </div>
       </section>
 
-      <section id="coverage" className="py-24 border-b border-[#E5E9F0] bg-white">
+      <section id="coverage" className="py-24 border-b border-line bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <div className={eyebrow}>Per-cloud coverage</div>
-            <h2 className="mt-5 font-display font-extrabold text-[#0B1220] text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
               What runs on which cloud today
             </h2>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E5E9F0]">
+          <div className="mt-10 overflow-x-auto rounded-sm border border-line">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="bg-[#F7F9FC] text-[#334155]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th scope="col" className="text-left font-semibold px-4 py-3">
                     Capability
@@ -168,18 +168,18 @@ export function CiemExtra() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E9F0]">
+              <tbody className="divide-y divide-line">
                 {coverage.map((r) => (
                   <tr key={r.row}>
-                    <th scope="row" className="text-left font-medium text-[#0B1220] px-4 py-3">
+                    <th scope="row" className="text-left font-medium text-ink px-4 py-3">
                       {r.row}
                     </th>
                     {r.marks.map((m, i) => (
                       <td key={clouds[i]} className="px-3 py-3 text-center">
                         {m === "yes" ? (
-                          <Check className="inline w-4 h-4 text-[#059669]" aria-label="Yes" />
+                          <Check className="inline w-4 h-4 text-pass" aria-label="Yes" />
                         ) : (
-                          <Minus className="inline w-4 h-4 text-[#CBD5E1]" aria-label="Not yet" />
+                          <Minus className="inline w-4 h-4 text-on-night-muted" aria-label="Not yet" />
                         )}
                       </td>
                     ))}
@@ -188,10 +188,10 @@ export function CiemExtra() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-xs text-[#5A6A80] text-center">
+          <p className="mt-4 text-xs text-caption text-center">
             Identity hygiene — MFA, key age, password policy, root usage — is covered on all seven
             clouds through{" "}
-            <Link to="/platform/iam" className="text-[#2563EB] hover:underline">
+            <Link to="/platform/iam" className="text-brand hover:underline">
               IAM Security
             </Link>
             , which shares this engine and inventory.

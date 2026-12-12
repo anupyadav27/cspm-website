@@ -62,7 +62,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "5. Customer data",
     body: (
       <p>
-        As between the parties, Customer retains all right, title, and interest in Customer Data. Customer grants Onam a limited licence to process Customer Data solely to provide, secure, and improve the Service. Onam's data handling is further described in our <a href="/company/privacy" className="text-[#2563EB] font-semibold hover:underline">Privacy Policy</a>.
+        As between the parties, Customer retains all right, title, and interest in Customer Data. Customer grants Onam a limited licence to process Customer Data solely to provide, secure, and improve the Service. Onam's data handling is further described in our <a href="/company/privacy" className="text-brand font-semibold hover:underline">Privacy Policy</a>.
       </p>
     ),
   },
@@ -116,7 +116,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about these Terms can be sent to{" "}
-        <a href="mailto:hello@onamsecurity.com" className="text-[#2563EB] font-semibold hover:underline">hello@onamsecurity.com</a>.
+        <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.
       </p>
     ),
   },
@@ -125,14 +125,14 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
 function TermsPage() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden border-b border-[#E5E9F0] bg-white">
-        <Backdrop tone="light" color="#5A6A80" pattern="dots" icon={FileText} className="opacity-70" />
+      <section className="relative overflow-hidden border-b border-line bg-white">
+        <Backdrop tone="light" color="#63676A" pattern="dots" icon={FileText} className="opacity-70" />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-24 md:pb-16">
-          <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#5A6A80]">Legal</div>
-          <h1 className="mt-5 font-display font-black text-[#0B1220] text-4xl md:text-5xl tracking-tight leading-[1.05]">
+          <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-caption">Legal</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Terms of Service
           </h1>
-          <p className="mt-4 text-sm text-[#5A6A80]">Last updated: November 2026</p>
+          <p className="mt-4 text-sm text-caption">Last updated: November 2026</p>
         </div>
       </section>
 
@@ -140,10 +140,10 @@ function TermsPage() {
         <div className="max-w-4xl mx-auto px-6 grid lg:grid-cols-[220px_1fr] gap-10">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <div className="text-[12px] uppercase tracking-widest font-bold text-[#5A6A80] mb-3">On this page</div>
+              <div className="text-[12px] uppercase tracking-widest font-bold text-caption mb-3">On this page</div>
               <nav className="space-y-1.5">
                 {sections.map((s) => (
-                  <a key={s.id} href={`#${s.id}`} className="block text-sm text-[#475569] hover:text-[#2563EB] transition">
+                  <a key={s.id} href={`#${s.id}`} className="block text-sm text-body hover:text-brand transition">
                     {s.title}
                   </a>
                 ))}
@@ -153,8 +153,8 @@ function TermsPage() {
           <article className="space-y-10">
             {sections.map((s) => (
               <section key={s.id} id={s.id} className="scroll-mt-24">
-                <h2 className="font-display font-extrabold text-[#0B1220] text-2xl tracking-tight">{s.title}</h2>
-                <div className="mt-3 text-[#475569] leading-relaxed">{s.body}</div>
+                <h2 className="font-display font-semibold text-ink text-2xl tracking-tight">{s.title}</h2>
+                <div className="mt-3 text-body leading-relaxed">{s.body}</div>
               </section>
             ))}
           </article>

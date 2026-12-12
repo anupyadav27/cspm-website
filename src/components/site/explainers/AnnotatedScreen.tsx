@@ -48,19 +48,19 @@ export function AnnotatedScreen({
 
   return (
     <figure className="my-8">
-      <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_64px_rgba(11,18,32,.14)]">
+      <div className="overflow-hidden rounded-sm border border-line bg-white">
         <div className="flex h-10 items-center gap-3 border-b border-line bg-surface px-4">
           <span className="flex gap-1.5" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
           </span>
-          <span className="min-w-0 flex-1 truncate rounded-md border border-line bg-white px-3 py-1 font-mono text-xs text-muted-500">{url}</span>
+          <span className="min-w-0 flex-1 truncate rounded-md border border-line bg-white px-3 py-1 font-mono text-xs text-caption">{url}</span>
           {active !== null && (
             <button
               type="button"
               onClick={() => setActive(null)}
-              className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-[12px] font-semibold text-brand-600 hover:bg-white"
+              className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-[12px] font-semibold text-brand-hover hover:bg-white"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden /> Show whole screen
             </button>
@@ -82,8 +82,8 @@ export function AnnotatedScreen({
                 onClick={() => setActive(active === p.n ? null : p.n)}
                 aria-pressed={active === p.n}
                 aria-label={`Callout ${p.n}: ${p.text}`}
-                className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[13px] font-black text-white shadow-[0_0_0_4px_rgba(37,99,235,.25)] ring-2 ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
-                  active === p.n ? "bg-onam-red" : "bg-brand-500 hover:bg-brand-600"
+                className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[13px] font-semibold text-white  ring-2 ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-hover ${
+                  active === p.n ? "bg-critical" : "bg-brand hover:bg-brand-hover"
                 }`}
                 style={{ left: `${p.x}%`, top: `${p.y}%`, ...(active !== null ? { scale: `${1 / scale}` } : {}) }}
               >
@@ -99,15 +99,15 @@ export function AnnotatedScreen({
             <button
               type="button"
               onClick={() => setActive(active === p.n ? null : p.n)}
-              className={`flex w-full items-start gap-3 rounded-xl px-3 py-2 text-left transition ${active === p.n ? "bg-tint-blue" : "hover:bg-surface"}`}
+              className={`flex w-full items-start gap-3 rounded-xl px-3 py-2 text-left transition ${active === p.n ? "bg-brand-tint" : "hover:bg-surface"}`}
             >
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[12px] font-black text-white">{p.n}</span>
-              <span className="text-[15px] leading-[24px] text-navy-600">{renderInline(p.text)}</span>
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[12px] font-semibold text-white">{p.n}</span>
+              <span className="text-[15px] leading-[24px] text-body">{renderInline(p.text)}</span>
             </button>
           </li>
         ))}
       </ol>
-      {caption && <figcaption className="mt-3 text-[13px] text-muted-500">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-[13px] text-caption">{caption}</figcaption>}
     </figure>
   );
 }

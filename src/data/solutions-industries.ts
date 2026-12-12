@@ -18,25 +18,25 @@ export const financialData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileCheck2,
-      iconColor: "#2563EB",
+      iconColor: "#0B5C63",
       title: "PCI-DSS scope reduction & evidence",
       body: "Continuously identify every cloud resource in the cardholder data environment, validate segmentation, and export scope evidence for your auditors.",
     },
     {
       icon: Landmark,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "RBI frameworks for banks and NBFCs",
       body: "Findings mapped to the RBI frameworks for banks and for NBFCs, with a score per framework, evidence per control and PDF or CSV export for your next inspection.",
     },
     {
       icon: ShieldAlert,
-      iconColor: "#E32D25",
+      iconColor: "#B42318",
       title: "Third-party & M&A cloud due diligence",
       body: "Onboard a newly acquired subsidiary's cloud tenancy and get a risk-ranked posture report from the first scan, before it gets connected to your production network.",
     },
     {
       icon: Radar,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "Detections for credential theft and privilege escalation",
       body: "MITRE-mapped detections that watch for credential compromise, IAM privilege escalation, and data exfiltration from payment and reference-data systems.",
     },
@@ -87,25 +87,25 @@ export const healthcareData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileSearch,
-      iconColor: "#2563EB",
+      iconColor: "#0B5C63",
       title: "PHI discovery across every data store",
       body: "Onam labels data stores (S3 buckets, Azure Storage accounts, RDS databases, BigQuery datasets and more) as likely PHI from their metadata: names, descriptions, tags and schema. Each labelled store is checked for encryption, access and public exposure on every scan.",
     },
     {
       icon: Lock,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "Encryption-at-rest & in-transit assurance",
       body: "Managed data services are checked for encryption at rest, TLS enforcement and key-rotation settings. Non-conforming resources are surfaced at the next scan.",
     },
     {
       icon: ShieldAlert,
-      iconColor: "#E32D25",
+      iconColor: "#B42318",
       title: "Who accesses PHI stores, and how",
       body: "Observed access from cloud audit events over the last 30 days shows which principals touched each PHI-labelled store, and with which operations. Identity permissions sit alongside in CIEM, and attack paths that end at a PHI store are scored as reaching a high-value asset.",
     },
     {
       icon: ScrollText,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "HIPAA audit evidence",
       body: "Control status and timestamped evidence per control, mapped to HIPAA and exported as PDF or CSV for your compliance officer and assessors.",
     },
@@ -170,37 +170,37 @@ export const governmentData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileSearch,
-      iconColor: "#2563EB",
+      iconColor: "#0B5C63",
       title: "Monthly scanning: the cloud-configuration side",
       body: "Every connected cloud account is re-scanned against posture rules mapped to 800-53 Rev 5 controls, and vulnerability findings carry EPSS and KEV context. Onam does not replace the authenticated operating-system, database and web-application scans your authorization specifies, or the raw scanner files an agency may ask for.",
     },
     {
       icon: Boxes,
-      iconColor: "#05A052",
+      iconColor: "#17703A",
       title: "System inventory: the input to the workbook",
       body: "Onam discovers the resources in each connected account on every scan, so an asset that appeared since last month shows up with its findings. It does not fill in the FedRAMP Integrated Inventory Workbook; your team maps the discovered resources into it.",
     },
     {
       icon: ClipboardList,
-      iconColor: "#F2AF04",
+      iconColor: "#8A5A00",
       title: "POA&M: the findings behind the document",
       body: "Each failing control lists the resources that fail it, with severity and remediation guidance, exportable as PDF, CSV, Excel or JSON. Onam does not generate or maintain your POA&M; your team tracks the items and their deadlines there.",
     },
     {
       icon: Radar,
-      iconColor: "#E32D25",
+      iconColor: "#B42318",
       title: "Deviation requests and accepted risk",
       body: "Record an exception or compensating control with its justification, approver and target date. Exceptions are flagged as the date nears, so an accepted risk does not quietly become permanent. That record supports a deviation request; the request itself goes to your Authorizing Official.",
     },
     {
       icon: GitPullRequest,
-      iconColor: "#4F46E5",
+      iconColor: "#0B5C63",
       title: "Significant change: control status either side",
       body: "After a change lands, the next scan re-checks the affected accounts against the same mapped controls, and the score and trend per framework show control status before and after. The significant change request and its security impact analysis stay with your team.",
     },
     {
       icon: CalendarCheck,
-      iconColor: "#0D9488",
+      iconColor: "#0B5C63",
       title: "Annual assessment: evidence for your 3PAO",
       body: "Onam is not a 3PAO and does not perform the annual assessment or penetration test. It gives the assessor per-control evidence (resources evaluated, results, timestamps) for automated cloud-configuration controls. Process controls such as training, personnel security and physical protection are marked for manual review, not scored.",
     },

@@ -135,9 +135,9 @@ const SUB_PROCESSORS: { name: string; purpose: string; location: string }[] = [
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-[#E2E8F2] pt-10">
-      <h2 className="text-[25px] font-bold tracking-[-0.4px] text-[#0B1220]">{title}</h2>
-      <div className="mt-4 space-y-4 text-[15.5px] leading-relaxed text-[#475569]">{children}</div>
+    <section id={id} className="scroll-mt-24 border-t border-line pt-10">
+      <h2 className="text-[25px] font-bold tracking-[-0.4px] text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-[15.5px] leading-relaxed text-body">{children}</div>
     </section>
   );
 }
@@ -146,34 +146,34 @@ function TrustPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#047857" pattern="rings" icon={ShieldCheck} />
+        <Backdrop tone="light" color="#17703A" pattern="rings" icon={ShieldCheck} />
         <div className="relative mx-auto max-w-[900px] px-5 pt-20 pb-10 md:pt-24 md:pb-14">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-[#2563EB]">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-brand">
           <ShieldCheck className="h-3.5 w-3.5" />
           Trust Center
         </div>
-        <h1 className="mt-4 text-[38px] font-extrabold leading-[1.08] tracking-[-1px] text-[#0B1220] sm:text-[44px]">
+        <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-[-1px] text-ink sm:text-[44px]">
           Security at Onam
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-[#475569]">
+        <p className="mt-4 text-[17px] leading-relaxed text-body">
           Onam reads your cloud — its resources and configuration — so it can tell you what you
           run and what is exposed. That makes our own security part of the product. This page explains, plainly,
           how Onam connects to your clouds, what each product reads and stores, and what we have
           and have not done yet.
         </p>
-        <p className="mt-3 text-[13px] text-[#5C6B84]">Last updated {UPDATED}.</p>
+        <p className="mt-3 text-[13px] text-caption">Last updated {UPDATED}.</p>
 
         <nav
           aria-label="On this page"
-          className="mt-8 rounded-2xl border border-[#E2E8F2] bg-[#F8FAFC] p-5"
+          className="mt-8 rounded-sm border border-line bg-surface p-5"
         >
-          <p className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#5C6B84]">
+          <p className="text-[12px] font-bold uppercase tracking-[1.5px] text-caption">
             On this page
           </p>
           <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[14.5px] sm:grid-cols-2">
             {SECTIONS.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="inline-flex min-h-6 items-center text-[#2563EB] hover:underline">
+                <a href={`#${s.id}`} className="inline-flex min-h-6 items-center text-brand hover:underline">
                   {s.label}
                 </a>
               </li>
@@ -196,19 +196,19 @@ function TrustPage() {
             You grant access with a template we provide, run in your own account, so you can read
             every permission before you deploy it.
           </p>
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F2]">
+          <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full min-w-[600px] text-left text-[14px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Cloud</th>
                   <th className="px-4 py-3 font-semibold">What you create</th>
                   <th className="px-4 py-3 font-semibold">Access level</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F2]">
+              <tbody className="divide-y divide-line">
                 {CLOUD_ACCESS.map((r) => (
                   <tr key={r.cloud} className="align-top">
-                    <td className="px-4 py-3 font-semibold text-[#0B1220]">{r.cloud}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">{r.cloud}</td>
                     <td className="px-4 py-3">{r.create}</td>
                     <td className="px-4 py-3">{r.access}</td>
                   </tr>
@@ -217,11 +217,11 @@ function TrustPage() {
             </table>
           </div>
           <p>
-            <strong className="text-[#0B1220]">Posture scanning is read-only.</strong> It uses read
+            <strong className="text-ink">Posture scanning is read-only.</strong> It uses read
             permissions only.
           </p>
           <p>
-            <strong className="text-[#0B1220]">
+            <strong className="text-ink">
               Agentless workload scanning runs inside your account.
             </strong>{" "}
             If you enable it (AWS, Azure, Google Cloud), the template also creates resources in your
@@ -232,7 +232,7 @@ function TrustPage() {
             after a set number of hours.
           </p>
           <p>
-            <strong className="text-[#0B1220]">What Onam reads.</strong> AWS&rsquo;s ReadOnlyAccess
+            <strong className="text-ink">What Onam reads.</strong> AWS&rsquo;s ReadOnlyAccess
             policy and Azure&rsquo;s Storage Blob Data Reader role are broad enough to read stored
             objects, not only configuration. Onam requests them so data security posture management
             can locate where sensitive data lives. Posture scanning and data classification read
@@ -249,23 +249,23 @@ function TrustPage() {
           </p>
           <div className="grid gap-4">
             {PER_PRODUCT.map((p) => (
-              <div key={p.name} className="rounded-xl border border-[#E2E8F2] bg-white p-5">
+              <div key={p.name} className="rounded-xl border border-line bg-white p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-[17px] font-bold text-[#0B1220]">
-                    <Link to={p.href} className="hover:text-[#2563EB]">
+                  <h3 className="text-[17px] font-bold text-ink">
+                    <Link to={p.href} className="hover:text-brand">
                       {p.name}
                     </Link>
                   </h3>
-                  <Link to={p.docs} className="text-[14px] font-semibold text-[#2563EB] hover:underline">
+                  <Link to={p.docs} className="text-[14px] font-semibold text-brand hover:underline">
                     Read the docs
                   </Link>
                 </div>
                 <dl className="mt-3 grid gap-3 text-[15px] sm:grid-cols-[110px_1fr]">
-                  <dt className="font-semibold text-[#0B1220]">Reads</dt>
+                  <dt className="font-semibold text-ink">Reads</dt>
                   <dd>{p.reads}</dd>
-                  <dt className="font-semibold text-[#0B1220]">Stores</dt>
+                  <dt className="font-semibold text-ink">Stores</dt>
                   <dd>{p.stores}</dd>
-                  <dt className="font-semibold text-[#0B1220]">Never</dt>
+                  <dt className="font-semibold text-ink">Never</dt>
                   <dd>{p.never}</dd>
                 </dl>
               </div>
@@ -276,33 +276,33 @@ function TrustPage() {
         <Section id="data" title="What we store, and where">
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-[#0B1220]">Hosting:</strong> Onam runs on AWS, in the region
+              <strong className="text-ink">Hosting:</strong> Onam runs on AWS, in the region
               agreed with you — US, Europe, India or other regions — so you can meet your own
               compliance requirements.
             </li>
             <li>
-              <strong className="text-[#0B1220]">What we store:</strong> configuration and metadata
+              <strong className="text-ink">What we store:</strong> configuration and metadata
               from your clouds, findings, the asset and attack-path graph, and your users&rsquo;
               account details, in PostgreSQL and a graph database (Neo4j).
             </li>
             <li>
-              <strong className="text-[#0B1220]">Your cloud credentials:</strong> where a cloud
+              <strong className="text-ink">Your cloud credentials:</strong> where a cloud
               needs a stored credential (for example an OCI API key or an Alibaba Cloud access key),
               it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no
               secret — Onam assumes your role.
             </li>
             <li>
-              <strong className="text-[#0B1220]">Your source code (AI Code Fix only):</strong> when
+              <strong className="text-ink">Your source code (AI Code Fix only):</strong> when
               you run a fix, the repository is cloned for that run and the clone is deleted when it
               finishes. The Git token is used for that request only and is never stored or logged.
               See{" "}
-              <Link to="/platform/ai-code-fix" className="text-[#2563EB] underline">
+              <Link to="/platform/ai-code-fix" className="text-brand underline">
                 AI Code Fix
               </Link>
               .
             </li>
             <li>
-              <strong className="text-[#0B1220]">Retention and deletion:</strong> customer data is
+              <strong className="text-ink">Retention and deletion:</strong> customer data is
               kept for 30 days after a customer deactivates, then deleted.
             </li>
           </ul>
@@ -311,11 +311,11 @@ function TrustPage() {
         <Section id="encryption" title="Encryption">
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-[#0B1220]">At rest:</strong> customer data is encrypted at
+              <strong className="text-ink">At rest:</strong> customer data is encrypted at
               rest. Stored credentials are encrypted by AWS KMS through Secrets Manager.
             </li>
             <li>
-              <strong className="text-[#0B1220]">In transit:</strong> data is encrypted in transit
+              <strong className="text-ink">In transit:</strong> data is encrypted in transit
               for all customer-facing and service-to-service traffic, with one internal job being
               moved to TLS. Browser-to-Onam traffic uses HTTPS.
             </li>
@@ -325,20 +325,20 @@ function TrustPage() {
         <Section id="sign-in" title="Signing in and access control">
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-[#0B1220]">Single sign-on:</strong> SAML 2.0 (set up per
+              <strong className="text-ink">Single sign-on:</strong> SAML 2.0 (set up per
               organisation), OpenID Connect, Google and Microsoft sign-in.
             </li>
             <li>
-              <strong className="text-[#0B1220]">Multi-factor authentication:</strong> use your
+              <strong className="text-ink">Multi-factor authentication:</strong> use your
               identity provider&rsquo;s MFA through single sign-on. Built-in MFA for password
               sign-in is not available yet.
             </li>
             <li>
-              <strong className="text-[#0B1220]">Session cookies</strong> are HttpOnly, Secure in
+              <strong className="text-ink">Session cookies</strong> are HttpOnly, Secure in
               production, and SameSite=Lax.
             </li>
             <li>
-              <strong className="text-[#0B1220]">Roles:</strong> users are invited into an
+              <strong className="text-ink">Roles:</strong> users are invited into an
               organisation and can be limited to specific cloud accounts. Read-only roles cannot
               start scans or fixes.
             </li>
@@ -365,19 +365,19 @@ function TrustPage() {
 
         <Section id="sub-processors" title="Sub-processors">
           <p>The third parties that process customer data on our behalf today:</p>
-          <div className="overflow-x-auto rounded-xl border border-[#E2E8F2]">
+          <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full min-w-[600px] text-left text-[14px]">
-              <thead className="bg-[#F8FAFC] text-[#0B1220]">
+              <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Sub-processor</th>
                   <th className="px-4 py-3 font-semibold">Purpose</th>
                   <th className="px-4 py-3 font-semibold">Location</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F2]">
+              <tbody className="divide-y divide-line">
                 {SUB_PROCESSORS.map((r) => (
                   <tr key={r.name} className="align-top">
-                    <td className="px-4 py-3 font-semibold text-[#0B1220]">{r.name}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">{r.name}</td>
                     <td className="px-4 py-3">{r.purpose}</td>
                     <td className="px-4 py-3">{r.location}</td>
                   </tr>
@@ -391,20 +391,20 @@ function TrustPage() {
         <Section id="vulnerability-disclosure" title="Vulnerability disclosure">
           <p>
             Found a security issue in Onam? Email{" "}
-            <a href={`mailto:${SECURITY_EMAIL}`} className="font-semibold text-[#2563EB] underline">
+            <a href={`mailto:${SECURITY_EMAIL}`} className="font-semibold text-brand underline">
               {SECURITY_EMAIL}
             </a>
             . Please give us enough detail to reproduce it, and a reasonable time to fix it before
             telling others.
           </p>
           <p>
-            <strong className="text-[#0B1220]">Safe harbor.</strong> We will not take legal action
+            <strong className="text-ink">Safe harbor.</strong> We will not take legal action
             against research done in good faith that avoids privacy violations, data destruction and
             service disruption, and that tests only accounts you own.
           </p>
           <p>
             Our machine-readable contact file is at{" "}
-            <a href="/.well-known/security.txt" className="text-[#2563EB] underline">
+            <a href="/.well-known/security.txt" className="text-brand underline">
               /.well-known/security.txt
             </a>
             .
@@ -415,9 +415,9 @@ function TrustPage() {
           <p>We thank the researchers who report issues to us. None have been reported yet.</p>
         </Section>
 
-        <section className="rounded-2xl border border-[#E2E8F2] bg-white p-7">
-          <h2 className="text-[21px] font-bold tracking-[-0.3px] text-[#0B1220]">Ask us</h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-[#475569]">
+        <section className="rounded-sm border border-line bg-white p-7">
+          <h2 className="text-[21px] font-bold tracking-[-0.3px] text-ink">Ask us</h2>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-body">
             Security questionnaire, DPA request, or a question this page does not answer? Write to
             us. We aim to answer standard security questionnaires within 2 working days.
           </p>
