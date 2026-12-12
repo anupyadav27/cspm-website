@@ -38,6 +38,7 @@ import {
 import { seo, faqJsonLd } from "@/lib/seo";
 import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * Onam Agentic SOC (formerly Onam AI; before that "Onam AIOps" at /platform/ai-operations, which
@@ -143,7 +144,9 @@ function Hero() {
       <Backdrop tone="night" color="#084A50" pattern="grid" />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div className="min-w-0">
+          {/* Below 640 px the buttons follow the H1 so Book a demo is in the first screen (SPEC 5.2, QA-UI finding 1).
+              CSS order only. */}
+          <div className="flex min-w-0 flex-col">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="inline-flex items-center rounded-sm border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold uppercase tracking-widest"
@@ -153,11 +156,11 @@ function Hero() {
               </span>
               <StatusBadge status="early" />
             </div>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-display text-h1-sm sm:text-4xl font-semibold leading-[1.05] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
               Your AI security analyst,{" "}
               <span style={{ color: AIOPS_ON_NIGHT }}>with a person approving every change.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-night-muted text-pretty">
+            <p className="order-3 mt-6 max-w-2xl text-base sm:order-none sm:text-lg leading-relaxed text-on-night-muted text-pretty">
               {AI_PRODUCT_TAGLINE} {AI_PRODUCT} (formerly Onam AI) works through your Onam
               Security findings for you: it identifies the owner of each finding and raises a Jira or
               ServiceNow ticket for it, and carries out the fix after a person approves that exact
@@ -166,7 +169,7 @@ function Hero() {
               (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.
               Every step is recorded.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="order-2 mt-6 flex flex-wrap gap-3 sm:order-none sm:mt-8">
               <BrandButton to="/request-demo" search={{ product: "aiops" }} size="lg">
                 Book a demo <ArrowRight className="h-4 w-4" />
               </BrandButton>
@@ -803,27 +806,23 @@ function FaqSection() {
 }
 
 function FinalCta() {
+  // Phase 2 round 2 (G2 ruling): the closing offer band; Agentic SOC pages lead with Book a demo.
   return (
-    <section className="bg-white py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="bg-white border border-line rounded-sm p-8 text-center md:p-14">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-            See the AI SOC that <span className="">fixes, with your approval.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-body">
-            {AI_PRODUCT} starts on AWS with your Onam Security data. It answers, routes and raises
-            tickets, and carries out a fix only after you approve that exact change.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BrandButton to="/request-demo" search={{ product: "aiops" }} size="lg">
-              Book a demo
-            </BrandButton>
-            <BrandButton href="/docs/operations/overview" size="lg" variant="secondary">
-              Read the documentation
-            </BrandButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <OfferBand
+      lead="demo"
+      product="aiops"
+      title={
+        <>
+          See the AI SOC that <span className="">fixes, with your approval.</span>
+        </>
+      }
+      line={
+        <>
+          {AI_PRODUCT} starts on AWS with your Onam Security data. It answers, routes and raises tickets, and carries
+          out a fix only after you approve that exact change.
+        </>
+      }
+      tertiary={{ label: "Read the documentation", to: "/docs/operations/overview" }}
+    />
   );
 }

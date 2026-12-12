@@ -561,12 +561,12 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-3.5">
         <section>
-          <h3 className="mb-2.5 text-sm font-semibold text-ink">Works the queue for you</h3>
+          <p className="mb-2.5 text-sm font-semibold text-ink">Works the queue for you</p>
           <Stepper step={step} still={still} />
         </section>
         <section>
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <h3 className="text-sm font-semibold text-ink">Hands you the real threats</h3>
+            <p className="text-sm font-semibold text-ink">Hands you the real threats</p>
             <span className="text-xs text-caption">True positives only</span>
           </div>
           <Handover step={step} still={still} />
@@ -702,7 +702,7 @@ function LaptopIde({ t }: { t: number }) {
                     {SUBSTEPS.map((x, k) => (
                       <li
                         key={x}
-                        className={`flex items-center gap-1.5 ${k < sub ? "text-on-night-muted" : k === sub ? "text-white" : "text-caption"}`}
+                        className={`flex items-center gap-1.5 ${k < sub ? "text-on-night-muted" : k === sub ? "text-white" : "text-on-night-muted"}`}
                       >
                         {k < sub ? (
                           <Check className="h-3.5 w-3.5 shrink-0 text-pass-on-dark" />
@@ -747,7 +747,7 @@ function DevBox({ t }: { t: number }) {
       className="relative mt-3 rounded-xl border border-line bg-surface p-3 lg:col-start-3 lg:row-span-2 lg:row-start-5 lg:mt-4"
     >
       <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
-        <h3 className="text-sm font-semibold text-ink">Your developer fixes them</h3>
+        <p className="text-sm font-semibold text-ink">Your developer fixes them</p>
         <span className="text-xs text-caption">A person reviews every change</span>
       </div>
       <div className="relative pb-1 sm:pl-16">

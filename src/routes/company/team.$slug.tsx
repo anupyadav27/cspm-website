@@ -7,6 +7,7 @@ import { BLOG_POSTS } from "@/data/blog-posts";
 import { LEARN_ARTICLES } from "@/data/learn-articles";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * One page per named author. This is the entity page every article's schema points at,
@@ -82,7 +83,10 @@ function AuthorPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color={author.color} pattern="dots" icon={UserRound} />
         <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-14 md:pt-20 md:pb-16">
-          <nav className="flex items-center gap-1.5 text-xs text-caption mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-caption mb-8"
+          >
             <Link to="/company/about" className="hover:text-brand">About</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-ink">{author.name}</span>
@@ -192,6 +196,8 @@ function AuthorPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 import { ResourceSignup } from "@/components/site/ResourceSignup";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/resources/")({
   head: () =>
@@ -300,20 +301,12 @@ function Page() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h3 className="font-display font-semibold text-2xl text-ink">Read the docs</h3>
-            <p className="mt-2 text-body max-w-2xl">Everything from onboarding your first account to tuning findings and hitting the API.</p>
-          </div>
-          {/* flex-wrap: the pair is 5px too wide for a 360px phone and the second
-              button was cut off with no way to scroll to it. */}
-          <div className="flex flex-wrap gap-3">
-            <BrandButton to="/docs">Open documentation</BrandButton>
-            <BrandButton to="/request-demo" variant="secondary">Book a demo</BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="Read the docs"
+        line="Everything from onboarding your first account to tuning findings and hitting the API."
+        tertiary={{ label: "Open documentation", to: "/docs" }}
+      />
     </SiteLayout>
   );
 }

@@ -6,6 +6,7 @@ import { seo } from "@/lib/seo";
 import { COMPETITORS, QUESTIONS, VERIFIED_ON } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/compare/")({
   head: () =>
@@ -163,28 +164,21 @@ function Page() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1000px] px-5 py-14">
-          <h2 className="text-2xl font-semibold tracking-[-0.5px] text-ink">
-            The only claim you can check today
-          </h2>
-          <p className="mt-3 max-w-[740px] text-base leading-relaxed text-body">
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="The only claim you can check today"
+        line={
+          <>
             We have no public reference customers. Rather than ask you to believe a comparison
             table, run a scan against a single account and tell us whether the attack paths are
             real. If they are noise, say so — that is worth more to us than a signature.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <BrandButton to="/start-free" search={{ from: "/compare" }} size="lg">
-              Scan one account free
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-            <BrandButton to="/whitepapers" variant="secondary" size="lg">
-              How the method works
-            </BrandButton>
-          </div>
-          <p className="mt-8 text-xs italic text-caption">Last reviewed {VERIFIED_ON}.</p>
-        </div>
-      </section>
+            <span className="mt-6 block text-xs italic text-caption">
+              Last reviewed {VERIFIED_ON}.
+            </span>
+          </>
+        }
+        tertiary={{ label: "How the method works", to: "/whitepapers" }}
+      />
     </SiteLayout>
   );
 }

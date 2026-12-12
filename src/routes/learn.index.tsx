@@ -7,6 +7,7 @@ import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /** The acronym comparison table — the thing people actually arrive looking for. */
 const COMPARISON: { acronym: string; expands: string; scope: string; slug: string }[] = [
@@ -154,23 +155,17 @@ function LearnIndex() {
         </div>
       </section>
 
-      <section className="py-24 bg-surface">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="bg-white border border-line rounded-sm p-10 md:p-14 text-center">
-            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-              See it on <span className="">your own cloud.</span>
-            </h2>
-            <p className="mt-4 text-body max-w-lg mx-auto">
-              Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI
-              security analyst. Connect a read-only role once to get started.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <BrandButton to="/request-demo" size="lg">Book a live demo →</BrandButton>
-              <BrandButton to="/" size="lg" variant="secondary">Explore the platform</BrandButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="See it on your own cloud."
+        line={
+          <>
+            Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI security
+            analyst. Connect a read-only role once to get started.
+          </>
+        }
+        tertiary={{ label: "Explore the platform", to: "/" }}
+      />
     </SiteLayout>
   );
 }

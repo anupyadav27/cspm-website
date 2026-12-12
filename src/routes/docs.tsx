@@ -43,7 +43,7 @@ function DocsLayout() {
     <SiteLayout>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
         <div className="flex gap-10 py-8">
-          <aside className="hidden lg:block w-64 shrink-0">
+          <aside aria-label="Documentation sidebar" className="hidden lg:block w-64 shrink-0">
             <div className="sticky top-24">
               <div className="relative mb-5">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-caption" aria-hidden />

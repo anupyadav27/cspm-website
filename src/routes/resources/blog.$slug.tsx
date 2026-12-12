@@ -138,7 +138,9 @@ function Article() {
           ]),
         }}
       />
-      <article>
+      {/* Below 640 px the ruled note moves after the post body (CSS order only), so its Start free link is not
+          at the fold under the consent strip (QA-UI finding 2). */}
+      <article className="flex flex-col">
         <section className="relative overflow-hidden border-b border-line bg-white">
           <Backdrop tone="light" color="#084A50" pattern="dots" icon={Newspaper} className="opacity-80" />
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
@@ -188,7 +190,7 @@ function Article() {
           </div>
         </section>
 
-        <section className="max-w-3xl mx-auto px-6 pt-8">
+        <section className="order-3 w-full max-w-3xl mx-auto px-6 pt-8 pb-8 sm:order-none sm:pb-0">
           {/* Ruled note (SPEC 9.2, decision 1): the audit scan folds into Start free, so the button became a
               Start free text link; the sentence is unchanged. */}
           <div className="border-y border-line py-4">
@@ -202,7 +204,7 @@ function Article() {
           </div>
         </section>
 
-        <section className="max-w-3xl mx-auto px-6 py-14">
+        <section className="order-2 w-full max-w-3xl mx-auto px-6 py-14 sm:order-none">
           {answer && <AnswerBox source={answer} />}
           <Prose source={body} />
         </section>

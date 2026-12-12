@@ -9,6 +9,7 @@ import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/company/contact")({
   head: () =>
@@ -256,6 +257,8 @@ function ContactPage() {
           </aside>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

@@ -19,6 +19,9 @@ import { NextQuestions } from "./explainers/NextQuestions";
 import { Switchboard } from "./explainers/Switchboard";
 import { GuardrailXray } from "./explainers/GuardrailXray";
 import { ReachRings } from "./explainers/ReachRings";
+import imageSizes from "@/data/image-sizes.json";
+
+const IMAGE_SIZES: Record<string, number[] | undefined> = imageSizes;
 
 // Ultra-small "markdown-ish" renderer for our in-house doc/blog copy.
 // Supports: ## headings, ### headings, paragraphs, - lists, 1. lists, > callouts,
@@ -393,7 +396,10 @@ export function Prose({ source }: { source: string }) {
                   src={b.src}
                   alt={b.alt}
                   loading="lazy"
-                  className="w-full rounded-xl border border-line bg-white"
+                  // Intrinsic size reserves the space before the image loads (no CLS); see image-sizes.json.
+                  width={IMAGE_SIZES[b.src]?.[0]}
+                  height={IMAGE_SIZES[b.src]?.[1]}
+                  className="h-auto w-full rounded-xl border border-line bg-white"
                 />
                 {b.alt && <figcaption className="mt-2.5 text-center text-sm text-caption">{b.alt}</figcaption>}
               </figure>
@@ -420,9 +426,19 @@ export function Prose({ source }: { source: string }) {
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr>
-                      {b.rows[0]?.map((c, j) => (
-                        <th key={j} className="text-left font-semibold text-ink border-b border-line px-3 py-2 bg-surface">{renderInline(c)}</th>
-                      ))}
+                      {b.rows[0]?.map((c, j) =>
+                        c.trim() ? (
+                          <th
+                            key={j}
+                            className="text-left font-semibold text-ink border-b border-line px-3 py-2 bg-surface"
+                          >
+                            {renderInline(c)}
+                          </th>
+                        ) : (
+                          // An empty corner cell is not a header (axe empty-table-header, QA-UI finding 5).
+                          <td key={j} className="border-b border-line px-3 py-2 bg-surface" />
+                        ),
+                      )}
                     </tr>
                   </thead>
                   <tbody>

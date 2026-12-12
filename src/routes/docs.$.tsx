@@ -149,7 +149,7 @@ function DocArticle() {
       </div>
 
       {headings.length > 0 && (
-        <aside className="hidden xl:block w-56 shrink-0">
+        <aside aria-label="On this page" className="hidden xl:block w-56 shrink-0">
           <div className="sticky top-24">
             <nav aria-label="In this article">
             <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-3">On this page</div>

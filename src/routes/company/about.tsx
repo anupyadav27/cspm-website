@@ -8,6 +8,7 @@ import { FRAMEWORKS, RULE_CATALOG_TOTAL, SERVICES, fmt } from "@/lib/product-fac
 import { SUITE } from "@/data/product-suite";
 import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/company/about")({
   head: () =>
@@ -174,22 +175,13 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
-            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-              Book a demo
-            </h2>
-            <p className="mt-4 text-body max-w-xl mx-auto">45 minutes with someone who knows the product you pick, using your own cloud if you want.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
-              <Link to="/company/careers" className="inline-flex items-center rounded-sm px-5 py-3 text-sm font-semibold bg-white text-ink border border-line hover:bg-paper-2 transition">
-                Join the team
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        lead="demo"
+        title="Book a demo"
+        line="45 minutes with someone who knows the product you pick, using your own cloud if you want."
+        tertiary={{ label: "Join the team", to: "/company/careers" }}
+      />
     </SiteLayout>
   );
 }

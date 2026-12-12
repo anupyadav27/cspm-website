@@ -119,7 +119,7 @@ export function WorkspaceMock() {
         ))}
       </aside>
 
-      <main className="space-y-3 p-4">
+      <div className="space-y-3 p-4">
         <div className="border-b border-line pb-2">
           <div className="font-semibold text-ink"># Exposed production assets</div>
           <div className="text-[11px] text-caption">
@@ -171,7 +171,7 @@ export function WorkspaceMock() {
             Send
           </span>
         </div>
-      </main>
+      </div>
 
       <aside className="hidden border-l border-line bg-surface p-3 lg:block">
         <div className="mb-2 flex flex-wrap gap-1 text-[10.5px] font-semibold">

@@ -10,6 +10,7 @@ import { OneFoundation } from "@/components/site/home/ProductSuite";
 import { Differentiator, TrustBar } from "@/components/site/security/SecurityHome";
 import { OPS_AGENTS } from "@/data/operations";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /why-onam — the buying argument, in the top bar where Pricing used to be (owner
@@ -180,24 +181,13 @@ function WhyOnam() {
       <MarketplaceStrip />
       <TrustBar />
 
-      <Section bordered={false}>
-        <Container narrow className="text-center">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-            See it on your own cloud.
-          </h2>
-          <p className="mt-4 text-lg text-body">
-            A working session with someone who knows the product you pick. No slide deck.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button to="/request-demo" size="lg">
-              Book a demo <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button to="/trust" variant="secondary" size="lg">
-              Visit the Trust Center
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        lead="demo"
+        title="See it on your own cloud."
+        line="A working session with someone who knows the product you pick. No slide deck."
+        tertiary={{ label: "Visit the Trust Center", to: "/trust" }}
+      />
     </SiteLayout>
   );
 }

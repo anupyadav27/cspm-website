@@ -381,7 +381,7 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
               l.op === "-"
                 ? "bg-critical/50 text-critical-on-dark"
                 : l.op === "+"
-                  ? "bg-pass/50 text-pass-on-dark"
+                  ? "bg-pass/25 text-pass-on-dark"
                   : "text-on-night-muted"
             } ${t > k ? "opacity-100" : "opacity-0"}`}
           >

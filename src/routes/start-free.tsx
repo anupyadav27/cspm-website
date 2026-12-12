@@ -6,6 +6,7 @@ import { Backdrop } from "@/components/site/system";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /start-free — sign-up for the free plan (owner decision, 27 Nov 2026).
@@ -156,6 +157,8 @@ function StartFreePage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand lead="demo" title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

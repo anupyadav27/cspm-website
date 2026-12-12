@@ -1,5 +1,6 @@
 import { type LucideIcon, AlertTriangle, ArrowRight, ChevronRight } from "@/components/site/icons";
 import { RuledFaq } from "@/components/site/ledger/RuledFaq";
+import { scrollRegion } from "@/components/site/ledger/ScrollRegion";
 import { OfferBand, BTN_PRIMARY, BTN_SECONDARY } from "@/components/site/ledger/OfferBand";
 import { Band, type BandType } from "@/components/site/ledger/Band";
 import { StatementCapture } from "@/components/site/ledger/StatementCapture";
@@ -153,7 +154,11 @@ function StickyNav({ hideDemo }: { hideDemo: boolean }) {
   const visible = anchors.filter((a) => !(hideDemo && a.id === "live-demo"));
   return (
     <nav aria-label="On this page" className="sticky top-16 z-30 border-y border-line bg-white">
-      <div className="mx-auto flex h-12 w-full max-w-[75rem] items-center justify-start gap-1 overflow-x-auto px-4 md:px-8 xl:px-0">
+      {/* A keyboard-reachable scroller at 375 (SPEC 7.1, QA-UI finding 3). */}
+      <div
+        {...scrollRegion("Sections on this page")}
+        className="mx-auto flex h-12 w-full max-w-[75rem] items-center justify-start gap-1 overflow-x-auto px-4 md:px-8 xl:px-0"
+      >
         {visible.map((a) => (
           <a
             key={a.id}
@@ -291,9 +296,7 @@ export function ProductPageTemplate({
         <HowItWorks data={data} />
       )}
       {sections ? (
-        <Tagged type={2}>
-          <WhatYouGetGrid label={data.label} sections={sections} screen={screen} />
-        </Tagged>
+        <WhatYouGetGrid label={data.label} sections={sections} screen={screen} />
       ) : (
         <WhatYouGet data={data} />
       )}

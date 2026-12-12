@@ -184,30 +184,31 @@ export function FrameworkWall({
             Mapping shows which findings affect each control. It is evidence for your audit, not a certification.
           </p>
         </div>
-        <ul className={`grid content-start gap-3 ${frameworks.some((f) => f.note) ? "md:grid-cols-2" : "sm:grid-cols-2"}`}>
+        {/* Phase 2 round 2 (creative director C7): one ruled list, not a grid of uneven cards. */}
+        <ul className="content-start border-t border-line">
           {frameworks.map((f) => {
             const m = frameworkMeta(f.name);
             return (
-              <li key={f.name} className="flex gap-4 rounded-sm border border-line bg-white p-5">
+              <li key={f.name} className="flex gap-4 border-b border-line py-4">
                 {m.logo ? (
-                  <div aria-hidden className="grid h-14 w-24 shrink-0 place-items-center self-start rounded-xl border border-line bg-white p-2">
+                  <div aria-hidden className="grid h-12 w-20 shrink-0 place-items-center self-start rounded-sm bg-white p-1.5">
                     <img
                       src={`/logos/frameworks/${m.logo}`}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="max-h-9 max-w-full object-contain"
+                      className="max-h-8 max-w-full object-contain"
                     />
                   </div>
                 ) : (
                   <div
                     aria-hidden
-                    className="grid h-14 w-24 shrink-0 place-items-center self-start rounded-xl border border-line bg-white px-1 text-center font-display text-base font-semibold leading-tight tracking-tight text-ink"
+                    className="grid h-12 w-20 shrink-0 place-items-center self-start rounded-sm bg-white px-1 text-center font-display text-base font-semibold leading-tight tracking-tight text-ink"
                   >
                     {m.badge}
                   </div>
                 )}
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <h3 className="font-display text-base font-semibold leading-snug text-ink">{f.name}</h3>
                   <p className="mt-0.5 text-sm text-caption">
                     {m.kind}

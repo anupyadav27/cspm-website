@@ -53,7 +53,9 @@ export function Hero() {
           <span className="text-brand-on-dark">fix the risks that matter first.</span>
         </h1>
 
-        <p className="order-3 mt-6 text-base sm:order-none sm:text-lg text-on-night-muted leading-relaxed max-w-2xl mx-auto text-pretty">
+        <p className="order-3 mt-6 text-base sm:order-none sm:text-lg text-on-night-muted leading-relaxed max-w-[45rem] mx-auto text-pretty">
+          {/* 720 px, not 672: at 672 the metric-matched fallback wraps to 4 lines and the text face to 3, a 0.22 CLS
+              shift at 1440 when the font swaps in (phase 2 round 2, C10). At 720 both wrap to 3. */}
           For teams on AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud or IBM Cloud. Onam ranks
           what an attacker could actually use and shows the fix. {AI_PRODUCT}, your AI security analyst, answers
           questions about your findings.

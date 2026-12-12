@@ -14,6 +14,8 @@ import { DemoVideos } from "@/components/site/DemoVideos";
 import { CloudLogo, cloudLogoKey } from "@/components/site/CloudLogo";
 import { cn } from "@/lib/utils";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
+import { scrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * The Onam Security story — what the homepage was before Onam became a platform of
@@ -353,7 +355,7 @@ export function ProductDemo() {
             <div className="text-[12px] uppercase tracking-widest text-caption font-semibold px-3 pt-2 pb-1">
               Product tour
             </div>
-            <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 p-1">
+            <div {...scrollRegion("Product tour tabs")} className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1 p-1">
               {tabs.map((tab, idx) => {
                 const T = tab.icon;
                 const active = idx === i;
@@ -1292,33 +1294,24 @@ export function TrustBar() {
 
 /* ============================ FINAL CTA ============================ */
 export function FinalCTA() {
+  // Phase 2 round 2 (G2 ruling): the closing offer band. The audit scan and contact links stay as links.
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="bg-white border border-line rounded-sm p-10 md:p-16 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
-            Free audit scan
-          </div>
-          <h2 className="mt-5 font-display font-semibold text-4xl md:text-5xl text-ink tracking-tight">
-            Book a scan of one account and{" "}
-            <span className="">see what to fix first.</span>
-          </h2>
-          <p className="mt-5 text-lg text-body max-w-2xl mx-auto">
-            We scan one cloud account once through a read-only role, at no charge. You get the
-            findings ranked by the route an attacker would take, and a 45-minute readout with our
-            team.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <BrandButton to="/audit-scan" size="lg">Book the audit scan →</BrandButton>
-            <BrandButton to="/company/contact" size="lg" variant="secondary">Talk to us</BrandButton>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-caption">
-            <span>Read-only posture scanning</span>
-            <span className="w-1 h-1 rounded-full bg-line" />
-            <span>Delete access anytime</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <OfferBand
+      label="Free audit scan"
+      title={
+        <>
+          Book a scan of one account and <span className="">see what to fix first.</span>
+        </>
+      }
+      line={
+        <>
+          We scan one cloud account once through a read-only role, at no charge. You get the findings ranked by the
+          route an attacker would take, and a 45-minute readout with our team.
+          <span className="mt-4 block text-xs text-caption">Read-only posture scanning · Delete access anytime</span>
+        </>
+      }
+      tertiary={{ label: "Book the audit scan", to: "/audit-scan" }}
+      related={[{ label: "Talk to us", to: "/company/contact" }]}
+    />
   );
 }

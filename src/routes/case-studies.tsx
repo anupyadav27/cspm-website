@@ -4,6 +4,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { ArrowRight, Info, ShoppingCart, Sparkles, Landmark, Gamepad2, Server, Briefcase } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/case-studies")({
   head: () =>
@@ -158,25 +159,11 @@ function Page() {
         ))}
       </section>
 
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-2xl font-semibold tracking-[-0.5px] text-ink">
-            We would rather have your estate than an archetype
-          </h2>
-          <p className="mt-3 max-w-[760px] text-base leading-relaxed text-body">
-            These scenarios exist because we have not earned real ones yet. If you run cloud
-            infrastructure and want to know whether the paths we surface are real, run a read-only
-            scan against a single account and tell us what you find, including if the answer is
-            that it is noise. That is more useful to us than a signature.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <BrandButton to="/start-free" search={{ from: "/case-studies" }} size="lg">
-              Scan one account free
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="We would rather have your estate than an archetype"
+        line="These scenarios exist because we have not earned real ones yet. If you run cloud infrastructure and want to know whether the paths we surface are real, run a read-only scan against a single account and tell us what you find, including if the answer is that it is noise. That is more useful to us than a signature."
+      />
     </SiteLayout>
   );
 }

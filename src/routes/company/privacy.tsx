@@ -160,7 +160,7 @@ function PrivacyPage() {
           <aside className="hidden lg:block">
             <div className="sticky top-24">
               <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-3">On this page</div>
-              <nav className="space-y-1.5">
+              <nav aria-label="On this page" className="space-y-1.5">
                 {sections.map((s) => (
                   <a key={s.id} href={`#${s.id}`} className="block text-sm text-body hover:text-brand transition">
                     {s.title}

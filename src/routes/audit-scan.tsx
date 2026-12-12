@@ -17,6 +17,7 @@ import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /audit-scan — the free one-time audit scan, self-serve.
@@ -121,18 +122,20 @@ function AuditScanPage() {
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-6 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
-          <div className="lg:col-start-1 lg:row-start-1">
+          {/* Below 640 px the "Under 25 units?" note follows the H1 so its Start free link is above the consent strip
+              (QA-UI finding 2). CSS order only. */}
+          <div className="flex flex-col lg:col-start-1 lg:row-start-1">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
-            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <h1 className="mt-5 font-display font-semibold text-ink text-h1-sm sm:text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bigger estate or regulated? We'll run the scan with you.
             </h1>
-            <p className="mt-5 text-lg text-body leading-relaxed">
+            <p className="order-3 mt-5 text-base sm:order-none sm:text-lg text-body leading-relaxed">
               For estates over 25 units, teams that answer to a regulator or an auditor, and anyone who wants a
               person to walk them through the results. We scan one cloud account once, through read-only cloud
               roles, and go through what we found with you. There is no charge and no commitment. You keep the
               findings report.
             </p>
-            <div className="mt-6 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-body leading-relaxed">
+            <div className="order-2 mt-6 rounded-sm border border-line bg-surface px-4 py-3 text-sm sm:order-none text-body leading-relaxed">
               <strong className="text-ink">Under 25 units?</strong>{" "}
               <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="text-brand font-semibold hover:underline">
                 Start free
@@ -292,6 +295,8 @@ function AuditScanPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

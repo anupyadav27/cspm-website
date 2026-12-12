@@ -1,0 +1,234 @@
+{
+ "/diagrams/api-reference.svg": [
+  920,
+  440
+ ],
+ "/diagrams/arch-data-flow.svg": [
+  920,
+  384
+ ],
+ "/diagrams/arch-multi-cloud.svg": [
+  920,
+  524
+ ],
+ "/diagrams/arch-multi-tenant.svg": [
+  920,
+  344
+ ],
+ "/diagrams/arch-overview.svg": [
+  792,
+  566
+ ],
+ "/diagrams/arch-scan-pipeline.svg": [
+  920,
+  384
+ ],
+ "/diagrams/arch-security-pillars.svg": [
+  792,
+  395
+ ],
+ "/diagrams/ciem-effective-access.svg": [
+  920,
+  300
+ ],
+ "/diagrams/ciem-review-flow.svg": [
+  920,
+  340
+ ],
+ "/diagrams/code-sec-ai-fix.svg": [
+  920,
+  300
+ ],
+ "/diagrams/code-sec-dast.svg": [
+  920,
+  340
+ ],
+ "/diagrams/code-sec-pipeline.svg": [
+  792,
+  553
+ ],
+ "/diagrams/code-sec-sast-tiers.svg": [
+  920,
+  400
+ ],
+ "/diagrams/code-sec-sca-sbom.svg": [
+  920,
+  400
+ ],
+ "/diagrams/compl-scoring-flow.svg": [
+  792,
+  465
+ ],
+ "/diagrams/container-security.svg": [
+  920,
+  420
+ ],
+ "/diagrams/dspm-lineage-chain.svg": [
+  960,
+  400
+ ],
+ "/diagrams/feat-ciem-privesc-chain.svg": [
+  792,
+  378
+ ],
+ "/diagrams/feat-container-netpol.svg": [
+  920,
+  360
+ ],
+ "/diagrams/feat-container-pipeline.svg": [
+  920,
+  430
+ ],
+ "/diagrams/feat-container-rbac.svg": [
+  920,
+  360
+ ],
+ "/diagrams/feat-network-effective-exposure.svg": [
+  920,
+  280
+ ],
+ "/diagrams/feat-network-sg-findings.svg": [
+  920,
+  430
+ ],
+ "/diagrams/feat-vuln-finding-lifecycle.svg": [
+  920,
+  280
+ ],
+ "/diagrams/feat-vuln-prioritization.svg": [
+  920,
+  360
+ ],
+ "/diagrams/feat-vuln-sbom.svg": [
+  920,
+  280
+ ],
+ "/diagrams/integrations.svg": [
+  920,
+  460
+ ],
+ "/diagrams/network-security.svg": [
+  920,
+  500
+ ],
+ "/diagrams/onboard-alicloud.svg": [
+  920,
+  320
+ ],
+ "/diagrams/onboard-aws.svg": [
+  920,
+  320
+ ],
+ "/diagrams/onboard-azure.svg": [
+  920,
+  320
+ ],
+ "/diagrams/onboard-gcp.svg": [
+  920,
+  320
+ ],
+ "/diagrams/onboard-ibm.svg": [
+  920,
+  320
+ ],
+ "/diagrams/onboard-oci.svg": [
+  920,
+  320
+ ],
+ "/diagrams/ops-agent-roster.svg": [
+  960,
+  560
+ ],
+ "/diagrams/ops-agent-turn.svg": [
+  960,
+  330
+ ],
+ "/diagrams/ops-approval-flow.svg": [
+  960,
+  330
+ ],
+ "/diagrams/ops-block-architecture.svg": [
+  960,
+  790
+ ],
+ "/diagrams/ops-read-write-paths.svg": [
+  792,
+  442
+ ],
+ "/diagrams/p-compliance.svg": [
+  380,
+  480
+ ],
+ "/diagrams/p-container.svg": [
+  380,
+  480
+ ],
+ "/diagrams/p-cspm.svg": [
+  380,
+  416
+ ],
+ "/diagrams/p-iam.svg": [
+  380,
+  480
+ ],
+ "/diagrams/p-vuln.svg": [
+  380,
+  480
+ ],
+ "/diagrams/platform-overview.svg": [
+  920,
+  430
+ ],
+ "/diagrams/rbac-sso.svg": [
+  920,
+  480
+ ],
+ "/diagrams/ref-api-auth-flow.svg": [
+  920,
+  280
+ ],
+ "/diagrams/ref-api-endpoints.svg": [
+  920,
+  500
+ ],
+ "/diagrams/ref-rbac-invite-flow.svg": [
+  920,
+  280
+ ],
+ "/diagrams/ref-rbac-permissions.svg": [
+  920,
+  500
+ ],
+ "/diagrams/ref-rbac-saml-flow.svg": [
+  920,
+  360
+ ],
+ "/diagrams/ui-code-sec-sbom.svg": [
+  920,
+  440
+ ],
+ "/diagrams/ui-code-sec-scan-detail.svg": [
+  920,
+  520
+ ],
+ "/diagrams/vulnerability.svg": [
+  920,
+  420
+ ],
+ "/screenshots/screenshot-attack-path.png": [
+  1440,
+  900
+ ],
+ "/screenshots/screenshot-iam.png": [
+  1440,
+  900
+ ],
+ "/screenshots/screenshot-onboarding.png": [
+  1440,
+  900
+ ],
+ "/screenshots/screenshot-risk.png": [
+  1440,
+  900
+ ]
+}

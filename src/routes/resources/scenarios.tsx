@@ -6,6 +6,7 @@ import { SCENARIOS, type Scenario } from "@/data/scenarios";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/resources/scenarios")({
   head: () =>
@@ -95,7 +96,10 @@ function ScenariosPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="graph" icon={Workflow} />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <nav className="flex items-center gap-1.5 text-xs text-caption mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-caption mb-6"
+          >
             <Link to="/resources" className="hover:text-brand">Resources</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-ink">Industry scenarios</span>
@@ -187,6 +191,8 @@ function ScenariosPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

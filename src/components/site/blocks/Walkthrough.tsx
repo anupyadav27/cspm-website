@@ -71,12 +71,12 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
             className={i === active ? "" : "sr-only"}
             data-step={i + 1}
           >
-            <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-semibold text-ink">
+            <h3 className="mb-3 flex items-center gap-3 font-display text-lg font-semibold text-ink">
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-night text-sm font-semibold text-white">
                 {i + 1}
               </span>
               {s.title}
-            </h4>
+            </h3>
             {s.content}
           </div>
         ))}

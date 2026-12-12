@@ -324,7 +324,7 @@ export function ProductDemo({
           <div role="img" aria-label={`Recreation of the Onam console with sample data: ${clip.title}. ${clip.sub}`}>
             <div aria-hidden="true">
               {/* key resets the animation on tab change so it plays from t=0 */}
-              <ConsoleStage key={clip.key} clip={clip} />
+              <ConsoleStage key={clip.key} clip={clip} compact={compact} />
             </div>
           </div>
         </div>
@@ -401,7 +401,7 @@ const NAV_GROUPS: { group?: string; items: { key: string; label: string; sub?: s
 
 function ConsoleSidebar({ active }: { active: string }) {
   return (
-    <div className="hidden md:flex flex-col border-r border-line bg-surface w-[188px] shrink-0">
+    <div className="hidden md:flex flex-col overflow-hidden border-r border-line bg-surface w-[188px] shrink-0">
       {/* Logo: the current mark and wordmark (Logo.tsx), not the retired four-colour ONAM */}
       <div className="flex items-center gap-1.5 px-4 pt-4 pb-3">
         <CompassMark size={14} />
@@ -430,7 +430,7 @@ function ConsoleSidebar({ active }: { active: string }) {
                   key={it.key}
                   className={cn(
                     "flex items-center gap-2 px-2 py-[5px] rounded-lg",
-                    isActive ? "bg-brand-tint" : "opacity-80",
+                    isActive ? "bg-brand-tint" : "",
                   )}
                 >
                   <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-brand" : "text-caption")} />
@@ -491,7 +491,7 @@ function ConsoleTopbar({ page }: { page: Clip["page"] }) {
   );
 }
 
-function ConsoleStage({ clip }: { clip: Clip }) {
+function ConsoleStage({ clip, compact = false }: { clip: Clip; compact?: boolean }) {
   const Stage = STAGES[clip.key];
   // Drop-in real screen recording when videoSrc is provided
   if (clip.videoSrc) {
@@ -507,7 +507,14 @@ function ConsoleStage({ clip }: { clip: Clip }) {
     );
   }
   return (
-    <div className="flex aspect-[4/3] sm:aspect-[16/10] bg-white">
+    // Phase 2 round 2 (creative director C7): compact stages are cropped to their content from 1024 px (16:7 rather
+    // than 16:10), so the console does not show large empty panes; overflow is clipped like a screenshot crop.
+    <div
+      className={cn(
+        "flex aspect-[4/3] overflow-hidden bg-white sm:aspect-[16/10]",
+        compact && "lg:aspect-[16/7]",
+      )}
+    >
       <ConsoleSidebar active={clip.nav} />
       <div className="flex-1 min-w-0 flex flex-col bg-surface">
         <ConsoleTopbar page={clip.page} />
@@ -665,7 +672,7 @@ function DashboardAnimation({ duration }: { duration: number }) {
         {CLOUDS.map((c, idx) => {
           const on = idx < cloudsVisible;
           return (
-            <div key={c.name} className={cn("rounded-xl bg-white border border-line px-3 py-2 flex items-center gap-2 transition-opacity", on ? "opacity-100" : "opacity-40")}>
+            <div key={c.name} className={cn("rounded-xl bg-white border border-line px-3 py-2 flex items-center gap-2 transition-opacity", on ? "" : "border-dashed")}>
               <div className="w-6 h-6 rounded-lg grid place-items-center text-[10px] font-semibold text-white shrink-0" style={{ background: c.color }}>
                 {c.letter}
               </div>
@@ -825,7 +832,7 @@ function OnboardAnimation({ duration }: { duration: number }) {
                 "rounded-xl border p-3 transition-all",
                 done ? "border-line bg-pass-tint"
                   : active ? "border-brand bg-brand-tint "
-                  : "border-line bg-surface opacity-70",
+                  : "border-line bg-surface",
               )}
             >
               <div className="flex items-center gap-2">
@@ -1088,7 +1095,7 @@ function ComplianceAnimation({ duration }: { duration: number }) {
           const on = idx < cardsVisible;
           const pct = Math.round(f.pct * (on ? pctT : 0));
           return (
-            <div key={f.name} className={cn("rounded-xl bg-white border border-line px-3 py-2.5 transition-opacity", on ? "opacity-100" : "opacity-35")}>
+            <div key={f.name} className={cn("rounded-xl bg-white border border-line px-3 py-2.5 transition-opacity", on ? "" : "border-dashed")}>
               <div className="flex items-baseline justify-between gap-2">
                 <div className="text-[10px] font-semibold text-ink truncate">{f.name}</div>
                 <div className="font-display font-semibold text-base md:text-lg tabular-nums" style={{ color: f.color }}>{pct}%</div>

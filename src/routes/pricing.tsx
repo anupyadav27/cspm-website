@@ -52,6 +52,7 @@ import {
 } from "@/data/pricing";
 import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 const COMPLETE = CLOUD_PLANS[0];
 const POSTURE = CLOUD_PLANS[1];
@@ -904,7 +905,7 @@ function PricingPage() {
             <table className="w-full text-sm min-w-[720px]">
               <thead>
                 <tr className="bg-surface border-b border-line text-left">
-                  <th className="px-5 py-4 font-semibold text-ink"> </th>
+                  <td className="px-5 py-4" />
                   {["Audit scan", "Posture", "Complete", "Enterprise"].map((h) => (
                     <th
                       key={h}
@@ -1010,6 +1011,8 @@ function PricingPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

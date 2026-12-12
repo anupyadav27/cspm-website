@@ -5,6 +5,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/data/blog-posts";
 import { useState } from "react";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
+import { scrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 export const Route = createFileRoute("/resources/blog")({
   head: () => ({
@@ -48,7 +50,10 @@ function BlogIndex() {
 
       <section className="max-w-7xl mx-auto px-6 pt-12">
         {/* Phase 2 B1: one scrolling row on phones so the filters stay above the consent strip at 375. Layout only. */}
-        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        <div
+          {...scrollRegion("Blog categories")}
+          className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        >
           <button
             onClick={() => setActive(null)}
             aria-pressed={active === null}
@@ -138,6 +143,8 @@ function BlogIndex() {
           ))}
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

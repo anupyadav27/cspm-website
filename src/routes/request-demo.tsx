@@ -10,6 +10,7 @@ import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
 
@@ -423,6 +424,8 @@ function RequestDemo() {
           subtitle="An illustrative preview of Onam Security console views. Figures are examples; the live demo uses your cloud or a demo account."
         />
       )}
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

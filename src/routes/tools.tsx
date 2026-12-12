@@ -4,6 +4,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { ArrowRight, Calculator, TrendingDown, LockOpen } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/tools")({
   head: () =>
@@ -138,30 +139,12 @@ function Page() {
         ))}
       </section>
 
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-2xl font-semibold tracking-[-0.5px] text-ink">
-            Why these aren&rsquo;t gated
-          </h2>
-          <p className="mt-3 max-w-[720px] text-base leading-relaxed text-body">
-            A calculator behind an email form is worth less to you and less to us. These are useful
-            on their own, they are free to share, and you can send the link to a colleague without
-            signing them up for anything. If the numbers make you curious about your real
-            environment, posture scanning connects through read-only cloud roles and agentless
-            workload scanning runs inside your account — but that is your call to make, not a toll
-            on the way in.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <BrandButton to="/request-demo" size="lg">
-              See your real exposure
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-            <BrandButton to="/platform/cspm" variant="secondary" size="lg">
-              How the platform works
-            </BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="Why these aren&rsquo;t gated"
+        line="A calculator behind an email form is worth less to you and less to us. These are useful on their own, they are free to share, and you can send the link to a colleague without signing them up for anything. If the numbers make you curious about your real environment, posture scanning connects through read-only cloud roles and agentless workload scanning runs inside your account — but that is your call to make, not a toll on the way in."
+        tertiary={{ label: "How the platform works", to: "/platform/cspm" }}
+      />
     </SiteLayout>
   );
 }
