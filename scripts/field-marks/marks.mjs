@@ -188,7 +188,6 @@ export const GLYPHS = [
 // marks and do not follow the angle rule strictly. The Creative Director decides whether the official marks replace them.
 export const SOCIAL = [
   { key: "linkedin", name: "LinkedInGlyph", els: [R("frame", 3, 3, 18, 18), D("i-dot", 7.25, 6.5, 1.5), P("i-stem", "M8 10.5V17"), P("n", "M11.5 17V10.5H16.5V17")] },
-  { key: "github", name: "GitHubGlyph", els: [P("head", "M5 3L9 7H15L19 3V13L15 17V21H9V17L5 13Z"), P("tail", "M9 19H6L4 17")] },
   { key: "youtube", name: "YouTubeGlyph", els: [R("screen", 2, 5, 20, 14), P("play", "M10 8L14 12L10 16Z")] },
   { key: "x", name: "XGlyph", els: [P("bar", "M4 4H9L20 20H15Z"), P("cross-1", "M19.5 4L13.5 10.5"), P("cross-2", "M10.5 13.5L4.5 20")] },
 ];
@@ -332,8 +331,7 @@ export const ALIASES = [
   ["ChevronDownIcon", "ChevronDownGlyph", "shadcn calendar name"],
   ["ChevronLeftIcon", "ChevronLeftGlyph", "shadcn calendar name"],
   ["ChevronRightIcon", "ChevronRightGlyph", "shadcn calendar name"],
-  // were re-exported from lucide-react
-  ["Github", "GitHubGlyph", "footer link"],
+  // were re-exported from lucide-react (Github dropped in round 3: the footer shows a text link)
   ["Linkedin", "LinkedInGlyph", "footer and team link"],
   ["Twitter", "XGlyph", "footer link"],
   ["Youtube", "YouTubeGlyph", "footer link"],

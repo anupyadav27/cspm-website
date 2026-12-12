@@ -165,7 +165,6 @@ export const SearchGlyph = make("SearchGlyph", <><rect x={3} y={3} width={12} he
 
 // ---- third-party platform marks (footer links)
 export const LinkedInGlyph = make("LinkedInGlyph", <><rect x={3} y={3} width={18} height={18} /><rect x={7.25} y={6.5} width={1.5} height={1.5} fill="currentColor" stroke="none" /><path d="M8 10.5V17" /><path d="M11.5 17V10.5H16.5V17" /></>);
-export const GitHubGlyph = make("GitHubGlyph", <><path d="M5 3L9 7H15L19 3V13L15 17V21H9V17L5 13Z" /><path d="M9 19H6L4 17" /></>);
 export const YouTubeGlyph = make("YouTubeGlyph", <><rect x={2} y={5} width={20} height={14} /><path d="M10 8L14 12L10 16Z" /></>);
 export const XGlyph = make("XGlyph", <><path d="M4 4H9L20 20H15Z" /><path d="M19.5 4L13.5 10.5" /><path d="M10.5 13.5L4.5 20" /></>);
 
@@ -432,8 +431,6 @@ export const ChevronDownIcon = ChevronDownGlyph;
 export const ChevronLeftIcon = ChevronLeftGlyph;
 /** @deprecated R2 alias, removed next release: use ChevronRightGlyph (shadcn calendar name). */
 export const ChevronRightIcon = ChevronRightGlyph;
-/** @deprecated R2 alias, removed next release: use GitHubGlyph (footer link). */
-export const Github = GitHubGlyph;
 /** @deprecated R2 alias, removed next release: use LinkedInGlyph (footer and team link). */
 export const Linkedin = LinkedInGlyph;
 /** @deprecated R2 alias, removed next release: use XGlyph (footer link). */
