@@ -616,7 +616,7 @@ function ApprovalSection() {
       <div className="mt-10">
         <DiagramFigure
           src="/diagrams/ops-read-write-paths.svg"
-          alt="The read path passes three automatic gates; the write path passes seven gates including a person approving the exact change, then runs in a sandbox, is validated, and rolls back on failure."
+          alt="The read path passes three automatic gates; the write path passes seven gates including a person approving the exact change; then it runs only the change you approved, and you can undo it."
           caption="Reading is cheap because it is safe. Changing your cloud is deliberately expensive."
         />
       </div>

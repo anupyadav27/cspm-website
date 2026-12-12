@@ -64,7 +64,7 @@
     <rect x="355" y="302" width="250" height="78" rx="8" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.5"/>
     <rect x="355" y="302" width="5" height="78" fill="#BE185D"/>
     <text x="482" y="326" font-size="13" font-weight="700" fill="#0B1220">Automation: planner</text>
-    <text x="482" y="344" fill="#475569">exact change · rollback · blast radius · dry run</text>
+    <text x="482" y="344" fill="#475569">the exact change · how to undo it</text>
     <text x="482" y="368" font-size="10" font-weight="700" fill="#1D4ED8">LIVE</text>
   </g>
 
@@ -82,6 +82,6 @@
   <rect x="330" y="486" width="300" height="60" rx="8" fill="#F1F5F9" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="330" y="486" width="5" height="60" fill="#BE185D"/>
   <text x="482" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1220">Automation: actor</text>
-  <text x="482" y="525" text-anchor="middle" font-size="11" fill="#475569">apply in a sandbox · validate · roll back on failure</text>
+  <text x="482" y="525" text-anchor="middle" font-size="11" fill="#475569">runs only the approved change · undo available</text>
   <text x="482" y="540" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">LIVE · runs only after approval</text>
 </svg>

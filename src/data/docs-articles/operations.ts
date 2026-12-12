@@ -462,7 +462,7 @@ A fix runs only after a named person approves that exact change, and only that c
     body: `
 The block architecture of ${AI_PRODUCT}: eight blocks on the request path, a control plane beside them, and three forks: read, execute, infer.
 
-![Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, the execution sandbox and approved models, with governance, policy, approval and audit beside them.](/diagrams/ops-block-architecture.svg)
+![Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, approved changes and approved models, with governance, policy, approval and audit beside them.](/diagrams/ops-block-architecture.svg)
 
 ## The request path
 
@@ -474,7 +474,7 @@ The block architecture of ${AI_PRODUCT}: eight blocks on the request path, a con
 | D · Agents | Agent runtime, registry, context engine, memory | Call a tool directly, or change its own scope |
 | E · Capability | Skill runtime, tool gateway, model gateway | Let unsanitised text back into the model’s context |
 | F · Intelligence | Cloud Context layer | Write anything, or guess an identity mapping |
-| G · Execution | The execution sandbox | Start without an approval record |
+| G · Execution | Carrying out the approved change | Start without an approval record |
 | H · Models | Approved model providers | Receive data outside the permitted provider or region |
 
 ## The control plane
@@ -485,7 +485,7 @@ Governance (kill switch, registries), the policy engine (permissions, risk class
 
 ![Read path with three gates; write path with seven gates including a person approving the exact change.](/diagrams/ops-read-write-paths.svg)
 
-Reading passes entitlement, agent scope and the tenant filter, and returns an answer with evidence. Writing passes entitlement, agent scope, the actor level, an execute permission, a policy risk class, a person approving the exact change and a drift check — then runs in the sandbox, is validated, and rolls back on failure.
+Reading passes entitlement, agent scope and the tenant filter, and returns an answer with evidence. Writing passes entitlement, agent scope, the actor level, an execute permission, a policy risk class, a person approving the exact change and a drift check. Then it runs only the change you approved, and you can undo it.
 
 ## Cloud Context layer
 
@@ -494,7 +494,7 @@ A read-only layer over what Onam Security already found. It reads published cont
 ## Five architectural commitments
 
 1. The agent layer never touches a product database directly.
-2. Nothing reaches a customer cloud except through the tool gateway and the sandbox.
+2. Nothing reaches a customer cloud except through the tool gateway and a person's approval.
 3. No component holds a model SDK; inference goes through the model gateway.
 4. Identity comes only from the platform gateway.
 5. Agent records live alongside the platform’s own, under the same tenancy rules.

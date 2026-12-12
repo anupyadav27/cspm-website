@@ -76,8 +76,8 @@ const BLOCKS: { id: string; name: string; contains: string; never: string }[] = 
   {
     id: "G",
     name: "Execution",
-    contains: "The execution sandbox",
-    never: "Start without an approval record, or reach a host outside its allowlist",
+    contains: "Carrying out the approved change",
+    never: "Start without an approval record",
   },
   {
     id: "H",
@@ -226,8 +226,8 @@ function ArchitecturePage() {
       >
         <DiagramFigure
           src="/diagrams/ops-block-architecture.svg"
-          alt="Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, the execution sandbox and approved models, with a control-plane column of governance, policy, approval and audit beside them."
-          caption="Onam Security feeds the Cloud Context layer; agents reach it only through the tool gateway; inference goes only through the model gateway; changes go only through the approval gate and the sandbox."
+          alt="Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, approved changes and approved models, with a control-plane column of governance, policy, approval and audit beside them."
+          caption="Onam Security feeds the Cloud Context layer; agents reach it only through the tool gateway; inference goes only through the model gateway; changes go only through the approval gate."
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
           <div className="overflow-x-auto rounded-xl border border-[#E5E9F0] bg-white">
@@ -498,7 +498,7 @@ function ArchitecturePage() {
         <div className="grid gap-6">
           <DiagramFigure
             src="/diagrams/ops-read-write-paths.svg"
-            alt="Read path with three gates; write path with seven gates, one a person, then sandbox execution, validation, evidence and rollback on failure."
+            alt="Read path with three gates; write path with seven gates, one a person, then it runs only the approved change, raises a ticket, routes it to the owner, and you can undo it."
             caption="The asymmetry is the product: reading is fast because it is safe; writing is deliberately expensive."
           />
           <DiagramFigure
@@ -509,7 +509,7 @@ function ArchitecturePage() {
         </div>
         <div className="mt-8 rounded-2xl border border-[#E5E9F0] bg-white p-6">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-display text-xl font-bold text-[#0B1220]">The execution sandbox</h3>
+            <h3 className="font-display text-xl font-bold text-[#0B1220]">Carrying out an approved fix</h3>
             <StatusBadge status="early" />
           </div>
           <p className="mt-2 max-w-3xl text-[14px] text-[#475569]">
@@ -519,12 +519,10 @@ function ArchitecturePage() {
           </p>
           <ul className="mt-4 grid gap-2 text-[14px] text-[#334155] md:grid-cols-2 [&>*]:min-w-0">
             {[
-              "The only place where an approved change is carried out",
-              "Network egress default-deny, allowlisted to the endpoints the action declares",
-              "Short-lived role scoped to the target account and operation",
-              "One action per container, an ephemeral filesystem, a hard time limit",
-              "Every command and API call captured into the evidence package",
-              "Validation after every change; failure rolls back and raises an incident",
+              "A named person approves that exact change first",
+              "Runs only the change you approved, and you can undo it",
+              "Routed to the owner, with a Jira or ServiceNow ticket",
+              "Auto-run of safe fixes is off by default",
             ].map((t) => (
               <li key={t} className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
@@ -552,7 +550,7 @@ function ArchitecturePage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 [&>*]:min-w-0">
           {[
             "Never touches a product database directly. All reads go through the Cloud Context layer",
-            "Nothing reaches a customer cloud except through the tool gateway and the sandbox",
+            "Nothing reaches a customer cloud except through the tool gateway and a person's approval",
             "No component holds a model SDK; inference goes through the model gateway",
             "Identity and tenant come only from the platform gateway",
             "Agent records live alongside the platform’s own, under the same naming and tenancy rules",

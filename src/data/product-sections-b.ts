@@ -648,8 +648,8 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: BadgeCheck,
       },
       {
-        title: "Every area in one place",
-        body: "Covers identity, network, data, threats and more, with cross-domain questions answered in a single question.",
+        title: "Identity, network, data and threats",
+        body: "Ask across your identity, network, data and threat findings, with cross-domain questions answered in a single question.",
         icon: Users,
         chips: ["IAM", "Compliance", "Encryption", "Network", "CDR", "Vulnerability"],
       },

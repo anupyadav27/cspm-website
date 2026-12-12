@@ -334,8 +334,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "Carries out only the change a person approved, and an applied fix can be undone.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
-      "Applies the approved artifact, nothing wider, with short-lived, scoped credentials",
-      "Validates the result and rolls back automatically on failure",
+      "Applies the approved change, nothing wider",
+      "An applied fix can be undone",
       "Stores the before state, the commands and the after state as evidence",
     ],
     skills: ["execute_change", "validate_change", "rollback_change", "produce_execution_evidence"],
@@ -463,7 +463,7 @@ export const OPS_FEATURES: OpsFeature[] = [
   {
     name: "Customer-authored agents",
     status: "roadmap",
-    detail: "Needs a sandbox and certification model that does not exist yet.",
+    detail: "Planned: build and use your own agents. Not available yet.",
   },
 ];
 
