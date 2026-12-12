@@ -244,7 +244,7 @@ Yes. Inventory, Findings and the other AI tabs export to PDF and Excel or CSV, l
     title: "Exposure checks",
     breadcrumb: "AI Security / Exposure checks",
     description:
-      "Which self-hosted AI workloads on Kubernetes are exposed without a login in front of them (shown live for a NodePort Service). Guardrail checks show whether a provider guardrail is in place.",
+      "Which self-hosted AI workloads on Kubernetes are exposed without a login in front of them, and whether a provider guardrail is in place.",
     body: `
 :::hero light
 eyebrow: Is any of our self-hosted AI exposed with no login in front?

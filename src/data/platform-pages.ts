@@ -432,7 +432,7 @@ export const platformPages: Record<string, ProductPageData> = {
     demoClips: ["cdr", "scan"],
     icon: Activity,
     iconColor: orange400,
-    label: "CDR — Cloud Detection & Response",
+    label: "CDR: Cloud Detection & Response",
     question: "Is an attacker operating inside your cloud environment right now?",
     headline: "CDR: attacker behaviour found in your cloud audit logs and linked to what each identity can reach.",
     metaDescription:
@@ -598,7 +598,7 @@ export const platformPages: Record<string, ProductPageData> = {
     demoClips: ["datasec", "attack"],
     icon: Database,
     iconColor: csmAmber,
-    label: "DSPM — Data Security Posture Management",
+    label: "DSPM: Data Security Posture Management",
     question: "Where is your sensitive data, and who can reach it?",
     headline: "DSPM: every cloud data store, what it likely holds, and who can reach it.",
     metaDescription:
@@ -1408,7 +1408,7 @@ export const platformPages: Record<string, ProductPageData> = {
     demoClips: ["cwpp", "dashboard"],
     icon: Server,
     iconColor: emerald400,
-    label: "CWPP — Workload Protection",
+    label: "CWPP: Workload Protection",
     question: "Are the workloads running in production hardened?",
     headline: "CWPP: agentless workload protection for VMs, containers, serverless functions and managed hosts.",
     sub: "Cloud Workload Protection covers every compute form factor you run: virtual machines, containers, serverless functions and managed hosts. Each is scored on one workload posture model, and the data is collected without installing an agent.",
