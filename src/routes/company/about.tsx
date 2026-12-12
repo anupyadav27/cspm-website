@@ -158,8 +158,7 @@ function AboutPage() {
                 className="group bg-white border border-line rounded-sm p-6 flex gap-5 items-start transition"
               >
                 <div
-                  className="w-16 h-16 rounded-sm grid place-items-center font-display font-semibold text-white text-lg shrink-0"
-                  style={{ backgroundColor: `color-mix(in srgb, ${p.color}, #16191A 45%)` }}
+                  className="w-16 h-16 rounded-sm grid place-items-center font-display font-semibold text-white bg-night text-lg shrink-0"
                 >
                   {p.initials}
                 </div>

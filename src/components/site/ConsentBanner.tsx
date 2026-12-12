@@ -59,7 +59,7 @@ export function ConsentBanner() {
       <div className="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p className="text-sm leading-relaxed text-body">
           We use Google Analytics to understand which pages are useful. It sets cookies, so we only
-          load it if you agree. Decline and nothing is loaded — the site works the same.{" "}
+          load it if you agree. Decline and nothing is loaded. The site works the same.{" "}
           <Link
             to="/company/privacy"
             className="text-brand font-semibold hover:underline whitespace-nowrap"
