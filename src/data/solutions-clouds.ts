@@ -1,4 +1,4 @@
-import { Network, KeyRound, Eye, Layers, GitBranch, ShieldCheck, Globe2, Server, Cpu, Boxes } from "@/components/site/icons";
+import { ExposureMark, Network, KeyRound, Eye, Layers, GitBranch, ShieldCheck, Globe2, Server, Cpu, Boxes } from "@/components/site/icons";
 import type { CloudSolutionData, CloudRelated } from "@/components/site/CloudSolutionTemplate";
 import { CLOUDS, FRAMEWORKS } from "@/lib/product-facts";
 
@@ -115,7 +115,7 @@ export const awsData: CloudSolutionData = {
       body: "Onam resolves Service Control Policies, permission boundaries, identity policies, and resource policies into a single effective-access graph. See what a principal can do, as well as what each policy says.",
     },
     {
-      icon: Globe2,
+      icon: ExposureMark,
       iconColor: "#17703A",
       title: "S3 public-exposure chain analysis",
       body: "Every bucket is evaluated end-to-end: bucket policy, ACL, Block Public Access settings, and CloudFront origin. If any hop makes it reachable from the internet, Onam flags the full chain as well as the bucket.",

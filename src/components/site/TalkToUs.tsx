@@ -35,7 +35,7 @@ import {
   Receipt,
   Rocket,
   X,
-} from "lucide-react";
+} from "@/components/site/icons";
 
 import { submitLead } from "@/lib/lead-capture";
 import { recordVisitInWindow } from "@/lib/lead-source";

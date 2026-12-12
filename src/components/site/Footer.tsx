@@ -2,12 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { MarketplaceLine } from "@/components/site/MarketplaceStrip";
 import { Logo } from "./Logo";
 import { AI_PRODUCT } from "@/data/ai-product";
-import { Youtube, Twitter, Linkedin, Github, type LucideIcon } from "@/components/site/icons";
+import { Youtube, Twitter, Linkedin, type LucideIcon } from "@/components/site/icons";
 
 /** Official brand profiles. Mirrored in the Organization `sameAs` array. */
-const SOCIALS: { label: string; href: string; icon: LucideIcon }[] = [
+const SOCIALS: { label: string; href: string; icon?: LucideIcon; text?: string }[] = [
   { label: "Onam Security on LinkedIn", href: "https://www.linkedin.com/company/onamsecurity/", icon: Linkedin },
-  { label: "Onam Security on GitHub", href: "https://github.com/onamsecurity", icon: Github },
+  { label: "Onam Security on GitHub", href: "https://github.com/onamsecurity", text: "GitHub" },
   { label: "Onam Security on YouTube", href: "https://www.youtube.com/@Onamsecurity", icon: Youtube },
   { label: "Onam Security on X", href: "https://x.com/onamsecurity", icon: Twitter },
 ];
@@ -182,9 +182,9 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
-                  className="w-8 h-8 grid place-items-center rounded-md border border-line bg-white text-caption hover:text-brand hover:border-line transition"
+                  className={`${s.icon ? "w-8" : "px-2"} h-8 grid place-items-center rounded-md border border-line bg-white text-caption hover:text-brand hover:border-line transition`}
                 >
-                  <s.icon className="w-4 h-4" />
+                  {s.icon ? <s.icon className="w-4 h-4" /> : <span className="text-xs font-medium">{s.text}</span>}
                 </a>
               ))}
             </div>

@@ -551,7 +551,7 @@ export const flowsB: Record<string, FlowData> = {
       { label: "GCP Cloud KMS", icon: "KeyRound" },
       { label: "OCI Vault", icon: "Lock" },
       { label: "Certificates", icon: "FileCheck2", hint: "ACM and equivalents" },
-      { label: "Secrets managers", icon: "ShieldHalf", hint: "Rotation, versioning, access" },
+      { label: "Secrets managers", icon: "SecretMark", hint: "Rotation, versioning, access" },
       { label: "DSPM labels", icon: "Database", hint: "Which data is sensitive", accent: true },
     ],
     engine: {

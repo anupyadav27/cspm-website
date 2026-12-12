@@ -1,4 +1,4 @@
-import {
+import { SecretMark,
   Activity,
   BadgeCheck,
   BookOpen,
@@ -280,7 +280,7 @@ const HANDMADE: Record<string, FlowSpec> = {
       { label: "Managed databases", icon: Database, hint: "Cloud database services" },
       { label: "Warehouses", icon: Layers, hint: "Analytics stores" },
       { label: "Streams", icon: Activity, hint: "Data streams" },
-      { label: "Kubernetes secrets", icon: Lock, hint: "Secrets and ConfigMaps" },
+      { label: "Kubernetes secrets", icon: SecretMark, hint: "Secrets and ConfigMaps" },
       { label: "File shares", icon: Server, hint: "On-prem collector", accent: true },
     ],
     engine: {

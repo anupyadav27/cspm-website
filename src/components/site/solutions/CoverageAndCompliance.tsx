@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
+import { SecretMark,
   ArrowRight,
   Boxes,
   Check,
@@ -34,7 +34,7 @@ type Category = { key: string; label: string; icon: LucideIcon; match: RegExp };
 // Order matters: the first match wins (EKS is containers before "clusters"; KMS is keys before "encryption").
 const CATEGORIES: Category[] = [
   { key: "containers", label: "Containers & Kubernetes", icon: Boxes, match: /\b(EKS|AKS|GKE|OKE|ACK|IKS|OpenShift|Kubernetes|Container Images|Admission|CRDs)\b/i },
-  { key: "keys", label: "Keys & secrets", icon: KeyRound, match: /\b(KMS|Key Vault|Secrets?|Vault|Key Protect|Parameter Store)\b/i },
+  { key: "keys", label: "Keys & secrets", icon: SecretMark, match: /\b(KMS|Key Vault|Secrets?|Vault|Key Protect|Parameter Store)\b/i },
   { key: "detect", label: "Logging & security services", icon: Radar, match: /\b(CloudTrail|CloudWatch|Monitor|GuardDuty|Defender|Security Command Center|Cloud Guard|Security Zones|Logging|ActionTrail|Activity Tracker|Log Service)\b/i },
   { key: "identity", label: "Identity & organisation", icon: Users, match: /\b(IAM|Entra|RAM|RBAC|ServiceAccounts?|Access Groups|Management Groups|Organization|Compartments|Resource Groups)\b/i },
   { key: "compute", label: "Compute & workloads", icon: Cpu, match: /\b(EC2|Virtual Machines|Compute|ECS|Lambda|Functions|App Service|Cloud Run|Deployments|Pods|SNS|SQS)\b/i },
