@@ -2,7 +2,7 @@
  * Short Q&A videos on the Onam Security YouTube channel, embedded on the site.
  *
  * Source of IDs: onam-studio/productions-index/2026-10-06-product-series/VIDEO-REGISTER.yaml
- * (Onam cuts only — partner cuts are not shown on the site). Change list:
+ * (Onam cuts only: partner cuts are not shown on the site). Change list:
  * marketing/onam-assets/seo/VIDEO-EMBEDS.md. If a video is re-uploaded with a new ID,
  * update it here and in the register together.
  *
@@ -30,8 +30,12 @@ export type Video = {
   playlist: Playlist;
   /** A YouTube Short (9:16): shown in a tall frame instead of 16:9. */
   vertical?: boolean;
-  /** Our own cover, served from /public (YouTube's hqdefault crops a Short to 4:3). */
-  thumbnail?: string;
+  /**
+   * Our own cover, served from /public. Required: the page must not request i.ytimg.com before the visitor
+   * presses Play (compliance SME, 12 Dec 2026). Covers in /video-covers are YouTube's hqdefault frame,
+   * downloaded once; a Short keeps its own 9:16 cover.
+   */
+  thumbnail: string;
 };
 
 export const VIDEOS = {
@@ -42,6 +46,7 @@ export const VIDEOS = {
       "A short Q&A on cloud security posture management (CSPM): finding misconfigurations across AWS, Azure and other clouds with Onam CSPM.",
     uploadDate: "2026-10-06T19:01:47-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/-vXpQOJ5aCM.jpg",
   },
   ciem: {
     id: "6OQvY60pzEk",
@@ -50,6 +55,7 @@ export const VIDEOS = {
       "A short Q&A on cloud infrastructure entitlement management (CIEM): effective permissions and least privilege in AWS IAM with Onam CIEM.",
     uploadDate: "2026-10-06T19:01:25-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/6OQvY60pzEk.jpg",
   },
   cnapp: {
     id: "CfxgImbSpBI",
@@ -58,6 +64,7 @@ export const VIDEOS = {
       "A short Q&A on cloud-native application protection (CNAPP): one view of cloud risk with Onam CNAPP.",
     uploadDate: "2026-10-06T09:13:04-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/CfxgImbSpBI.jpg",
   },
   dspm: {
     id: "0UTLz-kBhxY",
@@ -66,6 +73,7 @@ export const VIDEOS = {
       "A short Q&A on data security posture management (DSPM): data classification and lineage with Onam DSPM.",
     uploadDate: "2026-10-06T09:13:14-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/0UTLz-kBhxY.jpg",
   },
   chokePoint: {
     id: "dLHhQLfZV38",
@@ -84,6 +92,7 @@ export const VIDEOS = {
       "A short Q&A on cloud attack path analysis: choke points and MITRE ATT&CK mapping with Onam Attack Path.",
     uploadDate: "2026-10-06T09:13:22-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/VAQFWAZq8fs.jpg",
   },
   compliance: {
     id: "CgclgO1klMg",
@@ -92,6 +101,7 @@ export const VIDEOS = {
       "A short Q&A on cloud compliance automation: collecting audit evidence without screenshot hunts with Onam Compliance.",
     uploadDate: "2026-10-06T09:13:19-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/CgclgO1klMg.jpg",
   },
   codeSecurity: {
     id: "sj_DK_xJqrA",
@@ -100,6 +110,7 @@ export const VIDEOS = {
       "A short Q&A on DevSecOps: finding hardcoded secrets with static analysis (SAST) and fixing them on a reviewable branch with AI Code Fix.",
     uploadDate: "2026-10-25T12:40:08Z",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/sj_DK_xJqrA.jpg",
   },
   whichAlert: {
     id: "XWHyQACKa5I",
@@ -108,6 +119,7 @@ export const VIDEOS = {
       "A short Q&A on prioritising cloud security alerts when separate tools disagree, and how Onam Security ranks them on one graph.",
     uploadDate: "2026-10-06T19:01:54-07:00",
     playlist: PLAYLISTS.cloudSecurity,
+    thumbnail: "/video-covers/XWHyQACKa5I.jpg",
   },
 } satisfies Record<string, Video>;
 

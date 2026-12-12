@@ -60,10 +60,13 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           This website uses Google Analytics 4 to understand which pages are useful — which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
         </p>
         <p className="mt-2">
-          <strong className="text-ink">It does not load unless you accept it.</strong> On your first visit you are asked to accept or decline, and nothing analytics-related is requested or stored before you answer. Declining is a single click, the same as accepting. If you decline, no Google Analytics script is loaded, no cookies are set, and the site works exactly as it otherwise would. Your choice is remembered in your browser's local storage, so you are not asked again.
+          <strong className="text-ink">It does not load unless you accept it.</strong> On your first visit you are asked to accept or decline, and nothing analytics-related is requested or stored before you answer. Declining is a single click, the same as accepting. If you decline, no Google Analytics script is loaded, no cookies are set, and the site works exactly as it otherwise would. Your choice is remembered in your browser's local storage, with the date you made it, and you are asked again after 12 months.
         </p>
         <p className="mt-2">
-          To change your mind, clear this site's local storage and cookies in your browser settings — the choice will be offered again on your next visit. This website sets no advertising, remarketing, or cross-site tracking cookies.
+          To change your mind at any time, use <strong className="text-ink">Cookie settings</strong> at the foot of every page: it shows your current choice and lets you accept or decline again. If you decline after accepting, Google Analytics stops for this site and its cookies are removed. This website sets no advertising, remarketing, or cross-site tracking cookies.
+        </p>
+        <p className="mt-2">
+          <strong className="text-ink">Videos.</strong> Some pages show a video hosted on YouTube, a Google service. Until you press Play, the page shows only a cover image served from this website and nothing is requested from YouTube or Google. Pressing Play loads the video from youtube-nocookie.com, and from then on YouTube (Google) may set cookies and receive your IP address under Google's own privacy policy. Playing a video does not depend on your analytics choice.
         </p>
       </>
     ),
@@ -105,6 +108,8 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Your rights",
     body: (
       <>
+        {/* TODO(owner): add the grievance officer's name and contact required under India's Digital Personal Data
+            Protection Act, 2023. Left blank on purpose: the address must come from the owner, not be invented. */}
         <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
       </>
     ),

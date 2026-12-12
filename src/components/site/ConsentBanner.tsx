@@ -1,5 +1,5 @@
 /**
- * Cookie consent banner — shown only when the configured analytics provider
+ * Cookie consent banner: shown only when the configured analytics provider
  * actually sets cookies (today: GA4).
  *
  * Three rules this implementation exists to satisfy, all of which a decorative
@@ -7,20 +7,20 @@
  *
  *  1. Nothing loads before the choice. The GA4 tag is injected by
  *     `loadAnalytics()` after a "granted" verdict, never from the document head.
- *  2. Declining is exactly as easy as accepting — one click, same size, same
+ *  2. Declining is exactly as easy as accepting: one click, same size, same
  *     prominence, neither styled to be the obvious path.
  *  3. The choice persists, and declining is remembered. Only an unanswered
  *     visitor (`null`) sees the banner.
  *
  * Switching ANALYTICS to Plausible or "none" makes this render nothing, with no
- * other change needed — `analyticsNeedsConsent()` is the single switch.
+ * other change needed: `analyticsNeedsConsent()` is the single switch.
  *
  * Phase 2 (rebuild plan B1, SPEC section 5, 12 Dec 2026): the view became a compact strip, 96 px tall at
  * 375 px and one 64 px row from 768 px, so it no longer covers hero calls to action. It is a non-modal region
  * ("Cookie choice"), placed right after the skip link. While it shows it sets `data-consent-open` and
  * `--consent-h` on <html> (the page pads its bottom by that height and the chat launcher stays away). The
  * footer's "Cookie settings" reopens it through `openConsentSettings()`; switching to Decline then withdraws
- * (`withdrawAnalytics()`). Wording is the SPEC's placeholder, pending mkt-writer and sme-compliance.
+ * (`withdrawAnalytics()`). Wording is the compliance SME's (verdict CONDITIONAL, 12 Dec 2026), word for word.
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -37,7 +37,7 @@ import {
 
 /**
  * "unknown" is the pre-hydration value. The server cannot read localStorage, so
- * it must render the same nothing the client renders on its first pass —
+ * it must render the same nothing the client renders on its first pass -
  * otherwise React reports a hydration mismatch and the banner flashes.
  */
 type Resolved = ConsentState | null | "unknown";
@@ -115,17 +115,12 @@ export function ConsentBanner() {
     >
       <div className="mx-auto flex max-w-[75rem] flex-col gap-2 px-4 pb-3 pt-[11px] md:flex-row md:items-center md:justify-between md:gap-6 md:py-[9.5px]">
         <p className="text-sm text-body">
-          {current ? (
-            <span className="text-caption">
+          We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing
+          loads. Change your mind any time in Cookie settings.
+          {current && (
+            <span className="ml-2 font-semibold text-ink">
               Current choice: {current === "granted" ? "Accepted" : "Declined"}
             </span>
-          ) : (
-            <>
-              <span className="md:hidden">Google Analytics loads only if you agree.</span>
-              <span className="hidden md:inline">
-                Google Analytics loads only if you agree; decline and nothing loads.
-              </span>
-            </>
           )}
           <Link to="/company/privacy" className="ledger-link ml-4 hidden md:inline">
             Privacy policy

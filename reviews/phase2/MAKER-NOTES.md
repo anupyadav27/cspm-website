@@ -124,3 +124,41 @@ All three can be scrolled clear: the page pads its bottom by the strip height.
   - the Logo was not changed (out of scope);
   - existing em-dashes in page copy were not touched (copy freeze).
 - **Visual review:** not done here; it needs the click-through reviewer seat.
+
+## 6. Compliance follow-up (separate commit; compliance SME verdict CONDITIONAL, 12 Dec 2026)
+
+| Item | Change |
+|---|---|
+| 1. Video covers | `VideoEmbed.tsx` no longer falls back to i.ytimg.com. The 8 current YouTube thumbnails were downloaded once into `public/video-covers/<id>.jpg`, and every video now sets `thumbnail` (the field is now required). The VideoObject JSON-LD `thumbnailUrl` now points to these covers on www.onamsecurity.com. This is a schema value change that follows from the SME's instruction. |
+| 2. Click to play | The facade shows the notice "Playing this loads YouTube (Google)." and a "Play video" button (accessible name "Play video: <title>"). After the click, youtube-nocookie.com loads with no autoplay. Playing does not depend on Accept. |
+| 3. Fonts | The two calculators and the attack-path deck use self-hosted Schibsted Grotesk and IBM Plex Mono from `/fonts` instead of Google Fonts. |
+| 4. Strip wording | The strip text is the SME's sentence, word for word, followed by Decline, Accept and a Privacy policy link. The reopened state adds "Current choice: Accepted" or "Declined". |
+| 5. Twelve months | `consent.ts` stores `{"state","at"}`. A choice older than 12 months, or with a time in the future, or stored in the old plain format, counts as not asked: the strip shows again and nothing loads. |
+| Privacy policy | Changing your mind now points to Cookie settings in the footer. There is a new "Videos" paragraph naming YouTube (Google). The retention sentence now says the choice is asked again after 12 months; this was needed for accuracy. The DPDP grievance officer contact is a code TODO for the owner (`TODO(owner)` in the "Your rights" section); no address was invented. |
+
+**Verification** (`compliance/`)
+
+**No Google or YouTube requests before consent.** I loaded 6 pages headless with no consent choice, at 375 and at 1440, scrolling each to the bottom:
+- `/`;
+- `/platform/cspm`, which has a video;
+- `/why-onam`, which has a video;
+- both calculators;
+- the deck.
+
+They made 0 requests to google*, youtube*, ytimg*, gstatic* or googleapis*. The 57-page probe also reports no third-party request before the choice (171 runs) and none after Decline.
+
+**Other checks**
+- **Play:** the iframe loads `youtube-nocookie.com/embed/<id>?rel=0`, with no autoplay.
+- **Consent expiry:** the parse check passes 9 of 9 cases.
+- **Builds:** tsc is clean, tests pass 133 of 133, and the bundle gate passes (entry 125.4 KB gzipped).
+
+**Strip height with the longer wording**
+
+| Width | Height |
+|---|---|
+| 375 | 136 px (was 96) |
+| 640 | 116 px |
+| 768 | 80 px |
+| 1024 and above | 64 px |
+
+B1 still holds: CTAs covered at 375×667, 375×812 and 1440 are 0, 0 and 0 of 57. Main controls under the strip are 13, 14 and 23 of 57. They are form toggles, filters and controls lower on the page, and all can be scrolled clear.
