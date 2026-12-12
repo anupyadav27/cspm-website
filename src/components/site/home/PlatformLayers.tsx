@@ -34,10 +34,33 @@ import {
   type LucideIcon,
 } from "@/components/site/icons";
 import { CloudLogo } from "@/components/site/CloudLogo";
-import { CompassMark } from "@/components/site/Logo";
 import { useReducedMotion } from "@/components/site/product/DataFlow";
 import { CODE_HOSTS, SAAS_APPS, type SliderItem } from "./SourceSlider";
 import { AI_PRODUCT } from "@/data/ai-product";
+
+/** The AI product's badge: the "agent" field mark (a node inside a bracket pair), as in the FAQ avatar.
+ * Never the Onam logo (owner rule, 12 Dec 2026). Moves to icons.tsx with the field-mark set (phase 1). */
+function AgentMark() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" className="text-ink" aria-hidden>
+      <path
+        d="M8 5H5v14h3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="square"
+      />
+      <path
+        d="M16 5h3v14h-3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="square"
+      />
+      <rect x="10.5" y="10.5" width="3" height="3" fill="currentColor" />
+    </svg>
+  );
+}
 
 /**
  * How Onam Security fits together: the homepage's first visual.
@@ -533,7 +556,7 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
     >
       <div className="flex items-center gap-3 bg-ink px-4 py-2 text-white">
         <span className="grid h-8 w-8 place-items-center rounded-md bg-white">
-          <CompassMark size={20} />
+          <AgentMark />
         </span>
         <div className="leading-tight">
           <div className="font-display text-[17px] font-semibold">{AI_PRODUCT}</div>
