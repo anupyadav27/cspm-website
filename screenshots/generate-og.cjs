@@ -98,7 +98,7 @@ const CARDS = [
   ['learn-dspm',                  'Learn', 'What is DSPM?', 'Where sensitive data lives, and who can actually reach it.', '#7C3AED'],
   ['learn-sspm',                  'Learn', 'What is SSPM?', 'Securing M365, Google Workspace, GitHub and Snowflake.', '#8B5CF6'],
   ['learn-cloud-attack-path',     'Learn', 'What is a cloud attack path?', 'Why a list of findings is not a priority.', '#E32D25'],
-  ['learn-agentless-cloud-security','Learn','What is agentless cloud security?', 'Full coverage with nothing installed. Honest about the limits.', '#06B6D4'],
+  ['learn-agentless-cloud-security','Learn','What is agentless cloud security?', 'Nothing installed. Honest about the limits.', '#06B6D4'],
   ['learn-cloud-risk-quantification','Learn','What is cloud risk quantification?', 'FAIR: turning findings into dollar-denominated exposure.', '#05A052'],
   ['learn-choke-point',           'Learn', 'What is a choke point?', 'Fix one node, cut off many attack paths.', '#EA580C'],
 
@@ -111,10 +111,10 @@ const CARDS = [
   ['platform-cwpp',               'Platform', 'CWPP: Workload Protection', 'VMs, containers, serverless and hosts. No agents.', '#059669'],
   ['platform-saas-security',      'Platform', 'SaaS Security (SSPM)', 'M365, Workspace, GitHub and Snowflake, checked against CIS benchmarks.', '#8B5CF6'],
   ['platform-attack-path',        'Platform', 'Cloud Attack Path Analysis', 'Toxic combinations and choke points across your estate.', '#E32D25'],
-  ['platform-agentless',          'Platform', 'Agentless Scanning', 'Full coverage with nothing to install.', '#06B6D4'],
+  ['platform-agentless',          'Platform', 'Agentless Scanning', 'Read-only access, nothing to install.', '#06B6D4'],
   ['platform-ciem',               'Platform', 'CIEM: Identity & Entitlements', 'Effective permissions and escalation paths, from real usage.', '#F2AF04'],
   ['platform-data-security',      'Platform', 'DSPM: Data Security', 'Where your sensitive data lives, and who can reach it.', '#7C3AED'],
-  ['platform-compliance',         'Platform', 'Compliance, framework by framework', 'Automated checks and evidence for every control.', '#059669'],
+  ['platform-compliance',         'Platform', 'Compliance, framework by framework', 'Automated checks and evidence across your frameworks.', '#059669'],
 
   // ── Solutions (Tier 1 clouds first) ───────────────────────────────────────
   ['solutions-oci',               'Solutions', 'Oracle Cloud (OCI) Security', 'Posture checks across your OCI tenancies.', '#C74634'],

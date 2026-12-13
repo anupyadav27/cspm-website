@@ -33,7 +33,7 @@ const reasons = [
 
 const inboxes = [
   { icon: Mail, iconColor: "#084A50", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
-  { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability — see our disclosure policy." },
+  { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability: see our disclosure policy." },
   { icon: Lock, iconColor: "#17703A", label: "Privacy", email: "hello@onamsecurity.com", note: "Data subject requests and privacy questions." },
 ];
 
@@ -43,7 +43,7 @@ function ContactPage() {
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [products, setProducts] = useState<SuiteKey[]>([]);
-  /** Hidden honeypot field — see submitLead. It was missing from this form until 27 Nov 2026. */
+  /** Hidden honeypot field; see submitLead. It was missing from this form until 27 Nov 2026. */
   const [website, setWebsite] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const toggleProduct = (k: SuiteKey) =>
@@ -87,7 +87,7 @@ function ContactPage() {
             Get in touch.
           </h1>
           <p className="mt-3 sm:mt-5 text-lg text-body max-w-2xl">
-            One inbox for questions, one for disclosure, one for privacy — and a form below if you'd rather write us that way.
+            One inbox for questions, one for disclosure, one for privacy, and a form below if you'd rather write us that way.
           </p>
         </div>
       </section>
