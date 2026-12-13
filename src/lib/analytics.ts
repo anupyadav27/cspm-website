@@ -69,10 +69,11 @@ let loaded = false;
  * History API events by default, so there is no manual page_view to send here.
  */
 export function loadAnalytics(): void {
-  if (loaded) return;
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (ANALYTICS.provider !== "ga4") return;
   if (readConsent() !== "granted") return;
+  clearWithdrawal();
+  if (loaded) return;
 
   loaded = true;
   const id = ANALYTICS.measurementId;
@@ -84,6 +85,34 @@ export function loadAnalytics(): void {
 
   gtag("js", new Date());
   gtag("config", id);
+}
+
+/**
+ * Withdraw consent (phase 2 SPEC 5.1): stop GA4 sending for the rest of this page view and expire its cookies.
+ *
+ * `ga-disable-<id>` is GA4's documented opt-out switch; the tag checks it before every hit. The `_ga` and
+ * `_ga_<container>` cookies are expired on the host and on the parent domain (GA4 sets them on the parent by
+ * default). Nothing loads on the next page view either, because the stored choice is then "denied".
+ */
+export function withdrawAnalytics(): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (ANALYTICS.provider !== "ga4") return;
+  const id = ANALYTICS.measurementId;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = true;
+  const host = window.location.hostname;
+  const parent = host.replace(/^www\./, "");
+  const names = ["_ga", `_ga_${id.replace(/^G-/, "")}`];
+  for (const name of names) {
+    for (const domain of ["", `; domain=${host}`, `; domain=.${parent}`]) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  }
+}
+
+/** Undo a withdrawal in the same page view when the visitor accepts again. */
+function clearWithdrawal(): void {
+  if (ANALYTICS.provider !== "ga4") return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${ANALYTICS.measurementId}`] = false;
 }
 
 /**

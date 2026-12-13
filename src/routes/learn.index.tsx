@@ -6,6 +6,8 @@ import { LEARN_ARTICLES, LEARN_PRODUCT_LABEL, learnProduct, type LearnProduct } 
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /** The acronym comparison table — the thing people actually arrive looking for. */
 const COMPARISON: { acronym: string; expands: string; scope: string; slug: string }[] = [
@@ -78,13 +80,16 @@ function LearnIndex() {
           <p className="mt-3 text-body">
             The short version: five of these are components, and one is the umbrella.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion
+            label="CSPM, CNAPP, CWPP, CIEM, DSPM and SSPM compared"
+            className="mt-8 rounded-sm border border-line"
+          >
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-surface">
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Acronym</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Stands for</th>
-                  <th className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-widest text-caption">Question it answers</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Acronym</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Stands for</th>
+                  <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-widest text-caption">Question it answers</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,7 +99,7 @@ function LearnIndex() {
                       <Link
                         to="/learn/$slug"
                         params={{ slug: r.slug }}
-                        className="font-display font-bold text-brand hover:underline"
+                        className="font-display ledger-link font-semibold"
                       >
                         {r.acronym}
                       </Link>
@@ -105,7 +110,7 @@ function LearnIndex() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 
@@ -121,7 +126,7 @@ function LearnIndex() {
               <div key={g.product} id={g.product} className="mt-12 scroll-mt-24">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3 mb-6">
                   <div>
-                    <h3 className="font-display font-bold text-ink text-xl">{LEARN_PRODUCT_LABEL[g.product]}</h3>
+                    <h3 className="font-display font-semibold text-ink text-xl">{LEARN_PRODUCT_LABEL[g.product]}</h3>
                     <p className="mt-1 text-sm text-body">{g.lead}</p>
                   </div>
                   <a href={g.href} className="text-sm font-semibold text-brand-hover hover:text-ink">
@@ -132,7 +137,7 @@ function LearnIndex() {
                   {articles.map((a) => (
                     <Link key={a.slug} to="/learn/$slug" params={{ slug: a.slug }} className="group">
                       <div className="h-full bg-white border border-line rounded-sm p-6 transition-all flex flex-col">
-                        <h4 className="font-display font-bold text-ink text-lg leading-snug group-hover:text-brand">
+                        <h4 className="font-display font-semibold text-ink text-lg leading-snug group-hover:text-brand">
                           {a.question}
                         </h4>
                         <p className="mt-2.5 text-sm text-body leading-relaxed flex-1">{a.excerpt}</p>
@@ -150,23 +155,17 @@ function LearnIndex() {
         </div>
       </section>
 
-      <section className="py-24 bg-surface">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="bg-white border border-line rounded-sm p-10 md:p-14 text-center">
-            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-              See it on <span className="">your own cloud.</span>
-            </h2>
-            <p className="mt-4 text-body max-w-lg mx-auto">
-              Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI
-              security analyst. Connect a read-only role once to get started.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <BrandButton to="/request-demo" size="lg">Book a live demo →</BrandButton>
-              <BrandButton to="/" size="lg" variant="secondary">Explore the platform</BrandButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="See it on your own cloud."
+        line={
+          <>
+            Onam Security covers cloud, SaaS and code security on one graph, with {AI_PRODUCT}, your AI security
+            analyst. Connect a read-only role once to get started.
+          </>
+        }
+        tertiary={{ label: "Explore the platform", to: "/" }}
+      />
     </SiteLayout>
   );
 }

@@ -1,3 +1,4 @@
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cloud, BookOpen } from "@/components/site/icons";
 import { BrandButton } from "@/components/site/BrandButton";
@@ -88,13 +89,13 @@ function DocsHome() {
                 <IconTile icon={p.icon} color={p.color} />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display font-bold text-lg text-ink">{p.name}</h3>
+                    <h3 className="font-display font-semibold text-lg text-ink">{p.name}</h3>
                     {p.key === "aiops" && <StatusChip status="early" />}
                   </div>
                   <div className="text-xs text-caption mt-0.5">{p.stage}</div>
                 </div>
               </div>
-              <p className="mt-4 text-[15px] text-ink font-medium leading-snug">{p.question}</p>
+              <p className="mt-4 text-base text-ink font-medium leading-snug">{p.question}</p>
               <ul className="mt-4 border-t border-line pt-3 flex-1">
                 {d.key.map((k) => (
                   <li key={k.slug}>
@@ -152,7 +153,7 @@ function DocsHome() {
         <div className="mt-6 grid sm:grid-cols-3 gap-5">
           {shared.map((sec) => (
             <Card key={sec.heading} className="p-5">
-              <h3 className="font-display font-bold text-ink">{sec.heading}</h3>
+              <h3 className="font-display font-semibold text-ink">{sec.heading}</h3>
               <ul className="mt-2">
                 {sec.items.map((it) => (
                   <li key={it.slug}>
@@ -170,6 +171,9 @@ function DocsHome() {
           ))}
         </div>
       </div>
+
+      {/* Compact offer at the end of /docs (SPEC 9.2, 9.3). */}
+      <OfferBand compact title="Try this on your own cloud." />
     </div>
   );
 }

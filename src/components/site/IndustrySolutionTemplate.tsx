@@ -1,13 +1,20 @@
-import { ComicFaq } from "@/components/site/ComicFaq";
-import { ArrowRight, Building2, CheckCircle2, HeartPulse, Landmark, ShieldCheck, type LucideIcon } from "@/components/site/icons";
-import { Backdrop } from "@/components/site/system";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, type LucideIcon } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { BrandButton } from "@/components/site/BrandButton";
 import { ProductDemo } from "@/components/site/DemoVideos";
-import { cn } from "@/lib/utils";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { FrameworkWall } from "@/components/site/solutions/CoverageAndCompliance";
-import { AcrossThePlatform, industryPlatformNotes, type PlatformNotes } from "@/components/site/CloudSolutionTemplate";
+import {
+  AcrossThePlatform,
+  Tagged,
+  industryPlatformNotes,
+  type PlatformNotes,
+} from "@/components/site/CloudSolutionTemplate";
+import { Band } from "@/components/site/ledger/Band";
+import { StatementCapture } from "@/components/site/ledger/StatementCapture";
+import { RuledList } from "@/components/site/ledger/LedgerTable";
+import { RuledFaq } from "@/components/site/ledger/RuledFaq";
+import { OfferBand, BTN_PRIMARY, BTN_SECONDARY } from "@/components/site/ledger/OfferBand";
 
 export type IndustryUseCase = { icon: LucideIcon; iconColor: string; title: string; body: string };
 export type IndustryFeature = { title: string; body: string };
@@ -31,173 +38,106 @@ export type IndustrySolutionData = {
   platform?: Partial<PlatformNotes>;
 };
 
-/** Banner watermark and tint per industry. */
-const INDUSTRY_BANNER: Record<string, { icon: LucideIcon; color: string }> = {
-  "Financial Services": { icon: Landmark, color: "#084A50" },
-  Healthcare: { icon: HeartPulse, color: "#084A50" },
-  Government: { icon: Building2, color: "#084A50" },
-};
-
+/**
+ * Band 1, hero (SPEC 1.3): left-aligned, the breadcrumb label in the rail, stats in the figures row, no watermark
+ * backdrop. The hero's two buttons keep their labels.
+ */
 function Hero({ data }: { data: IndustrySolutionData }) {
-  const banner = INDUSTRY_BANNER[data.industryName] ?? { icon: Building2, color: "#084A50" };
   return (
-    <section className="relative overflow-hidden border-b border-line bg-white">
-      <Backdrop tone="light" color={banner.color} pattern="rings" icon={banner.icon} />
-      <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{data.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
-          {data.headline}
-        </h1>
-        <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">{data.sub}</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <BrandButton to="/request-demo" size="lg">Book a live demo <ArrowRight className="w-4 h-4" /></BrandButton>
-          <BrandButton href="#platform" size="lg" variant="secondary">See the whole platform</BrandButton>
+    <StatementCapture
+      hero
+      ground="white"
+      label={data.breadcrumb}
+      title={data.headline}
+      lead={data.sub}
+      actions={
+        <div className="flex flex-wrap gap-3">
+          <Link to="/request-demo" className={`${BTN_PRIMARY} gap-2`}>
+            Book a live demo <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <a href="#platform" className={BTN_SECONDARY}>
+            See the whole platform
+          </a>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function StatStrip({ stats }: { stats: IndustryStat[] }) {
-  return (
-    <section className="bg-white border-b border-line">
-      <div className={cn("max-w-7xl mx-auto px-6 py-10 grid divide-x divide-line", stats.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-2 md:grid-cols-4")}>
-        {stats.map((s, i) => (
-          <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
-            <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function UseCases({ data }: { data: IndustrySolutionData }) {
-  return (
-    <section className="bg-surface border-b border-line py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
-            Use cases
-          </div>
-          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-            What {data.industryName.toLowerCase()} teams solve with Onam Security
-          </h2>
-        </div>
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {data.useCases.map((u) => {
-            const Icon = u.icon;
-            return (
-              <div key={u.title} className="bg-white border border-line rounded-sm p-6">
-                <div
-                  className="w-12 h-12 rounded-xl grid place-items-center"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${u.iconColor} 12%, #FFFFFF)`,
-                    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${u.iconColor} 22%, transparent)`,
-                  }}
-                >
-                  <Icon className="w-5 h-5" style={{ color: u.iconColor }} />
-                </div>
-                <h3 className="mt-5 font-display font-bold text-ink text-lg">{u.title}</h3>
-                <p className="mt-2 text-sm text-body leading-relaxed">{u.body}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Regulations({ data }: { data: IndustrySolutionData }) {
-  return (
-    <FrameworkWall
-      heading="Regulations & frameworks Onam Security maps to"
-      lead="Each finding is mapped to the controls it affects, and each framework is scored from the latest scan."
-      frameworks={data.regulations.map((r) => ({ name: r.name, note: r.note }))}
+      }
+      figures={data.stats.map((st) => ({ value: st.value, label: st.label }))}
     />
   );
 }
 
-function WhyChoose({ data }: { data: IndustrySolutionData }) {
+/** Band 2: use cases as a ruled list (the icon card grid goes). */
+function UseCases({ data }: { data: IndustrySolutionData }) {
   return (
-    <section className="bg-surface border-b border-line py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
-            Why Onam
-          </div>
-          <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-            Why Onam fits {data.industryName.toLowerCase()}
-          </h2>
-        </div>
-        <div className="mt-12 grid md:grid-cols-2 gap-4">
-          {data.whyChoose.map((f) => (
-            <div key={f.title} className="bg-white border border-line rounded-sm p-6 flex gap-4 items-start">
-              <div className="w-10 h-10 rounded-lg bg-brand-tint grid place-items-center shrink-0">
-                <CheckCircle2 className="w-5 h-5 text-brand" />
-              </div>
-              <div>
-                <h3 className="font-display font-bold text-ink">{f.title}</h3>
-                <p className="mt-1.5 text-sm text-body leading-relaxed">{f.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Band
+      type={2}
+      ground="white"
+      label="Use cases"
+      title={`What ${data.industryName.toLowerCase()} teams solve with Onam Security`}
+    >
+      <RuledList items={data.useCases.map((u) => ({ term: u.title, detail: u.body }))} />
+    </Band>
   );
 }
 
+/** Band 2: regulations (the framework wall, already a ruled set). */
+function Regulations({ data }: { data: IndustrySolutionData }) {
+  return (
+    <Tagged type={2}>
+      <FrameworkWall
+        heading="Regulations & frameworks Onam Security maps to"
+        lead="Each finding is mapped to the controls it affects, and each framework is scored from the latest scan."
+        frameworks={data.regulations.map((r) => ({ name: r.name, note: r.note }))}
+      />
+    </Tagged>
+  );
+}
+
+/** Band 1, statement only (no cleared capture): why choose, as a ruled list instead of check-icon cards. */
+function WhyChoose({ data }: { data: IndustrySolutionData }) {
+  return (
+    <Band type={1} label="Why Onam" title={`Why Onam fits ${data.industryName.toLowerCase()}`}>
+      <RuledList items={data.whyChoose.map((f) => ({ term: f.title, detail: f.body }))} />
+    </Band>
+  );
+}
+
+/** Band 7 (SPEC 9.2): replaces CTA; "See pricing" is the tertiary link. */
 function CTA({ data }: { data: IndustrySolutionData }) {
   return (
-    <section className="bg-white py-20">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-brand text-white items-center justify-center">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-            See Onam on your {data.industryName.toLowerCase()} cloud
-          </h2>
-          <p className="mt-4 text-body max-w-xl mx-auto">
-            Security evidence mapped to your frameworks, one inventory of what you run, cost you can attribute, and a
-            recovery plan you can check, all in one platform.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
-            <BrandButton to="/pricing" size="lg" variant="secondary">See pricing</BrandButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <OfferBand
+      title={`See Onam on your ${data.industryName.toLowerCase()} cloud`}
+      line="Security evidence mapped to your frameworks, one inventory of what you run, cost you can attribute, and a recovery plan you can check, all in one platform."
+      tertiary={{ label: "See pricing", to: "/pricing" }}
+    />
   );
 }
 
 export function IndustrySolutionTemplate({ data }: { data: IndustrySolutionData }) {
+  // Band sequence (SPEC 1.4): 1 hero, 2 across the platform, 3 console, 2 use cases, 1 why choose, 2 regulations,
+  // 6 FAQ, 7 offer.
   return (
     <SiteLayout>
       <Hero data={data} />
-      <StatStrip stats={data.stats} />
       <AcrossThePlatform
         title={`One platform for ${data.industryName.toLowerCase()} teams`}
         lead={`Security evidence is covered in detail below. ${AI_PRODUCT}, your AI security analyst, works from the same findings.`}
         notes={{ ...industryPlatformNotes(data.industryName), ...data.platform }}
       />
+      <Tagged type={3}>
+        <ProductDemo
+          compact
+          tone="white"
+          clips={["compliance", "risk", "datasec"]}
+          eyebrow="Recreation with sample data"
+          title="Evidence, in the Onam Security console."
+          gradientWords="Onam Security console."
+          subtitle="An animated walkthrough of Onam console views with demo-account data: compliance scores, FAIR-style risk estimates and data classification."
+        />
+      </Tagged>
       <UseCases data={data} />
-      <Regulations data={data} />
       <WhyChoose data={data} />
-      <ProductDemo
-        compact
-        tone="white"
-        clips={["compliance", "risk", "datasec"]}
-        eyebrow="Recreation with sample data"
-        title="Evidence, in the Onam Security console."
-        gradientWords="Onam Security console."
-        subtitle="An animated walkthrough of Onam console views with demo-account data: compliance scores, FAIR-style risk estimates and data classification."
-      />
-      <ComicFaq faqs={data.faqs} />
+      <Regulations data={data} />
+      <RuledFaq faqs={data.faqs} />
       <CTA data={data} />
     </SiteLayout>
   );

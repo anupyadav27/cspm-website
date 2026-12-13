@@ -158,10 +158,10 @@ export function StoryStepper({ title, beats, end }: { title?: string; beats: Bea
               <Frame frame={b.frame} alt={b.alt} />
             </div>
             <div>
-              <div className="text-[13px] font-semibold text-brand-hover">
+              <div className="text-sm font-semibold text-brand-hover">
                 {k + 1} of {n} · {b.title}
               </div>
-              <p className="mt-2 font-display text-[22px] font-bold leading-[30px] text-ink md:text-[24px] md:leading-[32px]">{b.caption}</p>
+              <p className="mt-2 font-display text-xl font-semibold leading-[30px] text-ink md:text-xl md:leading-[32px]">{b.caption}</p>
             </div>
           </li>
         ))}
@@ -189,12 +189,12 @@ export function StoryStepper({ title, beats, end }: { title?: string; beats: Bea
             type="button"
             onClick={() => setI((v) => Math.max(0, v - 1))}
             disabled={i === 0}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-white px-4 text-[14px] font-semibold text-body hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-body hover:border-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back
           </button>
           {last && end ? (
-            <a href={end.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-[14px] font-semibold text-white hover:bg-brand-hover">
+            <a href={end.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover">
               {end.label} <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
           ) : (
@@ -202,7 +202,7 @@ export function StoryStepper({ title, beats, end }: { title?: string; beats: Bea
               type="button"
               onClick={() => setI((v) => Math.min(n - 1, v + 1))}
               disabled={last}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-[14px] font-semibold text-white hover:bg-brand-hover disabled:opacity-40"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-40"
             >
               Next <ArrowRight className="h-4 w-4" aria-hidden />
             </button>

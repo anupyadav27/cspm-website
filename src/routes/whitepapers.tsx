@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 import {
   ArrowRight,
   Download,
@@ -113,21 +114,21 @@ function Page() {
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#084A50" pattern="flow" icon={FileText} />
-        <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
-        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-brand">
+        <div className="relative mx-auto flex max-w-[1100px] flex-col items-start px-5 pt-8 pb-12 md:pt-24 md:pb-16">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <FileText className="h-3.5 w-3.5" />
           No signup. No email. No gate.
         </div>
-        <h1 className="mt-4 text-[40px] font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-[46px]">
+        <h1 className="mt-4 font-display text-h1-sm font-medium leading-[1.08] tracking-tight text-ink md:text-4xl xl:text-6xl">
           Onam Security technical whitepapers
         </h1>
-        <p className="mt-4 max-w-[720px] text-[17px] leading-relaxed text-body">
+        <p className="order-3 mt-4 max-w-[720px] text-base leading-relaxed text-body sm:order-none sm:text-lg">
           Four papers on how Onam Security actually works — the attack-path method, how a finding
           gets a loss estimate, why everything writes into one graph, and how one control evaluation
           reports against many frameworks. Written for engineers and architects who want the
           mechanism, not the pitch.
         </p>
-        <div className="mt-7">
+        <div className="order-2 mt-6 sm:order-none sm:mt-7">
           <BrandButton
             href="/whitepapers/Onam-Whitepaper-Library.pdf"
             variant="secondary"
@@ -148,30 +149,30 @@ function Page() {
           >
             <div className="flex items-start justify-between">
               <div
-                className="flex h-11 w-11 items-center justify-center rounded-xl"
+                className="flex h-11 w-11 items-center justify-center rounded-sm"
                 style={{ background: p.bg }}
               >
                 <p.Icon className="h-5 w-5" style={{ color: p.color }} />
               </div>
-              <span className="text-[13px] font-bold tracking-[1px] text-caption">{p.n}</span>
+              <span className="text-sm font-semibold tracking-[1px] text-caption">{p.n}</span>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <h2 className="text-[21px] font-bold leading-snug tracking-[-0.3px] text-ink">
+              <h2 className="text-xl font-semibold leading-snug tracking-[-0.3px] text-ink">
                 {p.title}
               </h2>
-              <span className="rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-bold uppercase tracking-[1.5px] text-caption">
+              <span className="rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-semibold uppercase tracking-[1.5px] text-caption">
                 {p.pill}
               </span>
             </div>
 
-            <p className="mt-3 text-[15px] leading-relaxed text-body">{p.desc}</p>
+            <p className="mt-3 text-base leading-relaxed text-body">{p.desc}</p>
 
             <ul className="mt-4 space-y-2">
               {p.points.map((pt) => (
-                <li key={pt} className="flex gap-2.5 text-[14px] text-body">
+                <li key={pt} className="flex gap-2.5 text-sm text-body">
                   <span
-                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-none"
                     style={{ background: p.color }}
                   />
                   {pt}
@@ -179,7 +180,7 @@ function Page() {
               ))}
             </ul>
 
-            <p className="mt-5 border-t border-line pt-4 text-[12.5px] italic leading-relaxed text-caption">
+            <p className="mt-5 border-t border-line pt-4 text-xs italic leading-relaxed text-caption">
               {p.limit}
             </p>
 
@@ -197,28 +198,15 @@ function Page() {
         ))}
       </section>
 
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-[26px] font-bold tracking-[-0.5px] text-ink">
-            Why these aren&rsquo;t gated
-          </h2>
-          <p className="mt-3 max-w-[720px] text-[15.5px] leading-relaxed text-body">
-            A whitepaper behind an email form gets read by nobody and cited by nobody. These are
-            written to be forwarded to the colleague who actually has the question, quoted in a
-            design review, and argued with. If the method holds up under that, it is worth more to
-            us than your email address.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <BrandButton to="/tools" size="lg">
-              Free calculators
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-            <BrandButton to="/platform/attack-path" variant="secondary" size="lg">
-              How attack paths work
-            </BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Closing offer (SPEC 9.2): the page's own closing copy, with the tools and attack-path buttons as related links. */}
+      <OfferBand
+        title={<>Why these aren&rsquo;t gated</>}
+        line="A whitepaper behind an email form gets read by nobody and cited by nobody. These are written to be forwarded to the colleague who actually has the question, quoted in a design review, and argued with. If the method holds up under that, it is worth more to us than your email address."
+        related={[
+          { label: "Free calculators", to: "/tools" },
+          { label: "How attack paths work", to: "/platform/attack-path" },
+        ]}
+      />
     </SiteLayout>
   );
 }

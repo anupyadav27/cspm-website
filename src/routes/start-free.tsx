@@ -6,6 +6,7 @@ import { Backdrop } from "@/components/site/system";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /start-free — sign-up for the free plan (owner decision, 27 Nov 2026).
@@ -69,34 +70,36 @@ function StartFreePage() {
     <SiteLayout>
       <section className="relative overflow-hidden">
         <Backdrop tone="light" pattern="graph" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div>
-            <span className="inline-flex rounded-sm bg-brand-tint px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-14 md:py-20 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          {/* Phase 2 (SPEC 5.2): below 640 the Start free jump link comes right after the H1, so it ends above the
+              consent strip on a 375 x 667 first visit. Layout only. */}
+          <div className="flex flex-col items-start">
+            <span className="inline-flex rounded-sm bg-brand-tint px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-brand-hover">
               Free plan · up to 25 units
             </span>
-            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+            <h1 className="mt-5 font-display font-semibold text-ink text-h1-sm md:text-5xl tracking-tight leading-[1.08]">
               See what your auditor would flag in your cloud, before they do.
             </h1>
-            <p className="mt-5 text-lg text-body leading-relaxed max-w-xl">
+            <p className="order-3 mt-5 text-base sm:order-none sm:text-lg text-body leading-relaxed max-w-xl">
               Misconfigurations, what is open to the internet and who can do too much, mapped to the compliance
               controls you are tested on. Free for up to 25 units of cloud security, through{" "}
               <strong className="text-ink">read-only cloud roles</strong>. No agent, no card.
             </p>
             <a
               href="#signup"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-semibold text-white lg:hidden"
+              className="order-2 mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-semibold text-white sm:order-none lg:hidden"
             >
               Start free <ArrowDown className="h-4 w-4" aria-hidden />
             </a>
 
-            <ol className="mt-8 space-y-4">
+            <ol className="order-4 mt-8 space-y-4 sm:order-none">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white ring-1 ring-line">
                     <s.Icon className="h-5 w-5 text-brand-hover" aria-hidden />
                   </span>
                   <div>
-                    <div className="font-display font-bold text-ink">
+                    <div className="font-display font-semibold text-ink">
                       {i + 1}. {s.title}
                     </div>
                     <p className="mt-0.5 text-sm text-body leading-relaxed">{s.body}</p>
@@ -107,7 +110,7 @@ function StartFreePage() {
 
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
-                <h2 className="font-display font-bold text-ink">What's included</h2>
+                <h2 className="font-display font-semibold text-ink">What's included</h2>
                 <ul className="mt-3 space-y-2.5">
                   {INCLUDED.map((t) => (
                     <li key={t} className="flex gap-2.5 text-sm text-body leading-relaxed">
@@ -118,7 +121,7 @@ function StartFreePage() {
                 </ul>
               </div>
               <div>
-                <h2 className="font-display font-bold text-ink">On paid plans</h2>
+                <h2 className="font-display font-semibold text-ink">On paid plans</h2>
                 <ul className="mt-3 space-y-2.5">
                   {NOT_INCLUDED.map((t) => (
                     <li key={t} className="flex gap-2.5 text-sm text-body leading-relaxed">
@@ -129,17 +132,20 @@ function StartFreePage() {
                 </ul>
                 <p className="mt-3 text-sm text-body">
                   These need a scanner or access inside your environment. See{" "}
-                  <Link to="/pricing" className="text-brand-hover hover:underline">pricing</Link>.
+                  <Link to="/pricing" className="ledger-link">
+                    pricing
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
 
             <div className="mt-10 rounded-sm bg-white ring-1 ring-line p-5">
-              <h2 className="font-display font-bold text-ink">What is a unit?</h2>
+              <h2 className="font-display font-semibold text-ink">What is a unit?</h2>
               <p className="mt-1.5 text-sm text-body leading-relaxed">
                 The same unit the paid plans use: for example, one virtual machine is one unit, and several smaller
                 resources such as storage buckets share one. Everything else is scanned and reported at no charge.
-                The <Link to="/pricing" className="text-brand-hover hover:underline">pricing calculator</Link> shows how
+                The <Link to="/pricing" className="ledger-link">pricing calculator</Link> shows how
                 your estate counts.
               </p>
             </div>
@@ -151,6 +157,8 @@ function StartFreePage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand lead="demo" title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }
@@ -239,7 +247,7 @@ function SignUpForm() {
           </p>
           <p className="mt-4 text-sm text-body">
             While you wait: read how{" "}
-            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="text-brand-hover hover:underline">
+            <Link to="/docs/$" params={{ _splat: "onboarding/aws" }} className="ledger-link">
               the read-only connection works
             </Link>
             .
@@ -347,7 +355,7 @@ function TrustBox() {
   ];
   return (
     <div className="rounded-sm bg-white ring-1 ring-line p-5">
-      <div className="flex items-center gap-2 font-display font-bold text-ink">
+      <div className="flex items-center gap-2 font-display font-semibold text-ink">
         <ShieldCheck className="h-5 w-5 text-brand-hover" aria-hidden /> Before you connect
       </div>
       <ul className="mt-3 space-y-3">

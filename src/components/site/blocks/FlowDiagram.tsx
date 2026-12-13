@@ -168,7 +168,7 @@ export function FlowDiagram({ spec }: { spec: FlowSpec }) {
     <figure className="my-8">
       <Svg spec={spec} layout={layoutHorizontal(spec)} uid={`${uid}h`} className="hidden md:block w-full h-auto rounded-xl border border-line" />
       <Svg spec={spec} layout={layoutVertical(spec)} uid={`${uid}v`} className="md:hidden w-full h-auto rounded-xl border border-line" />
-      <figcaption className="mt-2.5 text-center text-[13px] text-caption">{spec.title}</figcaption>
+      <figcaption className="mt-2.5 text-center text-sm text-caption">{spec.title}</figcaption>
       <ol className="sr-only">
         {spec.stages.map((stage, s) => (
           <li key={s}>

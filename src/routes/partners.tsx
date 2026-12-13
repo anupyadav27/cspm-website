@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { faqJsonLd, seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /partners — partner request form (owner, 29 Nov 2026: "partners raise a request; we discuss the
@@ -142,11 +143,11 @@ function PartnersPage() {
             </ul>
             <p className="mt-5 text-sm text-body">
               See{" "}
-              <Link to="/pricing" className="text-brand font-semibold hover:underline">
+              <Link to="/pricing" className="ledger-link font-semibold">
                 pricing
               </Link>{" "}
               and the{" "}
-              <Link to="/platform" className="text-brand font-semibold hover:underline">
+              <Link to="/platform" className="ledger-link font-semibold">
                 platform
               </Link>
               .
@@ -203,6 +204,8 @@ function PartnersPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

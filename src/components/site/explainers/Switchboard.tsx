@@ -37,7 +37,7 @@ export function Switchboard({ title, items }: { title?: string; items: SwitchIte
   }
   return (
     <section aria-label={title || "Pick one"} className="my-8 rounded-sm border border-line bg-white p-4 sm:p-5">
-      {title && <div className="text-[13px] font-semibold text-brand-hover">{title}</div>}
+      {title && <div className="text-sm font-semibold text-brand-hover">{title}</div>}
       <div role="tablist" aria-label={title || "Pick one"} className="mt-3 flex flex-wrap gap-2" onKeyDown={onKey}>
         {items.map((it, k) => {
           const s = STATE[it.state];
@@ -51,7 +51,7 @@ export function Switchboard({ title, items }: { title?: string; items: SwitchIte
               aria-controls={`${id}-p-${k}`}
               tabIndex={k === i ? 0 : -1}
               onClick={() => setI(k)}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold transition ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition ${
                 k === i ? "bg-ink text-white" : "bg-surface text-body ring-1 ring-line hover:ring-brand"
               }`}
             >
@@ -73,9 +73,9 @@ export function Switchboard({ title, items }: { title?: string; items: SwitchIte
             className={k === i ? "ex-fade mt-4 border-t border-line pt-4" : "sr-only"}
           >
             <div className="flex items-center gap-2">
-              <span className="font-display text-[18px] font-bold text-ink">{it.label}</span>
+              <span className="font-display text-lg font-semibold text-ink">{it.label}</span>
               {s.word && (
-                <span className={`inline-flex items-center gap-1 text-[13px] font-semibold ${s.cls}`}>
+                <span className={`inline-flex items-center gap-1 text-sm font-semibold ${s.cls}`}>
                   <s.Icon className="h-4 w-4" aria-hidden /> {s.word}
                 </span>
               )}

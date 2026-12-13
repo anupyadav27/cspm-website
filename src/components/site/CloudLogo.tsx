@@ -48,7 +48,7 @@ export function CloudLogo({
   showName,
   className = "",
   stack = false,
-  nameClassName = "text-[14px] font-semibold text-ink",
+  nameClassName = "text-sm font-semibold text-ink",
 }: {
   /** Name under the logo instead of beside it (narrow tiles). */
   stack?: boolean;

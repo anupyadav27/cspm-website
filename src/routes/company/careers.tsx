@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { seo } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/company/careers")({
   head: () =>
@@ -30,8 +31,8 @@ function CareersPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="grid" icon={Rocket} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Careers</div>
-          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Careers</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
             Work on Onam
           </h1>
           <p className="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">
@@ -46,17 +47,17 @@ function CareersPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
-              <h2 className="font-display font-bold text-ink text-3xl md:text-4xl tracking-tight">Roles we hire for</h2>
+              <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">Roles we hire for</h2>
               <p className="mt-3 text-body max-w-2xl">We hire a few people at a time. If one of these fits you, write to us and say what you would want to work on.</p>
             </div>
-            <p className="text-sm text-caption">Don't see your role? Email <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.</p>
+            <p className="text-sm text-caption">Don't see your role? Email <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
           </div>
           <div className="mt-10 space-y-3">
             {roles.map((r) => (
               <div key={r.title} className="bg-white border border-line rounded-sm p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h3 className="font-display font-bold text-ink text-lg">{r.title}</h3>
+                    <h3 className="font-display font-semibold text-ink text-lg">{r.title}</h3>
                     <span className="px-2 py-0.5 rounded-sm text-xs font-semibold bg-paper-2 text-body border border-line">{r.team}</span>
                   </div>
                   <p className="mt-2 text-sm text-body leading-relaxed max-w-2xl">{r.blurb}</p>
@@ -111,6 +112,8 @@ function CareersPage() {
           </p>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

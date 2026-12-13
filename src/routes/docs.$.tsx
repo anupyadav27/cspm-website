@@ -6,6 +6,7 @@ import { DOC_SECTIONS, DOC_PRODUCT_LABEL } from "@/data/docs";
 import { seo, descriptionFromMarkdown, SITE_URL } from "@/lib/seo";
 import { extractHeadings, slugifyHeading, faqJsonLd, hasHero } from "@/components/site/Prose";
 import { ChevronRight } from "@/components/site/icons";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/docs/$")({
   loader: async ({ params }) => {
@@ -107,46 +108,51 @@ function DocArticle() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(docJsonLd(article)) }}
       />
       <div className="flex-1 min-w-0 pb-16">
-        <nav className="flex items-center gap-1.5 text-xs text-caption mb-4">
-          <Link to="/docs" className="hover:text-brand">Docs</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-4">
+          <Link to="/docs" className="inline-flex min-h-6 items-center hover:text-brand">Docs</Link>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden />
           <span className="text-ink">{productBreadcrumb(article.slug, article.breadcrumb)}</span>
         </nav>
         {!hero && (
-          <h1 className="font-display font-semibold text-ink text-3xl md:text-[40px] tracking-tight leading-[1.1]">
+          <h1 className="font-display font-medium text-ink text-h1-sm md:text-4xl tracking-tight leading-[1.08]">
             {article.title}
           </h1>
         )}
         <Prose source={article.body} />
 
-        <div className="mt-16 pt-8 border-t border-line grid sm:grid-cols-2 gap-4">
-          {prev ? (
-            <Link
-              to="/docs/$"
-              params={{ _splat: prev.slug }}
-              className="group bg-white border border-line rounded-xl p-4 hover:border-brand transition"
-            >
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption">Previous</div>
-              <div className="mt-1 font-semibold text-ink group-hover:text-brand">{prev.title}</div>
-            </Link>
-          ) : <span />}
-          {next ? (
-            <Link
-              to="/docs/$"
-              params={{ _splat: next.slug }}
-              className="group bg-white border border-line rounded-xl p-4 hover:border-brand transition text-right"
-            >
-              <div className="text-[12px] uppercase tracking-widest font-semibold text-caption">Next</div>
-              <div className="mt-1 font-semibold text-ink group-hover:text-brand">{next.title}</div>
-            </Link>
-          ) : <span />}
-        </div>
+        {/* Pager as ruled rows (SPEC 1.4, 2.5), then the compact offer as the article's last block (SPEC 9.3). */}
+        {(prev || next) && (
+          <nav aria-label="Previous and next article" className="mt-16 border-t border-line">
+            {prev && (
+              <Link
+                to="/docs/$"
+                params={{ _splat: prev.slug }}
+                className="group flex min-h-12 items-baseline justify-between gap-4 border-b border-line py-4"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">Previous</span>
+                <span className="text-right font-semibold text-ink group-hover:text-brand group-hover:underline">{prev.title}</span>
+              </Link>
+            )}
+            {next && (
+              <Link
+                to="/docs/$"
+                params={{ _splat: next.slug }}
+                className="group flex min-h-12 items-baseline justify-between gap-4 border-b border-line py-4"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">Next</span>
+                <span className="text-right font-semibold text-ink group-hover:text-brand group-hover:underline">{next.title}</span>
+              </Link>
+            )}
+          </nav>
+        )}
+        <OfferBand compact title="Try this on your own cloud." />
       </div>
 
       {headings.length > 0 && (
-        <aside className="hidden xl:block w-56 shrink-0">
+        <aside aria-label="On this page" className="hidden xl:block w-56 shrink-0">
           <div className="sticky top-24">
-            <div className="text-[12px] uppercase tracking-widest font-semibold text-caption mb-3">On this page</div>
+            <nav aria-label="In this article">
+            <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-3">On this page</div>
             <ul className="space-y-1.5 border-l border-line pl-4">
               {headings.map((h) => (
                 <li key={h.id}>
@@ -159,6 +165,7 @@ function DocArticle() {
                 </li>
               ))}
             </ul>
+            </nav>
           </div>
         </aside>
       )}

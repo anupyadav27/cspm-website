@@ -16,6 +16,8 @@ import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * /audit-scan — the free one-time audit scan, self-serve.
@@ -91,7 +93,7 @@ const RECEIVE = [
 
 const STEPS = [
   { title: "Send the form", body: "Tell us which cloud and roughly how big the account is. Anup, our founder, replies within one working day." },
-  { title: "30-minute scoping call", body: "We agree the account, what is in scope, the frameworks to map to and who sees the results. We can sign a mutual NDA first." },
+  { title: "Scoping call", body: "We agree the account, what is in scope, the frameworks to map to and who sees the results. We can sign a mutual NDA first." },
   { title: "You run our template", body: "You deploy a template in your own account. You can read every permission before you deploy it. We confirm the connection works." },
   { title: "The scan runs once", body: "How long it takes depends on how much runs in the account, so we do not promise a time. We tell you when it has finished." },
   { title: "45-minute readout", body: "We go through the top items, the attack paths and the framework mapping with your team. The report and a short summary follow." },
@@ -110,7 +112,7 @@ const DATA = [
 ];
 
 const inputCls =
-  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
+  "mt-1.5 w-full rounded-sm border bg-white px-3.5 py-2.5 lg:py-2 text-sm text-ink placeholder:text-caption focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 function AuditScanPage() {
   return (
@@ -119,21 +121,23 @@ function AuditScanPage() {
         <Backdrop tone="light" color="#084A50" pattern="grid" icon={ScanSearch} />
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
-          <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
-            <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-6 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
+          {/* Below 640 px the "Under 25 units?" note follows the H1 so its Start free link is above the consent strip
+              (QA-UI finding 2). CSS order only. */}
+          <div className="flex flex-col lg:col-start-1 lg:row-start-1">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
+            <h1 className="mt-5 font-display font-semibold text-ink text-h1-sm sm:text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bigger estate or regulated? We'll run the scan with you.
             </h1>
-            <p className="mt-5 text-lg text-body leading-relaxed">
+            <p className="order-3 mt-5 text-base sm:order-none sm:text-lg text-body leading-relaxed">
               For estates over 25 units, teams that answer to a regulator or an auditor, and anyone who wants a
               person to walk them through the results. We scan one cloud account once, through read-only cloud
               roles, and go through what we found with you. There is no charge and no commitment. You keep the
               findings report.
             </p>
-            <div className="mt-6 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-body leading-relaxed">
+            <div className="order-2 mt-6 rounded-sm border border-line bg-surface px-4 py-3 text-sm sm:order-none text-body leading-relaxed">
               <strong className="text-ink">Under 25 units?</strong>{" "}
-              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="text-brand font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/audit-scan" } as never} className="ledger-link font-semibold">
                 Start free
               </Link>{" "}
               and see your own results without a meeting. No card.
@@ -144,7 +148,7 @@ function AuditScanPage() {
             <AuditForm />
           </div>
           <div className="lg:col-start-1 lg:row-start-2">
-            <h2 className="font-display font-bold text-ink text-xl">What the scan covers</h2>
+            <h2 className="font-display font-semibold text-ink text-xl">What the scan covers</h2>
             <ul className="mt-4 space-y-2.5">
               {COVERS.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
@@ -154,7 +158,7 @@ function AuditScanPage() {
               ))}
             </ul>
 
-            <h2 className="mt-10 font-display font-bold text-ink text-xl">What it does not cover</h2>
+            <h2 className="mt-10 font-display font-semibold text-ink text-xl">What it does not cover</h2>
             <ul className="mt-4 space-y-2.5">
               {NOT_COVERED.map((c) => (
                 <li key={c} className="flex gap-3 text-sm text-body leading-relaxed">
@@ -175,7 +179,7 @@ function AuditScanPage() {
             {RECEIVE.map((r) => (
               <div key={r.title} className="bg-white border border-line rounded-sm p-5">
                 <IconTile icon={r.icon} color={r.color} />
-                <div className="mt-4 font-display font-bold text-ink">{r.title}</div>
+                <div className="mt-4 font-display font-semibold text-ink">{r.title}</div>
                 <p className="mt-1.5 text-sm text-body leading-relaxed">{r.body}</p>
               </div>
             ))}
@@ -196,7 +200,7 @@ function AuditScanPage() {
             You run a template we give you, in your own account. Posture scanning connects through read-only
             cloud roles and changes nothing in your cloud. For Kubernetes, we agree access at the scoping call.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion label="What access we need" className="mt-8 rounded-sm border border-line">
             <table className="w-full text-sm text-left">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -217,7 +221,7 @@ function AuditScanPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 
@@ -228,11 +232,11 @@ function AuditScanPage() {
             <ol className="mt-8 space-y-5">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold">
+                  <span className="w-8 h-8 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-semibold">
                     {i + 1}
                   </span>
                   <div>
-                    <div className="font-display font-bold text-ink">{s.title}</div>
+                    <div className="font-display font-semibold text-ink">{s.title}</div>
                     <p className="mt-1 text-sm text-body leading-relaxed">{s.body}</p>
                   </div>
                 </li>
@@ -252,7 +256,7 @@ function AuditScanPage() {
             </ul>
             <p className="mt-4 text-sm text-body">
               More detail in the{" "}
-              <Link to="/trust" className="text-brand font-semibold hover:underline">
+              <Link to="/trust" className="ledger-link font-semibold">
                 Trust Center
               </Link>
               .
@@ -266,7 +270,7 @@ function AuditScanPage() {
           <div className="border border-line rounded-sm p-6 sm:p-8 flex gap-5 items-start">
             <IconTile icon={Handshake} color="#084A50" />
             <div>
-              <h2 className="font-display font-bold text-ink text-xl">After the readout</h2>
+              <h2 className="font-display font-semibold text-ink text-xl">After the readout</h2>
               <p className="mt-2 text-sm text-body leading-relaxed">
                 If both sides want to continue, the next step can be a 60-day pilot on the accounts you choose,
                 measured against success criteria you write before it starts. If not, you remove the role and
@@ -278,11 +282,11 @@ function AuditScanPage() {
               </p>
               <p className="mt-3 text-sm text-body">
                 Prefer a conversation first?{" "}
-                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="text-brand font-semibold hover:underline">
+                <Link to="/request-demo" search={{ product: "security", from: "/audit-scan" }} className="ledger-link font-semibold">
                   Book a demo
                 </Link>{" "}
                 or see{" "}
-                <Link to="/pricing" className="text-brand font-semibold hover:underline">
+                <Link to="/pricing" className="ledger-link font-semibold">
                   pricing
                 </Link>
                 .
@@ -291,6 +295,8 @@ function AuditScanPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }
@@ -364,7 +370,8 @@ function AuditForm() {
   const a11y = (key: string) => fieldA11y(`audit-${key}`, errors[key]);
 
   return (
-    <div className="bg-white border border-line rounded-sm p-6 sm:p-8">
+    <div className="bg-white border border-line rounded-sm p-6 sm:p-8 lg:p-6">
+      {/* Phase 2 B1: at lg the form is tighter so its submit ends above the consent strip at 1440 x 900. Layout only. */}
       {submitted ? (
         <div className="text-center py-8" role="status">
           <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
@@ -377,7 +384,7 @@ function AuditForm() {
           </p>
         </div>
       ) : (
-        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5 lg:space-y-3" noValidate>
           <div aria-live="polite" className="sr-only">
             {errorSummary(Object.keys(errors).filter((k) => k !== "submit").length)}
           </div>
@@ -467,7 +474,7 @@ function AuditForm() {
             <textarea
               id="audit-message"
               {...field("message")}
-              rows={3}
+              rows={2}
               placeholder="Frameworks you report against, an audit coming up, or a worry you want checked."
               className={cn(inputCls, "border-line")}
             />

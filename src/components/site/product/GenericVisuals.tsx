@@ -194,23 +194,23 @@ function Finding({ v }: { v: Extract<VisualSpec, { kind: "finding" }> }) {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="rounded-xl bg-surface p-3 ring-1 ring-line">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-bold uppercase tracking-wide text-caption">
+          <span className="text-xs font-semibold uppercase tracking-wide text-caption">
             Example finding
           </span>
           <span
             key={sev}
-            className={`cf-pop rounded-md px-2 py-0.5 text-[12px] font-bold ring-1 ${SEV[sev]}`}
+            className={`cf-pop rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ${SEV[sev]}`}
           >
             {sev}
           </span>
         </div>
-        <div className="mt-2 text-[14px] font-bold leading-snug text-ink">{v.title}</div>
+        <div className="mt-2 text-sm font-semibold leading-snug text-ink">{v.title}</div>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {v.context.map((c, k) => (
           <li
             key={c}
-            className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 transition-all duration-300 ${
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 transition-all duration-300 ${
               t > k
                 ? "bg-critical-tint text-critical ring-line"
                 : "bg-white text-caption ring-line"
@@ -224,7 +224,7 @@ function Finding({ v }: { v: Extract<VisualSpec, { kind: "finding" }> }) {
         {v.outcomes.map((o, k) => (
           <span
             key={o}
-            className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-[12px] font-semibold text-brand-hover transition-opacity duration-500 ${
+            className={`inline-flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-hover transition-opacity duration-500 ${
               t > v.context.length + k ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -289,7 +289,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
           <Center className="h-6 w-6" />
         </span>
         <span
-          className="absolute -translate-x-1/2 whitespace-nowrap text-[12px] font-bold text-ink"
+          className="absolute -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-ink"
           style={{ left: "50%", top: `${(62 / 235) * 100}%` }}
         >
           {v.center.label}
@@ -302,7 +302,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
             {v.chips.slice(0, 1).map((l, k) => (
               <span
                 key={l}
-                className={`cf-pop whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-bold ring-1 ${l === "Example" ? "bg-white text-caption ring-line" : "bg-critical-tint text-critical ring-line"}`}
+                className={`cf-pop whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold ring-1 ${l === "Example" ? "bg-white text-caption ring-line" : "bg-critical-tint text-critical ring-line"}`}
                 style={{ animationDelay: `${0.6 + k * 0.25}s` }}
               >
                 {l}
@@ -315,7 +315,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
           return (
             <span
               key={s.label}
-              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${SAT[k].top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-[12px] font-bold ${s.flag ? "text-critical" : "text-ink"}`}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 ${SAT[k].top ? "flex-col-reverse" : "flex-col"} items-center gap-1 whitespace-nowrap text-xs font-semibold ${s.flag ? "text-critical" : "text-ink"}`}
               style={{ left: `${(SAT[k].x / 320) * 100}%`, top: `${(SAT[k].y / 235) * 100}%` }}
             >
               <span
@@ -339,14 +339,14 @@ function Bars({ v }: { v: Extract<VisualSpec, { kind: "bars" }> }) {
   return (
     <div className="space-y-3 py-1" aria-hidden>
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-bold text-ink">{v.title}</span>
-        <span className="rounded bg-surface px-1.5 text-[12px] font-semibold text-caption ring-1 ring-line">
+        <span className="text-sm font-semibold text-ink">{v.title}</span>
+        <span className="rounded bg-surface px-1.5 text-xs font-semibold text-caption ring-1 ring-line">
           Example
         </span>
       </div>
       {v.rows.slice(0, 5).map((r) => (
         <div key={r.label}>
-          <div className="text-[12.5px] font-semibold text-ink">{r.label}</div>
+          <div className="text-xs font-semibold text-ink">{r.label}</div>
           <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-paper-2">
             <div
               className="h-full rounded-sm transition-[width] duration-1000 ease-out"
@@ -366,12 +366,12 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
   const t = useTicker(v.lines.length + 1, 650, 4);
   return (
     <div
-      className="overflow-hidden rounded-xl bg-night font-mono text-[12px] ring-1 ring-night-line"
+      className="overflow-hidden rounded-xl bg-night font-mono text-xs ring-1 ring-night-line"
       aria-hidden
     >
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 text-on-night-muted">
         <span className="truncate">{v.file}</span>
-        <span className="rounded bg-white/10 px-1.5 text-[12px] text-on-night">Example</span>
+        <span className="rounded bg-white/10 px-1.5 text-xs text-on-night">Example</span>
       </div>
       <div className="space-y-0.5 p-3">
         {v.lines.map((l, k) => (
@@ -381,7 +381,7 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
               l.op === "-"
                 ? "bg-critical/50 text-critical-on-dark"
                 : l.op === "+"
-                  ? "bg-pass/50 text-pass-on-dark"
+                  ? "bg-pass/25 text-pass-on-dark"
                   : "text-on-night-muted"
             } ${t > k ? "opacity-100" : "opacity-0"}`}
           >
@@ -391,7 +391,7 @@ function Diff({ v }: { v: Extract<VisualSpec, { kind: "diff" }> }) {
         ))}
       </div>
       <div
-        className={`border-t border-white/10 px-3 py-2 text-[12px] font-semibold text-pass-on-dark transition-opacity duration-500 ${t > v.lines.length ? "opacity-100" : "opacity-0"}`}
+        className={`border-t border-white/10 px-3 py-2 text-xs font-semibold text-pass-on-dark transition-opacity duration-500 ${t > v.lines.length ? "opacity-100" : "opacity-0"}`}
       >
         ✓ {v.badge}
       </div>
@@ -405,7 +405,7 @@ function Chat({ v }: { v: Extract<VisualSpec, { kind: "chat" }> }) {
   return (
     <div className="space-y-3 py-1" aria-hidden>
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-sm rounded-br-md bg-brand-hover px-3 py-2 text-[13px] font-semibold text-white">
+        <div className="max-w-[85%] rounded-sm rounded-br-md bg-brand-hover px-3 py-2 text-sm font-semibold text-white">
           {v.question}
         </div>
       </div>
@@ -413,11 +413,11 @@ function Chat({ v }: { v: Extract<VisualSpec, { kind: "chat" }> }) {
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night text-brand-on-dark">
           <Icons.Sparkles className="h-4 w-4" />
         </span>
-        <div className="min-h-[64px] max-w-[85%] rounded-sm rounded-tl-md bg-surface px-3 py-2 text-[13px] leading-relaxed text-ink ring-1 ring-line">
+        <div className="min-h-[64px] max-w-[85%] rounded-sm rounded-tl-md bg-surface px-3 py-2 text-sm leading-relaxed text-ink ring-1 ring-line">
           {t < 2 ? <span className="text-caption">…</span> : words.slice(0, t - 1).join(" ")}
         </div>
       </div>
-      <div className="text-right text-[12px] font-semibold text-caption">Example</div>
+      <div className="text-right text-xs font-semibold text-caption">Example</div>
     </div>
   );
 }

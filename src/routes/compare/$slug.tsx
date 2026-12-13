@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { BrandButton } from "@/components/site/BrandButton";
-import { ArrowRight, ChevronRight, ExternalLink, Quote, Scale } from "@/components/site/icons";
+import { ChevronRight, ExternalLink, Quote, Scale } from "@/components/site/icons";
+import { Band } from "@/components/site/ledger/Band";
+import { FaqRows } from "@/components/site/ledger/RuledFaq";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
+import { StatementCapture } from "@/components/site/ledger/StatementCapture";
 import { seo } from "@/lib/seo";
 import { COMPETITORS, VERIFIED_ON, countWord, questionsFor } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
@@ -43,220 +46,167 @@ function Page() {
   const who = c.referAs ?? c.shortName;
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
 
+  // Band sequence (SPEC 1.4): 1 hero, 2 in their own words, 6 the questions (all open, numbered, FAQPage
+  // stays off until phase 8B), 1 statement "where we are not the right choice", 2 other comparisons, 7 offer.
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden bg-white">
+      <section data-band={1} aria-labelledby="compare-h1" className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#0B5C63" pattern="grid" icon={Scale} />
-        <div className="relative mx-auto max-w-[900px] px-5 pt-20 pb-10 md:pt-24 md:pb-14">
-        <nav className="flex items-center gap-1.5 text-[13px] text-caption">
-          <Link to="/compare" className="hover:text-brand">
-            Compare
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span className="text-ink">Onam vs {c.shortName}</span>
-        </nav>
+        <div className="relative mx-auto max-w-[75rem] px-4 pt-8 pb-12 md:px-8 md:pt-16 md:pb-16">
+          <div className="max-w-3xl">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-caption">
+              <Link to="/compare" className="inline-flex min-h-6 items-center hover:text-brand">
+                Compare
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+              <span className="text-ink">Onam vs {c.shortName}</span>
+            </nav>
 
-        <div className="mt-5 inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-[12px] font-bold uppercase tracking-[2px] text-brand">
-          <Scale className="h-3.5 w-3.5" />
-          {c.domain ? `${c.domain} · ask both` : "Run these questions against both"}
+            <div className="mt-5 inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-[0.04em] text-brand">
+              <Scale className="h-3.5 w-3.5" aria-hidden />
+              {c.domain ? `${c.domain} · ask both` : "Run these questions against both"}
+            </div>
+
+            <h1 id="compare-h1" className="mt-4 font-display text-h1-sm font-medium leading-[1.08] tracking-tight text-ink md:text-4xl xl:text-6xl">
+              Onam vs {c.shortName}
+            </h1>
+            <p className="mt-4 text-base text-body md:text-lg">{c.intro}</p>
+
+            <div className="mt-6 border-y border-line border-l-2 border-l-brand bg-white p-6">
+              <p className="text-base text-body">
+                <strong className="font-semibold text-ink">How to read this page.</strong>{" "}
+                {quoted.length > 0 ? (
+                  <>
+                    Everything said about {who} here is a quotation from their own public pages, with
+                    the address and the date we read it. We do not say what anyone else&rsquo;s product
+                    cannot do: products change monthly, and second-hand assertions age into lies. Then{" "}
+                    {n} questions, answered for <strong className="font-semibold text-ink">Onam only</strong>,
+                    and plainly where we are not the right choice. Ask {who} the same {n}.
+                  </>
+                ) : (
+                  <>
+                    We do not make claims about {c.shortName}&rsquo;s product here. Products change
+                    monthly and a page full of second-hand assertions about someone else ages into a
+                    lie. What follows is {n} questions worth asking any cloud security platform,
+                    answered for <strong className="font-semibold text-ink">Onam only</strong>, and
+                    plainly where we are not the right choice. Ask {c.shortName} the same {n}.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
         </div>
-
-        <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-[-1px] text-ink sm:text-[44px]">
-          Onam vs {c.shortName}
-        </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-body">{c.intro}</p>
-
-        <div className="mt-6 rounded-sm border border-line bg-surface p-6">
-          <p className="text-[14.5px] leading-relaxed text-body">
-            <strong className="text-ink">How to read this page.</strong>{" "}
-            {quoted.length > 0 ? (
-              <>
-                Everything said about {who} here is a quotation from their own public pages, with
-                the address and the date we read it. We do not say what anyone else&rsquo;s product
-                cannot do: products change monthly, and second-hand assertions age into lies. Then{" "}
-                {n} questions, answered for <strong className="text-ink">Onam only</strong>,
-                and plainly where we are not the right choice. Ask {who} the same {n}.
-              </>
-            ) : (
-              <>
-                We do not make claims about {c.shortName}&rsquo;s product here. Products change
-                monthly and a page full of second-hand assertions about someone else ages into a
-                lie. What follows is {n} questions worth asking any cloud security platform,
-                answered for <strong className="text-ink">Onam only</strong> — then, plainly,
-                where we are not the right choice. Ask {c.shortName} the same {n}.
-              </>
-            )}
-          </p>
-        </div>
-      </div>
       </section>
 
       {quoted.length > 0 && (
-        <section className="mx-auto max-w-[900px] px-5 pb-10">
-          <h2 className="text-[27px] font-bold tracking-[-0.5px] text-ink">
-            {Who}, in their own words
-          </h2>
-          <p className="mt-2 text-[15px] text-caption">
-            Quoted verbatim from their public pages. If a page has changed, the quote is out of
-            date, not invented; tell us and we will update it.
-          </p>
-          <div className="mt-6 space-y-5">
+        <Band
+          type={2}
+          title={<>{Who}, in their own words</>}
+          lead={
+            <>
+              Quoted verbatim from their public pages. If a page has changed, the quote is out of
+              date, not invented; tell us and we will update it.
+            </>
+          }
+        >
+          <div className="border-t border-line">
             {quoted.map((v) => (
-              <figure key={v.url} className="rounded-sm border border-line bg-white p-6">
-                <figcaption className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[1.2px] text-caption">
-                  <Quote className="h-4 w-4 text-brand" />
+              <figure key={v.url} className="border-b border-line py-6">
+                <figcaption className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.04em] text-caption">
+                  <Quote className="h-4 w-4 text-brand" aria-hidden />
                   {v.vendor}
                 </figcaption>
                 {v.quotes.map((q) => (
-                  <blockquote
-                    key={q}
-                    className="mt-3 border-l-2 border-line pl-4 text-[15.5px] leading-relaxed text-ink"
-                  >
+                  <blockquote key={q} className="mt-3 border-l-2 border-line pl-4 text-base text-ink">
                     &ldquo;{q}&rdquo;
                   </blockquote>
                 ))}
-                {v.note && (
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-body">{v.note}</p>
-                )}
-                <p className="mt-4 text-[13px] text-caption">
+                {v.note && <p className="mt-3 text-base text-body">{v.note}</p>}
+                <p className="mt-4 text-sm text-caption">
                   Source:{" "}
-                  <a
-                    href={v.url}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="text-brand underline"
-                  >
+                  <a href={v.url} target="_blank" rel="noopener noreferrer nofollow" className="ledger-link">
                     {v.source}
-                    <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" />
+                    <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden />
                   </a>
                   , accessed {v.accessed}.
                 </p>
               </figure>
             ))}
           </div>
-        </section>
+        </Band>
       )}
 
-      <section className="mx-auto max-w-[900px] px-5 pb-4">
-        <h2 className="text-[27px] font-bold tracking-[-0.5px] text-ink">
-          The {n} questions
-        </h2>
-        <p className="mt-2 text-[15px] text-caption">
-          Our answers. Put the same list in front of {who}.
-        </p>
+      <Band
+        type={6}
+        id="questions"
+        label="Questions"
+        title={<>The {n} questions</>}
+        lead={<>Our answers. Put the same list in front of {who}.</>}
+      >
+        <FaqRows faqs={questions.map((item) => ({ q: item.q, a: item.onam }))} numbered allOpen />
+      </Band>
 
-        <ol className="mt-8 space-y-7">
-          {questions.map((item, i) => (
-            <li key={item.q} className="flex gap-4">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-[14px] font-bold text-brand">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="text-[18px] font-bold leading-snug text-ink">{item.q}</h3>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-body">{item.onam}</p>
-              </div>
+      <StatementCapture
+        title="Where we are not the right choice"
+        lead="A comparison page that hides its own limits is marketing, not evaluation. Weigh this one."
+        after={
+          <div className="border-l-2 border-medium bg-medium-tint p-6">
+            <h3 className="text-base font-semibold text-high">The honest gap</h3>
+            <p className="mt-2 text-base text-high">{c.honestLimit}</p>
+          </div>
+        }
+      />
+
+      <Band type={2} title="Other comparisons">
+        <ul className="border-t border-line">
+          {others.map((o) => (
+            <li key={o.slug} className="border-b border-line">
+              <Link
+                to="/compare/$slug"
+                params={{ slug: o.slug }}
+                className="flex min-h-12 items-center py-3 text-base font-semibold text-ink hover:text-brand hover:underline"
+              >
+                Onam vs {o.shortName}
+              </Link>
             </li>
           ))}
-        </ol>
-      </section>
+        </ul>
 
-      <section className="mx-auto max-w-[900px] px-5 pt-12 pb-4">
-        <h2 className="text-[27px] font-bold tracking-[-0.5px] text-ink">
-          Where we are not the right choice
-        </h2>
-        <p className="mt-2 max-w-[700px] text-[15px] leading-relaxed text-caption">
-          A comparison page that hides its own limits is marketing, not evaluation. Weigh this one.
-        </p>
-
-        <div className="mt-6 rounded-sm border-l-4 border-medium bg-medium-tint p-6">
-          <h3 className="text-[16px] font-bold text-high">The honest gap</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-high">{c.honestLimit}</p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[900px] px-5 pt-12 pb-6">
-        <div className="rounded-sm border border-line bg-white p-7">
-          <h2 className="text-[21px] font-bold tracking-[-0.3px] text-ink">
-            Do not take our word for any of it
-          </h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-body">
-            Run a scan against one account and tell us whether the attack paths we surface are real.
-            If they are noise, we want to hear that; it is more useful to us than a signature. That
-            is the same offer we make to everyone, and it is the only claim on this page you can
-            check yourself today.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <BrandButton to="/start-free" search={{ from: "/compare" }} size="lg">
-              Scan one account free
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-            {c.platformHref ? (
-              <BrandButton href={c.platformHref} variant="secondary" size="lg">
-                How Onam does it
-              </BrandButton>
-            ) : (
-              <BrandButton
-                href="/resources/blog/wiz-vs-orca-poc-questions"
-                variant="secondary"
-                size="lg"
-              >
-                The full buyer&rsquo;s guide
-              </BrandButton>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[900px] px-5 pb-16">
-        <h2 className="text-[15px] font-bold uppercase tracking-[1.5px] text-caption">
-          Other comparisons
-        </h2>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {others.map((o) => (
-            <Link
-              key={o.slug}
-              to="/compare/$slug"
-              params={{ slug: o.slug }}
-              className="rounded-xl border border-line bg-white px-4 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-            >
-              Onam vs {o.shortName}
-            </Link>
-          ))}
-        </div>
-
-        <p className="mt-6 text-[14px] text-caption">
+        <p className="mt-6 text-sm text-caption">
           Building a shortlist instead?{" "}
-          <Link
-            to="/resources/blog/$slug"
-            params={{ slug: "wiz-alternatives" }}
-            className="text-brand underline"
-          >
+          <Link to="/resources/blog/$slug" params={{ slug: "wiz-alternatives" }} className="ledger-link">
             Wiz alternatives in 2026
           </Link>{" "}
           and{" "}
-          <Link
-            to="/resources/blog/$slug"
-            params={{ slug: "best-cspm-tools" }}
-            className="text-brand underline"
-          >
+          <Link to="/resources/blog/$slug" params={{ slug: "best-cspm-tools" }} className="ledger-link">
             the best CSPM tools in 2026
           </Link>
           , every vendor in its own published words.
         </p>
 
-        <p className="mt-10 border-t border-line pt-5 text-[12.5px] italic leading-relaxed text-caption">
+        <p className="mt-10 border-t border-line pt-5 text-xs italic text-caption">
           Last reviewed {quoted.length > 0 ? quoted[0].accessed : VERIFIED_ON}. Onam&rsquo;s figures
           come from our published fact set.{" "}
           {quoted.length > 0
             ? `Quotations are from ${c.plural ? "each vendor" : c.name}'s own pages on the dates shown.`
             : `Nothing on this page is a claim about ${c.shortName}'s current capabilities.`}{" "}
           If anything here is wrong or out of date, including anything about {who}, tell us at{" "}
-          <a className="text-brand underline" href="mailto:hello@onamsecurity.com">
+          <a className="ledger-link" href="mailto:hello@onamsecurity.com">
             hello@onamsecurity.com
           </a>{" "}
           and we will correct it.
         </p>
-      </section>
+      </Band>
+
+      <OfferBand
+        title="Do not take our word for any of it"
+        line="Run a scan against one account and tell us whether the attack paths we surface are real. If they are noise, we want to hear that; it is more useful to us than a signature. That is the same offer we make to everyone, and it is the only claim on this page you can check yourself today."
+        tertiary={
+          c.platformHref
+            ? { label: "How Onam does it", to: c.platformHref }
+            : { label: "The full buyer\u2019s guide", to: "/resources/blog/wiz-vs-orca-poc-questions" }
+        }
+      />
     </SiteLayout>
   );
 }

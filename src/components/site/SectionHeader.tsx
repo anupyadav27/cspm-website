@@ -1,11 +1,16 @@
-import { cn } from "@/lib/utils";
+/**
+ * SectionHeader: shim over the Field Ledger BandHeading (phase 2 SPEC 1.2), kept until phases 3 to 5 stop importing
+ * it. `eyebrow` becomes the mono rail label above the heading; `gradientWords` is ignored; `align="center"` renders
+ * left-aligned and warns in development.
+ */
+import { BandHeading } from "./ledger/BandHeading";
 
 export function SectionHeader({
   eyebrow,
   title,
   subtitle,
-  align = "left",
-  gradientWords,
+  align,
+  light,
 }: {
   eyebrow?: string;
   title: string;
@@ -14,31 +19,17 @@ export function SectionHeader({
   light?: boolean;
   gradientWords?: string;
 }) {
-  const alignCls = align === "center" ? "text-center mx-auto" : "text-left";
-  const renderTitle = () => {
-    if (!gradientWords) return title;
-    const parts = title.split(gradientWords);
-    return (
-      <>
-        {parts[0]}
-        <span className="">{gradientWords}</span>
-        {parts[1]}
-      </>
-    );
-  };
+  if (align === "center" && import.meta.env?.DEV) {
+    console.warn(`SectionHeader: align="center" is retired (phase 2 SPEC 1.2); rendering left. Title: ${title}`);
+  }
   return (
-    <div className={cn("max-w-3xl", alignCls)}>
+    <div>
       {eyebrow && (
-        <div className="mb-3 text-sm font-semibold text-brand-hover">
+        <p className={`mb-2 font-mono text-xs uppercase tracking-[0.04em] ${light ? "text-on-night-muted" : "text-caption"}`}>
           {eyebrow}
-        </div>
+        </p>
       )}
-      <h2 className="font-display font-bold tracking-tight text-3xl md:text-[38px] leading-[1.1] text-ink">
-        {renderTitle()}
-      </h2>
-      {subtitle && (
-        <p className="mt-4 text-[17px] leading-relaxed text-body">{subtitle}</p>
-      )}
+      <BandHeading title={title} lead={subtitle} onNight={light} />
     </div>
   );
 }

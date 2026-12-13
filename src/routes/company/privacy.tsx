@@ -9,7 +9,7 @@ export const Route = createFileRoute("/company/privacy")({
     seo({
       title: "Privacy Policy | Onam",
       description:
-        "How Onam Security collects, uses, and protects data — including cloud connection metadata, sub-processors, retention, and user rights.",
+        "How Onam Security collects, uses, and protects data, including cloud connection metadata, sub-processors, retention, and user rights.",
       path: "/company/privacy",
     }),
   component: PrivacyPage,
@@ -35,9 +35,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
         <p>We collect three categories of data:</p>
         <ul className="list-disc pl-6 space-y-2 mt-2">
           <li><strong className="text-ink">Account data.</strong> Name, work email, company, and role you provide when creating an account or requesting a demo.</li>
-          <li><strong className="text-ink">Cloud configuration metadata.</strong> Onam reads configuration metadata from the cloud accounts you connect — for example, IAM policy documents, resource tags, security-group rules, and encryption settings. Onam does not read data-plane content (the objects inside your S3 buckets, the rows in your databases, or the payloads in your queues), except where you adopt Onam's data security posture management (DSPM) content scanning by deploying the DSPM scanner in your own cloud account or the on-premises collector; only then does DSPM read data contents. Everything else Onam does is read-only and does not read data contents.</li>
-          <li><strong className="text-ink">Product usage data.</strong> Basic telemetry about how the Onam UI is used — page views, feature interactions, error events — used to improve the product.</li>
-          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used — pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="text-brand font-semibold hover:underline">Cookies and website analytics</a>.</li>
+          <li><strong className="text-ink">Cloud configuration metadata.</strong> Onam reads configuration metadata from the cloud accounts you connect, for example, IAM policy documents, resource tags, security-group rules, and encryption settings. Onam does not read data-plane content (the objects inside your S3 buckets, the rows in your databases, or the payloads in your queues), except where you adopt Onam's data security posture management (DSPM) content scanning by deploying the DSPM scanner in your own cloud account or the on-premises collector; only then does DSPM read data contents. Everything else Onam does is read-only and does not read data contents.</li>
+          <li><strong className="text-ink">Product usage data.</strong> Basic telemetry about how the Onam UI is used (page views, feature interactions, error events), used to improve the product.</li>
+          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used: pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="ledger-link font-semibold">Cookies and website analytics</a>.</li>
         </ul>
       </>
     ),
@@ -57,13 +57,19 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          This website uses Google Analytics 4 to understand which pages are useful — which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
+          This website uses Google Analytics 4 to understand which pages are useful: which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
         </p>
         <p className="mt-2">
-          <strong className="text-ink">It does not load unless you accept it.</strong> On your first visit you are asked to accept or decline, and nothing analytics-related is requested or stored before you answer. Declining is a single click, the same as accepting. If you decline, no Google Analytics script is loaded, no cookies are set, and the site works exactly as it otherwise would. Your choice is remembered in your browser's local storage, so you are not asked again.
+          The cookie notice on this website reads: &ldquo;We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing loads. Change your mind any time in Cookie settings.&rdquo;
         </p>
         <p className="mt-2">
-          To change your mind, clear this site's local storage and cookies in your browser settings — the choice will be offered again on your next visit. This website sets no advertising, remarketing, or cross-site tracking cookies.
+          <strong className="text-ink">It does not load unless you accept it.</strong> On your first visit you are asked to accept or decline, and nothing analytics-related is requested or stored before you answer. Declining is a single click, the same as accepting. If you decline, no Google Analytics script is loaded, no cookies are set, and the site works exactly as it otherwise would. Your choice is remembered in your browser's local storage, with the date you made it, and you are asked again after 12 months.
+        </p>
+        <p className="mt-2">
+          To change your mind at any time, use <strong className="text-ink">Cookie settings</strong> at the foot of every page: it shows your current choice and lets you accept or decline again. If you decline after accepting, Google Analytics stops for this site and its cookies are removed. This website sets no advertising, remarketing, or cross-site tracking cookies.
+        </p>
+        <p className="mt-2">
+          <strong className="text-ink">Videos.</strong> Some pages show a video hosted on YouTube, a Google service. Until you press Play, the page shows only a cover image served from this website and nothing is requested from YouTube or Google. Pressing Play loads the video from youtube-nocookie.com, and from then on YouTube (Google) may set cookies and receive your IP address under Google's own privacy policy. Playing a video does not depend on your analytics choice.
         </p>
       </>
     ),
@@ -74,10 +80,10 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          When you connect a cloud account to Onam, we store the identifiers required to authenticate to that account — for example, role ARNs and service-principal IDs. For AWS we store no secret: Onam assumes a role you create. Where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, encrypted with AWS KMS.
+          When you connect a cloud account to Onam, we store the identifiers required to authenticate to that account, for example, role ARNs and service-principal IDs. For AWS we store no secret: Onam assumes a role you create. Where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, encrypted with AWS KMS.
         </p>
         <p className="mt-2">
-          Posture scanning uses read-only permissions. If you enable agentless workload scanning, the onboarding template creates scan resources inside your own account, and those resources can create and delete short-lived snapshots and scan machines; Onam&rsquo;s own role can only start that workflow. Details are on our <a href="/trust#cloud-access" className="text-brand font-semibold hover:underline">Trust Center</a>.
+          Posture scanning uses read-only permissions. If you enable agentless workload scanning, the onboarding template creates scan resources inside your own account, and those resources can create and delete short-lived snapshots and scan machines; Onam&rsquo;s own role can only start that workflow. Details are on our <a href="/trust#cloud-access" className="ledger-link font-semibold">Trust Center</a>.
         </p>
       </>
     ),
@@ -87,7 +93,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Sub-processors",
     body: (
       <>
-        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and — for visitors to this website who consent to analytics — Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.</p>
+        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and, for visitors to this website who consent to analytics, Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
       </>
     ),
   },
@@ -96,7 +102,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Data retention",
     body: (
       <>
-        <p>Findings and configuration snapshots are retained per the plan you're on — 30 days on Free, 1 year on Pro, and custom retention on Enterprise. Account data is retained while your account is active and deleted or anonymised within 90 days of account closure, subject to legal-hold obligations.</p>
+        <p>Findings and configuration snapshots are retained per the plan you're on: 30 days on Free, 1 year on Pro, and custom retention on Enterprise. Account data is retained while your account is active and deleted or anonymised within 90 days of account closure, subject to legal-hold obligations.</p>
       </>
     ),
   },
@@ -105,7 +111,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Your rights",
     body: (
       <>
-        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
+        {/* TODO(owner): add the grievance officer's name and contact required under India's Digital Personal Data
+            Protection Act, 2023. Left blank on purpose: the address must come from the owner, not be invented. */}
+        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
       </>
     ),
   },
@@ -113,7 +121,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     id: "security",
     title: "Security",
     body: (
-      <p>We implement administrative, technical, and physical safeguards designed to protect the data we hold. See our <a href="/trust" className="text-brand font-semibold hover:underline">Trust Center</a> for details on encryption, access, sub-processors and vulnerability disclosure.</p>
+      <p>We implement administrative, technical, and physical safeguards designed to protect the data we hold. See our <a href="/trust" className="ledger-link font-semibold">Trust Center</a> for details on encryption, access, sub-processors and vulnerability disclosure.</p>
     ),
   },
   {
@@ -127,7 +135,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about this policy or your data can be sent to{" "}
-        <a href="mailto:hello@onamsecurity.com" className="text-brand font-semibold hover:underline">hello@onamsecurity.com</a>.
+        <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.
       </p>
     ),
   },
@@ -139,7 +147,7 @@ function PrivacyPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#63676A" pattern="dots" icon={FileText} className="opacity-70" />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-24 md:pb-16">
-          <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-caption">Legal</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Legal</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Privacy Policy
           </h1>
@@ -151,8 +159,8 @@ function PrivacyPage() {
         <div className="max-w-4xl mx-auto px-6 grid lg:grid-cols-[220px_1fr] gap-10">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <div className="text-[12px] uppercase tracking-widest font-bold text-caption mb-3">On this page</div>
-              <nav className="space-y-1.5">
+              <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-3">On this page</div>
+              <nav aria-label="On this page" className="space-y-1.5">
                 {sections.map((s) => (
                   <a key={s.id} href={`#${s.id}`} className="block text-sm text-body hover:text-brand transition">
                     {s.title}

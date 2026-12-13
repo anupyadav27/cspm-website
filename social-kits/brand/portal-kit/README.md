@@ -1,56 +1,46 @@
-# Onam Security — Portal Brand Kit ("True North")
+# Onam Security: portal brand kit (compass mark)
 
-Rebrand handoff for the Onam console (`cspm-portal` / `/ui` app). The marketing site
-(www.onamsecurity.com) shipped this identity on 2026-07-29 — the portal must match.
+Hand-off for the Onam console (`cspm-portal` / `/ui` app). **Owner decision, 13 Dec 2026: the compass
+dial replaces the old "True North" star everywhere.** Every file here is copied from the master logo pack
+(`marketing/onam-assets/brand-rollout-2026-12/logo-pack/`); its `BRAND-USAGE.md` is the rule book.
+File names are unchanged so existing imports keep working.
 
 ## The identity
 
-- **Mark**: four-point compass star. Two-tone: vertical navy `#082869`, horizontal blue
-  `#2563EB`, white center dot. Never the old multicolor O-N-A-M letters, never the old
-  blue shield.
-- **Wordmark**: "Onam Security" — "Onam" weight 800, "Security" weight 600.
-  On light backgrounds: **blue `#2563EB` on white**. On dark: white `#F2F6FC` with
-  "Security" at `#9FB0CB`, star switches to the dark variant (`#E9EFFA` / `#6AA2FF`).
-- **Font**: Plus Jakarta Sans (Google Fonts). Fallback: Inter, system-ui.
+- **Mark**: compass dial. Ring, four short ticks, one needle: north half solid, south half outlined.
+  Teal `#0B5C63` on paper or white; teal on night `#7CC7C4` on dark grounds. Under 20 px use the small
+  drawing (`OnamMark` switches automatically).
+- **Lockup**: mark + "Onam" + small tracked "SECURITY", outlined to paths (Newsreader). Never set the
+  wordmark in live type.
+- The compass is the company's mark only. Onam AI keeps its own agent mark.
 
 ## Files
 
-| File | Use |
-|---|---|
-| `OnamLogo.tsx` | Drop-in React component — `<OnamLogo variant="dark"/>` for the console header/sidebar, `<OnamMark/>` for icon-only spots. Zero dependencies. |
-| `logo-mark.svg` / `logo-mark-dark.svg` / `logo-mark-mono-white.svg` | Vector mark: light bg / dark bg / single-color white |
-| `lockup-light.png` / `lockup-dark.png` (+ `.svg`) | Full lockup renders — login screen, emails, splash |
-| `favicon.svg` | Star on white disc — replace the portal favicon with this exact file |
-| `logo-512.png`, `logo-112.png` | Square raster logo (white bg) — manifest icons, admin metadata |
-| `apple-touch-icon.png` | 180×180, white star on brand blue |
-| `avatar-blue-400.png` | Square avatar (white star on blue) — in-app default org avatar if needed |
-| `logo-mark-512.png`, `logo-mark-dark-512.png` | High-res transparent mark renders |
+| File | Use | Pack source |
+|---|---|---|
+| `OnamLogo.tsx` | `<OnamLogo variant="dark"/>` for the console header, `<OnamMark/>` for icon-only spots. Zero dependencies | `svg/` |
+| `logo-mark.svg` / `logo-mark-dark.svg` / `logo-mark-mono-white.svg` | vector mark: light / dark / single-colour white | `svg/onam-mark-{light,dark,white}.svg` |
+| `lockup-light.svg` / `lockup-dark.svg` | Onam Security lockup, transparent | `svg/onam-security-lockup-{light,dark}.svg` |
+| `lockup-light.png` / `lockup-dark.png` | 1000x200 renders on white / night | rendered from the lockup SVGs |
+| `favicon.svg`, `favicon.ico` | portal favicon | `favicon/` |
+| `apple-touch-icon.png` | 180x180 app icon | `favicon/apple-touch-icon.png` |
+| `logo-512.png`, `logo-112.png` | square app icon on paper (manifest, admin metadata) | `favicon/icon-512.png`; 112 rendered from it |
+| `logo-mark-512.png`, `logo-mark-dark-512.png` | transparent mark | `png/mark/onam-mark-{light,dark}-512.png` |
+| `avatar-blue-400.png` | default org avatar (compass on paper; no longer blue) | `social/onam-avatar-light-400.png` |
 
 ## Implementation checklist for the portal
 
-1. **Favicon**: ship both `favicon.svg` and `favicon.ico` from this kit and link them:
-   `<link rel="icon" href="/favicon.ico" sizes="48x48">` then
-   `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`. Don't skip the `.ico` —
-   it is the only icon a browser gets on non-HTML routes (a served PDF, a raw file),
-   so an old `.ico` keeps showing up long after the HTML is fixed. Both use slightly
-   thicker arms than `logo.svg`, which goes muddy below ~24 px.
-2. **App header / sidebar logo**: use `<OnamLogo variant="dark" />` (console is dark-themed). Icon-only collapsed sidebar: `<OnamMark variant="dark" size={22} />`.
-3. **Login page**: `lockup-dark.png` (or the component at `fontSize≈24, markSize≈30`).
-4. **Loading / splash screens**: `logo-mark-mono-white.svg` or `<OnamMark variant="mono" />`.
-5. **Browser tab title**: keep "Onam Security" naming as-is.
-6. **PWA manifest** (if any): icons → `logo-512.png` / `logo-112.png`, `theme_color: "#2563EB"`.
-7. **Emails / PDF reports** (if the engine sends them): header → `lockup-light.png` on white.
-8. **Remove old assets**: any multicolor ONAM wordmark, 4-color compass, or blue shield
-   images shipped with the portal. Search for hex `#E32D25`, `#F2AF04`, `#05A052`
-   in logo contexts (these were the old logo letter colors — they remain valid as
-   severity/status colors elsewhere; only remove them from brand marks).
-9. **Font**: if Plus Jakarta Sans isn't already loaded, add
-   `https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap`
-   (or self-host). Only needed for the wordmark if using the component.
+1. Favicon: ship `favicon.ico` and `favicon.svg` and link both
+   (`<link rel="icon" href="/favicon.ico" sizes="48x48">`, then the SVG). The `.ico` is the only icon a
+   browser gets on non-HTML routes.
+2. Header / sidebar: `<OnamLogo variant="dark" />` on the dark console; collapsed sidebar
+   `<OnamMark variant="dark" size={22} />`.
+3. Login page: `lockup-dark.png` or the component.
+4. PWA manifest: `logo-512.png` / `logo-112.png`, `theme_color: "#0B5C63"`.
+5. Remove every old star asset (`#082869` / `#2563EB` four-point star).
 
-## Rules
+## Rules (from the pack)
 
-- Min mark size 14 px; below that use nothing rather than a blurry star.
-- Clear space around the lockup ≥ the star's width ÷ 2.
-- Don't recolor, rotate, outline, or add effects to the mark.
-- Don't set the wordmark in any other font or weight combination.
+- Clear space on every side: one quarter of the mark's height.
+- Minimum: mark 16 px (small drawing under 20 px); Onam Security lockup at a 28 px mark.
+- Do not recolour, rotate, outline, add effects, or put the mark in a badge.

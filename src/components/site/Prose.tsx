@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { ScrollRegion, scrollRegion } from "./ledger/ScrollRegion";
 import { SummaryCard, parseCardRows } from "./blocks/SummaryCard";
 import { FlowDiagram, parseFlow } from "./blocks/FlowDiagram";
 import { CoverageMatrix, parseMatrix } from "./blocks/CoverageMatrix";
@@ -18,6 +19,9 @@ import { NextQuestions } from "./explainers/NextQuestions";
 import { Switchboard } from "./explainers/Switchboard";
 import { GuardrailXray } from "./explainers/GuardrailXray";
 import { ReachRings } from "./explainers/ReachRings";
+import imageSizes from "@/data/image-sizes.json";
+
+const IMAGE_SIZES: Record<string, number[] | undefined> = imageSizes;
 
 // Ultra-small "markdown-ish" renderer for our in-house doc/blog copy.
 // Supports: ## headings, ### headings, paragraphs, - lists, 1. lists, > callouts,
@@ -158,7 +162,12 @@ function renderInline(text: string): ReactNode[] {
       nodes.push(<em key={key++} className="italic">{renderInline(tok.slice(1, -1))}</em>);
     } else {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
-      if (mm) nodes.push(<a key={key++} href={mm[2]} className="text-brand hover:underline">{renderInline(mm[1])}</a>);
+      if (mm)
+        nodes.push(
+          <a key={key++} href={mm[2]} className="ledger-link">
+            {renderInline(mm[1])}
+          </a>,
+        );
     }
     last = m.index + tok.length;
   }
@@ -332,22 +341,40 @@ export function extractHeadings(src: string): { text: string; id: string }[] {
 
 export function Prose({ source }: { source: string }) {
   const blocks = parse(source);
+  // Scroll-region names (B3, SPEC 7.3): a table or code block is named by the nearest heading above it (else
+  // "Table" or a numbered "Code sample"); a repeated name gets its number appended, so no two regions share a
+  // label even when a page renders more than one Prose body.
+  const regionNames = new Map<object, string>();
+  const used = new Map<string, number>();
+  let lastHeading = "";
+  let codeCount = 0;
+  for (const blk of blocks) {
+    if (blk.kind === "h2" || blk.kind === "h3") lastHeading = plainText(blk.text).trim();
+    let name = "";
+    if (blk.kind === "code") name = lastHeading ? `Code: ${lastHeading}` : `Code sample ${++codeCount}`;
+    else if (blk.kind === "table") name = lastHeading || "Table";
+    if (!name) continue;
+    const seen = (used.get(name) ?? 0) + 1;
+    used.set(name, seen);
+    regionNames.set(blk, seen > 1 ? `${name} (${seen})` : name);
+  }
+  const regionName = (blk: object) => regionNames.get(blk) ?? "Table";
   return (
-    <div className="max-w-none">
+    <div className="ledger-prose max-w-none">
       {blocks.map((b, i) => {
         switch (b.kind) {
           case "directive":
             return renderDirective(b, i);
           case "h2":
             return (
-              <h2 key={i} id={slugifyHeading(b.text)} className="font-display font-semibold text-2xl md:text-[28px] tracking-tight text-ink mt-12 mb-4 scroll-mt-24">
+              <h2 key={i} id={slugifyHeading(b.text)} className="font-display font-semibold text-2xl md:text-2xl tracking-tight text-ink mt-12 mb-4 scroll-mt-24">
                 {b.text}
               </h2>
             );
           case "h3":
-            return <h3 key={i} className="font-display font-bold text-lg text-ink mt-8 mb-3">{b.text}</h3>;
+            return <h3 key={i} className="font-display font-semibold text-lg text-ink mt-8 mb-3">{b.text}</h3>;
           case "p":
-            return <p key={i} className="text-[16px] leading-[1.75] text-ink mb-5">{renderInline(b.text)}</p>;
+            return <p key={i} className="text-base leading-[1.75] text-ink mb-5">{renderInline(b.text)}</p>;
           case "ul":
             return (
               <ul key={i} className="list-disc pl-6 mb-6 space-y-2 text-ink">
@@ -369,9 +396,12 @@ export function Prose({ source }: { source: string }) {
                   src={b.src}
                   alt={b.alt}
                   loading="lazy"
-                  className="w-full rounded-xl border border-line bg-white"
+                  // Intrinsic size reserves the space before the image loads (no CLS); see image-sizes.json.
+                  width={IMAGE_SIZES[b.src]?.[0]}
+                  height={IMAGE_SIZES[b.src]?.[1]}
+                  className="h-auto w-full rounded-xl border border-line bg-white"
                 />
-                {b.alt && <figcaption className="mt-2.5 text-center text-[13px] text-caption">{b.alt}</figcaption>}
+                {b.alt && <figcaption className="mt-2.5 text-center text-sm text-caption">{b.alt}</figcaption>}
               </figure>
             );
           case "quote":
@@ -382,19 +412,33 @@ export function Prose({ source }: { source: string }) {
             );
           case "code":
             return (
-              <pre key={i} className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-[13px] leading-[1.6] font-mono">
+              <pre
+                key={i}
+                {...scrollRegion(regionName(b))}
+                className="my-6 rounded-xl bg-night text-on-night p-4 overflow-x-auto text-sm leading-[1.6] font-mono"
+              >
                 <code>{b.text}</code>
               </pre>
             );
           case "table":
             return (
-              <div key={i} className="my-6 overflow-x-auto">
+              <ScrollRegion key={i} label={regionName(b)} className="my-6">
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr>
-                      {b.rows[0]?.map((c, j) => (
-                        <th key={j} className="text-left font-semibold text-ink border-b border-line px-3 py-2 bg-surface">{renderInline(c)}</th>
-                      ))}
+                      {b.rows[0]?.map((c, j) =>
+                        c.trim() ? (
+                          <th
+                            key={j}
+                            className="text-left font-semibold text-ink border-b border-line px-3 py-2 bg-surface"
+                          >
+                            {renderInline(c)}
+                          </th>
+                        ) : (
+                          // An empty corner cell is not a header (axe empty-table-header, QA-UI finding 5).
+                          <td key={j} className="border-b border-line px-3 py-2 bg-surface" />
+                        ),
+                      )}
                     </tr>
                   </thead>
                   <tbody>
@@ -407,7 +451,7 @@ export function Prose({ source }: { source: string }) {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             );
         }
       })}

@@ -324,11 +324,11 @@ export function ProductDemo({
           <div role="img" aria-label={`Recreation of the Onam console with sample data: ${clip.title}. ${clip.sub}`}>
             <div aria-hidden="true">
               {/* key resets the animation on tab change so it plays from t=0 */}
-              <ConsoleStage key={clip.key} clip={clip} />
+              <ConsoleStage key={clip.key} clip={clip} compact={compact} />
             </div>
           </div>
         </div>
-        <p className="mt-3 text-center text-[13px] text-caption">
+        <p className="mt-3 text-center text-sm text-caption">
           Recreation of the console with sample data, not a capture. Layout and figures are illustrative.
         </p>
 
@@ -356,7 +356,7 @@ export function DemoVideos() {
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-line bg-white px-4 py-2.5 min-w-[120px]">
-      <div className="text-[12px] uppercase tracking-widest font-semibold text-caption">{label}</div>
+      <div className="text-xs uppercase tracking-widest font-semibold text-caption">{label}</div>
       <div className="font-display font-semibold text-ink text-base leading-tight mt-0.5">{value}</div>
     </div>
   );
@@ -401,14 +401,14 @@ const NAV_GROUPS: { group?: string; items: { key: string; label: string; sub?: s
 
 function ConsoleSidebar({ active }: { active: string }) {
   return (
-    <div className="hidden md:flex flex-col border-r border-line bg-surface w-[188px] shrink-0">
+    <div className="hidden md:flex flex-col overflow-hidden border-r border-line bg-surface w-[188px] shrink-0">
       {/* Logo: the current mark and wordmark (Logo.tsx), not the retired four-colour ONAM */}
       <div className="flex items-center gap-1.5 px-4 pt-4 pb-3">
         <CompassMark size={14} />
         <span className="font-display font-semibold text-[15px] tracking-tight leading-none" style={{ color: "#084A50" }}>
           Onam
         </span>
-        <span className="font-display font-bold uppercase text-[7px] leading-none mt-[3px]" style={{ color: "#16191A", letterSpacing: "0.22em" }}>
+        <span className="font-display font-semibold uppercase text-[7px] leading-none mt-[3px]" style={{ color: "#16191A", letterSpacing: "0.22em" }}>
           Security
         </span>
       </div>
@@ -418,7 +418,7 @@ function ConsoleSidebar({ active }: { active: string }) {
         {NAV_GROUPS.map((g, gi) => (
           <div key={gi} className="mb-1">
             {g.group && (
-              <div className="px-2 pt-2 pb-1 text-[8px] font-bold uppercase tracking-[0.14em] text-caption">
+              <div className="px-2 pt-2 pb-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-caption">
                 {g.group}
               </div>
             )}
@@ -430,7 +430,7 @@ function ConsoleSidebar({ active }: { active: string }) {
                   key={it.key}
                   className={cn(
                     "flex items-center gap-2 px-2 py-[5px] rounded-lg",
-                    isActive ? "bg-brand-tint" : "opacity-80",
+                    isActive ? "bg-brand-tint" : "",
                   )}
                 >
                   <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-brand" : "text-caption")} />
@@ -449,7 +449,7 @@ function ConsoleSidebar({ active }: { active: string }) {
 
       {/* User */}
       <div className="flex items-center gap-2 px-3 py-3 border-t border-line">
-        <div className="w-6 h-6 rounded-full bg-brand text-white grid place-items-center text-[9px] font-bold">OS</div>
+        <div className="w-6 h-6 rounded-full bg-brand text-white grid place-items-center text-[9px] font-semibold">OS</div>
         <div className="min-w-0">
           <div className="text-[10px] font-semibold text-ink leading-tight truncate">Onam Admin</div>
           <div className="text-[8px] text-caption leading-tight">Security Admin</div>
@@ -472,7 +472,7 @@ function pillToneCls(tone: PillTone) {
 function ConsoleTopbar({ page }: { page: Clip["page"] }) {
   return (
     <div className="flex items-center gap-3 px-4 md:px-5 h-12 border-b border-line bg-white shrink-0">
-      <div className="font-display font-bold text-ink text-sm md:text-[15px]">{page.title}</div>
+      <div className="font-display font-semibold text-ink text-sm md:text-[15px]">{page.title}</div>
       <div className="flex gap-1.5">
         {page.chips?.map((c, idx) => (
           <span key={idx} className={cn("hidden sm:inline-flex items-center px-2 py-0.5 rounded-sm border text-[10px] font-semibold", pillToneCls(c.tone))}>
@@ -491,7 +491,7 @@ function ConsoleTopbar({ page }: { page: Clip["page"] }) {
   );
 }
 
-function ConsoleStage({ clip }: { clip: Clip }) {
+function ConsoleStage({ clip, compact = false }: { clip: Clip; compact?: boolean }) {
   const Stage = STAGES[clip.key];
   // Drop-in real screen recording when videoSrc is provided
   if (clip.videoSrc) {
@@ -507,7 +507,14 @@ function ConsoleStage({ clip }: { clip: Clip }) {
     );
   }
   return (
-    <div className="flex aspect-[4/3] sm:aspect-[16/10] bg-white">
+    // Phase 2 round 2 (creative director C7): compact stages are cropped to their content from 1024 px (16:7 rather
+    // than 16:10), so the console does not show large empty panes; overflow is clipped like a screenshot crop.
+    <div
+      className={cn(
+        "flex aspect-[4/3] overflow-hidden bg-white sm:aspect-[16/10]",
+        compact && "lg:aspect-[16/7]",
+      )}
+    >
       <ConsoleSidebar active={clip.nav} />
       <div className="flex-1 min-w-0 flex flex-col bg-surface">
         <ConsoleTopbar page={clip.page} />
@@ -604,7 +611,7 @@ function DashboardAnimation({ duration }: { duration: number }) {
       <div className="flex-1 min-h-0 grid grid-cols-2 lg:grid-cols-[1fr_1fr_1.15fr] gap-2.5">
         {/* Engine status */}
         <div className="rounded-xl bg-white border border-line p-3 overflow-hidden">
-          <div className="text-[10px] font-bold text-ink mb-2">Engine Status</div>
+          <div className="text-[10px] font-semibold text-ink mb-2">Engine Status</div>
           <div className="grid grid-cols-3 gap-1.5">
             {ENGINES.map((e, idx) => {
               const on = idx < enginesOn;
@@ -621,7 +628,7 @@ function DashboardAnimation({ duration }: { duration: number }) {
 
         {/* Finding severity */}
         <div className="rounded-xl bg-white border border-line p-3 overflow-hidden">
-          <div className="text-[10px] font-bold text-ink mb-2">Finding Severity</div>
+          <div className="text-[10px] font-semibold text-ink mb-2">Finding Severity</div>
           <div className="flex flex-col gap-2">
             {SEVERITY_BARS.map((s) => (
               <div key={s.label}>
@@ -639,7 +646,7 @@ function DashboardAnimation({ duration }: { duration: number }) {
 
         {/* Top critical findings */}
         <div className="rounded-xl bg-white border border-line p-3 overflow-hidden col-span-2 lg:col-span-1">
-          <div className="text-[10px] font-bold text-ink mb-1.5">Top Critical Findings</div>
+          <div className="text-[10px] font-semibold text-ink mb-1.5">Top Critical Findings</div>
           <div>
             {TOP_FINDINGS.slice(0, findingsVisible).map((f, idx) => (
               <div key={idx} className="flex items-center gap-2 py-[5px] border-b border-line last:border-b-0 animate-[fade-in_.3s_ease-out_both]">
@@ -665,16 +672,16 @@ function DashboardAnimation({ duration }: { duration: number }) {
         {CLOUDS.map((c, idx) => {
           const on = idx < cloudsVisible;
           return (
-            <div key={c.name} className={cn("rounded-xl bg-white border border-line px-3 py-2 flex items-center gap-2 transition-opacity", on ? "opacity-100" : "opacity-40")}>
-              <div className="w-6 h-6 rounded-lg grid place-items-center text-[10px] font-bold text-white shrink-0" style={{ background: c.color }}>
+            <div key={c.name} className={cn("rounded-xl bg-white border border-line px-3 py-2 flex items-center gap-2 transition-opacity", on ? "" : "border-dashed")}>
+              <div className="w-6 h-6 rounded-lg grid place-items-center text-[10px] font-semibold text-white shrink-0" style={{ background: c.color }}>
                 {c.letter}
               </div>
               <div className="min-w-0 flex-1 hidden sm:block">
-                <div className="text-[10px] font-bold text-ink leading-tight">{c.name}</div>
+                <div className="text-[10px] font-semibold text-ink leading-tight">{c.name}</div>
                 <div className="text-[8px] text-caption">{c.assets}</div>
               </div>
               {on && (
-                <span className="text-[8px] font-bold text-pass bg-pass-tint border border-line rounded-sm px-1.5 py-0.5 animate-[fade-in_.3s_ease-out_both]">
+                <span className="text-[8px] font-semibold text-pass bg-pass-tint border border-line rounded-sm px-1.5 py-0.5 animate-[fade-in_.3s_ease-out_both]">
                   Connected
                 </span>
               )}
@@ -717,7 +724,7 @@ function ScanAnimation({ duration }: { duration: number }) {
     <div className="absolute inset-0 p-3 md:p-4 flex flex-col gap-2.5">
       {/* Filter pills + live counter */}
       <div className="flex items-center gap-1.5 flex-wrap">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-night text-white text-[9px] font-bold tabular-nums">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-night text-white text-[9px] font-semibold tabular-nums">
           All {total.toLocaleString()}
         </span>
         <span className="inline-flex items-center px-2.5 py-1 rounded-sm border text-[9px] font-semibold tabular-nums" style={{ background: "#FBECE9", color: "#B42318", borderColor: "#F4978E" }}>
@@ -744,7 +751,7 @@ function ScanAnimation({ duration }: { duration: number }) {
 
       {/* Alerts table */}
       <div className="flex-1 min-h-0 rounded-xl border border-line bg-white overflow-hidden flex flex-col">
-        <div className="grid grid-cols-[74px_1fr_auto] md:grid-cols-[80px_1.6fr_1fr_110px_44px_72px] items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-bold uppercase tracking-wider text-caption">
+        <div className="grid grid-cols-[74px_1fr_auto] md:grid-cols-[80px_1.6fr_1fr_110px_44px_72px] items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-semibold uppercase tracking-wider text-caption">
           <span>Severity</span><span>Finding</span><span className="hidden md:block">Resource</span><span className="hidden md:block">Engine</span><span className="hidden md:block">Age</span><span className="text-right md:text-left">Status</span>
         </div>
         <div className="flex-1 overflow-hidden">
@@ -752,7 +759,7 @@ function ScanAnimation({ duration }: { duration: number }) {
             const s = SEV_CHIP[r.sev];
             return (
               <div key={idx} className="grid grid-cols-[74px_1fr_auto] md:grid-cols-[80px_1.6fr_1fr_110px_44px_72px] items-center gap-2 px-3 py-[7px] border-b border-line last:border-b-0 animate-[fade-in_.3s_ease-out_both]">
-                <span className="inline-flex w-fit items-center px-1.5 py-0.5 rounded text-[8px] font-bold border" style={{ background: s.bg, color: s.color, borderColor: s.border }}>
+                <span className="inline-flex w-fit items-center px-1.5 py-0.5 rounded text-[8px] font-semibold border" style={{ background: s.bg, color: s.color, borderColor: s.border }}>
                   {r.sev}
                 </span>
                 <span className="text-[10px] font-medium text-ink truncate">{r.title}</span>
@@ -825,13 +832,13 @@ function OnboardAnimation({ duration }: { duration: number }) {
                 "rounded-xl border p-3 transition-all",
                 done ? "border-line bg-pass-tint"
                   : active ? "border-brand bg-brand-tint "
-                  : "border-line bg-surface opacity-70",
+                  : "border-line bg-surface",
               )}
             >
               <div className="flex items-center gap-2">
                 <div
                   className={cn(
-                    "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0",
+                    "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0",
                     done ? "bg-pass text-white"
                       : active ? "bg-brand text-white"
                       : "bg-white border border-line text-caption",
@@ -921,15 +928,15 @@ function AttackPathAnimation({ duration }: { duration: number }) {
     <div className="absolute inset-0 flex">
       {/* Paths list */}
       <div className="hidden lg:flex flex-col w-[218px] shrink-0 border-r border-line bg-white">
-        <div className="px-3 py-2 text-[8px] font-bold uppercase tracking-wider text-caption border-b border-line">
+        <div className="px-3 py-2 text-[8px] font-semibold uppercase tracking-wider text-caption border-b border-line">
           3 Attack Paths
         </div>
         {PATHS.slice(0, pathsVisible).map((p, idx) => (
           <div key={idx} className={cn("px-3 py-2.5 border-b border-line animate-[fade-in_.3s_ease-out_both]", idx === 0 && "bg-brand-tint border-l-2 border-l-brand")}>
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[10px] font-bold text-ink truncate">{p.title}</span>
+              <span className="text-[10px] font-semibold text-ink truncate">{p.title}</span>
               <span className={cn(
-                "shrink-0 px-1.5 py-0.5 rounded text-[7.5px] font-bold border",
+                "shrink-0 px-1.5 py-0.5 rounded text-[7.5px] font-semibold border",
                 p.sev === "Critical" ? "bg-critical-tint text-critical border-line" : "bg-medium-tint text-medium border-line",
               )}>
                 {p.sev}
@@ -1035,7 +1042,7 @@ function AttackPathAnimation({ duration }: { duration: number }) {
             detailOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none",
           )}
         >
-          <div className="text-[10px] font-bold text-ink pb-1.5 border-b border-line">Path Detail: EC2 → S3</div>
+          <div className="text-[10px] font-semibold text-ink pb-1.5 border-b border-line">Path Detail: EC2 → S3</div>
           {[
             ["MITRE ATT&CK", "T1552.005 · Credentials from APIs"],
             ["Hops", "4 (EC2 → IMDSv1 → IAM → S3)"],
@@ -1088,9 +1095,9 @@ function ComplianceAnimation({ duration }: { duration: number }) {
           const on = idx < cardsVisible;
           const pct = Math.round(f.pct * (on ? pctT : 0));
           return (
-            <div key={f.name} className={cn("rounded-xl bg-white border border-line px-3 py-2.5 transition-opacity", on ? "opacity-100" : "opacity-35")}>
+            <div key={f.name} className={cn("rounded-xl bg-white border border-line px-3 py-2.5 transition-opacity", on ? "" : "border-dashed")}>
               <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[10px] font-bold text-ink truncate">{f.name}</div>
+                <div className="text-[10px] font-semibold text-ink truncate">{f.name}</div>
                 <div className="font-display font-semibold text-base md:text-lg tabular-nums" style={{ color: f.color }}>{pct}%</div>
               </div>
               <div className="mt-1.5 h-[5px] rounded-full bg-paper-2 overflow-hidden">
@@ -1104,7 +1111,7 @@ function ComplianceAnimation({ duration }: { duration: number }) {
 
       {/* Controls table */}
       <div className="flex-1 min-h-0 rounded-xl border border-line bg-white overflow-hidden flex flex-col">
-        <div className="grid grid-cols-[86px_1fr_54px] md:grid-cols-[96px_1.7fr_86px_110px_54px] items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-bold uppercase tracking-wider text-caption">
+        <div className="grid grid-cols-[86px_1fr_54px] md:grid-cols-[96px_1.7fr_86px_110px_54px] items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-semibold uppercase tracking-wider text-caption">
           <span>Control</span><span>Description</span><span className="hidden md:block">Framework</span><span className="hidden md:block">Resource</span><span className="text-right">Status</span>
         </div>
         <div className="flex-1 overflow-hidden">
@@ -1115,7 +1122,7 @@ function ComplianceAnimation({ duration }: { duration: number }) {
               <span className="hidden md:inline-flex w-fit items-center px-1.5 py-0.5 rounded-sm text-[8px] font-semibold bg-brand-tint text-brand border border-line">{r.fw}</span>
               <span className="hidden md:block text-[9px] font-mono text-caption truncate">{r.res}</span>
               <span className={cn(
-                "inline-flex w-fit justify-self-end items-center px-2 py-0.5 rounded text-[8px] font-bold border",
+                "inline-flex w-fit justify-self-end items-center px-2 py-0.5 rounded text-[8px] font-semibold border",
                 r.pass ? "bg-pass-tint text-pass border-line" : "bg-critical-tint text-critical border-line",
               )}>
                 {r.pass ? "PASS" : "FAIL"}
@@ -1167,7 +1174,7 @@ function CellView({ c }: { c: Cell }) {
         <span className="h-[4px] w-7 rounded-full bg-paper-2 overflow-hidden shrink-0">
           <span className="block h-full rounded-sm" style={{ width: `${Math.min(100, Number(c.t))}%`, background: c.color }} />
         </span>
-        <span className="text-[9px] font-bold tabular-nums" style={{ color: c.color }}>{c.t}</span>
+        <span className="text-[9px] font-semibold tabular-nums" style={{ color: c.color }}>{c.t}</span>
       </span>
     );
   }
@@ -1202,7 +1209,7 @@ function KpiScreen({ config, duration }: { config: KpiScreenConfig; duration: nu
       {/* Table */}
       <div className="flex-1 min-h-0 rounded-xl border border-line bg-white overflow-hidden flex flex-col">
         <div
-          className="hidden md:grid items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-bold uppercase tracking-wider text-caption"
+          className="hidden md:grid items-center gap-2 px-3 py-1.5 bg-surface border-b border-line text-[8px] font-semibold uppercase tracking-wider text-caption"
           style={{ gridTemplateColumns: config.grid }}
         >
           {config.columns.map((c) => <span key={c}>{c}</span>)}
@@ -1423,7 +1430,7 @@ function RiskAnimation({ duration }: { duration: number }) {
       <div className="flex-1 min-h-0 grid lg:grid-cols-[1.5fr_1fr] gap-2.5">
         {/* Scenarios */}
         <div className="rounded-xl bg-white border border-line p-3 overflow-hidden">
-          <div className="text-[10px] font-bold text-ink mb-2">
+          <div className="text-[10px] font-semibold text-ink mb-2">
             Top Risk Scenarios (FAIR-style)
           </div>
           <div className="flex flex-col gap-[7px]">
@@ -1431,7 +1438,7 @@ function RiskAnimation({ duration }: { duration: number }) {
               <div key={s.name} className="animate-[fade-in_.3s_ease-out_both]">
                 <div className="flex items-center justify-between gap-2 text-[9px]">
                   <span className="font-semibold text-ink truncate">{s.name}</span>
-                  <span className="font-bold tabular-nums shrink-0" style={{ color: s.color }}>{s.range}</span>
+                  <span className="font-semibold tabular-nums shrink-0" style={{ color: s.color }}>{s.range}</span>
                 </div>
                 <div className="mt-1 h-[4px] rounded-full bg-paper-2 overflow-hidden">
                   <div className="h-full rounded-sm" style={{ width: `${s.pct * barT}%`, background: s.color, transition: "width .1s linear" }} />
@@ -1444,17 +1451,17 @@ function RiskAnimation({ duration }: { duration: number }) {
         {/* Crown jewels + action */}
         <div className="hidden lg:flex flex-col gap-2 overflow-hidden">
           <div className="rounded-xl bg-white border border-line p-3 flex-1">
-            <div className="text-[10px] font-bold text-ink mb-1.5">Crown Jewels</div>
+            <div className="text-[10px] font-semibold text-ink mb-1.5">Crown Jewels</div>
             {CROWN_JEWELS.slice(0, jewelsVisible).map((j) => (
               <div key={j.name} className="rounded-lg border border-line bg-surface px-2.5 py-1.5 mb-1.5 animate-[fade-in_.3s_ease-out_both]">
-                <div className="text-[9.5px] font-bold text-ink">{j.name}</div>
+                <div className="text-[9.5px] font-semibold text-ink">{j.name}</div>
                 <div className="text-[8px] text-caption">{j.sub}</div>
-                <div className="text-[9px] font-bold text-critical mt-0.5">{j.exposure}</div>
+                <div className="text-[9px] font-semibold text-critical mt-0.5">{j.exposure}</div>
               </div>
             ))}
           </div>
           <div className={cn("rounded-xl border border-line bg-paper-2 px-3 py-2 transition-all duration-500", actionOn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2")}>
-            <div className="text-[9px] font-bold text-critical">Recommended Action</div>
+            <div className="text-[9px] font-semibold text-critical">Recommended Action</div>
             <div className="text-[8.5px] text-critical leading-relaxed mt-0.5">
               Fix the 12 critical findings to cut estimated exposure by $3.2M (63%). Prioritise: S3 public access → IAM MFA → SG 0.0.0.0/0.
             </div>

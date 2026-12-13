@@ -16,6 +16,7 @@ import { AI_PRODUCT } from "../data/ai-product";
 import { analyticsScripts } from "../lib/analytics";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { TalkToUs } from "../components/site/TalkToUs";
+import { SkipLink } from "../components/site/SkipLink";
 
 const STRUCTURED_DATA = [
   {
@@ -176,15 +177,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: `${SITE_URL}/rss.xml`,
       },
       // /favicon.ico is also the only icon non-HTML routes get (a PDF under
-      // /brochures, /whitepapers, …), so it has to carry the True North mark too.
+      // /brochures, /whitepapers, …), so it has to carry the compass mark too.
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      // Field Ledger fonts are self-hosted (public/fonts, @font-face in styles.css). Only the text
-      // face is preloaded; the display and mono faces load when the first heading or label renders.
+      // Field Ledger fonts are self-hosted (public/fonts, @font-face in styles.css). The text face and the
+      // display face (every H1, usually the LCP element) are preloaded, so the H1 does not reflow when the
+      // display face swaps in (phase 2 round 2: home CLS 0.19 at 1440 without it). The mono face loads on use.
       {
         rel: "preload",
         href: "/fonts/schibsted-grotesk-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        fetchPriority: "high",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/newsreader-display-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -231,9 +241,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <SkipLink />
+      {/* Consent strip next in the DOM, so keyboard users reach it second (SPEC 5.3). */}
+      <ConsentBanner />
       <Outlet />
       <TalkToUs />
-      <ConsentBanner />
     </QueryClientProvider>
   );
 }

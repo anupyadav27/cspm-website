@@ -3,10 +3,12 @@ import { ArrowRight, Mail, ShieldCheck } from "@/components/site/icons";
 import type { ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { seo } from "@/lib/seo";
 import { FRAMEWORKS } from "@/lib/product-facts";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { Backdrop } from "@/components/site/system";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * Trust Center — /trust
@@ -142,8 +144,8 @@ const SUB_PROCESSORS: { name: string; purpose: string; location: string }[] = [
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-line pt-10">
-      <h2 className="text-[25px] font-bold tracking-[-0.4px] text-ink">{title}</h2>
-      <div className="mt-4 space-y-4 text-[15.5px] leading-relaxed text-body">{children}</div>
+      <h2 className="text-2xl font-semibold tracking-[-0.4px] text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-body">{children}</div>
     </section>
   );
 }
@@ -154,29 +156,29 @@ function TrustPage() {
       <section className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#17703A" pattern="rings" icon={ShieldCheck} />
         <div className="relative mx-auto max-w-[900px] px-5 pt-20 pb-10 md:pt-24 md:pb-14">
-        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-brand">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <ShieldCheck className="h-3.5 w-3.5" />
           Trust Center
         </div>
-        <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-[-1px] text-ink sm:text-[44px]">
+        <h1 className="mt-4 font-display text-h1-sm font-medium leading-[1.08] tracking-tight text-ink md:text-4xl xl:text-6xl">
           Security at Onam
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-body">
+        <p className="mt-4 text-lg leading-relaxed text-body">
           Onam reads your cloud (its resources and configuration) so it can tell you what you
           run and what is exposed. That makes our own security part of the product. This page explains, plainly,
           how Onam connects to your clouds, what each product reads and stores, and what we have
           and have not done yet.
         </p>
-        <p className="mt-3 text-[13px] text-caption">Last updated {UPDATED}.</p>
+        <p className="mt-3 text-sm text-caption">Last updated {UPDATED}.</p>
 
         <nav
           aria-label="On this page"
           className="mt-8 rounded-sm border border-line bg-surface p-5"
         >
-          <p className="text-[12px] font-bold uppercase tracking-[1.5px] text-caption">
+          <p className="text-xs font-semibold uppercase tracking-[1.5px] text-caption">
             On this page
           </p>
-          <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[14.5px] sm:grid-cols-2">
+          <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="inline-flex min-h-6 items-center text-brand hover:underline">
@@ -202,8 +204,8 @@ function TrustPage() {
             You grant access with a template we provide, run in your own account, so you can read
             every permission before you deploy it.
           </p>
-          <div className="overflow-x-auto rounded-xl border border-line">
-            <table className="w-full min-w-[600px] text-left text-[14px]">
+          <ScrollRegion label="Cloud access permissions" className="rounded-sm border border-line">
+            <table className="w-full min-w-[600px] text-left text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Cloud</th>
@@ -221,7 +223,7 @@ function TrustPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p>
             <strong className="text-ink">Posture scanning is read-only.</strong> It uses read
             permissions only.
@@ -255,18 +257,18 @@ function TrustPage() {
           </p>
           <div className="grid gap-4">
             {PER_PRODUCT.map((p) => (
-              <div key={p.name} className="rounded-xl border border-line bg-white p-5">
+              <div key={p.name} className="rounded-sm border border-line bg-white p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-[17px] font-bold text-ink">
+                  <h3 className="text-lg font-semibold text-ink">
                     <Link to={p.href} className="hover:text-brand">
                       {p.name}
                     </Link>
                   </h3>
-                  <Link to={p.docs} className="text-[14px] font-semibold text-brand hover:underline">
+                  <Link to={p.docs} className="text-sm ledger-link font-semibold">
                     Read the docs
                   </Link>
                 </div>
-                <dl className="mt-3 grid gap-3 text-[15px] sm:grid-cols-[110px_1fr]">
+                <dl className="mt-3 grid gap-3 text-base sm:grid-cols-[110px_1fr]">
                   <dt className="font-semibold text-ink">Reads</dt>
                   <dd>{p.reads}</dd>
                   <dt className="font-semibold text-ink">Stores</dt>
@@ -371,8 +373,8 @@ function TrustPage() {
 
         <Section id="sub-processors" title="Sub-processors">
           <p>The third parties that process customer data on our behalf today:</p>
-          <div className="overflow-x-auto rounded-xl border border-line">
-            <table className="w-full min-w-[600px] text-left text-[14px]">
+          <ScrollRegion label="Sub-processors" className="rounded-sm border border-line">
+            <table className="w-full min-w-[600px] text-left text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Sub-processor</th>
@@ -390,7 +392,7 @@ function TrustPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p>We will update this list before adding a new sub-processor.</p>
         </Section>
 
@@ -422,8 +424,8 @@ function TrustPage() {
         </Section>
 
         <section className="rounded-sm border border-line bg-white p-7">
-          <h2 className="text-[21px] font-bold tracking-[-0.3px] text-ink">Ask us</h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-body">
+          <h2 className="text-xl font-semibold tracking-[-0.3px] text-ink">Ask us</h2>
+          <p className="mt-3 text-base leading-relaxed text-body">
             Security questionnaire, DPA request, or a question this page does not answer? Write to
             us. We aim to answer standard security questionnaires within 2 working days.
           </p>
@@ -439,6 +441,14 @@ function TrustPage() {
           </div>
         </section>
       </div>
+
+      {/* Closing offer (SPEC 9.2): Trust leads with Book a demo; "Ask us" (the security email) stays above it. */}
+      <OfferBand
+        lead="demo"
+        product="security"
+        title="See Onam on your own cloud"
+        line="Walk through what Onam reads and stores with the team, or start on the free plan."
+      />
     </SiteLayout>
   );
 }

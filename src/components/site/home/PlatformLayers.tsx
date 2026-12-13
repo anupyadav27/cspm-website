@@ -320,10 +320,10 @@ function ColHead({
     <div className={`flex items-end justify-between gap-3 ${className}`}>
       <div>
         <div className="flex items-baseline gap-2">
-          <span className="font-mono text-[13px] text-caption">{n}</span>
-          <span className="font-display text-[19px] font-semibold text-ink">{title}</span>
+          <span className="font-mono text-sm text-caption">{n}</span>
+          <span className="font-display text-lg font-semibold text-ink">{title}</span>
         </div>
-        <div className="text-[13.5px] text-caption">{sub}</div>
+        <div className="text-sm text-caption">{sub}</div>
       </div>
       {children}
     </div>
@@ -344,7 +344,7 @@ function AppLogo({ item }: { item: SliderItem }) {
         decoding="async"
       />
       {!item.wordmark && (
-        <span className="text-[12px] font-medium leading-tight text-ink">{item.name}</span>
+        <span className="text-xs font-medium leading-tight text-ink">{item.name}</span>
       )}
     </span>
   );
@@ -373,8 +373,8 @@ function SourceSection({
     <div data-port={port} className="flex flex-1 flex-col justify-center p-3">
       <div className="mb-2 flex items-center gap-2">
         <Icon className="h-4 w-4" style={{ color }} />
-        <span className="text-[14px] font-semibold text-ink">{name}</span>
-        <span className="text-[13px] text-caption">{hint}</span>
+        <span className="text-sm font-semibold text-ink">{name}</span>
+        <span className="text-sm text-caption">{hint}</span>
       </div>
       {children}
     </div>
@@ -414,7 +414,7 @@ function LineCard({ line }: { line: Line }) {
         >
           <line.icon className="h-[18px] w-[18px]" />
         </span>
-        <span className="font-display text-[16px] font-semibold text-ink group-hover:underline">
+        <span className="font-display text-base font-semibold text-ink group-hover:underline">
           {line.name}
         </span>
         <ArrowRight className="ml-auto h-4 w-4 text-caption" />
@@ -423,7 +423,7 @@ function LineCard({ line }: { line: Line }) {
         {line.points.map((p) => (
           <li
             key={p.label}
-            className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-[12.5px] font-medium text-ink"
+            className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-xs font-medium text-ink"
           >
             <p.icon className="h-3.5 w-3.5 shrink-0" style={{ color: line.color }} />
             {p.label}
@@ -464,7 +464,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
                 {done && !on ? <Check className="h-4 w-4" /> : <st.icon className="h-4 w-4" />}
               </span>
               <span
-                className={`mt-1.5 text-[12.5px] leading-tight ${on ? "font-semibold text-ink" : "text-ink"}`}
+                className={`mt-1.5 text-xs leading-tight ${on ? "font-semibold text-ink" : "text-ink"}`}
               >
                 {st.name}
               </span>
@@ -472,7 +472,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
           );
         })}
       </ol>
-      <p className="mt-2.5 flex h-8 items-center gap-2 overflow-hidden whitespace-nowrap rounded-md bg-surface px-3 text-[13px] text-ink">
+      <p className="mt-2.5 flex h-8 items-center gap-2 overflow-hidden whitespace-nowrap rounded-md bg-surface px-3 text-sm text-ink">
         <span
           className={`h-2 w-2 shrink-0 rounded-full bg-brand ${still ? "" : "animate-pulse motion-reduce:animate-none"}`}
           aria-hidden
@@ -490,11 +490,11 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
 function Handover({ step, still }: { step: number; still: boolean }) {
   const s = still ? 4 : step;
   const ready = s >= 3;
-  const th = "px-3 py-1.5 text-left text-[12px] font-semibold text-caption";
+  const th = "px-3 py-1.5 text-left text-xs font-semibold text-caption";
   const td = "px-3 py-1.5 align-middle";
   return (
     <div className="overflow-hidden rounded-md border border-line" aria-hidden>
-      <table className="w-full table-fixed border-collapse text-[13px]">
+      <table className="w-full table-fixed border-collapse text-sm">
         <thead className="bg-surface">
           <tr>
             <th className={`${th} w-[80px]`}>Severity</th>
@@ -510,7 +510,7 @@ function Handover({ step, still }: { step: number; still: boolean }) {
                 <>
                   <td className={td}>
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[12px] font-semibold ring-1 ${SEV[t.sev]}`}
+                      className={`rounded px-1.5 py-0.5 text-xs font-semibold ring-1 ${SEV[t.sev]}`}
                     >
                       {t.sev}
                     </span>
@@ -537,7 +537,7 @@ function Handover({ step, still }: { step: number; still: boolean }) {
           ))}
         </tbody>
       </table>
-      <div className="border-t border-line bg-surface px-3 py-1.5 text-[12.5px] text-caption">
+      <div className="border-t border-line bg-surface px-3 py-1.5 text-xs text-caption">
         Set aside for later: low-risk findings.
       </div>
     </div>
@@ -555,19 +555,19 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
           <AgentMark />
         </span>
         <div className="leading-tight">
-          <div className="font-display text-[17px] font-semibold">{AI_PRODUCT}</div>
-          <div className="text-[13px] text-on-night-muted">Your AI security analyst</div>
+          <div className="font-display text-lg font-semibold">{AI_PRODUCT}</div>
+          <div className="text-sm text-on-night-muted">Your AI security analyst</div>
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-3.5">
         <section>
-          <h3 className="mb-2.5 text-[14px] font-semibold text-ink">Works the queue for you</h3>
+          <p className="mb-2.5 text-sm font-semibold text-ink">Works the queue for you</p>
           <Stepper step={step} still={still} />
         </section>
         <section>
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <h3 className="text-[14px] font-semibold text-ink">Hands you the real threats</h3>
-            <span className="text-[12.5px] text-caption">True positives only</span>
+            <p className="text-sm font-semibold text-ink">Hands you the real threats</p>
+            <span className="text-xs text-caption">True positives only</span>
           </div>
           <Handover step={step} still={still} />
         </section>
@@ -639,8 +639,8 @@ function LaptopIde({ t }: { t: number }) {
   return (
     <div className="relative" aria-hidden>
       <div className="rounded-t-xl border border-night-line bg-night-2 p-1.5 pb-2">
-        <div className="overflow-hidden rounded-md bg-night text-[12.5px] text-on-night-muted">
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-night px-3 py-1.5 text-[12px] text-on-night-muted">
+        <div className="overflow-hidden rounded-md bg-night text-xs text-on-night-muted">
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-night px-3 py-1.5 text-xs text-on-night-muted">
             <span className="flex items-center gap-1.5 truncate">
               <Terminal className="h-3.5 w-3.5 shrink-0" /> VS Code · your repository
             </span>
@@ -652,7 +652,7 @@ function LaptopIde({ t }: { t: number }) {
           </div>
           <div className="grid grid-cols-1 sm:h-[124px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="border-b border-white/10 p-2 sm:border-b-0 sm:border-r">
-              <div className="mb-1 px-1 text-[12px] text-on-night-muted">Tickets from {AI_PRODUCT}</div>
+              <div className="mb-1 px-1 text-xs text-on-night-muted">Tickets from {AI_PRODUCT}</div>
               <ul className="space-y-0.5">
                 {FIXES.map((f, k) => {
                   const fixed = k < ticket;
@@ -675,7 +675,7 @@ function LaptopIde({ t }: { t: number }) {
                         {f.title}
                       </span>
                       <span
-                        className={`shrink-0 text-[12px] ${fixed ? "text-pass-on-dark" : now ? "text-brand-on-dark" : "text-critical-on-dark"}`}
+                        className={`shrink-0 text-xs ${fixed ? "text-pass-on-dark" : now ? "text-brand-on-dark" : "text-critical-on-dark"}`}
                       >
                         {fixed ? "Fixed" : now ? "Fixing" : "Open"}
                       </span>
@@ -690,19 +690,19 @@ function LaptopIde({ t }: { t: number }) {
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-pass">
                     <Check className="h-4 w-4 text-pass-on-dark" />
                   </span>
-                  <span className="text-[13.5px] font-semibold text-white">All fixed</span>
-                  <span className="text-[12px] text-on-night-muted">
+                  <span className="text-sm font-semibold text-white">All fixed</span>
+                  <span className="text-xs text-on-night-muted">
                     Ready for your review and merge
                   </span>
                 </div>
               ) : (
                 <>
-                  <div className="mb-1 truncate px-1 text-[12px] text-on-night-muted">{cur.title}</div>
+                  <div className="mb-1 truncate px-1 text-xs text-on-night-muted">{cur.title}</div>
                   <ol className="space-y-0.5 px-1">
                     {SUBSTEPS.map((x, k) => (
                       <li
                         key={x}
-                        className={`flex items-center gap-1.5 ${k < sub ? "text-on-night-muted" : k === sub ? "text-white" : "text-caption"}`}
+                        className={`flex items-center gap-1.5 ${k < sub ? "text-on-night-muted" : k === sub ? "text-white" : "text-on-night-muted"}`}
                       >
                         {k < sub ? (
                           <Check className="h-3.5 w-3.5 shrink-0 text-pass-on-dark" />
@@ -716,7 +716,7 @@ function LaptopIde({ t }: { t: number }) {
                     ))}
                   </ol>
                   {sub >= 2 ? (
-                    <div className="cf-pop mt-1.5 font-mono text-[12px]">
+                    <div className="cf-pop mt-1.5 font-mono text-xs">
                       <div className="truncate rounded-sm bg-night-2 px-1.5 text-critical-on-dark">
                         - {cur.minus}
                       </div>
@@ -747,8 +747,8 @@ function DevBox({ t }: { t: number }) {
       className="relative mt-3 rounded-xl border border-line bg-surface p-3 lg:col-start-3 lg:row-span-2 lg:row-start-5 lg:mt-4"
     >
       <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
-        <h3 className="text-[14px] font-semibold text-ink">Your developer fixes them</h3>
-        <span className="text-[12.5px] text-caption">A person reviews every change</span>
+        <p className="text-sm font-semibold text-ink">Your developer fixes them</p>
+        <span className="text-xs text-caption">A person reviews every change</span>
       </div>
       <div className="relative pb-1 sm:pl-16">
         <LaptopIde t={t} />
@@ -894,7 +894,7 @@ export function PlatformLayers() {
                         height={20}
                         maxWidth={96}
                         stack
-                        nameClassName="text-[12px] font-medium leading-tight text-ink"
+                        nameClassName="text-xs font-medium leading-tight text-ink"
                       />
                     </li>
                   ))}
@@ -911,7 +911,7 @@ export function PlatformLayers() {
               </SourceSection>
               <div
                 data-port="done"
-                className={`flex items-center gap-2 rounded-b-lg px-3 py-2.5 text-[13px] font-semibold transition-colors duration-500 ${
+                className={`flex items-center gap-2 rounded-b-lg px-3 py-2.5 text-sm font-semibold transition-colors duration-500 ${
                   fixDone ? "bg-pass-tint text-pass" : "text-caption"
                 }`}
               >
@@ -935,7 +935,7 @@ export function PlatformLayers() {
             {LINES.map((l) => (
               <LineCard key={l.id} line={l} />
             ))}
-            <div className="relative flex items-center gap-2.5 rounded-lg bg-ink px-3.5 py-2.5 text-[13px] text-white lg:col-start-2 lg:row-start-6 lg:self-end">
+            <div className="relative flex items-center gap-2.5 rounded-lg bg-ink px-3.5 py-2.5 text-sm text-white lg:col-start-2 lg:row-start-6 lg:self-end">
               <Layers className="h-4 w-4 shrink-0 text-brand-on-dark" />
               <span>
                 <b className="font-semibold">Foundation:</b> one inventory, one security graph
@@ -953,7 +953,7 @@ export function PlatformLayers() {
                 type="button"
                 onClick={() => setStopped((v) => !v)}
                 aria-pressed={stopped}
-                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-[12.5px] font-medium text-body hover:bg-surface hover:text-ink"
+                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-xs font-medium text-body hover:bg-surface hover:text-ink"
               >
                 {stopped ? "Play animation" : "Pause animation"}
               </button>

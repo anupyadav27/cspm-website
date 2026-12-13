@@ -46,10 +46,12 @@ export function QuestionHero({
     >
       <Backdrop tone={night ? "night" : "light"} pattern="graph" />
       <div className={`relative grid gap-8 ${visual ? "xl:grid-cols-[0.82fr_1.18fr] xl:items-center" : ""}`}>
-        <div className="max-w-[60ch]">
+        {/* Phase 2 (SPEC 5.2, 8.3): below 640 the CTA row follows the H1 so it ends above the consent strip; sizes on
+            the type scale. Layout only. */}
+        <div className="flex max-w-[60ch] flex-col items-start">
           {pill && (
             <span
-              className={`inline-flex items-center rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] ${
+              className={`inline-flex items-center rounded-sm px-3 py-1 font-mono text-xs font-normal uppercase tracking-[0.12em] ${
                 night ? "bg-white/10 text-brand-on-dark ring-1 ring-white/15" : "bg-brand-tint text-brand-hover"
               }`}
             >
@@ -57,10 +59,10 @@ export function QuestionHero({
             </span>
           )}
           {eyebrow && (
-            <p className={`mt-4 text-[15px] font-semibold ${night ? "text-brand-on-dark" : "text-brand-hover"}`}>{eyebrow}</p>
+            <p className={`mt-4 text-sm font-semibold ${night ? "text-brand-on-dark" : "text-brand-hover"}`}>{eyebrow}</p>
           )}
           <h1
-            className={`mt-3 font-display font-semibold tracking-tight text-[32px] leading-[36px] md:text-[44px] md:leading-[48px] ${
+            className={`mt-3 font-display font-semibold tracking-tight text-h1-sm leading-[1.08] md:text-4xl ${
               night ? "text-white" : "text-ink"
             }`}
           >
@@ -68,7 +70,7 @@ export function QuestionHero({
           </h1>
           {lead && (
             <p
-              className={`mt-4 text-[17px] leading-[28px] md:text-[18px] md:leading-[30px] ${
+              className={`order-3 mt-4 text-base sm:order-none md:text-lg ${
                 night ? "text-on-night-muted [&_code]:bg-white/10 [&_code]:text-white [&_strong]:text-white" : "text-body"
               }`}
             >
@@ -76,11 +78,11 @@ export function QuestionHero({
             </p>
           )}
           {chips && chips.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Covers">
+            <ul className="order-4 mt-5 flex flex-wrap gap-2 sm:order-none" aria-label="Covers">
               {chips.map((c) => (
                 <li
                   key={c}
-                  className={`rounded-full px-3 py-1 text-[13px] font-semibold ${
+                  className={`rounded-sm px-3 py-1 text-sm font-semibold ${
                     night ? "bg-night-2 text-on-night ring-1 ring-white/10" : "bg-white text-body ring-1 ring-line"
                   }`}
                 >
@@ -90,11 +92,11 @@ export function QuestionHero({
             </ul>
           )}
           {(cta || secondary) && (
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="order-2 mt-6 flex flex-wrap items-center gap-3 sm:order-none">
               {cta && (
                 <a
                   href={cta.href}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-base font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   {cta.label} <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
@@ -102,7 +104,7 @@ export function QuestionHero({
               {secondary && (
                 <a
                   href={secondary.href}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-[15px] font-semibold transition ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 text-base font-semibold transition ${
                     night ? "text-white ring-1 ring-white/25 hover:bg-white/10" : "text-ink ring-1 ring-line-strong hover:bg-white"
                   }`}
                 >

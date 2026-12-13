@@ -9,6 +9,7 @@ import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/company/contact")({
   head: () =>
@@ -32,7 +33,7 @@ const reasons = [
 
 const inboxes = [
   { icon: Mail, iconColor: "#084A50", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
-  { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability — see our disclosure policy." },
+  { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability: see our disclosure policy." },
   { icon: Lock, iconColor: "#17703A", label: "Privacy", email: "hello@onamsecurity.com", note: "Data subject requests and privacy questions." },
 ];
 
@@ -42,7 +43,7 @@ function ContactPage() {
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [products, setProducts] = useState<SuiteKey[]>([]);
-  /** Hidden honeypot field — see submitLead. It was missing from this form until 27 Nov 2026. */
+  /** Hidden honeypot field; see submitLead. It was missing from this form until 27 Nov 2026. */
   const [website, setWebsite] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const toggleProduct = (k: SuiteKey) =>
@@ -79,20 +80,21 @@ function ContactPage() {
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="dots" icon={MessageSquare} />
-        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Contact</div>
-          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
+        {/* Phase 2 B1: tighter on phones so the form's product toggles sit above the consent strip at 375 x 667. Layout only. */}
+        <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-20">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Contact</div>
+          <h1 className="mt-3 sm:mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Get in touch.
           </h1>
-          <p className="mt-5 text-lg text-body max-w-2xl">
-            One inbox for questions, one for disclosure, one for privacy — and a form below if you'd rather write us that way.
+          <p className="mt-3 sm:mt-5 text-lg text-body max-w-2xl">
+            One inbox for questions, one for disclosure, one for privacy, and a form below if you'd rather write us that way.
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-8 sm:py-16">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
-          <div className="bg-white border border-line rounded-sm p-8">
+          <div className="bg-white border border-line rounded-sm p-5 sm:p-8">
             {submitted ? (
               <div className="text-center py-8" role="status">
                 <div className="w-14 h-14 rounded-full bg-brand-tint grid place-items-center mx-auto">
@@ -179,7 +181,7 @@ function ContactPage() {
                   {form.reason === "Partner or integration enquiry" && (
                     <p className="mt-2 text-xs text-body">
                       Partners: the{" "}
-                      <Link to="/partners" className="font-semibold text-brand hover:underline">
+                      <Link to="/partners" className="ledger-link font-semibold">
                         partner request form
                       </Link>{" "}
                       asks the questions we need for a first call.
@@ -255,6 +257,8 @@ function ContactPage() {
           </aside>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

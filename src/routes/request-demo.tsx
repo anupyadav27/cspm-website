@@ -10,6 +10,7 @@ import { submitLead } from "@/lib/lead-capture";
 import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
 
@@ -162,7 +163,7 @@ function RequestDemo() {
             at lg the intro and the details share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Book a demo</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Book a demo</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               {heading}
             </h1>
@@ -173,7 +174,7 @@ function RequestDemo() {
             </p>
             <p className="mt-4 text-sm text-body leading-relaxed">
               Would you rather try it yourself first?{" "}
-              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="text-brand font-semibold hover:underline">
+              <Link to="/start-free" search={{ from: "/request-demo" } as never} className="ledger-link font-semibold">
                 Start free
               </Link>{" "}
               on up to 25 units, with no meeting and no card.
@@ -204,7 +205,7 @@ function RequestDemo() {
                   {errorSummary(errCount)}
                 </div>
                 {/* Order (owner, 14 Nov 2026): who you are, then your cloud, then optional notes. */}
-                <div className="text-xs font-bold uppercase tracking-[0.16em] text-caption">1 · About you</div>
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">1 · About you</div>
                 <div>
                   <label htmlFor="demo-email" className="block text-sm font-semibold text-ink">Work email</label>
                   <input
@@ -282,7 +283,7 @@ function RequestDemo() {
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-caption">2 · Your cloud {optional}</div>
+                <div className="pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-caption">2 · Your cloud {optional}</div>
                 <fieldset>
                   <legend className="block text-sm font-semibold text-ink">Cloud provider(s)</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -345,7 +346,7 @@ function RequestDemo() {
                           <Icon className="w-4 h-4 shrink-0" style={{ color: s.color }} aria-hidden />
                           <span className="font-semibold text-ink">{s.name}</span>
                           {s.badge && (
-                            <span className="ml-auto text-[12px] font-semibold text-caption">{s.badge}</span>
+                            <span className="ml-auto text-xs font-semibold text-caption">{s.badge}</span>
                           )}
                         </button>
                       );
@@ -353,7 +354,7 @@ function RequestDemo() {
                   </div>
                 </fieldset>
 
-                <div className="pt-2 text-xs font-bold uppercase tracking-[0.16em] text-caption">3 · Anything else {optional}</div>
+                <div className="pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-caption">3 · Anything else {optional}</div>
                 <div>
                   <label htmlFor="demo-message" className="block text-sm font-semibold text-ink">
                     What would you like us to focus on?
@@ -404,7 +405,7 @@ function RequestDemo() {
               >
                 <IconTile icon={e.icon} color={e.iconColor} />
                 <div>
-                  <div className="font-display font-bold text-ink">{e.title}</div>
+                  <div className="font-display font-semibold text-ink">{e.title}</div>
                   <p className="mt-1 text-sm text-body leading-relaxed">{e.body}</p>
                 </div>
               </div>
@@ -423,6 +424,8 @@ function RequestDemo() {
           subtitle="An illustrative preview of Onam Security console views. Figures are examples; the live demo uses your cloud or a demo account."
         />
       )}
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

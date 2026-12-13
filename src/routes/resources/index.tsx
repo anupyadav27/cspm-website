@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 import { ResourceSignup } from "@/components/site/ResourceSignup";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/resources/")({
   head: () =>
@@ -179,7 +180,7 @@ function Page() {
           className="group block rounded-sm border border-line bg-night p-8 md:p-10 text-white transition"
         >
           <div className="text-xs uppercase tracking-widest font-semibold text-brand-on-dark mb-3">Interactive · New</div>
-          <h2 className="text-white font-display font-semibold text-2xl md:text-[32px] leading-[1.1] tracking-tight">
+          <h2 className="text-white font-display font-semibold text-2xl md:text-2xl leading-[1.1] tracking-tight">
             Walk through one attack path, step by step.
           </h2>
           <p className="mt-3 text-brand-on-dark max-w-2xl">
@@ -202,7 +203,7 @@ function Page() {
         <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {LIBRARY.map((g) => (
             <div key={g.title} className="bg-white border border-line rounded-sm p-6">
-              <h3 className="font-display font-bold text-[16px] text-ink">{g.title}</h3>
+              <h3 className="font-display font-semibold text-base text-ink">{g.title}</h3>
               <ul className="mt-3 space-y-1">
                 {g.items.map((it) => (
                   <li key={it.href}>
@@ -289,7 +290,7 @@ function Page() {
                 <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                   {p.category}
                 </span>
-                <h3 className="mt-3 font-display font-bold text-[17px] text-ink leading-snug group-hover:text-brand">
+                <h3 className="mt-3 font-display font-semibold text-lg text-ink leading-snug group-hover:text-brand">
                   {p.title}
                 </h3>
                 <p className="mt-2 text-sm text-body line-clamp-2">{p.excerpt}</p>
@@ -300,20 +301,12 @@ function Page() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-white border border-line rounded-sm p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h3 className="font-display font-semibold text-2xl text-ink">Read the docs</h3>
-            <p className="mt-2 text-body max-w-2xl">Everything from onboarding your first account to tuning findings and hitting the API.</p>
-          </div>
-          {/* flex-wrap: the pair is 5px too wide for a 360px phone and the second
-              button was cut off with no way to scroll to it. */}
-          <div className="flex flex-wrap gap-3">
-            <BrandButton to="/docs">Open documentation</BrandButton>
-            <BrandButton to="/request-demo" variant="secondary">Book a demo</BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="Read the docs"
+        line="Everything from onboarding your first account to tuning findings and hitting the API."
+        tertiary={{ label: "Open documentation", to: "/docs" }}
+      />
     </SiteLayout>
   );
 }

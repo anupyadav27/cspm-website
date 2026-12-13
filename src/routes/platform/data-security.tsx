@@ -14,6 +14,7 @@ import { ProductPageTemplate } from "@/components/site/ProductPageTemplate";
 import { DataSecurityFamily } from "@/components/site/DataSecurityFamily";
 import { platformPages } from "@/data/platform-pages";
 import { seo } from "@/lib/seo";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 const data = platformPages["data-security"];
 
@@ -174,7 +175,7 @@ function DspmDeepDive() {
           <p className="mt-8 max-w-3xl mx-auto text-center text-sm text-caption leading-relaxed">
             What it does not do today: compute, for every store, the complete list of identities
             whose effective permissions allow a read. Identity-by-identity permissions are in{" "}
-            <Link to="/platform/ciem" className="text-brand font-semibold hover:underline">
+            <Link to="/platform/ciem" className="ledger-link font-semibold">
               CIEM
             </Link>
             , on the same graph.
@@ -282,7 +283,7 @@ function DspmDeepDive() {
             <Link
               to="/docs/$"
               params={{ _splat: "dspm/lineage" }}
-              className="text-brand font-semibold hover:underline"
+              className="ledger-link font-semibold"
             >
               How chains are built
             </Link>
@@ -303,7 +304,10 @@ function DspmDeepDive() {
               Timestream, queues and more — are covered by the storage and database posture rules.
             </p>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion
+            label="Data services with full DSPM checks"
+            className="mt-10 rounded-sm border border-line"
+          >
             <table className="w-full text-sm">
               <tbody>
                 {coverage.map(([cloud, stores]) => (
@@ -319,7 +323,7 @@ function DspmDeepDive() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 

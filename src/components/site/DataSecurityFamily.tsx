@@ -93,9 +93,9 @@ export function DataSecurityFamily({ current }: { current: Key }) {
                   >
                     <Icon className="w-5 h-5" style={{ color: m.color }} />
                   </div>
-                  <div className="font-display font-bold text-ink">{m.name}</div>
+                  <div className="font-display font-semibold text-ink">{m.name}</div>
                   {here && (
-                    <span className="ml-auto text-[12px] font-bold uppercase tracking-widest text-brand">
+                    <span className="ml-auto text-xs font-semibold uppercase tracking-widest text-brand">
                       You are here
                     </span>
                   )}
@@ -128,7 +128,7 @@ export function DataSecurityFamily({ current }: { current: Key }) {
           <Link
             to="/docs/$"
             params={{ _splat: "dspm/overview" }}
-            className="text-brand font-semibold hover:underline"
+            className="ledger-link font-semibold"
           >
             DSPM documentation
           </Link>

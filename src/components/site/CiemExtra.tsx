@@ -12,6 +12,7 @@ import {
   Users,
   type LucideIcon,
 } from "@/components/site/icons";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * Extra sections for /platform/ciem. Every statement here was checked against the
@@ -154,7 +155,7 @@ export function CiemExtra() {
               What runs on which cloud today
             </h2>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-sm border border-line">
+          <ScrollRegion label="Per-cloud coverage" className="mt-10 rounded-sm border border-line">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-surface text-ink">
                 <tr>
@@ -187,7 +188,7 @@ export function CiemExtra() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p className="mt-4 text-xs text-caption text-center">
             Identity hygiene (MFA, key age, password policy, root usage) is covered on all seven
             clouds through{" "}

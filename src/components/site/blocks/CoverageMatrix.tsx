@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * :::matrix Coverage by cloud
@@ -71,7 +72,7 @@ const STYLE: Record<CellState, { label: string; icon: string; cls: string }> = {
 function Pill({ state }: { state: CellState }) {
   const s = STYLE[state];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${s.cls}`}>
+    <span className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${s.cls}`}>
       <span aria-hidden>{s.icon}</span>
       {s.label}
     </span>
@@ -91,9 +92,12 @@ export function CoverageMatrix({
   return (
     <figure className="my-8">
       {spec.title && (
-        <figcaption className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-brand-hover">{spec.title}</figcaption>
+        <figcaption className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand-hover">{spec.title}</figcaption>
       )}
-      <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <ScrollRegion
+        label={spec.title || "Coverage matrix"}
+        className="rounded-xl border border-line bg-white"
+      >
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
@@ -119,7 +123,7 @@ export function CoverageMatrix({
                     {c.state ? (
                       <>
                         <Pill state={c.state} />
-                        {c.note && <div className="mt-1 text-[12px] leading-snug text-caption">{renderInline(c.note)}</div>}
+                        {c.note && <div className="mt-1 text-xs leading-snug text-caption">{renderInline(c.note)}</div>}
                       </>
                     ) : (
                       <span className="text-ink">{renderInline(c.raw)}</span>
@@ -130,9 +134,9 @@ export function CoverageMatrix({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {used.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-caption" aria-label="Legend">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-caption" aria-label="Legend">
           <span className="font-semibold text-body">Legend</span>
           {used.map((k) => (
             <Pill key={k} state={k} />

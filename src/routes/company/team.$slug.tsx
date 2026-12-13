@@ -7,6 +7,7 @@ import { BLOG_POSTS } from "@/data/blog-posts";
 import { LEARN_ARTICLES } from "@/data/learn-articles";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * One page per named author. This is the entity page every article's schema points at,
@@ -82,7 +83,10 @@ function AuthorPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color={author.color} pattern="dots" icon={UserRound} />
         <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-14 md:pt-20 md:pb-16">
-          <nav className="flex items-center gap-1.5 text-xs text-caption mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-caption mb-8"
+          >
             <Link to="/company/about" className="hover:text-brand">About</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-ink">{author.name}</span>
@@ -101,7 +105,7 @@ function AuthorPage() {
               {author.bio && <p className="mt-4 text-body leading-relaxed">{author.bio}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 {author.topics.map((t) => (
-                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
+                  <span key={t} className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {t}
                   </span>
                 ))}
@@ -129,7 +133,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {explainers.map((a) => (
                   <li key={a.slug}>
-                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/learn/$slug" params={{ slug: a.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {a.question}
                     </Link>
                     <div className="text-sm text-caption">{a.readTime} read</div>
@@ -144,7 +148,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {wrote.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {p.title}
                     </Link>
                     <div className="text-sm text-caption">{p.date} • {p.readTime}</div>
@@ -159,7 +163,7 @@ function AuthorPage() {
               <ul className="space-y-3">
                 {reviewed.map((p) => (
                   <li key={p.slug}>
-                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink hover:text-brand">
+                    <Link to="/resources/blog/$slug" params={{ slug: p.slug }} className="font-semibold text-ink underline decoration-1 underline-offset-[3px] hover:text-brand">
                       {p.title}
                     </Link>
                     <div className="text-sm text-caption">{p.date}</div>
@@ -181,7 +185,7 @@ function AuthorPage() {
                   {a.initials}
                 </div>
                 <div>
-                  <div className="font-display font-bold text-ink group-hover:text-brand">{a.name}</div>
+                  <div className="font-display font-semibold text-ink group-hover:text-brand">{a.name}</div>
                   <div className="text-xs font-semibold text-brand">{a.role}</div>
                 </div>
               </Link>
@@ -192,6 +196,8 @@ function AuthorPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

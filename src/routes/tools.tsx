@@ -4,6 +4,7 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { ArrowRight, Calculator, TrendingDown, LockOpen } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/tools")({
   head: () =>
@@ -69,20 +70,20 @@ function Page() {
       <section className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#084A50" pattern="dots" icon={Calculator} />
         <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
-        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[2px] text-brand">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <LockOpen className="h-3.5 w-3.5" />
           No signup. No email. No gate.
         </div>
-        <h1 className="mt-4 text-[40px] font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-[46px]">
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-1px] text-ink sm:text-4xl">
           Free tools for cloud security teams
         </h1>
-        <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-body">
+        <p className="mt-4 max-w-[680px] text-lg leading-relaxed text-body">
           Two calculators we built because our own team kept getting asked the same two questions by
           finance: what would this actually cost us if it went wrong, and what are we paying for the
           tools we already own. They run entirely in your browser — nothing you type is sent
           anywhere.
         </p>
-        <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-body">
+        <p className="mt-3 max-w-[680px] text-base leading-relaxed text-body">
           Both come from{" "}
           <a href="/platform" className="font-semibold text-brand underline">Onam Security</a>{" "}
           work.
@@ -104,17 +105,17 @@ function Page() {
             </div>
 
             <div className="mt-5 flex items-center gap-3">
-              <h2 className="text-[22px] font-bold tracking-[-0.3px] text-ink">{t.title}</h2>
-              <span className="rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-bold uppercase tracking-[1.5px] text-caption">
+              <h2 className="text-xl font-semibold tracking-[-0.3px] text-ink">{t.title}</h2>
+              <span className="rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-semibold uppercase tracking-[1.5px] text-caption">
                 {t.pill}
               </span>
             </div>
 
-            <p className="mt-3 text-[15px] leading-relaxed text-body">{t.desc}</p>
+            <p className="mt-3 text-base leading-relaxed text-body">{t.desc}</p>
 
             <ul className="mt-4 space-y-2">
               {t.points.map((p) => (
-                <li key={p} className="flex gap-2.5 text-[14px] text-body">
+                <li key={p} className="flex gap-2.5 text-sm text-body">
                   <span
                     className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ background: t.color }}
@@ -124,7 +125,7 @@ function Page() {
               ))}
             </ul>
 
-            <p className="mt-5 border-t border-line pt-4 text-[12.5px] italic leading-relaxed text-caption">
+            <p className="mt-5 border-t border-line pt-4 text-xs italic leading-relaxed text-caption">
               {t.limit}
             </p>
 
@@ -138,30 +139,12 @@ function Page() {
         ))}
       </section>
 
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1100px] px-5 py-14">
-          <h2 className="text-[26px] font-bold tracking-[-0.5px] text-ink">
-            Why these aren&rsquo;t gated
-          </h2>
-          <p className="mt-3 max-w-[720px] text-[15.5px] leading-relaxed text-body">
-            A calculator behind an email form is worth less to you and less to us. These are useful
-            on their own, they are free to share, and you can send the link to a colleague without
-            signing them up for anything. If the numbers make you curious about your real
-            environment, posture scanning connects through read-only cloud roles and agentless
-            workload scanning runs inside your account — but that is your call to make, not a toll
-            on the way in.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <BrandButton to="/request-demo" size="lg">
-              See your real exposure
-              <ArrowRight className="h-4 w-4" />
-            </BrandButton>
-            <BrandButton to="/platform/cspm" variant="secondary" size="lg">
-              How the platform works
-            </BrandButton>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        title="Why these aren&rsquo;t gated"
+        line="A calculator behind an email form is worth less to you and less to us. These are useful on their own, they are free to share, and you can send the link to a colleague without signing them up for anything. If the numbers make you curious about your real environment, posture scanning connects through read-only cloud roles and agentless workload scanning runs inside your account. Whether to try it is your call, not a toll on the way in."
+        tertiary={{ label: "How the platform works", to: "/platform/cspm" }}
+      />
     </SiteLayout>
   );
 }

@@ -5,6 +5,8 @@ import { BrandButton } from "@/components/site/BrandButton";
 import { SCENARIOS, type Scenario } from "@/data/scenarios";
 import { seo, SITE_URL } from "@/lib/seo";
 import { Backdrop } from "@/components/site/system";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/resources/scenarios")({
   head: () =>
@@ -21,16 +23,16 @@ export const Route = createFileRoute("/resources/scenarios")({
 function AttackPath({ s }: { s: Scenario }) {
   return (
     <div className="rounded-sm border border-line bg-surface p-5">
-      <div className="text-[12px] font-bold uppercase tracking-[0.16em] text-caption">
+      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">
         The attack path Onam surfaces
       </div>
-      <div className="mt-4 overflow-x-auto">
+      <ScrollRegion label={`Attack path: ${s.title}`} className="mt-4">
         <div className="flex items-center gap-2 min-w-max pb-1">
           {s.path.map((n, i) => (
             <div key={n.label} className="flex items-center gap-2">
               <div className="flex flex-col items-center">
                 <div
-                  className="px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap border-2"
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap border-2"
                   style={
                     n.chokePoint
                       ? { background: "#F7EEDB", borderColor: "#8A5A00", color: "#B42318" }
@@ -40,7 +42,7 @@ function AttackPath({ s }: { s: Scenario }) {
                   {n.label}
                 </div>
                 {n.chokePoint && (
-                  <span className="mt-1.5 px-2 py-0.5 rounded-sm bg-medium text-white text-[12px] font-bold uppercase tracking-wider">
+                  <span className="mt-1.5 px-2 py-0.5 rounded-sm bg-medium text-white text-xs font-semibold uppercase tracking-wider">
                     Choke point
                   </span>
                 )}
@@ -49,7 +51,7 @@ function AttackPath({ s }: { s: Scenario }) {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollRegion>
     </div>
   );
 }
@@ -77,7 +79,7 @@ function Quadrant({
     >
       <div className="flex items-center gap-2">
         <Icon className="w-4 h-4" style={{ color }} />
-        <span className="text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color }}>
+        <span className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color }}>
           {label}
         </span>
       </div>
@@ -94,12 +96,15 @@ function ScenariosPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="graph" icon={Workflow} />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <nav className="flex items-center gap-1.5 text-xs text-caption mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-caption mb-6"
+          >
             <Link to="/resources" className="hover:text-brand">Resources</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-ink">Industry scenarios</span>
           </nav>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm text-[12px] font-bold uppercase tracking-widest bg-medium-tint text-medium border border-line">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm text-xs font-semibold uppercase tracking-widest bg-medium-tint text-medium border border-line">
             Illustrative scenarios
           </div>
           <h1 className="mt-6 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.06]">
@@ -133,7 +138,7 @@ function ScenariosPage() {
                   <p className="mt-1.5 text-sm text-caption">{s.context}</p>
                 </div>
                 <span
-                  className="px-2.5 py-1 rounded-sm text-[12px] font-bold uppercase tracking-wider border shrink-0"
+                  className="px-2.5 py-1 rounded-sm text-xs font-semibold uppercase tracking-wider border shrink-0"
                   style={{ color: `color-mix(in srgb, ${s.accent}, #16191A 35%)`, borderColor: `${s.accent}44`, background: `${s.accent}0F` }}
                 >
                   Illustrative
@@ -177,7 +182,7 @@ function ScenariosPage() {
             ].map((l) => (
               <Link key={l.href} to={l.href} className="group">
                 <div className="h-full bg-white border border-line rounded-sm p-5 transition">
-                  <div className="font-display font-bold text-[15px] text-ink group-hover:text-brand">
+                  <div className="font-display font-semibold text-base text-ink group-hover:text-brand">
                     {l.label}
                   </div>
                 </div>
@@ -186,6 +191,8 @@ function ScenariosPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }

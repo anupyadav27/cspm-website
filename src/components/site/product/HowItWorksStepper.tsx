@@ -30,8 +30,8 @@ function ProofInline({ text }: { text: string }) {
   if (m)
     return (
       <p className="inline-flex items-baseline gap-2 rounded-lg bg-brand-tint px-3 py-1.5 text-brand-hover">
-        <span className="font-display text-[20px] font-bold leading-none tabular-nums">{m[0]}</span>
-        <span className="text-[13px] font-semibold">{m[1]}</span>
+        <span className="font-display text-xl font-semibold leading-none tabular-nums">{m[0]}</span>
+        <span className="text-sm font-semibold">{m[1]}</span>
       </p>
     );
   if (text.includes(" · "))
@@ -40,7 +40,7 @@ function ProofInline({ text }: { text: string }) {
         {text.split(" · ").map((t) => (
           <li
             key={t}
-            className="rounded-md bg-surface px-2 py-1 text-[12px] font-semibold text-body ring-1 ring-line"
+            className="rounded-md bg-surface px-2 py-1 text-xs font-semibold text-body ring-1 ring-line"
           >
             {t}
           </li>
@@ -48,7 +48,7 @@ function ProofInline({ text }: { text: string }) {
       </ul>
     );
   return (
-    <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-pass">
+    <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-pass">
       <Check className="h-4 w-4" aria-hidden /> {text}
     </p>
   );
@@ -60,10 +60,10 @@ function ProofSpotlight({ text }: { text: string }) {
   if (m)
     return (
       <div>
-        <div className="font-display text-[56px] font-bold leading-none tracking-tight text-white tabular-nums">
+        <div className="font-display text-6xl font-semibold leading-none tracking-tight text-white tabular-nums">
           {m[0]}
         </div>
-        <div className="mt-2 text-[15px] font-medium text-on-night-muted">{m[1]}</div>
+        <div className="mt-2 text-base font-medium text-on-night-muted">{m[1]}</div>
       </div>
     );
   if (text.includes(" · "))
@@ -72,7 +72,7 @@ function ProofSpotlight({ text }: { text: string }) {
         {text.split(" · ").map((t) => (
           <li
             key={t}
-            className="rounded-lg bg-white/[0.07] px-3 py-2 text-[15px] font-semibold text-white ring-1 ring-white/15"
+            className="rounded-lg bg-white/[0.07] px-3 py-2 text-base font-semibold text-white ring-1 ring-white/15"
           >
             {t}
           </li>
@@ -80,7 +80,7 @@ function ProofSpotlight({ text }: { text: string }) {
       </ul>
     );
   return (
-    <p className="flex items-center gap-2 text-[17px] font-semibold text-white">
+    <p className="flex items-center gap-2 text-lg font-semibold text-white">
       <span className="grid h-7 w-7 place-items-center rounded-full bg-pass/20 text-pass-on-dark">
         <Check className="h-4 w-4" />
       </span>
@@ -113,10 +113,10 @@ function PipelinePanel({
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="ml-2 text-[12px] font-semibold text-on-night-muted">
+        <span className="ml-2 text-xs font-semibold text-on-night-muted">
           Onam · {label} pipeline
         </span>
-        <span className="ml-auto font-mono text-[12px] font-semibold text-brand-on-dark">
+        <span className="ml-auto font-mono text-xs font-semibold text-brand-on-dark">
           Stage {active + 1} of {n}
         </span>
       </div>
@@ -152,7 +152,7 @@ function PipelinePanel({
                   {done ? <Check className="h-5 w-5" /> : <NodeIcon className="h-5 w-5" />}
                 </span>
                 <span
-                  className={`mt-3 hidden px-1 text-[12px] font-semibold leading-tight sm:block ${
+                  className={`mt-3 hidden px-1 text-xs font-semibold leading-tight sm:block ${
                     on ? "text-white" : done ? "text-brand-on-dark" : "text-on-night-muted"
                   }`}
                 >
@@ -173,10 +173,10 @@ function PipelinePanel({
               <Icon className="h-7 w-7" />
             </span>
             <div className="min-w-0">
-              <div className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-on-dark">
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-on-dark">
                 Stage {String(active + 1).padStart(2, "0")}
               </div>
-              <div className="mt-1 font-display text-[22px] font-bold leading-snug text-white">
+              <div className="mt-1 font-display text-xl font-semibold leading-snug text-white">
                 {s.title}
               </div>
             </div>
@@ -185,12 +185,12 @@ function PipelinePanel({
             {s.proof ? (
               <ProofSpotlight text={s.proof} />
             ) : (
-              <p className="text-[15px] leading-relaxed text-on-night-muted">{s.body}</p>
+              <p className="text-base leading-relaxed text-on-night-muted">{s.body}</p>
             )}
           </div>
         </div>
 
-        <div className="relative mt-4 flex items-center justify-between text-[13px] font-medium text-on-night-muted">
+        <div className="relative mt-4 flex items-center justify-between text-sm font-medium text-on-night-muted">
           <span>{next ? "Next" : "Last stage"}</span>
           {next && (
             <span className="inline-flex items-center gap-1 text-on-night">
@@ -235,7 +235,7 @@ export function HowItWorksStepper({
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold text-brand-hover">How {label} works</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {sections.stepsHeading}
             </h2>
           </div>
@@ -244,7 +244,7 @@ export function HowItWorksStepper({
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="hidden min-h-9 items-center gap-1.5 rounded-sm border border-line px-3.5 text-[13px] font-semibold text-ink hover:bg-surface lg:inline-flex"
+              className="hidden min-h-9 items-center gap-1.5 rounded-sm border border-line px-3.5 text-sm font-semibold text-ink hover:bg-surface lg:inline-flex"
             >
               {paused ? (
                 <Play className="h-4 w-4" aria-hidden />
@@ -310,7 +310,7 @@ export function HowItWorksStepper({
 
                   <span
                     aria-hidden
-                    className={`absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-full font-display text-[15px] font-bold transition-colors ${
+                    className={`absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-full font-display text-base font-semibold transition-colors ${
                       on
                         ? "bg-brand-hover text-white "
                         : done
@@ -327,7 +327,7 @@ export function HowItWorksStepper({
                       onClick={() => pick(i)}
                       aria-expanded={on}
                       aria-controls={`hiw-step-${i}`}
-                      className={`flex min-h-12 w-full items-center text-left font-display text-[18px] font-bold leading-snug transition-colors ${
+                      className={`flex min-h-12 w-full items-center text-left font-display text-lg font-semibold leading-snug transition-colors ${
                         on ? "text-ink" : "text-body hover:text-ink"
                       }`}
                     >
@@ -342,7 +342,7 @@ export function HowItWorksStepper({
                     }`}
                   >
                     <div className="overflow-hidden" inert={!on || undefined}>
-                      <p className="pt-1 text-[15.5px] leading-relaxed text-body">{s.body}</p>
+                      <p className="pt-1 text-base leading-relaxed text-body">{s.body}</p>
                       {s.proof && (
                         <div className="mt-3">
                           <ProofInline text={s.proof} />

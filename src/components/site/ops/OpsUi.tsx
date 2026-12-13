@@ -14,7 +14,7 @@ export function StatusBadge({ status, className = "" }: { status: OpsStatus; cla
   const s = OPS_STATUS[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-[12px] font-bold uppercase tracking-wider whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wider whitespace-nowrap ${className}`}
       style={{ color: s.fg, backgroundColor: s.bg, borderColor: s.border }}
     >
       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: s.fg }} aria-hidden />
@@ -39,14 +39,20 @@ export function IllustrativeFrame({
         <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden />
         <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden />
         <span className="ml-2 truncate text-[12px] font-semibold text-ink">{title}</span>
-        <span className="ml-auto shrink-0 rounded border border-dashed border-line-strong px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-widest text-caption">
+        <span className="ml-auto shrink-0 rounded border border-dashed border-line-strong px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-widest text-caption">
           Illustrative · sample data
         </span>
       </div>
-      <div className="overflow-x-auto" role="img" aria-label={`${title}: illustrative mockup with sample data. ${caption}`}>
+      <div
+        className="overflow-x-auto"
+        role="img"
+        tabIndex={0}
+        data-scroll-region=""
+        aria-label={`${title}: illustrative mockup with sample data. ${caption}`}
+      >
         <div aria-hidden="true">{children}</div>
       </div>
-      <figcaption className="border-t border-line bg-surface px-4 py-2.5 text-[12px] leading-relaxed text-caption">
+      <figcaption className="border-t border-line bg-surface px-4 py-2.5 text-xs leading-relaxed text-caption">
         {caption} Illustrative mockup drawn from the design specification with sample data, not a
         screenshot of a customer environment.
       </figcaption>
@@ -57,7 +63,7 @@ export function IllustrativeFrame({
 function AgentDot({ color, label }: { color: string; label: string }) {
   return (
     <span
-      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[10px] font-bold text-white"
+      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[10px] font-semibold text-white"
       style={{ backgroundColor: color }}
       aria-hidden
     >
@@ -89,11 +95,14 @@ const NAV: { section: string; items: { label: string; count?: number; active?: b
 export function WorkspaceMock() {
   return (
     <div className="grid min-w-[340px] text-[12.5px] md:grid-cols-[150px_1fr] lg:grid-cols-[150px_1fr_220px]">
-      <aside className="hidden border-r border-line bg-surface p-3 md:block">
+      <aside
+        aria-label="Example workspace navigation"
+        className="hidden border-r border-line bg-surface p-3 md:block"
+      >
         <div className="mb-3 text-[11px] font-semibold text-ink">{AI_PRODUCT}</div>
         {NAV.map((g) => (
           <div key={g.section} className="mb-3">
-            <div className="mb-1 text-[9.5px] font-bold uppercase tracking-widest text-caption">
+            <div className="mb-1 text-[9.5px] font-semibold uppercase tracking-widest text-caption">
               {g.section}
             </div>
             {g.items.map((i) => (
@@ -103,7 +112,7 @@ export function WorkspaceMock() {
               >
                 <span>{i.label}</span>
                 {i.count ? (
-                  <span className="rounded-sm bg-brand px-1.5 text-[9.5px] font-bold text-white">
+                  <span className="rounded-sm bg-brand px-1.5 text-[9.5px] font-semibold text-white">
                     {i.count}
                   </span>
                 ) : null}
@@ -113,9 +122,9 @@ export function WorkspaceMock() {
         ))}
       </aside>
 
-      <main className="space-y-3 p-4">
+      <div className="space-y-3 p-4">
         <div className="border-b border-line pb-2">
-          <div className="font-bold text-ink"># Exposed production assets</div>
+          <div className="font-semibold text-ink"># Exposed production assets</div>
           <div className="text-[11px] text-caption">
             Agents in this conversation: Asset · Security
           </div>
@@ -165,9 +174,12 @@ export function WorkspaceMock() {
             Send
           </span>
         </div>
-      </main>
+      </div>
 
-      <aside className="hidden border-l border-line bg-surface p-3 lg:block">
+      <aside
+        aria-label="Example context panel"
+        className="hidden border-l border-line bg-surface p-3 lg:block"
+      >
         <div className="mb-2 flex flex-wrap gap-1 text-[10.5px] font-semibold">
           {["Context", "Assets", "Tasks", "Evidence"].map((t, i) => (
             <span
@@ -194,7 +206,7 @@ export function WorkspaceMock() {
             </div>
           ))}
         </div>
-        <div className="mt-3 text-[9.5px] font-bold uppercase tracking-widest text-caption">
+        <div className="mt-3 text-[9.5px] font-semibold uppercase tracking-widest text-caption">
           Evidence
         </div>
         {["E-101 findings", "E-102 inventory"].map((e) => (
@@ -202,7 +214,7 @@ export function WorkspaceMock() {
             ▸ {e}
           </div>
         ))}
-        <div className="mt-3 text-[9.5px] font-bold uppercase tracking-widest text-caption">
+        <div className="mt-3 text-[9.5px] font-semibold uppercase tracking-widest text-caption">
           Run
         </div>
         <div className="mt-1 text-[11px] text-body">2 steps · 1 wave · complete</div>
@@ -253,7 +265,7 @@ export function PlanMock({ compact = false }: { compact?: boolean }) {
     <div
       className={`rounded-xl border border-line bg-brand-tint ${compact ? "p-2.5" : "min-w-[320px] p-4"}`}
     >
-      <div className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-widest text-brand-hover">
+      <div className="mb-2 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-widest text-brand-hover">
         <span>Plan · {steps.length} steps</span>
         <span className="text-caption normal-case tracking-normal font-medium">
           {compact ? "complete" : "paused for approval"}
@@ -266,7 +278,7 @@ export function PlanMock({ compact = false }: { compact?: boolean }) {
             className="flex items-center gap-2 rounded-lg bg-white px-2 py-1.5 text-[12px]"
           >
             <span
-              className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${s.state === "done" ? "bg-pass-tint text-pass" : "bg-medium-tint text-medium"}`}
+              className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-semibold ${s.state === "done" ? "bg-pass-tint text-pass" : "bg-medium-tint text-medium"}`}
             >
               {s.state === "done" ? "✓" : "…"}
             </span>
@@ -327,7 +339,7 @@ export function EvidenceMock() {
   return (
     <div className="min-w-[320px] p-4">
       <div className="rounded-xl border border-line">
-        <div className="flex items-center justify-between border-b border-line bg-surface px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-ink">
+        <div className="flex items-center justify-between border-b border-line bg-surface px-3 py-2 text-[11px] font-semibold uppercase tracking-widest text-ink">
           <span>Evidence E-101</span>
           <span className="font-medium normal-case tracking-normal text-caption">copy</span>
         </div>
@@ -358,10 +370,10 @@ export function ApprovalMock() {
     <div className="min-w-[340px] p-4">
       <div className="rounded-xl border-2 border-line bg-white">
         <div className="flex items-center justify-between border-b border-line bg-high-tint px-3 py-2">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-high">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-high">
             Approval required
           </span>
-          <span className="rounded-sm bg-high px-2 py-0.5 text-[10px] font-bold text-white">
+          <span className="rounded-sm bg-high px-2 py-0.5 text-[10px] font-semibold text-white">
             HIGH
           </span>
         </div>
@@ -416,7 +428,7 @@ export function ApprovalMock() {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-0.5 text-[9.5px] font-bold uppercase tracking-widest text-caption">
+      <div className="mb-0.5 text-[9.5px] font-semibold uppercase tracking-widest text-caption">
         {title}
       </div>
       <div className="text-ink">{children}</div>
@@ -438,16 +450,16 @@ export function AuditMock() {
   return (
     <div className="min-w-[560px] p-4">
       <div className="mb-2 flex items-center gap-2 rounded-lg border border-line bg-pass-tint px-3 py-1.5 text-[12px] text-pass">
-        <span className="font-bold">Hash chain:</span> intact, no record edited or removed
+        <span className="font-semibold">Hash chain:</span> intact, no record edited or removed
       </div>
       <table className="w-full text-left text-[12px]">
         <thead className="text-[10px] uppercase tracking-widest text-caption">
           <tr>
-            <th className="py-1.5 pr-3 font-bold">Time</th>
-            <th className="py-1.5 pr-3 font-bold">Actor</th>
-            <th className="py-1.5 pr-3 font-bold">Event</th>
-            <th className="py-1.5 pr-3 font-bold">Target</th>
-            <th className="py-1.5 font-bold">Risk</th>
+            <th className="py-1.5 pr-3 font-semibold">Time</th>
+            <th className="py-1.5 pr-3 font-semibold">Actor</th>
+            <th className="py-1.5 pr-3 font-semibold">Event</th>
+            <th className="py-1.5 pr-3 font-semibold">Target</th>
+            <th className="py-1.5 font-semibold">Risk</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -459,7 +471,7 @@ export function AuditMock() {
               <td className="py-1.5 pr-3 text-body">{r[3]}</td>
               <td className="py-1.5">
                 <span
-                  className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${r[4] === "High" ? "bg-high-tint text-high" : "bg-paper-2 text-body"}`}
+                  className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${r[4] === "High" ? "bg-high-tint text-high" : "bg-paper-2 text-body"}`}
                 >
                   {r[4]}
                 </span>
@@ -493,7 +505,7 @@ export function DiagramFigure({
       >
         <img src={src} alt={alt} loading="lazy" className="h-auto w-full min-w-[560px]" />
       </a>
-      <figcaption className="mt-2 px-1 text-[12.5px] leading-relaxed text-caption">
+      <figcaption className="mt-2 px-1 text-xs leading-relaxed text-caption">
         {caption}
       </figcaption>
     </figure>
@@ -523,14 +535,14 @@ export function OpsSection({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">
-          <div className="text-[12px] font-bold uppercase tracking-widest text-brand">
+          <div className="text-xs font-semibold uppercase tracking-widest text-brand">
             {eyebrow}
           </div>
-          <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-ink md:text-[38px]">
+          <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-ink md:text-4xl">
             {title}
           </h2>
           {intro ? (
-            <div className="mt-4 text-[16.5px] leading-relaxed text-body">{intro}</div>
+            <div className="mt-4 text-base leading-relaxed text-body">{intro}</div>
           ) : null}
         </div>
         <div className="mt-10">{children}</div>

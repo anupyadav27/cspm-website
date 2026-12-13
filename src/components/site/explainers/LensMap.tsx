@@ -25,6 +25,7 @@ import {
   type Lens,
   type Status,
 } from "@/data/explainers/ai-estate";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 /**
  * :::lensmap ai-estate
@@ -63,7 +64,7 @@ function badgeFor(n: EstateNode, lens: Lens): EstateCheck | null {
 function Badge({ c }: { c: EstateCheck }) {
   const s = STATUS[c.status];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[12px] font-semibold leading-[18px] ${s.chip}`}>
+    <span className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-semibold leading-[18px] ${s.chip}`}>
       <s.Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
       {c.label}
     </span>
@@ -75,7 +76,7 @@ function ReachChips({ n }: { n: EstateNode }) {
     return (
       <span className="flex flex-wrap gap-1">
         {n.ingredients.map((i) => (
-          <span key={i} className="rounded-sm bg-white/8 px-2 py-0.5 text-[12px] font-semibold text-on-night ring-1 ring-white/15">
+          <span key={i} className="rounded-sm bg-white/8 px-2 py-0.5 text-xs font-semibold text-on-night ring-1 ring-white/15">
             {i}
           </span>
         ))}
@@ -83,19 +84,19 @@ function ReachChips({ n }: { n: EstateNode }) {
     );
   if (!n.runsAs && !n.reads)
     return n.reachNote ? (
-      <span className="text-[12px] italic text-on-night-muted">{n.reachNote}</span>
+      <span className="text-xs italic text-on-night-muted">{n.reachNote}</span>
     ) : (
-      <span className="text-[12px] text-on-night-muted">No identity or data link in this example.</span>
+      <span className="text-xs text-on-night-muted">No identity or data link in this example.</span>
     );
   return (
     <span className="flex flex-wrap gap-1">
       {n.runsAs && (
-        <span className="inline-flex items-center gap-1 rounded-sm bg-line/12 px-2 py-0.5 text-[12px] font-semibold text-on-night">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-line/12 px-2 py-0.5 text-xs font-semibold text-on-night">
           <KeyRound className="h-3.5 w-3.5" aria-hidden /> runs as <span className="font-mono font-medium">{n.runsAs.name}</span>
         </span>
       )}
       {n.reads && (
-        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-on-dark/15 px-2 py-0.5 text-[12px] font-semibold text-brand-on-dark">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-brand-on-dark/15 px-2 py-0.5 text-xs font-semibold text-brand-on-dark">
           <Database className="h-3.5 w-3.5" aria-hidden /> reads <span className="font-mono font-medium">{n.reads.name}</span>
         </span>
       )}
@@ -109,13 +110,13 @@ function CheckRow({ c }: { c: EstateCheck }) {
     <li className="flex gap-3">
       <s.Icon className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden />
       <div>
-        <div className="text-[14px] font-semibold text-white">
+        <div className="text-sm font-semibold text-white">
           <span className="sr-only">{s.word}: </span>
           {c.label}
         </div>
-        <div className="text-[14px] leading-[22px] text-on-night-muted">{c.meaning}</div>
+        <div className="text-sm leading-[22px] text-on-night-muted">{c.meaning}</div>
         {c.mapped && (
-          <div className="mt-1 text-[12px] text-on-night-muted">
+          <div className="mt-1 text-xs text-on-night-muted">
             Maps to: {FRAMEWORKS}{" "}
             <a href="/docs/ai-security/compliance" className="underline decoration-white/30 underline-offset-2 hover:text-white">
               (mapped, not full coverage)
@@ -142,10 +143,10 @@ function Panel({ n, onClose, headingRef }: { n: EstateNode; onClose: () => void;
       >
         <X className="h-4 w-4" aria-hidden />
       </button>
-      <div className="text-[12px] font-semibold uppercase tracking-[0.1em] text-on-night-muted">
+      <div className="text-xs font-semibold uppercase tracking-[0.1em] text-on-night-muted">
         {n.type} · {n.where}
       </div>
-      <h4 ref={headingRef} tabIndex={-1} aria-live="polite" className="mt-1 font-mono text-[15px] font-semibold text-white outline-none">
+      <h4 ref={headingRef} tabIndex={-1} aria-live="polite" className="mt-1 font-mono text-base font-semibold text-white outline-none">
         {n.name}
       </h4>
       <ul className="mt-3 space-y-3">
@@ -154,7 +155,7 @@ function Panel({ n, onClose, headingRef }: { n: EstateNode; onClose: () => void;
           <CheckRow key={c.label} c={c} />
         ))}
       </ul>
-      {guardrail && <p className="mt-3 text-[13px] italic text-on-night-muted">{GUARDRAIL_LINE}</p>}
+      {guardrail && <p className="mt-3 text-sm italic text-on-night-muted">{GUARDRAIL_LINE}</p>}
       {(n.runsAs || n.reads || n.ingredients || n.reachNote) && (
         <div className="mt-3">
           <ReachChips n={n} />
@@ -162,7 +163,7 @@ function Panel({ n, onClose, headingRef }: { n: EstateNode; onClose: () => void;
       )}
       <a
         href={n.deepLink.href}
-        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-brand-on-dark hover:text-white"
+        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-on-dark hover:text-white"
       >
         Read more: {n.deepLink.question} <ArrowRight className="h-4 w-4" aria-hidden />
       </a>
@@ -246,8 +247,8 @@ export function LensMap() {
       }}
     >
       <div className="flex items-center justify-between gap-3 px-1">
-        <span className="text-[13px] font-bold text-white">AI estate</span>
-        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-on-night-muted">Illustrative</span>
+        <span className="text-sm font-semibold text-white">AI estate</span>
+        <span className="rounded-sm bg-white/10 px-2 py-0.5 text-xs font-semibold text-on-night-muted">Illustrative</span>
       </div>
 
       <div role="tablist" aria-label="Look at the estate by" className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-night p-1" onKeyDown={onTabKey}>
@@ -261,7 +262,7 @@ export function LensMap() {
             aria-controls={`${id}-lanes`}
             tabIndex={lens === l.id ? 0 : -1}
             onClick={() => setLens(l.id)}
-            className={`min-h-11 rounded-full px-2 text-[13px] font-semibold leading-[16px] transition-colors duration-200 ${
+            className={`min-h-11 rounded-full px-2 text-sm font-semibold leading-[16px] transition-colors duration-200 ${
               lens === l.id ? "bg-brand/20 text-white ring-2 ring-brand" : "text-on-night-muted hover:text-white"
             }`}
           >
@@ -269,7 +270,7 @@ export function LensMap() {
           </button>
         ))}
       </div>
-      <p className="mt-1.5 px-1 text-[13px] text-on-night-muted" aria-live="polite">
+      <p className="mt-1.5 px-1 text-sm text-on-night-muted" aria-live="polite">
         {LENSES[lensIdx].hint}
       </p>
 
@@ -278,7 +279,7 @@ export function LensMap() {
           const nodes = AI_ESTATE.filter((n) => n.lane === lane.id);
           return (
             <div key={lane.id}>
-              <div className="px-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-night-muted">{lane.label}</div>
+              <div className="px-1 text-xs font-semibold uppercase tracking-[0.1em] text-on-night-muted">{lane.label}</div>
               <ul aria-label={lane.label} className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
                 {nodes.map((n, i) => {
                   const b = badgeFor(n, lens);
@@ -303,8 +304,8 @@ export function LensMap() {
                         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-on-dark" aria-hidden />
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-baseline gap-x-2">
-                            <span className="font-mono text-[13px] font-medium text-white">{n.name}</span>
-                            <span className="text-[12px] text-on-night-muted">
+                            <span className="font-mono text-sm font-medium text-white">{n.name}</span>
+                            <span className="text-xs text-on-night-muted">
                               {n.type} · {n.where}
                             </span>
                           </span>
@@ -316,13 +317,13 @@ export function LensMap() {
                                 <Badge c={b} />
                               </span>
                             ) : lens === "run" ? (
-                              <span className="text-[12px] text-on-night-muted">In the inventory</span>
+                              <span className="text-xs text-on-night-muted">In the inventory</span>
                             ) : (
                               <span className="sr-only">Nothing flagged</span>
                             )}
                           </span>
                           {n.loophole && lens === "exposed" && (
-                            <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-critical-on-dark/10 px-1.5 py-0.5 text-[12px] font-semibold text-critical-on-dark ring-1 ring-dashed ring-critical/50">
+                            <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-critical-on-dark/10 px-1.5 py-0.5 text-xs font-semibold text-critical-on-dark ring-1 ring-dashed ring-critical/50">
                               Loophole: “testing, back Monday”
                             </span>
                           )}
@@ -341,19 +342,19 @@ export function LensMap() {
         {selected ? (
           <Panel n={selected} onClose={close} headingRef={headingRef} />
         ) : (
-          <p className="px-1 text-[13px] text-on-night-muted">Pick any item to see what Onam checks on it.</p>
+          <p className="px-1 text-sm text-on-night-muted">Pick any item to see what Onam checks on it.</p>
         )}
       </div>
 
       <details
         open={tableOpen}
         onToggle={(e) => setTableOpen((e.target as HTMLDetailsElement).open)}
-        className="mt-3 rounded-xl bg-night px-3 py-2 text-[13px] text-on-night-muted"
+        className="mt-3 rounded-xl bg-night px-3 py-2 text-sm text-on-night-muted"
       >
         <summary className="cursor-pointer select-none font-semibold text-white">View as table</summary>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full text-left text-[13px]">
-            <caption className="pb-2 text-left text-[12px]">Illustrative demo estate. Every name is made up.</caption>
+        <ScrollRegion label="Demo estate as a table" className="mt-2">
+          <table className="w-full text-left text-sm">
+            <caption className="pb-2 text-left text-xs">Illustrative demo estate. Every name is made up.</caption>
             <thead>
               <tr className="text-white">
                 <th className="py-1 pr-3 font-semibold">Resource</th>
@@ -383,9 +384,9 @@ export function LensMap() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </details>
-      <figcaption className="mt-2 px-1 text-[12px] text-on-night-muted">
+      <figcaption className="mt-2 px-1 text-xs text-on-night-muted">
         Illustrative demo estate. Every name is made up.
       </figcaption>
     </figure>

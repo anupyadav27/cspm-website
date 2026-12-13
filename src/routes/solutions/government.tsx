@@ -11,6 +11,7 @@ import { governmentData } from "@/data/solutions-industries";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { cn } from "@/lib/utils";
 import { faqJsonLd, seo } from "@/lib/seo";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 
 // Search Console (28 days to 2026-11-11): 1,310 impressions, 0 clicks, avg position 47.
 // Head terms "fedramp conmon tools / fedramp conmon / fedramp conmon platform" sit at
@@ -143,8 +144,8 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-line bg-white">
       <Backdrop tone="light" color="#084A50" pattern="rings" icon={Building2} />
       <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">{governmentData.breadcrumb}</div>
-        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">{governmentData.breadcrumb}</div>
+        <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
           FedRAMP ConMon tools: continuous monitoring evidence, re-checked on every scan
         </h1>
         <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">
@@ -221,14 +222,17 @@ function DeliverablesTable() {
             .
           </p>
         </div>
-        <div className="mt-10 overflow-x-auto rounded-sm border border-line bg-white">
+        <ScrollRegion
+          label="FedRAMP ConMon deliverables"
+          className="mt-10 rounded-sm border border-line bg-white"
+        >
           <table className="w-full min-w-[760px] text-sm text-left">
             <thead className="bg-paper-2 text-ink">
               <tr>
-                <th scope="col" className="px-4 py-3 font-display font-bold">Deliverable</th>
-                <th scope="col" className="px-4 py-3 font-display font-bold">What FedRAMP asks</th>
-                <th scope="col" className="px-4 py-3 font-display font-bold">What Onam provides</th>
-                <th scope="col" className="px-4 py-3 font-display font-bold">What Onam does not do</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">Deliverable</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">What FedRAMP asks</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">What Onam provides</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">What Onam does not do</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line text-body align-top">
@@ -242,7 +246,7 @@ function DeliverablesTable() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </div>
     </section>
   );
@@ -270,7 +274,7 @@ function UseCases() {
                 >
                   <Icon className="w-5 h-5" style={{ color: u.iconColor }} />
                 </div>
-                <h3 className="mt-5 font-display font-bold text-ink text-lg">{u.title}</h3>
+                <h3 className="mt-5 font-display font-semibold text-ink text-lg">{u.title}</h3>
                 <p className="mt-2 text-sm text-body leading-relaxed">{u.body}</p>
               </div>
             );
@@ -292,7 +296,7 @@ function Regulations() {
         <div className="mt-10 grid md:grid-cols-2 gap-4">
           {governmentData.regulations.map((r) => (
             <div key={r.name} className="border border-line rounded-xl p-5 bg-white">
-              <h3 className="font-display font-bold text-ink">{r.name}</h3>
+              <h3 className="font-display font-semibold text-ink">{r.name}</h3>
               <p className="mt-1.5 text-sm text-body leading-relaxed">{r.note}</p>
             </div>
           ))}
@@ -317,7 +321,7 @@ function WhyChoose() {
                 <CheckCircle2 className="w-5 h-5 text-brand" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-ink">{f.title}</h3>
+                <h3 className="font-display font-semibold text-ink">{f.title}</h3>
                 <p className="mt-1.5 text-sm text-body leading-relaxed">{f.body}</p>
               </div>
             </div>

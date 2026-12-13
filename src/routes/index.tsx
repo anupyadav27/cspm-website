@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MarketplaceStrip } from "@/components/site/MarketplaceStrip";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { BrandButton } from "@/components/site/BrandButton";
 import { seo, SITE_URL } from "@/lib/seo";
 import { CLOUDS } from "@/lib/product-facts";
 import { CLOUD_PLANS, FREE_UNITS, usd } from "@/data/pricing";
@@ -10,7 +9,8 @@ import { Hero } from "@/components/site/home/PlatformHero";
 import { PlatformLayers } from "@/components/site/home/PlatformLayers";
 import { OnamAiSpotlight, OneFoundation, ProductSuite } from "@/components/site/home/ProductSuite";
 import { TrustBar } from "@/components/site/security/SecurityHome";
-import { ComicFaq } from "@/components/site/ComicFaq";
+import { RuledFaq } from "@/components/site/ledger/RuledFaq";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 /**
  * The homepage. Onam is Onam Security (cloud, SaaS and code security) with one AI product,
@@ -43,7 +43,7 @@ function HomePage() {
       <OneFoundation />
       <MarketplaceStrip />
       <TrustBar />
-      <ComicFaq faqs={PLATFORM_FAQ} />
+      <RuledFaq faqs={PLATFORM_FAQ} />
       <PlatformCTA />
       <script
         type="application/ld+json"
@@ -108,28 +108,16 @@ const HOME_JSONLD = [
   },
 ];
 
+/**
+ * Closing offer band (phase 2 SPEC 9). Owner decision 1: two offers only. The free-scan intent goes to Start free
+ * (the band's primary); the separate audit-scan link is gone from the home page.
+ */
 function PlatformCTA() {
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="bg-white border border-line rounded-sm p-8 sm:p-10 md:p-16 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
-            Where to start
-          </div>
-          <h2 className="mt-5 font-display font-semibold text-4xl md:text-5xl text-ink tracking-tight">
-            Start with a free scan of <span className="">one cloud account.</span>
-          </h2>
-          <p className="mt-5 text-lg text-body max-w-2xl mx-auto">
-            The scan is a one-time audit. We go through the results with you, and then you decide
-            whether Onam is right for you.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <BrandButton to="/audit-scan" size="lg">
-              Request the free scan →
-            </BrandButton>
-          </div>
-        </div>
-      </div>
-    </section>
+    <OfferBand
+      label="Where to start"
+      title="Start with a free scan of one cloud account."
+      line="The free plan scans through read-only cloud roles. It installs no agent or scanner and needs no card. If you would rather see it with our team first, book a demo."
+    />
   );
 }

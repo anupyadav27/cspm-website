@@ -118,8 +118,8 @@ function useLinks(row: React.RefObject<HTMLDivElement | null>, spec: FlowSpec) {
 
 function StageLabel({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-body">
-      <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[12px] text-white">
+    <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-body">
+      <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-xs text-white">
         {n}
       </span>
       {children}
@@ -152,27 +152,27 @@ function Engine({ engine, reduced }: { engine: FlowSpec["engine"]; reduced: bool
           <span className="absolute inline-flex h-full w-full animate-ping rounded-sm bg-brand-on-dark opacity-70 motion-reduce:animate-none" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-on-dark" />
         </span>
-        <span className="font-display text-[16px] font-bold">{engine.name}</span>
+        <span className="font-display text-base font-semibold">{engine.name}</span>
       </div>
-      <p className="mt-1 text-[13px] text-on-night-muted">{engine.sub}</p>
+      <p className="mt-1 text-sm text-on-night-muted">{engine.sub}</p>
       <ol className="mt-4 space-y-2">
         {engine.steps.map((s, k) => (
           <li
             key={s}
-            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-semibold transition-all duration-500 ${
+            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-500 ${
               k === i && !reduced
                 ? "bg-brand text-white "
                 : "bg-white/[0.05] text-on-night"
             }`}
           >
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/15 text-[12px]">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/15 text-xs">
               {k + 1}
             </span>
             {s}
           </li>
         ))}
       </ol>
-      {engine.footer && <p className="mt-3 text-[12px] text-on-night-muted">{engine.footer}</p>}
+      {engine.footer && <p className="mt-3 text-xs text-on-night-muted">{engine.footer}</p>}
     </div>
   );
 }
@@ -186,8 +186,8 @@ function Input({ inp, k }: { inp: FlowInput; k: number }) {
         data-port={`in-${k}`}
         className="flex min-h-11 flex-col justify-center rounded-xl bg-brand-tint px-3 py-1.5 leading-tight ring-1 ring-line"
       >
-        <span className="text-[13px] font-semibold text-brand-hover">{inp.label}</span>
-        {inp.hint && <span className="text-[12px] font-medium text-brand-hover">{inp.hint}</span>}
+        <span className="text-sm font-semibold text-brand-hover">{inp.label}</span>
+        {inp.hint && <span className="text-xs font-medium text-brand-hover">{inp.hint}</span>}
       </li>
     );
   return (
@@ -200,7 +200,7 @@ function Input({ inp, k }: { inp: FlowInput; k: number }) {
           name={inp.label}
           height={18}
           maxWidth={92}
-          nameClassName="text-[13px] font-semibold text-ink"
+          nameClassName="text-sm font-semibold text-ink"
         />
       ) : (
         <>
@@ -210,8 +210,8 @@ function Input({ inp, k }: { inp: FlowInput; k: number }) {
             </span>
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block text-[13.5px] font-semibold text-ink">{inp.label}</span>
-            {inp.hint && <span className="block text-[12px] text-caption">{inp.hint}</span>}
+            <span className="block text-sm font-semibold text-ink">{inp.label}</span>
+            {inp.hint && <span className="block text-xs text-caption">{inp.hint}</span>}
           </span>
         </>
       )}
@@ -298,7 +298,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
           >
             {spec.visual}
             <p
-              className="mt-2 flex items-center gap-2 text-[12.5px] font-semibold"
+              className="mt-2 flex items-center gap-2 text-xs font-semibold"
               style={{ color: spec.visualNote.color }}
             >
               <span
@@ -331,8 +331,8 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block text-[14px] font-bold text-ink">{o.label}</span>
-                    <span className="block text-[12px] text-caption">{o.hint}</span>
+                    <span className="block text-sm font-semibold text-ink">{o.label}</span>
+                    <span className="block text-xs text-caption">{o.hint}</span>
                   </span>
                 </li>
               );
@@ -341,7 +341,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
         </div>
       </div>
 
-      <p className="relative mt-6 text-center text-[13px] text-caption">{spec.footnote}</p>
+      <p className="relative mt-6 text-center text-sm text-caption">{spec.footnote}</p>
     </figure>
   );
 }
@@ -351,12 +351,12 @@ export function WholePicture({ spec }: { spec: FlowSpec }) {
   return (
     <section id="architecture" className="border-b border-line bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold text-brand-hover">The whole picture</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink md:text-[44px] md:leading-[1.1]">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">The whole picture</p>
+          <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink lg:text-4xl">
             {spec.heading}
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-body">{spec.intro}</p>
+          <p className="mt-4 max-w-[64ch] text-base text-body md:text-lg">{spec.intro}</p>
         </div>
         <DataFlowDiagram spec={spec} />
       </div>

@@ -1,3 +1,4 @@
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cloud, Cloudy, Server, Container, Landmark, HeartPulse, Building2, Globe } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -42,7 +43,7 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
       ) : (
       <div className="flex items-center gap-3">
         <div
-          className="w-11 h-11 rounded-xl grid place-items-center"
+          className="w-11 h-11 rounded-sm grid place-items-center"
           style={{
             backgroundColor: `color-mix(in srgb, ${item.color} 12%, #FFFFFF)`,
             boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${item.color} 22%, transparent)`,
@@ -50,10 +51,10 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
         >
           <Icon className="w-5 h-5" style={{ color: item.color }} />
         </div>
-        <div className="text-xs font-bold uppercase tracking-widest text-caption">{item.abbr}</div>
+        <div className="text-xs font-semibold uppercase tracking-widest text-caption">{item.abbr}</div>
       </div>
       )}
-      <h3 className="mt-5 font-display font-bold text-ink text-lg">{item.name}</h3>
+      <h3 className="mt-5 font-display font-semibold text-ink text-lg">{item.name}</h3>
       <p className="mt-2 text-sm text-body leading-relaxed flex-1">{item.blurb}</p>
       <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
         Learn more <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
@@ -78,9 +79,9 @@ function SolutionsIndex() {
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="grid" icon={Globe} />
-        <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Solutions</div>
-          <h1 className="mt-5 font-display font-semibold text-ink text-5xl md:text-6xl tracking-tight leading-[1.05]">
+        <div className="relative max-w-5xl mx-auto px-6 pt-12 pb-12 md:pt-24 md:pb-20 text-center">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Solutions</div>
+          <h1 className="mt-5 font-display font-medium text-ink text-h1-sm md:text-4xl xl:text-6xl tracking-tight leading-[1.08]">
             Onam on every cloud, for every industry.
           </h1>
           <p className="mt-6 text-lg text-body max-w-2xl mx-auto leading-relaxed">
@@ -122,6 +123,12 @@ function SolutionsIndex() {
           </div>
         </div>
       </section>
+
+      {/* Final band (SPEC 9.2): the Solutions index ends with the offer. */}
+      <OfferBand
+        title="Start on your own cloud"
+        line="Connect one cloud with read-only access on the free plan, or see Onam with the team."
+      />
     </SiteLayout>
   );
 }

@@ -8,6 +8,7 @@ import { FRAMEWORKS, RULE_CATALOG_TOTAL, SERVICES, fmt } from "@/lib/product-fac
 import { SUITE } from "@/data/product-suite";
 import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 export const Route = createFileRoute("/company/about")({
   head: () =>
@@ -64,8 +65,8 @@ function AboutPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#084A50" pattern="graph" icon={Compass} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">About Onam</div>
-          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-[56px] tracking-tight leading-[1.05]">
+          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">About Onam</div>
+          <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
             One discovery of your cloud, answering the questions every team asks of it.
           </h1>
           <p className="mt-6 text-lg text-body max-w-3xl mx-auto leading-relaxed">
@@ -104,7 +105,7 @@ function AboutPage() {
                 <Card interactive className="h-full p-5">
                   <IconTile icon={p.icon} color={p.color} />
                   <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-caption">{p.stage}</div>
-                  <div className="mt-1 font-display font-bold text-ink group-hover:text-brand">{p.name}</div>
+                  <div className="mt-1 font-display font-semibold text-ink group-hover:text-brand">{p.name}</div>
                   {p.key === "aiops" && <StatusChip status="early" className="mt-2" />}
                   <p className="mt-2 text-sm text-body leading-relaxed">{p.question}</p>
                 </Card>
@@ -121,10 +122,10 @@ function AboutPage() {
             Onam is a small company. Anup Yadav founded it after 20 years at HCL, Ericsson, Indiabulls, Netmagic and NTT,
             including work as a fintech security architect. Three things we hold ourselves to:
           </p>
-          <ol className="mt-8 space-y-6 list-decimal pl-5 marker:font-bold marker:text-ink">
+          <ol className="mt-8 space-y-6 list-decimal pl-5 marker:font-semibold marker:text-ink">
             {principles.map((v) => (
               <li key={v.title} className="pl-2">
-                <div className="font-display font-bold text-ink">{v.title}</div>
+                <div className="font-display font-semibold text-ink">{v.title}</div>
                 <p className="mt-1 text-body leading-relaxed">{v.body}</p>
               </li>
             ))}
@@ -163,7 +164,7 @@ function AboutPage() {
                   {p.initials}
                 </div>
                 <div>
-                  <div className="font-display font-bold text-ink text-lg group-hover:text-brand">{p.name}</div>
+                  <div className="font-display font-semibold text-ink text-lg group-hover:text-brand">{p.name}</div>
                   <div className="text-sm font-semibold text-brand">{p.role}</div>
                   {p.bio && <p className="mt-3 text-sm text-body leading-relaxed">{p.bio}</p>}
                   <div className="mt-3 text-xs text-caption">{p.topics.join(" · ")}</div>
@@ -174,22 +175,13 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="rounded-sm border border-line bg-white p-10 md:p-14 text-center">
-            <h2 className="font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-              Book a demo
-            </h2>
-            <p className="mt-4 text-body max-w-xl mx-auto">45 minutes with someone who knows the product you pick, using your own cloud if you want.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <BrandButton to="/request-demo" size="lg">Book a demo →</BrandButton>
-              <Link to="/company/careers" className="inline-flex items-center rounded-sm px-5 py-3 text-sm font-semibold bg-white text-ink border border-line hover:bg-paper-2 transition">
-                Join the team
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
+      <OfferBand
+        lead="demo"
+        title="Book a demo"
+        line="45 minutes with someone who knows the product you pick, using your own cloud if you want."
+        tertiary={{ label: "Join the team", to: "/company/careers" }}
+      />
     </SiteLayout>
   );
 }

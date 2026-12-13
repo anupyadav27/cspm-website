@@ -32,22 +32,22 @@ export function SummaryCard({ title, rows }: { title: string; rows: { label: str
     >
       <div className="flex items-center gap-2 border-b border-line bg-night px-5 py-3">
         <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-brand-on-dark" />
-        <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-white">{title}</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white">{title}</span>
       </div>
       <dl className="divide-y divide-line">
         {rows.map((r, i) => (
           <div key={i} className="grid gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <dt className="flex items-start gap-2 text-[13px] font-bold uppercase tracking-wide text-ink">
+            <dt className="flex items-start gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
               <span
                 aria-hidden
-                className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold text-white"
+                className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
                 style={{ background: ACCENTS[i % ACCENTS.length] }}
               >
                 {i + 1}
               </span>
               {r.label}
             </dt>
-            <dd className="text-[15.5px] leading-[1.65] text-ink">{r.content}</dd>
+            <dd className="text-base leading-[1.65] text-ink">{r.content}</dd>
           </div>
         ))}
       </dl>

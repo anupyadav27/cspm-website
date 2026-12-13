@@ -16,8 +16,16 @@
  *  - The page goes into the lead's structured `page` field, not the message text.
  *  - It records each route change for lead attribution (src/lib/lead-source.ts); it is the one
  *    component mounted on every page.
- *  - It never covers a form's submit button or a sticky bar: while one is under it, the closed
- *    bubble fades out. Below 640px it is an icon-only 48px button.
+ *  - Below 640px it is an icon-only 48px button.
+ *
+ * Placement (rebuild plan B2, phase 2 SPEC 6.1 and 6.2, 12 Dec 2026). The old guard avoided only submit
+ * buttons and sticky bars and still sat on fields, pagers and play buttons on 31 of 57 sampled pages. Now:
+ *  - it is not rendered on pages that are contact forms themselves (CONTACT_FORM_PAGES), while the consent
+ *    strip is unanswered (so the strip never hides it), or while the header's mobile drawer is open
+ *    (`data-nav-drawer-open` on <html>); it still records the visit for lead attribution on every page;
+ *  - its closed button, grown by 8 px, is compared with every visible target (TARGETS) on scroll, resize,
+ *    body resize and route change; on a hit it yields (120 ms fade, then `visibility: hidden` and `inert`)
+ *    and comes back once no hit has been seen for 150 ms. It never yields while it has focus or is open.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -40,9 +48,37 @@ import {
 import { submitLead } from "@/lib/lead-capture";
 import { recordVisitInWindow } from "@/lib/lead-source";
 import { cn } from "@/lib/utils";
+import { CompassMark } from "@/components/site/Logo";
+import { analyticsNeedsConsent } from "@/lib/analytics";
+import { CONSENT_UI_EVENT, isConsentStripOpen, readConsent } from "@/lib/consent";
 
-/** Things the closed bubble must never sit on top of. */
-const AVOID = 'form button[type="submit"], [data-float-avoid], .sticky.bottom-0';
+/** Everything the closed button must never sit on (SPEC 6.2), plus sticky bars marked for it. */
+const TARGETS =
+  'a[href], button, input:not([type="hidden"]), select, textarea, summary, iframe, video[controls], [role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [data-float-avoid], .sticky.bottom-0';
+
+/**
+ * Pages that are a contact form themselves: a second contact form floating over them only gets in the way.
+ * `/start-free` covers everything under it (including /start-free/thanks). `/audit-scan` is added by the
+ * session lead's decision of 12 Dec 2026 (it folds into Start free).
+ */
+const CONTACT_FORM_PAGES = [
+  "/start-free",
+  "/request-demo",
+  "/company/contact",
+  "/partners",
+  "/audit-scan",
+];
+function isContactFormPage(pathname: string): boolean {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return CONTACT_FORM_PAGES.some(
+    (f) => p === f || (f === "/start-free" && p.startsWith("/start-free/")),
+  );
+}
+
+/** The closed button's box is grown by this much on every side before the hit test. */
+const GAP = 8;
+/** How long the launcher stays away after the last hit, so it does not flicker over a run of links. */
+const RETURN_AFTER_MS = 150;
 
 const WHATSAPP = "919871585677";
 const SALES = "sales@onamsecurity.com";
@@ -57,14 +93,9 @@ const TOPICS: Topic[] = [
   { key: "other", title: "Something else", detail: "Anything we can help with", icon: MessageSquare },
 ];
 
-function Mark({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
-      <polygon points="40,6 48.5,40 40,74 31.5,40" fill={NAVY} />
-      <polygon points="12,40 40,31.5 68,40 40,48.5" fill="#084A50" />
-      <circle cx="40" cy="40" r="3" fill="#FFFFFF" />
-    </svg>
-  );
+// The company's compass mark (Logo.tsx), teal on the white chip. Never the AI's mark.
+function Mark() {
+  return <CompassMark size={20} tone="paper" />;
 }
 
 export function TalkToUs() {
@@ -75,37 +106,99 @@ export function TalkToUs() {
   const [error, setError] = useState("");
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   const wrapRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [covering, setCovering] = useState(false);
+  // Client-only facts: whether the consent strip or the mobile drawer is open. Until mounted, render nothing,
+  // so the launcher never flashes on a first visit before the strip appears.
+  const [mounted, setMounted] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const hidden = isContactFormPage(pathname) || !mounted || consentOpen || drawerOpen;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => {
+      // Before the strip has rendered, an unanswered visitor still counts as "strip open".
+      setConsentOpen(isConsentStripOpen() || (analyticsNeedsConsent() && readConsent() === null));
+      setDrawerOpen(root.hasAttribute("data-nav-drawer-open"));
+    };
+    sync();
+    setMounted(true);
+    const mo = new MutationObserver(sync);
+    mo.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-consent-open", "data-nav-drawer-open"],
+    });
+    window.addEventListener(CONSENT_UI_EVENT, sync);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener(CONSENT_UI_EVENT, sync);
+    };
+  }, []);
 
   // Lead attribution: remember the visit's landing page and the previous page.
   useEffect(() => {
     recordVisitInWindow();
   }, [pathname]);
 
-  // Fade the closed bubble while it would cover a submit button or a sticky bar.
+  // Never over an interactive element (SPEC 6.2): yield on a hit, come back 150 ms after the last one.
   useEffect(() => {
-    if (open) {
-      setCovering(false);
-      return;
-    }
+    if (hidden) return;
     let raf = 0;
+    let lastHit = 0;
+    let returnTimer = 0;
     const check = () => {
       raf = 0;
-      const el = wrapRef.current;
-      if (!el) return;
-      const b = el.getBoundingClientRect();
-      const pad = 8;
+      const wrap = wrapRef.current;
+      const btn = buttonRef.current;
+      if (!wrap || !btn) return;
+      if (open || wrap.contains(document.activeElement)) {
+        setCovering(false);
+        return;
+      }
+      const b = btn.getBoundingClientRect();
+      if (b.width === 0) return;
+      const box = {
+        left: b.left - GAP,
+        right: b.right + GAP,
+        top: b.top - GAP,
+        bottom: b.bottom + GAP,
+      };
       let hit = false;
-      for (const t of document.querySelectorAll<HTMLElement>(AVOID)) {
-        if (el.contains(t)) continue;
+      for (const t of document.querySelectorAll<HTMLElement>(TARGETS)) {
+        if (wrap.contains(t)) continue;
         const r = t.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
-        if (r.left < b.right + pad && r.right > b.left - pad && r.top < b.bottom + pad && r.bottom > b.top - pad) {
-          hit = true;
-          break;
-        }
+        if (
+          r.left >= box.right ||
+          r.right <= box.left ||
+          r.top >= box.bottom ||
+          r.bottom <= box.top
+        )
+          continue;
+        if (
+          t.checkVisibility &&
+          !t.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        )
+          continue;
+        hit = true;
+        break;
       }
-      setCovering(hit);
+      const now = performance.now();
+      if (hit) {
+        lastHit = now;
+        setCovering(true);
+      } else if (now - lastHit >= RETURN_AFTER_MS) {
+        setCovering(false);
+      } else if (!returnTimer) {
+        returnTimer = window.setTimeout(
+          () => {
+            returnTimer = 0;
+            schedule();
+          },
+          RETURN_AFTER_MS - (now - lastHit),
+        );
+      }
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -113,15 +206,17 @@ export function TalkToUs() {
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    // Layout can change without a scroll (a form expanding, an error appearing).
-    const timer = window.setInterval(schedule, 800);
+    // Layout can change without a scroll (a form expanding, an error appearing, content loading).
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    ro?.observe(document.body);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      window.clearInterval(timer);
+      ro?.disconnect();
       if (raf) cancelAnimationFrame(raf);
+      if (returnTimer) window.clearTimeout(returnTimer);
     };
-  }, [open, pathname]);
+  }, [open, pathname, hidden]);
 
   function reset() {
     setTopic(null);
@@ -160,16 +255,19 @@ export function TalkToUs() {
 
   const field =
     "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-on-night-muted focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand";
-  const label = "block text-[13px] font-medium text-ink";
+  const label = "block text-sm font-medium text-ink";
+
+  if (hidden) return null;
 
   return (
     <div
       ref={wrapRef}
+      data-chat-launcher=""
       className={cn(
-        "fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[60] flex flex-col items-end gap-3 print:hidden transition-opacity duration-200",
-        covering && "opacity-0 pointer-events-none",
+        "fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[60] flex flex-col items-end gap-3 print:hidden transition-[opacity,visibility] duration-[120ms] motion-reduce:transition-none",
+        covering && "invisible opacity-0",
       )}
-      aria-hidden={covering || undefined}
+      inert={covering || undefined}
     >
       {open && (
         <div
@@ -182,7 +280,7 @@ export function TalkToUs() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white">
-                  <Mark className="h-5 w-5" />
+                  <Mark />
                 </span>
                 <span className="text-sm font-semibold tracking-tight">Onam Security</span>
               </div>
@@ -195,7 +293,7 @@ export function TalkToUs() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <h2 className="mt-5 font-display text-[22px] font-semibold leading-tight tracking-tight !text-white">
+            <h2 className="mt-5 font-display text-xl font-semibold leading-tight tracking-tight !text-white">
               {state === "sent" ? "Thank you" : topic ? topic.title : "How can we help?"}
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-white/75">
@@ -214,7 +312,7 @@ export function TalkToUs() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-6 text-sm font-semibold text-brand hover:underline"
+                  className="mt-6 text-sm ledger-link font-semibold"
                 >
                   Send another message
                 </button>
@@ -344,7 +442,7 @@ export function TalkToUs() {
                   {state === "sending" ? "Sending…" : "Send to our team"}
                   {state !== "sending" && <ArrowRight className="h-4 w-4" />}
                 </button>
-                <p className="text-[12px] leading-relaxed text-caption">
+                <p className="text-xs leading-relaxed text-caption">
                   We use these details only to reply to you. See our{" "}
                   <Link to="/company/privacy" className="underline hover:text-ink" onClick={() => setOpen(false)}>
                     privacy policy
@@ -373,16 +471,16 @@ export function TalkToUs() {
       )}
 
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close contact panel" : "Talk to our team"}
-        tabIndex={covering ? -1 : undefined}
         className="group inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full text-sm font-semibold text-white transition-transform sm:h-auto sm:w-auto sm:justify-start sm:py-2 sm:pl-2 sm:pr-5"
         style={{ background: NAVY }}
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white">
-          {open ? <X className="h-4 w-4 text-ink" /> : <Mark className="h-5 w-5" />}
+          {open ? <X className="h-4 w-4 text-ink" /> : <Mark />}
         </span>
         {/* Icon-only below 640px so it covers less of the page (audit F5); the aria-label names it. */}
         <span className="hidden sm:inline">{open ? "Close" : "Talk to our team"}</span>

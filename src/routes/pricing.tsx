@@ -51,6 +51,8 @@ import {
   sizeFor,
 } from "@/data/pricing";
 import { AI_PRODUCT, AI_PRODUCT_TAGLINE } from "@/data/ai-product";
+import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
+import { OfferBand } from "@/components/site/ledger/OfferBand";
 
 const COMPLETE = CLOUD_PLANS[0];
 const POSTURE = CLOUD_PLANS[1];
@@ -169,7 +171,7 @@ function SectionTitle({
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <div className="flex items-center gap-2">
         <Icon className="w-4 h-4 text-brand" />
-        <h3 className="font-display font-bold text-ink">{title}</h3>
+        <h3 className="font-display font-semibold text-ink">{title}</h3>
       </div>
       <span className="text-xs text-caption tabular-nums">{meta}</span>
       <p className="basis-full text-xs text-caption">{hint}</p>
@@ -220,7 +222,7 @@ function PriceCalculator() {
         {/* Plan */}
         <fieldset className="p-5 sm:p-6">
           <legend className="sr-only">Cloud plan</legend>
-          <div className="font-display font-bold text-ink">1. Choose a cloud plan</div>
+          <div className="font-display font-semibold text-ink">1. Choose a cloud plan</div>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">
             {CLOUD_PLANS.map((p) => (
               <label
@@ -241,7 +243,7 @@ function PriceCalculator() {
                   className="sr-only"
                 />
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-display font-bold text-ink">{p.name}</span>
+                  <span className="font-display font-semibold text-ink">{p.name}</span>
                   <span className="text-sm tabular-nums text-ink">
                     <b>{usd(p.unitPrice)}</b> <span className="text-caption">/ unit / month</span>
                   </span>
@@ -392,7 +394,7 @@ function PriceCalculator() {
         </div>
         <div className="mt-4">
           <div className="text-xs text-on-night-muted">Total units</div>
-          <div className="font-display font-bold text-3xl tabular-nums">{num(est.units)}</div>
+          <div className="font-display font-semibold text-3xl tabular-nums">{num(est.units)}</div>
           <div className="text-xs text-on-night-muted tabular-nums">
             Cloud {num(est.cloudUnits)} · SaaS security included
             {devs > 0 && ` · ${devs} developers`}
@@ -458,7 +460,7 @@ function PriceCalculator() {
         <div className="mt-4 pt-4 border-t border-white/20">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-sm font-semibold text-white">Total per month</span>
-            <span className="font-display font-bold text-4xl tabular-nums">{usd(est.monthly)}</span>
+            <span className="font-display font-semibold text-4xl tabular-nums">{usd(est.monthly)}</span>
           </div>
           <div className="text-right text-sm text-on-night-muted tabular-nums">
             {usd(est.monthly * 12)} a year
@@ -500,7 +502,7 @@ function PriceCalculator() {
             Start with a free audit scan
           </BrandButton>
         </div>
-        <p className="mt-4 text-[12px] leading-relaxed text-on-night-muted">
+        <p className="mt-4 text-xs leading-relaxed text-on-night-muted">
           List prices in US dollars, before tax. Your quote confirms the final price. Size is worked
           out from your units: {SIZES.map((s) => `${s.label} ${s.note.toLowerCase()}`).join("; ")}.
         </p>
@@ -710,33 +712,36 @@ function PricingPage() {
     <SiteLayout>
       {/* Hero */}
       <section className="border-b border-line bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-24 md:pb-16">
+        {/* Phase 2 (SPEC 5.2): below 640 the free-plan box and its Start free button come before the lead, so the
+            button ends above the consent strip on a 375 x 667 first visit. Layout only. */}
+        <div className="max-w-7xl mx-auto flex flex-col px-4 sm:px-6 pt-8 pb-12 sm:pt-16 md:pt-24 md:pb-16">
           <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">
             Pricing
           </div>
-          <h1 className="mt-4 max-w-3xl font-display font-bold text-ink text-4xl sm:text-5xl tracking-tight leading-[1.08]">
+          <h1 className="mt-4 max-w-3xl font-display font-semibold text-ink text-h1-sm sm:text-5xl tracking-tight leading-[1.08]">
             Prices you can work out before you call us
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-body leading-relaxed">
+          <p className="order-3 mt-5 max-w-2xl text-base sm:order-none sm:text-lg text-body leading-relaxed">
             Onam Security is priced per unit for cloud, with SaaS security included in the plan, and per developer for code.
             Identity (CIEM) and data (DSPM) checks are in every cloud unit, with no add-ons. Enter
             your numbers below for a monthly estimate.
           </p>
-          <div className="mt-8 flex flex-col gap-4 rounded-lg border border-brand/30 bg-brand-tint p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="font-display font-bold text-ink">
+          <div className="order-2 mt-6 sm:order-none sm:mt-8 flex flex-col gap-4 rounded-sm border border-brand/30 bg-brand-tint p-5 sm:flex-row sm:items-center sm:justify-between">
+            {/* Below 640 the button follows the plan title (display: contents lets the three reorder). Layout only. */}
+            <div className="contents sm:block">
+              <div className="font-display font-semibold text-ink">
                 Free plan: up to {FREE_UNITS} units of cloud security, free
               </div>
-              <p className="mt-1 text-sm text-body leading-relaxed">
+              <p className="order-3 -mt-2 text-sm text-body leading-relaxed sm:order-none sm:mt-1">
                 Cloud security through your cloud's APIs: posture (CSPM), identity (CIEM), data (DSPM) and AI (AI-SPM) checks. No agent, no card. Kubernetes,
                 data-content and vulnerability scanning are on paid plans.
               </p>
             </div>
-            <BrandButton to="/start-free" search={{ from: "/pricing" }} className="shrink-0">
+            <BrandButton to="/start-free" search={{ from: "/pricing" }} className="order-2 shrink-0 self-start sm:order-none sm:self-auto">
               Start free <ArrowRight className="w-4 h-4" />
             </BrandButton>
           </div>
-          <dl className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 border border-line rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-line">
+          <dl className="order-4 sm:order-none mt-6 grid sm:grid-cols-2 lg:grid-cols-4 border border-line rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-line">
             {[
               {
                 k: "Cloud, Complete",
@@ -766,7 +771,7 @@ function PricingPage() {
               <div key={x.k} className="p-5">
                 <dt className="text-xs font-semibold text-caption">{x.k}</dt>
                 <dd className="mt-2">
-                  <span className="font-display font-bold text-3xl text-ink tabular-nums">
+                  <span className="font-display font-semibold text-3xl text-ink tabular-nums">
                     {x.v}
                   </span>{" "}
                   <span className="text-sm text-caption">{x.u}</span>
@@ -792,7 +797,7 @@ function PricingPage() {
         className="bg-surface border-b border-line py-16 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
             Price calculator
           </h2>
           <p className="mt-2 max-w-2xl text-body">
@@ -808,7 +813,7 @@ function PricingPage() {
       {/* What's included */}
       <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
             What each price includes
           </h2>
           <div className="mt-8 grid md:grid-cols-3 gap-5">
@@ -816,10 +821,10 @@ function PricingPage() {
               <div key={c.title} className="rounded-lg border border-line p-6 flex flex-col">
                 <div className="flex items-center gap-2.5 text-ink">
                   <c.icon className="w-5 h-5 text-brand" />
-                  <h3 className="font-display font-bold text-lg">{c.title}</h3>
+                  <h3 className="font-display font-semibold text-lg">{c.title}</h3>
                 </div>
                 <div className="mt-4">
-                  <span className="font-display font-bold text-3xl text-ink tabular-nums">
+                  <span className="font-display font-semibold text-3xl text-ink tabular-nums">
                     {c.price}
                   </span>{" "}
                   <span className="text-sm text-caption">{c.unit}</span>
@@ -846,7 +851,7 @@ function PricingPage() {
             <div className="text-xs font-semibold uppercase tracking-[0.16em] text-on-night-muted">
               Enterprise
             </div>
-            <h2 className="mt-3 font-display font-bold text-white text-3xl md:text-4xl tracking-tight">
+            <h2 className="mt-3 font-display font-semibold text-white text-3xl md:text-4xl tracking-tight">
               One contract for large and regulated estates
             </h2>
             <p className="mt-4 text-on-night-muted leading-relaxed">
@@ -886,23 +891,26 @@ function PricingPage() {
       {/* Compare */}
       <section className="bg-surface border-b border-line py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display font-bold text-ink text-2xl md:text-3xl tracking-tight">
+          <h2 className="font-display font-semibold text-ink text-2xl md:text-3xl tracking-tight">
             Compare plans
           </h2>
           <p className="mt-2 text-body">
             Cloud security plans, with SaaS security included. Code security is sold separately, alone
             or with any plan.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+          <ScrollRegion
+            label="Plan comparison"
+            className="mt-8 rounded-lg border border-line bg-white"
+          >
             <table className="w-full text-sm min-w-[720px]">
               <thead>
                 <tr className="bg-surface border-b border-line text-left">
-                  <th className="px-5 py-4 font-semibold text-ink"> </th>
+                  <td className="px-5 py-4" />
                   {["Audit scan", "Posture", "Complete", "Enterprise"].map((h) => (
                     <th
                       key={h}
                       className={cn(
-                        "px-5 py-4 font-display font-bold",
+                        "px-5 py-4 font-display font-semibold",
                         h === "Complete" ? "text-brand" : "text-ink",
                       )}
                     >
@@ -924,7 +932,7 @@ function PricingPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </div>
       </section>
 
@@ -935,7 +943,7 @@ function PricingPage() {
               <IconTile icon={aiops.icon} color={aiops.color} size="lg" />
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="font-display font-bold text-ink text-2xl tracking-tight">
+                  <h2 className="font-display font-semibold text-ink text-2xl tracking-tight">
                     {AI_PRODUCT}
                   </h2>
                   <StatusChip status="early" />
@@ -972,7 +980,7 @@ function PricingPage() {
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             <HelpCircle className="w-3.5 h-3.5" /> Pricing questions
           </div>
-          <h2 className="mt-3 font-display font-bold text-ink text-3xl tracking-tight">
+          <h2 className="mt-3 font-display font-semibold text-ink text-3xl tracking-tight">
             Things people ask before buying
           </h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
@@ -1003,6 +1011,8 @@ function PricingPage() {
           </div>
         </div>
       </section>
+      {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub, index and utility pages. */}
+      <OfferBand title="See Onam on your own cloud" />
     </SiteLayout>
   );
 }
