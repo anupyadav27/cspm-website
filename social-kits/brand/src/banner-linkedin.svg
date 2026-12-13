@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="191" viewBox="0 0 1128 191">
 <!-- Onam compass logo from the master logo pack (13 Dec 2026); layout, copy and colours unchanged. -->
 <rect width="1128" height="191" fill="#FFFFFF"/>
-<svg x="980.0" y="-20.0" width="232.0" height="232.0" viewBox="0 0 32 32" opacity="0.07"><g stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10">
+<svg x="990" y="-30" width="150" height="150" viewBox="0 0 32 32" opacity="0.07"><g stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10">
     <circle cx="16" cy="16" r="13" fill="none" stroke="#0B5C63" stroke-width="2"/>
     <line x1="25.19" y1="6.81" x2="23.78" y2="8.22" stroke="#0B5C63" stroke-width="2"/>
     <line x1="25.19" y1="25.19" x2="23.78" y2="23.78" stroke="#0B5C63" stroke-width="2"/>
