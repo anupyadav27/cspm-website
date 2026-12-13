@@ -9,7 +9,7 @@ export const Route = createFileRoute("/company/privacy")({
     seo({
       title: "Privacy Policy | Onam",
       description:
-        "How Onam Security collects, uses, and protects data — including cloud connection metadata, sub-processors, retention, and user rights.",
+        "How Onam Security collects, uses, and protects data, including cloud connection metadata, sub-processors, retention, and user rights.",
       path: "/company/privacy",
     }),
   component: PrivacyPage,
@@ -35,9 +35,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
         <p>We collect three categories of data:</p>
         <ul className="list-disc pl-6 space-y-2 mt-2">
           <li><strong className="text-ink">Account data.</strong> Name, work email, company, and role you provide when creating an account or requesting a demo.</li>
-          <li><strong className="text-ink">Cloud configuration metadata.</strong> Onam reads configuration metadata from the cloud accounts you connect — for example, IAM policy documents, resource tags, security-group rules, and encryption settings. Onam does not read data-plane content (the objects inside your S3 buckets, the rows in your databases, or the payloads in your queues), except where you adopt Onam's data security posture management (DSPM) content scanning by deploying the DSPM scanner in your own cloud account or the on-premises collector; only then does DSPM read data contents. Everything else Onam does is read-only and does not read data contents.</li>
-          <li><strong className="text-ink">Product usage data.</strong> Basic telemetry about how the Onam UI is used — page views, feature interactions, error events — used to improve the product.</li>
-          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used — pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="ledger-link font-semibold">Cookies and website analytics</a>.</li>
+          <li><strong className="text-ink">Cloud configuration metadata.</strong> Onam reads configuration metadata from the cloud accounts you connect, for example, IAM policy documents, resource tags, security-group rules, and encryption settings. Onam does not read data-plane content (the objects inside your S3 buckets, the rows in your databases, or the payloads in your queues), except where you adopt Onam's data security posture management (DSPM) content scanning by deploying the DSPM scanner in your own cloud account or the on-premises collector; only then does DSPM read data contents. Everything else Onam does is read-only and does not read data contents.</li>
+          <li><strong className="text-ink">Product usage data.</strong> Basic telemetry about how the Onam UI is used (page views, feature interactions, error events), used to improve the product.</li>
+          <li><strong className="text-ink">Website analytics data.</strong> If you consent, Google Analytics records how this marketing website is used: pages viewed, referring source, approximate location, and device type. This is separate from the product telemetry above and is covered in <a href="#cookies" className="ledger-link font-semibold">Cookies and website analytics</a>.</li>
         </ul>
       </>
     ),
@@ -57,7 +57,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          This website uses Google Analytics 4 to understand which pages are useful — which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
+          This website uses Google Analytics 4 to understand which pages are useful: which content holds attention, which paths lead to a demo request, and which channels bring people here. Google Analytics sets cookies in your browser.
         </p>
         <p className="mt-2">
           The cookie notice on this website reads: &ldquo;We use Google Analytics to see which pages help. It runs only if you accept. If you decline, nothing loads. Change your mind any time in Cookie settings.&rdquo;
@@ -80,7 +80,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          When you connect a cloud account to Onam, we store the identifiers required to authenticate to that account — for example, role ARNs and service-principal IDs. For AWS we store no secret: Onam assumes a role you create. Where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, encrypted with AWS KMS.
+          When you connect a cloud account to Onam, we store the identifiers required to authenticate to that account, for example, role ARNs and service-principal IDs. For AWS we store no secret: Onam assumes a role you create. Where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, encrypted with AWS KMS.
         </p>
         <p className="mt-2">
           Posture scanning uses read-only permissions. If you enable agentless workload scanning, the onboarding template creates scan resources inside your own account, and those resources can create and delete short-lived snapshots and scan machines; Onam&rsquo;s own role can only start that workflow. Details are on our <a href="/trust#cloud-access" className="ledger-link font-semibold">Trust Center</a>.
@@ -93,7 +93,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Sub-processors",
     body: (
       <>
-        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and — for visitors to this website who consent to analytics — Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
+        <p>Onam uses a small number of sub-processors to operate the service. Current sub-processors include cloud infrastructure providers, email delivery, identity providers used to sign in to Onam, and, for visitors to this website who consent to analytics, Google (Google Analytics 4). A current list is available on request from <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.</p>
       </>
     ),
   },
@@ -102,7 +102,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Data retention",
     body: (
       <>
-        <p>Findings and configuration snapshots are retained per the plan you're on — 30 days on Free, 1 year on Pro, and custom retention on Enterprise. Account data is retained while your account is active and deleted or anonymised within 90 days of account closure, subject to legal-hold obligations.</p>
+        <p>Findings and configuration snapshots are retained per the plan you're on: 30 days on Free, 1 year on Pro, and custom retention on Enterprise. Account data is retained while your account is active and deleted or anonymised within 90 days of account closure, subject to legal-hold obligations.</p>
       </>
     ),
   },
