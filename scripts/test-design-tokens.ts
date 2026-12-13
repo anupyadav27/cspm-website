@@ -96,9 +96,7 @@ const hits = (re: RegExp) => {
   return out;
 };
 const report = (name: string, list: string[]) => check(name, list.length === 0, list.length ? `${list.length} found, first: ${list.slice(0, 3).join(" | ")}` : "0");
-// The brand mark keeps its own colours (owner, 12 Dec 2026: keep the existing logo). Only Logo.tsx is exempt.
-const BRAND_MARK_FILE = "src/components/site/Logo.tsx";
-report("no Tailwind default hex outside components/ui (brand mark exempt)", hits(/#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])/g).filter((h) => twHex.has(h.split(" ").pop()!.toUpperCase()) && !h.startsWith(BRAND_MARK_FILE + ":")));
+report("no Tailwind default hex outside components/ui", hits(/#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])/g).filter((h) => twHex.has(h.split(" ").pop()!.toUpperCase())));
 report("no rounded-2xl / rounded-3xl", hits(/\brounded-(?:[trblsexy]{1,2}-)?(?:2xl|3xl)\b/g));
 report("no gradients", hits(/gradient-to-|bg-gradient|linear-gradient|radial-gradient|conic-gradient/g));
 report("no glows or blur", hits(/\bblur-(?:sm|md|lg|xl|2xl|3xl)\b|\bblur-\[|filter:\s*blur/g));
