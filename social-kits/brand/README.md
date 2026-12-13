@@ -1,41 +1,23 @@
-# Brand kit — the canonical mark, and where each file goes
+# Brand kit: the compass mark, and where each file goes
 
-**`src/*.svg` is the source of truth.** Every PNG here is rendered from it. If a PNG and
-the SVG disagree, the SVG is right and the PNG is stale.
+**Owner decision, 13 Dec 2026: the compass dial replaces the old "True North" star everywhere.**
+The source of truth is the master logo pack,
+`marketing/onam-assets/brand-rollout-2026-12/logo-pack/` (read its `BRAND-USAGE.md`). Do not redraw
+the mark; copy it from the pack.
 
-```bash
-rsvg-convert -w 800 -h 800 src/avatar-blue-400.svg -o avatar-blue-800.png
-```
+`src/*.svg` are the layouts of this kit's images. The logo inside each is copied from the pack. The
+banners keep their earlier layout, copy and colours; only the logo changed.
 
-## The palette
+## Logo colours (from the pack)
 
-Extracted from `src/*.svg` on 2026-08-15 — these are the only four colours the brand uses.
-Recorded here because they were not written down anywhere, which is precisely how a third
-logo variant appeared with a `#0B1220` background nobody had approved.
+| Role | Light (paper or white ground) | Dark (night ground) |
+|---|---|---|
+| Mark | Teal `#0B5C63` | Teal on night `#7CC7C4` |
+| Wordmark | Ink `#16191A` | Paper `#F6F4EF` |
+| Ground | Paper `#F6F4EF` (or white) | Night `#121516` |
 
-| Colour | Hex | Role | Contrast vs white |
-|---|---|---|---|
-| **Brand blue** | `#2563EB` | Primary — avatar ground, diamond, banner accents | 5.1 : 1 ✅ AA |
-| **Deep navy** | `#082869` | Secondary — logo spike, banner grounds | 13.8 : 1 ✅ AAA |
-| **White** | `#FFFFFF` | The mark | — |
-| **Slate** | `#5C6B84` | Muted text on banners | — |
-
-**Picking a "brand colour" on a third-party profile** (Dev.to, Hashnode and similar render
-it as a band behind your avatar):
-
-- Avatar is the **logo** → use **`#082869`**. A `#2563EB` band behind a `#2563EB` avatar
-  dissolves the mark into the background with no edge.
-- Avatar is a **photo** → use **`#2563EB`**, the stronger identity colour.
-- Two colours or a gradient → `#2563EB` → `#082869`.
-
-## The mark
-
-A four-point true-north star: white vertical spike, pale horizontal diamond at 85%
-opacity, and a **centre dot in brand blue**. Background `#2563EB`.
-
-The centre dot is not optional. It is the element that distinguishes the mark from a
-generic compass star, and it is the first thing that goes missing when someone redraws it
-by hand.
+The banner text colours (`#082869` tagline, `#5C6B84` URL) are unchanged from the earlier kit and are
+an open palette question for the owner.
 
 ## Upload map
 
@@ -44,35 +26,21 @@ by hand.
 | LinkedIn company page | `avatar-blue-800.png` | `banner-linkedin-1128x191.png` |
 | YouTube channel | `avatar-blue-800.png` | `banner-youtube-2560x1440.png` |
 | X | `avatar-blue-400.png` | `banner-x-1500x500.png` |
-| GitHub org | `avatar-blue-512.png` | — |
-| Crunchbase | `avatar-blue-512.png` | — |
-| G2 | `avatar-blue-512.png` | — |
+| GitHub org | `avatar-blue-512.png` | n/a |
+| Crunchbase | `avatar-blue-512.png` | n/a |
+| G2 | `avatar-blue-512.png` | n/a |
 
-`avatar-white-*.png` is for dark surfaces only. Do not use it as a profile avatar —
-consistency across profiles is what makes the Organization `sameAs` corroboration work,
-and a different-looking avatar on one platform weakens the entity signal on all of them.
+The file names are kept so existing links and upload notes keep working. `avatar-blue-*` is now the
+pack avatar (compass on paper, `social/onam-avatar-light-*`); it no longer has a blue ground.
+`avatar-white-*` is the same composition on a white ground. Use one avatar on every profile:
+consistency is what makes the Organization `sameAs` corroboration work.
 
 ## Files
 
 | | |
 |---|---|
-| `avatar-blue-{400,512,800,1024}.png` | the profile avatar, brand blue background |
-| `avatar-white-{400,800}.png` | dark-surface variant |
-| `banner-linkedin-1128x191.png` · `banner-x-1500x500.png` · `banner-youtube-2560x1440.png` | header images |
-| `src/*.svg` | **sources** — edit these, never the PNGs |
-
-## Drift, 2026-08-14
-
-A third variant existed at `studio/assets/brand/avatar-800.png`, rendered 2026-08-02 from
-`studio/assets/brand/avatar.html`: dark `#0B1220` background, `#4D8DFF` diamond, **no
-centre dot**, mark at 46% of frame. Nothing referenced it, so it was never shipped — but
-it was one upload away from going onto YouTube while LinkedIn and the site carried the
-real mark.
-
-Its stated rationale was that YouTube crops avatars to a circle so the mark had to shrink.
-That was wrong twice: the canonical mark already sits inside the inscribed circle
-(furthest point 272px of a 400px radius at 800×800), and shrinking a mark makes it *less*
-legible at 48px, not more.
-
-Both `avatar.html` and the PNG now render the canonical geometry, and `avatar.html` points
-back here. **Do not redraw the mark in a new file — render it from `src/`.**
+| `avatar-blue-{400,512,800,1024}.png` | profile avatar (400 and 800 are the pack files; 512 and 1024 rendered from `src/avatar-blue-400.svg`) |
+| `avatar-white-{400,800}.png` | same avatar on white |
+| `banner-linkedin-1128x191.png` · `banner-x-1500x500.png` · `banner-youtube-2560x1440.png` | header images, rendered from `src/` with Plus Jakarta Sans loaded |
+| `src/*.svg` | layouts; edit these, never the PNGs |
+| `portal-kit/` | console hand-off (see its README) |

@@ -48,6 +48,7 @@ import {
 import { submitLead } from "@/lib/lead-capture";
 import { recordVisitInWindow } from "@/lib/lead-source";
 import { cn } from "@/lib/utils";
+import { CompassMark } from "@/components/site/Logo";
 import { analyticsNeedsConsent } from "@/lib/analytics";
 import { CONSENT_UI_EVENT, isConsentStripOpen, readConsent } from "@/lib/consent";
 
@@ -92,14 +93,9 @@ const TOPICS: Topic[] = [
   { key: "other", title: "Something else", detail: "Anything we can help with", icon: MessageSquare },
 ];
 
-function Mark({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
-      <polygon points="40,6 48.5,40 40,74 31.5,40" fill={NAVY} />
-      <polygon points="12,40 40,31.5 68,40 40,48.5" fill="#084A50" />
-      <circle cx="40" cy="40" r="3" fill="#FFFFFF" />
-    </svg>
-  );
+// The company's compass mark (Logo.tsx), teal on the white chip. Never the AI's mark.
+function Mark() {
+  return <CompassMark size={20} tone="paper" />;
 }
 
 export function TalkToUs() {
@@ -284,7 +280,7 @@ export function TalkToUs() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white">
-                  <Mark className="h-5 w-5" />
+                  <Mark />
                 </span>
                 <span className="text-sm font-semibold tracking-tight">Onam Security</span>
               </div>
@@ -484,7 +480,7 @@ export function TalkToUs() {
         style={{ background: NAVY }}
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white">
-          {open ? <X className="h-4 w-4 text-ink" /> : <Mark className="h-5 w-5" />}
+          {open ? <X className="h-4 w-4 text-ink" /> : <Mark />}
         </span>
         {/* Icon-only below 640px so it covers less of the page (audit F5); the aria-label names it. */}
         <span className="hidden sm:inline">{open ? "Close" : "Talk to our team"}</span>

@@ -22,11 +22,12 @@ const INK = '#0B1220';
 const MUTED = '#475569';
 const BORDER = '#E5E9F0';
 
-// The real "True North" mark, inlined as a data URI. A strict CSP and the
-// file:// context both make external/relative image loads unreliable here.
+// The compass lockup (mark + outlined "Onam") from the master logo pack
+// (brand-rollout-2026-12/logo-pack/svg/onam-lockup-light.svg), inlined as a data URI.
+// A strict CSP and the file:// context both make external/relative image loads unreliable here.
 const LOGO_DATA_URI =
   'data:image/svg+xml;base64,' +
-  fs.readFileSync(path.join(__dirname, '..', 'public', 'logo.svg')).toString('base64');
+  fs.readFileSync(path.join(__dirname, '..', 'public', 'brand', 'onam-lockup-light.svg')).toString('base64');
 
 /** One card. `accent` tints the eyebrow, rule and glow. */
 function card({ eyebrow, title, sub, accent }) {
@@ -54,8 +55,8 @@ function card({ eyebrow, title, sub, accent }) {
   .foot{display:flex;align-items:center;justify-content:space-between;
         border-top:1px solid ${BORDER};padding-top:26px}
   .brand{display:flex;align-items:center;gap:13px}
-  .mark{width:44px;height:44px}
-  .name{font-size:21px;font-weight:800;color:${INK};letter-spacing:-.01em}
+  /* Lockup at a 44 px mark height (viewBox 122.4 x 32). No live-type wordmark. */
+  .lockup{height:44px;width:auto;display:block}
   .url{font-size:17px;color:${MUTED};font-weight:600}
 </style></head><body>
   <div class="glow"></div><div class="grid"></div>
@@ -68,8 +69,7 @@ function card({ eyebrow, title, sub, accent }) {
     </div>
     <div class="foot">
       <div class="brand">
-        <img class="mark" src="${LOGO_DATA_URI}" alt=""/>
-        <div class="name">Onam</div>
+        <img class="lockup" src="${LOGO_DATA_URI}" alt="Onam"/>
       </div>
       <div class="url">onamsecurity.com</div>
     </div>
