@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, Check } from "@/components/site/icons";
 import { cn } from "@/lib/utils";
 import {
@@ -161,7 +161,27 @@ export function ProductSuite() {
   );
 }
 
+/**
+ * Two layouts for the suite panel, under owner review (14 Dec 2026: "the panel is large but the pictures are small"):
+ *   1 (default) image-led: a compact header, then the picture across the full card width, then the capabilities.
+ *   2 split: text about 40%, the picture about 60% flush to the card edge at its own shape, with callouts pinned to
+ *     it; the capabilities run below. Split from 1280 px; stacked (text, then the full-width picture) below that.
+ * ?suite=2 shows layout 2 (review only). Both keep the whole picture (no crop or zoom) and its provenance line.
+ */
+type SuiteLayout = 1 | 2;
+function useSuiteLayout(): SuiteLayout {
+  const [layout, setLayout] = useState<SuiteLayout>(1);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("suite") === "2") setLayout(2);
+  }, []);
+  return layout;
+}
+
+const imgSize = (src: string) =>
+  src.endsWith(".svg") ? { width: 640, height: 420 } : { width: 1440, height: 714 };
+
 function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
+  const layout = useSuiteLayout();
   // Security has five engine groups; the panel shows each group's first entries and
   // the product page carries the full list.
   const groups = p.groups.map((g) => ({
@@ -174,109 +194,205 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
       id={`panel-${p.key}`}
       aria-labelledby={`tab-${p.key}`}
       hidden={hidden}
+      data-suite-layout={layout}
       className="mt-6 rounded-sm border border-line bg-surface overflow-hidden"
     >
-      <div className="grid lg:grid-cols-[1fr_1.05fr]">
-        <div className="p-6 sm:p-10 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="text-xs uppercase tracking-widest font-semibold"
-              style={{ color: p.color }}
-            >
-              {p.name}
-            </span>
-            {p.badge && <StatusBadge status="early" />}
+      {layout === 1 ? (
+        <>
+          <div className="grid gap-6 p-6 sm:p-10 sm:pb-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+            <PanelIntro p={p} />
+            <div className="min-w-0 lg:justify-self-end">
+              <PanelActions p={p} className="lg:justify-end" />
+            </div>
           </div>
-          <h3 className="mt-3 font-display font-semibold text-ink text-2xl md:text-2xl tracking-tight leading-tight text-balance">
-            {p.question}
-          </h3>
-          <p className="mt-4 text-body leading-relaxed">{p.blurb}</p>
-
-          <div
-            className={cn("mt-7 grid gap-x-6 gap-y-5", groups.length > 2 ? "sm:grid-cols-2" : "")}
-          >
-            {groups.map((g) => (
-              <div key={g.heading} className="min-w-0">
-                <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-2">
-                  {g.heading}
-                </div>
-                <ul
-                  className={cn(
-                    // 44 px targets (WCAG 2.5.5 bar, qa-ui round 4): items grow to 44 px, the gap shrinks to keep the rhythm.
-                    "grid gap-0.5",
-                    groups.length <= 2 && g.items.length > 3 && "sm:grid-cols-2",
-                  )}
-                >
-                  {g.items.map((m) => (
-                    <li key={m.title + m.href}>
-                      <Link to={m.href} className="group flex min-h-11 items-start gap-2">
-                        <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: p.color }} />
-                        <span className="min-w-0">
-                          <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink group-hover:text-brand transition">
-                            {m.title}
-                            {m.status && m.status !== "early" && <StatusBadge status={m.status} />}
-                          </span>
-                          <span className="block text-sm text-caption leading-snug">
-                            {m.desc}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="border-y border-line bg-white px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8">
+            <PanelPicture p={p} />
           </div>
-
-          {p.agent && (
-            <Link
-              to={p.agent.href}
-              className="mt-7 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm hover:border-line transition"
-            >
-              <span className="font-semibold" style={{ color: AIOPS_COLOR }}>
-                Ask it with
-              </span>
-              <span className="text-ink font-semibold">{p.agent.name}</span>
-              <StatusBadge status={p.agent.status} />
-            </Link>
-          )}
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to={p.href}
-              className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
-            >
-              Explore {p.name} <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to={p.docs}
-              className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-5 py-3 text-base font-semibold text-ink transition hover:border-line-strong"
-            >
-              <BookOpen className="h-4 w-4" /> Documentation
-            </Link>
+          <div className="p-6 sm:p-10">
+            <PanelGroups p={p} groups={groups} wide />
+            <PanelAgent p={p} />
           </div>
-        </div>
-
-        <div className="relative flex min-h-[260px] flex-col border-t lg:border-t-0 lg:border-l border-line bg-white">
-          {/* Show the whole capture at its own shape (no crop or zoom); the panel's spare height is surface. */}
-          <div className="flex min-h-0 flex-1 items-center justify-center bg-surface p-3 sm:p-4">
-            <img
-              src={p.image}
-              srcSet={hidpiSrcSet(p.image)}
-              alt={p.imageAlt}
-              width={p.image.endsWith(".svg") ? 640 : 1440}
-              height={p.image.endsWith(".svg") ? 420 : 714}
-              loading="lazy"
-              className={cn("h-auto max-h-full w-full object-contain", !p.image.endsWith(".svg") && "border border-line")}
-            />
+        </>
+      ) : (
+        <>
+          <div className="grid xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="min-w-0 p-6 sm:p-10">
+              <PanelIntro p={p} />
+              <PanelAgent p={p} />
+              <PanelActions p={p} className="mt-8" />
+            </div>
+            <div className="min-w-0 self-start border-t border-line bg-white xl:border-t-0 xl:border-l">
+              <PanelPicture p={p} callouts flush />
+            </div>
           </div>
-          {/* Provenance on its own solid strip below the image, so it covers nothing (CD round 4). */}
-          <p className="shrink-0 border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
-            {p.imageLabel}
-          </p>
-        </div>
-      </div>
+          <div className="border-t border-line p-6 sm:p-10">
+            <PanelGroups p={p} groups={groups} wide />
+          </div>
+        </>
+      )}
     </div>
+  );
+}
+
+function PanelIntro({ p }: { p: SuiteProduct }) {
+  return (
+    <div className="min-w-0">
+      <div className="flex flex-wrap items-center gap-2">
+        <span
+          className="text-xs uppercase tracking-widest font-semibold"
+          style={{ color: p.color }}
+        >
+          {p.name}
+        </span>
+        {p.badge && <StatusBadge status="early" />}
+      </div>
+      <h3 className="mt-3 font-display font-semibold text-ink text-2xl tracking-tight leading-tight text-balance">
+        {p.question}
+      </h3>
+      <p className="mt-4 max-w-[60ch] text-body leading-relaxed">{p.blurb}</p>
+    </div>
+  );
+}
+
+function PanelActions({ p, className }: { p: SuiteProduct; className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+      <Link
+        to={p.href}
+        className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
+      >
+        Explore {p.name} <ArrowRight className="h-4 w-4" />
+      </Link>
+      <Link
+        to={p.docs}
+        className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-5 py-3 text-base font-semibold text-ink transition hover:border-line-strong"
+      >
+        <BookOpen className="h-4 w-4" /> Documentation
+      </Link>
+    </div>
+  );
+}
+
+function PanelAgent({ p }: { p: SuiteProduct }) {
+  if (!p.agent) return null;
+  return (
+    <Link
+      to={p.agent.href}
+      className="mt-7 flex w-fit flex-wrap items-center gap-2 rounded-sm border border-line bg-white px-4 py-3 text-sm hover:border-line-strong transition"
+    >
+      <span className="font-semibold" style={{ color: AIOPS_COLOR }}>
+        Ask it with
+      </span>
+      <span className="text-ink font-semibold">{p.agent.name}</span>
+      <StatusBadge status={p.agent.status} />
+    </Link>
+  );
+}
+
+function PanelGroups({
+  p,
+  groups,
+  wide,
+}: {
+  p: SuiteProduct;
+  groups: SuiteProduct["groups"];
+  wide?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "grid gap-x-8 gap-y-6",
+        groups.length > 2 ? "sm:grid-cols-2" : "",
+        wide && groups.length > 2 && "lg:grid-cols-3",
+        wide && groups.length >= 6 && "xl:grid-cols-6",
+        wide && groups.length === 5 && "xl:grid-cols-5",
+        wide && groups.length <= 2 && "lg:grid-cols-2",
+      )}
+    >
+      {groups.map((g) => (
+        <div key={g.heading} className="min-w-0">
+          <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-2">
+            {g.heading}
+          </div>
+          <ul className="grid gap-0.5">
+            {g.items.map((m) => (
+              <li key={m.title + m.href}>
+                {/* 44 px targets (WCAG 2.5.5 bar, qa-ui round 4). */}
+                <Link to={m.href} className="group flex min-h-11 items-start gap-2">
+                  <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: p.color }} />
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink group-hover:text-brand transition">
+                      {m.title}
+                      {m.status && m.status !== "early" && <StatusBadge status={m.status} />}
+                    </span>
+                    <span className="block text-sm text-caption leading-snug">{m.desc}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The whole picture at its own shape (no crop or zoom), with its provenance line on a solid strip below it. */
+function PanelPicture({
+  p,
+  callouts,
+  flush,
+}: {
+  p: SuiteProduct;
+  callouts?: boolean;
+  flush?: boolean;
+}) {
+  const { width, height } = imgSize(p.image);
+  const isCapture = !p.image.endsWith(".svg");
+  const pins = callouts ? (p.imageCallouts ?? []) : [];
+  return (
+    <figure className="m-0">
+      <div className={cn("relative", !flush && isCapture && "border border-b-0 border-line")}>
+        <img
+          src={p.image}
+          srcSet={hidpiSrcSet(p.image)}
+          alt={p.imageAlt}
+          width={width}
+          height={height}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
+        {/* Numbered markers sit on margins and gaps of the picture, so none hides data; the words are in the key. */}
+        {pins.map((c, i) => (
+          <span
+            key={c.label}
+            aria-hidden
+            className="pointer-events-none absolute grid h-5 w-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-sm bg-brand font-mono text-xs font-semibold text-white ring-2 ring-white"
+            style={{ left: `${c.x}%`, top: `${c.y}%` }}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      {pins.length > 0 && (
+        <ol className="flex flex-wrap gap-2 border-t border-line bg-white px-4 py-3">
+          {pins.map((c, i) => (
+            <li
+              key={c.label}
+              className="flex items-center gap-2 rounded-sm border border-line bg-surface px-2 py-1 text-xs font-semibold text-ink"
+            >
+              <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand font-mono text-white">
+                {i + 1}
+              </span>
+              {c.label}
+            </li>
+          ))}
+        </ol>
+      )}
+      <figcaption className="border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
+        {p.imageLabel}
+      </figcaption>
+    </figure>
   );
 }
 

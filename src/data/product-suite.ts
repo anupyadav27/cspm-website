@@ -42,6 +42,9 @@ export type SuiteProduct = {
   imageAlt: string;
   /** Provenance shown on the picture: "Real console, …" for a capture, "Drawing, sample data" for a drawing. */
   imageLabel: string;
+  /** Callouts pinned to the picture (layout option 2): x and y in percent of the image, placed on margins and gaps
+   *  so a marker hides no data; wording traced from the picture or its alt text, never a count. */
+  imageCallouts?: { x: number; y: number; label: string }[];
   docs: string;
   badge?: string;
   groups: SuiteGroup[];
@@ -223,6 +226,11 @@ export const SUITE: SuiteProduct[] = [
       "The compliance heatmap in the Onam console: a score per framework and per connected account from the latest scan, with cloud, code and Kubernetes accounts side by side.",
     imageLabel:
       "Real console, Onam's internal test workspace, captured 26 Nov 2026. Account and tenant IDs redacted.",
+    imageCallouts: [
+      { x: 2, y: 28, label: "A score per framework" },
+      { x: 95.5, y: 17, label: "Cloud, code and Kubernetes accounts side by side" },
+      { x: 95.5, y: 28, label: "Select a cell to see its controls" },
+    ],
     docs: "/docs/security/overview",
     groups: SECURITY_GROUPS,
     agent: {
@@ -249,6 +257,11 @@ export const SUITE: SuiteProduct[] = [
     imageAlt:
       `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
     imageLabel: "Illustration, sample data",
+    imageCallouts: [
+      { x: 5, y: 24.8, label: "Each proposed fix" },
+      { x: 61.5, y: 24.8, label: "The evidence behind it" },
+      { x: 92.5, y: 32.4, label: "Waits for a person to approve" },
+    ],
     docs: "/docs/operations/overview",
     groups: [
       {
