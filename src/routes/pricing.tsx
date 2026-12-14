@@ -22,14 +22,12 @@ import {
   Handshake,
   History,
   ScrollText,
-  Landmark,
   Calculator as CalculatorIcon,
 } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { cn } from "@/lib/utils";
 import { seo, faqJsonLd } from "@/lib/seo";
-import { ENGINES, FRAMEWORKS } from "@/lib/product-facts";
 import { getSuite } from "@/data/product-suite";
 import { OPS_STATUS } from "@/data/operations";
 import { IconTile, StatusChip } from "@/components/site/system";
@@ -514,8 +512,8 @@ function PriceCalculator() {
 /* -------------------------------------------------------------- page data */
 
 const cloudCommon = [
-  `${ENGINES} engines across seven clouds: posture (CSPM, KSPM), identity (CIEM), data (DSPM)`,
-  `All ${FRAMEWORKS} compliance frameworks`,
+  "Posture (CSPM, KSPM), identity (CIEM) and data (DSPM) on every major cloud",
+  "Every compliance framework Onam maps, with evidence per control",
   "CIEM and identity attack paths",
   "Threat detection mapped to MITRE ATT&CK",
   "Network, API, database and encryption posture",
@@ -582,11 +580,6 @@ const enterprise = [
     icon: History,
     t: "Custom data retention",
     d: "Keep finding history as long as your policy needs",
-  },
-  {
-    icon: Landmark,
-    t: "Your region",
-    d: "Hosting in the US, Europe, India or another region you choose",
   },
   { icon: Server, t: "On-premises deployment", d: "On request" },
   {

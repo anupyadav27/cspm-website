@@ -1,6 +1,5 @@
 import { Bug, Boxes, Radar } from "@/components/site/icons";
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
-import { SAST_LANGUAGES } from "@/lib/product-facts";
 
 /**
  * Sub-pages of /platform/code-security, one per scanner that has enough real depth to
@@ -39,9 +38,9 @@ export const codeSecuritySubPages: Record<CodeSecuritySubPage["slug"], CodeSecur
     docsHref: "/docs/code-security/sast",
     diagram: {
       src: "/diagrams/code-sec-sast-tiers.svg",
-      alt: "Three kinds of Onam rule (data-flow, code-structure and reviewed pattern rules) produce two lists: security issues and hotspots to review",
+      alt: "Onam's data-flow, code-structure and reviewed pattern rules produce two lists: security issues and hotspots to review",
       caption:
-        "Three kinds of rule, two kinds of result. Only rules that can show a flaw produce a security issue.",
+        "Different rules, two kinds of result. Only rules that can show a flaw produce a security issue.",
     },
     illustration: {
       src: "/diagrams/ui-code-sec-scan-detail.svg",
@@ -66,14 +65,14 @@ export const codeSecuritySubPages: Record<CodeSecuritySubPage["slug"], CodeSecur
       question: "Which findings in this scan are real, and which only look suspicious?",
       headline: "SAST that separates the issues it can prove from the ones a person should review.",
       metaDescription:
-        `SAST for ${SAST_LANGUAGES} languages, including Python, JavaScript, TypeScript, Java, C#, Go, PHP and Kotlin, on Onam's own engine: proven issues kept apart from hotspots, with CWE and OWASP on each.`,
+        "SAST for Python, JavaScript, TypeScript, Java, C#, Go, PHP, Kotlin and more: proven issues kept apart from hotspots, with CWE and OWASP on each.",
       sub: "Onam's own static analysis engine runs data-flow, code-structure and reviewed pattern rules over your source, then splits the result: security issues it can show, and hotspots a person needs to confirm. Secret detection runs in the same pass.",
       painPoint:
         "A pattern rule flags every call to eval, every string that looks like SQL, every file that mentions a password. Some of those are real. Most are not, and the scanner cannot tell which, so it calls all of them high. The developer opens the report, sees the noise, and closes it. The one finding that was a genuine injection path, from a request parameter to a database query, gets closed with the rest.",
       mechanism: [
         "The scanner makes a shallow clone of the branch you chose and skips what is not your code: dependency and vendor folders, build output, minified files and anything over half a megabyte.",
         "Files are routed by extension. Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift and Scala go to Onam's own static analysis engine; Terraform, YAML, JSON and Dockerfiles go to the IaC checker in the same job. GitHub Actions workflows, Terraform, npm config and HTML templates also get Onam's static analysis rules.",
-        "Three kinds of rule run together, all written by Onam; no third-party rule packs are used. Data-flow rules follow untrusted input to a dangerous call across functions and files within the repository, in Python, JavaScript, TypeScript, Java, C#, Go, Ruby, PHP, Kotlin, Swift and Scala. Code-structure rules match the shape of the code rather than its text. Reviewed pattern rules add breadth, and each one has been triaged by hand. Rules judged to be about code quality or accessibility are dropped.",
+        "Data-flow, code-structure and reviewed pattern rules run together, all written by Onam; no third-party rule packs are used. Data-flow rules follow untrusted input to a dangerous call across functions and files within the repository, in Python, JavaScript, TypeScript, Java, C#, Go, Ruby, PHP, Kotlin, Swift and Scala. Code-structure rules match the shape of the code rather than its text. Reviewed pattern rules add breadth, and each one has been triaged by hand. Rules judged to be about code quality or accessibility are dropped.",
         "Severity follows evidence. Data-flow and code-structure findings keep the severity their rule asserts. A pattern match is capped at medium, or low if its rule has not been reviewed, and is listed as a hotspot rather than a security issue. Several pattern rules firing on the same line are collapsed into one.",
         "Secret detection runs in the same pass, with Onam's own patterns for cloud keys, private-key blocks, GitHub, Slack and Stripe tokens, Google credentials, hard-coded JWTs and generic secret assignments.",
         "Each finding is stored with its file, line, rule, message, CWE, OWASP category, confidence and a short code snippet, and appears in the scan view, the project view and the platform-wide alerts list.",

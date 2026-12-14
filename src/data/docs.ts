@@ -153,15 +153,6 @@ export const DOC_SECTIONS: DocSection[] = [
     product: "security",
     items: [{ title: "Framework Coverage", slug: "compliance/frameworks" }],
   },
-  {
-    heading: "Security architecture",
-    product: "security",
-    items: [
-      { title: "Overview", slug: "architecture/overview" },
-      { title: "Scanning Engine", slug: "architecture/scanning" },
-      { title: "Data Security", slug: "architecture/data-security" },
-    ],
-  },
   /* Onam Agentic SOC, formerly Onam AI (URLs stay /docs/operations/*) */
   {
     heading: AI_PRODUCT,
@@ -171,7 +162,7 @@ export const DOC_SECTIONS: DocSection[] = [
       { title: "Availability & Status", slug: "operations/availability" },
       { title: "Concepts", slug: "operations/concepts" },
       { title: "The Workspace", slug: "operations/workspace" },
-      { title: "The Orchestrator", slug: "operations/orchestrator" },
+      { title: "Plans and routing", slug: "operations/orchestrator" },
       { title: "The Agents", slug: "operations/agents" },
       { title: "Asset Agent", slug: "operations/agents/asset-agent" },
       { title: "Security Agent", slug: "operations/agents/security-agent" },

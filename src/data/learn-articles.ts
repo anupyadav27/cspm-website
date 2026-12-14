@@ -14,7 +14,6 @@
 export type LearnFaq = { q: string; a: string };
 
 import type { AuthorSlug } from "./authors";
-import { CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
 
 /**
  * The product an explainer belongs to; groups /learn. Omitted means Security.
@@ -224,7 +223,7 @@ Buying these as four products from four vendors reproduces the problem they were
 
 ## What to look for in a CSPM tool
 
-- **Rule depth per cloud.** The number of clouds matters less. "Supports 6 clouds" often means full depth on two and a token integration on the rest. Ask for the rule count per provider.
+- **Rule depth per cloud.** The length of the cloud list matters less. A long list often means full depth on a few clouds and a token integration on the rest. Ask how deep the checks go on each provider you run.
 - **Agentless.** If it needs an agent for posture, coverage will stall at whatever percentage the platform team tolerates.
 - **Remediation as well as detection.** A finding without a specific fix for that specific resource is a ticket nobody actions.
 - **Framework mapping.** One finding should update every framework it affects at once.
@@ -232,7 +231,7 @@ Buying these as four products from four vendors reproduces the problem they were
 
 ## Next steps
 
-- [How Onam implements CSPM](/platform/cspm): ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across seven clouds
+- [How Onam implements CSPM](/platform/cspm): posture checks across AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes
 - [What is CNAPP?](/learn/cnapp): the umbrella category
 - [What is a cloud attack path?](/learn/cloud-attack-path): why a list of findings is not a priority order
 `,
@@ -264,7 +263,7 @@ Buying these as four products from four vendors reproduces the problem they were
       { label: "What is CWPP?", href: "/learn/cwpp" },
       { label: "What is KSPM?", href: "/learn/kspm" },
       { label: "Onam CSPM", href: "/platform/cspm" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "The best CSPM tools in 2026, an honest shortlist", href: "/resources/blog/best-cspm-tools" },
       { label: "5 AWS misconfigurations that commonly show up on a first scan", href: "/resources/blog/aws-misconfigurations-first-scan" },
@@ -330,7 +329,7 @@ No. CNAPP does not replace a SIEM, an EDR on employee laptops, or your identity 
 
 ## Next steps
 
-- [How Onam implements CNAPP](/platform/cnapp): seven scored pillars on a single graph
+- [How Onam implements CNAPP](/platform/cnapp): separately scored pillars on a single graph
 - [What is CSPM?](/learn/cspm)
 - [What is a cloud attack path?](/learn/cloud-attack-path)
 `,
@@ -358,7 +357,7 @@ No. CNAPP does not replace a SIEM, an EDR on employee laptops, or your identity 
       { label: "What is CIEM?", href: "/learn/ciem" },
       { label: "What is KSPM?", href: "/learn/kspm" },
       { label: "Onam CNAPP", href: "/platform/cnapp" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "Wiz alternatives in 2026", href: "/resources/blog/wiz-alternatives" },
     ],
@@ -473,7 +472,7 @@ Many programmes use snapshot scanning as the coverage baseline, add detection fr
 
 ## How Onam approaches workload protection
 
-Onam evaluates workloads as part of the same platform as its cloud posture, identity and data security checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. In its rule catalogue, 1,508 rule definitions are tagged to the container and Kubernetes domain and 219 to compute workloads. One honest limit: a rule catalogue describes configuration and package risk; it is not by itself a runtime prevention agent.
+Onam evaluates workloads as part of the same platform as its cloud posture, identity and data security checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Its posture checks cover the container and Kubernetes domain and compute workloads. One honest limit: a rule catalogue describes configuration and package risk; it is not by itself a runtime prevention agent.
 
 - [How Onam approaches CWPP](/platform/cwpp)
 - [What is KSPM?](/learn/kspm)
@@ -520,9 +519,9 @@ Onam evaluates workloads as part of the same platform as its cloud posture, iden
       { label: "What is CIEM?", href: "/learn/ciem" },
       { label: "What is agentless cloud security?", href: "/learn/agentless-cloud-security" },
       { label: "Onam CWPP", href: "/platform/cwpp" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
-      { label: "Beyond GuardDuty: three-tier behavioral detection", href: "/resources/blog/cdr-behavioral-threat-detection" },
+      { label: "Beyond GuardDuty: behavioral threat detection", href: "/resources/blog/cdr-behavioral-threat-detection" },
       { label: "EPSS over CVSS: prioritising the CVEs attackers exploit", href: "/resources/blog/epss-over-cvss" },
     ],
   },
@@ -621,7 +620,7 @@ CIEM is one of the highest-value inputs to [attack path analysis](/learn/cloud-a
 
 ## How Onam approaches entitlements
 
-Onam evaluates identity alongside configuration in the same platform, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. In its rule catalogue, 1,459 rule definitions are tagged to the IAM domain. One honest limit: usage-based right-sizing depends on the audit logs you keep. Permissions used outside the retained window look unused.
+Onam evaluates identity alongside configuration in the same platform, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Its posture checks include identity and entitlement checks for each cloud. One honest limit: usage-based right-sizing depends on the audit logs you keep. Permissions used outside the retained window look unused.
 
 - [How Onam implements CIEM](/platform/ciem): effective permissions, escalation paths and access reviews
 - [What is a cloud attack path?](/learn/cloud-attack-path)
@@ -663,10 +662,10 @@ Onam evaluates identity alongside configuration in the same platform, across AWS
       { label: "What is CNAPP?", href: "/learn/cnapp" },
       { label: "What is KSPM?", href: "/learn/kspm" },
       { label: "Onam CIEM", href: "/platform/ciem" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "CIEM vs IAM Security: what's actually the difference?", href: "/resources/blog/ciem-vs-iam-security" },
-      { label: "Why cloud IAM permissions go unused — and why it matters", href: "/resources/blog/why-cloud-iam-permissions-are-never-used" },
+      { label: "Why cloud IAM permissions go unused, and why it matters", href: "/resources/blog/why-cloud-iam-permissions-are-never-used" },
     ],
   },
 
@@ -679,7 +678,7 @@ Onam evaluates identity alongside configuration in the same platform, across AWS
       "What is DSPM? Data security posture management finds sensitive cloud data, classifies it and maps who can reach it. DSPM vs CSPM vs DLP, examples, FAQs.",
     term: "Data Security Posture Management",
     answer:
-      "DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers three questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.",
+      "DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.",
     readTime: "11 min",
     body: `
 ## DSPM at a glance
@@ -796,7 +795,7 @@ DSPM is sold as a standalone product and as part of a CNAPP. When you compare op
 
 ## How Onam approaches data security posture
 
-Onam evaluates data stores in the same platform as its cloud posture and identity checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. In its rule catalogue, 1,321 rule definitions are tagged to the data protection domain, 310 to storage and databases, and 502 to secrets and key management; Snowflake is one of the ${SAAS_PLATFORMS} SaaS platforms it covers, with 39 CIS SaaS rules. One honest limit: configuration rules tell you how a store is protected, not how many sensitive records sit inside it.
+Onam evaluates data stores in the same platform as its cloud posture and identity checks, across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Its posture checks cover data protection, storage and databases, and secrets and key management; Snowflake is among the SaaS apps it covers, with a CIS rule pack. One honest limit: configuration rules tell you how a store is protected, not how many sensitive records sit inside it.
 
 - [Onam Data Security (DSPM)](/platform/data-security)
 - [Onam Database Security](/platform/database-security)
@@ -908,7 +907,7 @@ They meet at the identity provider. A SaaS compromise becomes a cloud compromise
 
 ## Next steps
 
-- [How Onam implements SSPM](/platform/saas-security): ${SAAS_PLATFORMS} SaaS platforms, 433 CIS SaaS rules
+- [How Onam implements SSPM](/platform/saas-security): posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake, Okta and the other SaaS apps you run
 - [What is CIEM?](/learn/ciem)
 - [What is CNAPP?](/learn/cnapp)
 `,
@@ -934,7 +933,7 @@ They meet at the identity provider. A SaaS compromise becomes a cloud compromise
       { label: "What is CIEM?", href: "/learn/ciem" },
       { label: "What is CSPM?", href: "/learn/cspm" },
       { label: "Onam SSPM", href: "/platform/saas-security" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
     ],
   },
@@ -1052,7 +1051,7 @@ The terms look alike and are unrelated. An **on-path attack** (the newer name fo
 
 ## How Onam approaches attack path analysis
 
-Onam keeps the signals attack path analysis joins in one platform across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes: ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions, and in its rule catalogue 1,459 rule definitions tagged to IAM, 1,166 to network and 1,321 to data protection. One honest limit: a path computed from configuration shows that a route is possible; it is not evidence that anyone has used it.
+Onam keeps the signals attack path analysis joins in one platform across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes: posture checks, plus identity, network and data protection checks, on one graph. One honest limit: a path computed from configuration shows that a route is possible; it is not evidence that anyone has used it.
 
 - [Onam Attack Path](/platform/attack-path)
 - [What is CNAPP?](/learn/cnapp)
@@ -1195,9 +1194,8 @@ Most mature programmes use agentless as the universal baseline, add log-based de
       { label: "What is CWPP?", href: "/learn/cwpp" },
       { label: "What is CSPM?", href: "/learn/cspm" },
       { label: "Onam Agentless Scanning", href: "/platform/agentless" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
-      { label: "How we check thousands of rules without agents", href: "/resources/blog/agentless-cloud-security-architecture" },
       { label: "Wiz alternatives in 2026", href: "/resources/blog/wiz-alternatives" },
     ],
   },
@@ -1270,7 +1268,7 @@ Quantification produces a defensible estimate. It is not a prophecy. Its value i
       { label: "What is a cloud attack path?", href: "/learn/cloud-attack-path" },
       { label: "What is a choke point?", href: "/learn/choke-point" },
       { label: "Onam Risk Quantification", href: "/platform/risk" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "The FAIR model for cloud security", href: "/resources/blog/fair-model-cloud-risk" },
     ],
@@ -1290,7 +1288,7 @@ Quantification produces a defensible estimate. It is not a prophecy. Its value i
     body: `
 ## How attack paths converge on a few choke points
 
-Compute every route an attacker could take from an entry point to a valuable asset and a pattern almost always appears: hundreds of distinct paths do not spread evenly across the environment. They converge. A handful of nodes show up again and again, because so much of the cloud depends on them. That over-permissive role attached to a dozen services. That one peered network. That shared secret.
+Compute every route an attacker could take from an entry point to a valuable asset and a pattern almost always appears: hundreds of distinct paths do not spread evenly across the environment. They converge. A handful of nodes show up again and again, because so much of the cloud depends on them. That over-permissive role attached to many services. That one peered network. That shared secret.
 
 Those high-convergence nodes are choke points, and they are the most useful output of attack-path analysis, because they turn an unbounded list of findings into a short, ordered list of fixes.
 
@@ -1339,7 +1337,7 @@ Choke-point remediation follows the same discipline as any high-severity work, t
       { label: "What is a cloud attack path?", href: "/learn/cloud-attack-path" },
       { label: "What is cloud risk quantification?", href: "/learn/cloud-risk-quantification" },
       { label: "Onam Attack Path Analysis", href: "/platform/attack-path" },
-      { label: "Onam on AWS, Azure, GCP and four more clouds", href: "/solutions" },
+      { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "AI SAST remediation: what an AI code fix should and should not do", href: "/resources/blog/ai-sast-remediation-fix-branch" },
     ],
@@ -1424,7 +1422,7 @@ A vulnerable image (scanning) running as root (KSPM) that starts a reverse shell
 
 **NSA/CISA Kubernetes Hardening Guidance.** Published jointly by the US National Security Agency and the Cybersecurity and Infrastructure Security Agency. Its themes map cleanly onto KSPM: scan containers and pods for vulnerabilities and misconfiguration, run them with least privilege, separate networks with network policy, use strong authentication and authorisation, enable audit logging, and review configuration regularly.
 
-**Pod Security Standards.** Kubernetes' own three-level policy (Privileged, Baseline and Restricted), enforced by the built-in Pod Security Admission controller through namespace labels. Most clusters should aim for Baseline everywhere and Restricted for application namespaces.
+**Pod Security Standards.** Kubernetes' own policy levels (Privileged, Baseline and Restricted), enforced by the built-in Pod Security Admission controller through namespace labels. Most clusters should aim for Baseline everywhere and Restricted for application namespaces.
 
 **NIST SP 800-190** (Application Container Security Guide) is a common addition for regulated environments once the CIS baseline is clean.
 
@@ -1509,7 +1507,7 @@ Commercial KSPM is usually delivered as part of a CNAPP. When you compare option
 
 ## How Onam approaches Kubernetes posture
 
-Onam treats Kubernetes as one of the seven environments its posture engine covers, alongside AWS, Azure, GCP, OCI, Alibaba Cloud and IBM Cloud. Its catalogue of ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions includes ${fmt(CSPM_POSTURE_RULES_BY_CLOUD.k8s)} for Kubernetes; those are definitions, not working checks, and many are not switched on yet, so fewer checks run on a cluster. They use the same finding format as the cloud rules, so a cluster finding and the cloud finding it connects to are read in one place. One honest limit: posture rules evaluate configuration. They do not, on their own, detect an attack in progress inside a pod.
+Onam treats Kubernetes as one of the environments its posture engine covers, alongside AWS, Azure, GCP, OCI, Alibaba Cloud and IBM Cloud, with posture checks written for clusters. They use the same finding format as the cloud rules, so a cluster finding and the cloud finding it connects to are read in one place. One honest limit: posture rules evaluate configuration. They do not, on their own, detect an attack in progress inside a pod.
 
 - [Onam Container & Kubernetes Security](/platform/container-security)
 - [Onam on Kubernetes](/solutions/kubernetes)
@@ -1679,7 +1677,7 @@ The rule that keeps this survivable: **gate on the delta, not the backlog.** A p
 
 ## How Onam approaches code security
 
-Onam's cleared figures in this area cover the platforms code lives on and the cloud it deploys to. GitHub, GitLab and Bitbucket Cloud are three of the ${SAAS_PLATFORMS} SaaS platforms it covers, with 122 CIS rules for GitLab; in its cloud rule catalogue, 502 rule definitions are tagged to secrets and key management and 241 to application and API. One honest limit: GitHub and Bitbucket Cloud have posture checks but no CIS rule pack yet.
+Onam's cleared figures in this area cover the platforms code lives on and the cloud it deploys to. GitHub, GitLab and Bitbucket Cloud are among the SaaS apps it covers, with a CIS rule pack for GitLab; its cloud posture checks also cover secrets and key management, and application and API settings. One honest limit: GitHub and Bitbucket Cloud have posture checks but no CIS rule pack yet.
 
 - [Onam Code Security](/platform/code-security)
 - [Onam SaaS Security (GitHub, GitLab)](/platform/saas-security)
@@ -2105,7 +2103,7 @@ That is why the major control frameworks put inventory first. Asset inventory is
 
 ## AWS cloud asset inventory
 
-AWS has two native services for this, and they answer different questions.
+AWS has native services for this, and they answer different questions.
 
 - **AWS Config** records the configuration of AWS resources in an account, how they relate to one another and how they were configured in the past. You choose which resource types it records. An **aggregator** collects Config data from multiple accounts and Regions, or from an AWS Organizations organization, into one account and Region, but only from accounts that have AWS Config enabled.
 - **AWS Resource Explorer** is a search service: you find resources by name, tag or ID. It searches across Regions once you choose an aggregator Region, and across accounts through AWS Organizations. AWS says searching carries no additional charge.
@@ -2169,7 +2167,7 @@ Each provider exposes its inventory through an API, which is what any tool, scri
 | Azure | Azure Resource Graph REST API | KQL queries across subscriptions and management groups |
 | Google Cloud | Cloud Asset API (Cloud Asset Inventory) | Listing, searching, exporting and change feeds for an organization |
 
-For a quick one-cloud answer, the native API is enough. Once you have two or more providers, the work moves from calling APIs to reconciling their different schemas, which is the job of a multi-cloud inventory.
+For a quick one-cloud answer, the native API is enough. Once you have more than one provider, the work moves from calling APIs to reconciling their different schemas, which is the job of a multi-cloud inventory.
 
 ## What to look for in a multi-cloud asset inventory tool
 

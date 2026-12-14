@@ -1,6 +1,5 @@
 import type { DocArticle } from "./types";
 import { AI_PRODUCT } from "@/data/ai-product";
-import { CSPM_POSTURE_RULES, FRAMEWORKS, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -27,14 +26,14 @@ This page explains what each part answers and how the documentation is organised
 
 ## Connect once
 
-Everything works from **one connection per cloud account**. Onboarding uses a read-only role (AWS), service principal (Azure) or service account (Google Cloud and others). Posture scanning connects through those read-only roles and changes nothing in your cloud; agentless workload scanning, if you turn it on, runs inside your account and creates short-lived scan resources there. The [connection guides](/docs/onboarding/aws) cover seven targets: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes.
+Everything works from **one connection per cloud account**. Onboarding uses a read-only role (AWS), service principal (Azure) or service account (Google Cloud and others). Posture scanning connects through those read-only roles and changes nothing in your cloud; agentless workload scanning, if you turn it on, runs inside your account and creates short-lived scan resources there. The [connection guides](/docs/onboarding/aws) cover AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes.
 
 ## How the documentation is organised
 
 | Group | What you'll find | Start with |
 | --- | --- | --- |
 | Platform | This introduction, a quickstart, core concepts, and connection guides for every cloud | [Quickstart](/docs/getting-started/quickstart) |
-| Onam Security | Features, data security (DSPM), code security, identity (CIEM), compliance, security architecture | [Security overview](/docs/security/overview) |
+| Onam Security | Features, data security (DSPM), code security, identity (CIEM), compliance, trust and security | [Security overview](/docs/security/overview) |
 | ${AI_PRODUCT} | Agents, workspace, orchestrator, approvals and AI safety, with each capability's status | [${AI_PRODUCT} overview](/docs/operations/overview) |
 | Trust & reference | How Onam secures your data, the REST API, finding schema, integrations, RBAC and SSO, release notes | [Trust Center](/docs/trust/security) |
 
@@ -88,16 +87,16 @@ Here is the AWS flow end to end — it is the most common first connection:
 
 ## Step 3: Run the first scan
 
-The first scan starts automatically once validation passes (you can also trigger one from **Scans**). Under the hood it runs as an ordered pipeline:
+The first scan starts automatically once validation passes (you can also trigger one from **Scans**). What happens, in order:
 
-1. **Credential validation** — the role is assumed and its permissions confirmed.
-2. **Discovery and Inventory (DI)** — multi-phase enumeration of every resource in the account, written to \`asset_inventory\` with cross-resource links in \`asset_relationships\`.
-3. **Rule evaluation**: the posture engine evaluates the inventory against ${fmt(CSPM_POSTURE_RULES)} posture rule definitions, producing PASS, FAIL or ERROR per resource per rule.
-4. **Engine fan-out** — the domain engines (CIEM, data security, network, container, vulnerability, and the rest) run in parallel against the same inventory.
-5. **Attack path build** — assets, relationships, and findings are loaded into the security graph and traversed from entry points to crown jewels.
-6. **Compliance and risk**: findings map onto ${fmt(FRAMEWORKS)} framework control catalogs (119 with automated checks), then risk quantification gives Critical and High findings a FAIR-style loss estimate in dollars.
+1. **Access check**: Onam confirms the role works and is read-only.
+2. **Discovery**: every resource in the account is found, along with how the resources connect.
+3. **Posture checks**: each resource is checked for misconfigurations, with a PASS, FAIL or ERROR result per check.
+4. **Identity, data, network, container and vulnerability checks** run against the same inventory.
+5. **Attack paths**: Onam traces how an attacker could get from an entry point to your crown jewels.
+6. **Compliance and risk**: findings map onto the compliance frameworks you track, then Critical and High findings get a FAIR-style loss estimate in dollars.
 
-Watch progress on the **Scans** page. Findings appear as each stage completes — you don't have to wait for the pipeline to finish.
+Watch progress on the **Scans** page. Findings appear as each step completes, so you don't have to wait for the scan to finish.
 
 ## Step 4: Read the dashboard
 
@@ -111,7 +110,7 @@ When findings start landing, open **Dashboard**. Four things are worth reading i
 ## Step 5: Triage your first Critical findings
 
 1. Open **Findings** and filter to severity **Critical**.
-2. Sort or group by rule — ten findings from one rule (say, unencrypted EBS volumes) are one decision, not ten.
+2. Sort or group by rule: many findings from one rule (say, unencrypted EBS volumes) are one decision.
 3. Open a finding. The detail view shows the affected resource, the failed rule, the frameworks it violates, the rule's remediation guidance, and an AI fix prompt you can paste into an assistant to draft the CLI command, Terraform change or console steps.
 4. Check **Attack Paths** before fixing in ID order: a Medium finding that sits on a path to a crown jewel usually outranks an isolated Critical. Choke points tell you which single fix blocks the most paths.
 5. Fix what's real, and use **Suppressions** (with a reason and optional expiry) for accepted risks.
@@ -139,17 +138,15 @@ Findings your team never sees don't get fixed. From **Notifications** and the [I
     title: "Core Concepts",
     breadcrumb: "Getting Started / Core Concepts",
     body: `
-Every screen in the Onam console is built from a small set of ideas: assets connected in a graph, findings raised by engines, scans that refresh both, and three layers of interpretation on top — attack paths, compliance mappings, and dollar-denominated risk. This page gives you that mental model once, so the rest of the docs read as detail rather than mystery.
+Every screen in the Onam console is built from a small set of ideas: assets connected in a graph, findings raised by checks, scans that refresh both, and interpretation on top: attack paths, compliance mappings and dollar-denominated risk. This page gives you that mental model once, so the rest of the docs read as detail rather than mystery.
 
 It ends with a glossary of the terms used everywhere else.
 
 ## Assets and the security graph
 
-An **asset** is any resource Onam discovers: an EC2 instance, an IAM role, a storage bucket, a Kubernetes deployment, a self-hosted database. Discovery and Inventory (DI) enumerates assets in multi-phase passes and writes two tables that everything else builds on: \`asset_inventory\` (the resources) and \`asset_relationships\` (how they connect — this role can assume that role, this instance sits in that subnet, this bucket is readable by that principal).
+An **asset** is any resource Onam discovers: an EC2 instance, an IAM role, a storage bucket, a Kubernetes deployment, a self-hosted database. Onam discovers every asset and records how assets connect: this role can assume that role, this instance sits in that subnet, this bucket is readable by that principal.
 
 Those relationships are what make Onam a **security graph** rather than a resource list. Findings attach to nodes; attack paths are walks across the edges; blast radius is the neighborhood you can reach from a node.
-
-![The Onam architecture — clouds in, DI and engines in the middle, graph and findings out](/diagrams/arch-overview.svg)
 
 ## Findings and severities
 
@@ -178,45 +175,45 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 
 Findings you accept as business risk can be **suppressed** with a justification and optional expiry — they leave the active queue but remain visible and recorded in the compliance evidence trail.
 
-## Engines
+## Capabilities
 
-The platform runs 30 engines; each is a service responsible for one security domain, and each writes findings to the same data model. The ones you will interact with directly:
+Each security domain has its own checks, and all of them report findings in the same shape. The ones you will interact with directly:
 
 | Engine | What it evaluates |
 | --- | --- |
-| Check (CSPM core) | The posture rules (${fmt(CSPM_POSTURE_RULES)} definitions) against every discovered resource. [CSPM](/docs/features/cspm) |
+| Check (CSPM core) | Posture checks against every discovered resource. [CSPM](/docs/features/cspm) |
 | IAM / CIEM | Effective permissions, unused access, privilege-escalation chains — [CIEM](/docs/features/ciem) |
 | Attack Path v2 | Graph traversal from entry points to crown jewels — [Attack Path](/docs/features/attack-path) |
-| CDR / Behavioral Analysis | Audit-log threat detection across all 7 providers — [CDR](/docs/features/cdr) |
+| CDR / Behavioral Analysis | Audit-log threat detection across every connected cloud. [CDR](/docs/features/cdr) |
 | Data Security (DSPM) | Data store discovery and PII, PCI, PHI classification — [Data Security](/docs/features/data-security) |
 | Vulnerability | CVEs prioritized by EPSS, CISA KEV, and exposure — [Vulnerability Management](/docs/features/vulnerability-management) |
-| Network Security | 7-layer network posture and effective exposure — [Network Security](/docs/features/network-security) |
+| Network Security | Layered network posture and effective exposure. [Network Security](/docs/features/network-security) |
 | Container Security | EKS, ECS, AKS, GKE posture, images, and K8s RBAC — [Container Security](/docs/features/container-security) |
-| Compliance | Mapping findings onto ${fmt(FRAMEWORKS)} framework control catalogs. [Compliance](/docs/features/compliance) |
+| Compliance | Mapping findings onto the compliance frameworks you track. [Compliance](/docs/features/compliance) |
 | Risk Quantification | FAIR-based dollar exposure — [Risk Quantification](/docs/features/risk-quantification) |
 | Code Security | SAST, secret detection, IaC checks, SCA with CycloneDX SBOM, and DAST — [Code Security](/docs/code-security/overview) |
-| Technology Engine | 34 self-hosted technologies in 9 categories |
+| Technology Engine | Self-hosted technology: databases, operating systems, web servers, network devices and more |
 
-Encryption, database security, AI security, API security, agentless workload scanning, and the platform services (rule builder, remediation, the AI assistant) round out the full list in the [Architecture Overview](/docs/architecture/overview).
+Encryption, database security, AI security, API security, agentless workload scanning, and the platform services (rule builder, remediation, the AI assistant) round out the full list on the [platform overview](/platform).
 
 ## Scan cycles
 
-- A **full scan** re-runs the whole pipeline: DI enumeration, rule evaluation, engine fan-out, graph rebuild, compliance and risk. Your first scan is always full, and scheduled scans (daily is typical) keep the baseline fresh.
+- A **full scan** re-runs everything: discovery, posture and domain checks, attack paths, compliance and risk. Your first scan is always full, and scheduled scans (daily is typical) keep the baseline fresh.
 - An **incremental scan** re-evaluates what changed since the last run rather than re-enumerating everything, so new misconfigurations surface quickly between full scans.
 - **Ad-hoc scans** can be triggered any time from the Scans page or the [API](/docs/reference/api) — useful right after a remediation sprint to confirm findings closed.
-- **CDR runs separately from scan cycles**: it reads audit and activity logs from all seven providers every hour, with three detection tiers — single-event rules, multi-event correlation scenarios, and statistical behavior baselines.
+- **CDR runs separately from scan cycles**: it reads audit and activity logs from every connected cloud every hour, using single-event rules, multi-event correlation scenarios and statistical behavior baselines.
 
 Every finding records the **scan run** that produced it, so you can always answer "as of when?"
 
 ## Attack paths, choke points, and crown jewels
 
-An **attack path** is a verified chain of steps from an **entry point** (an internet-reachable or externally exposed asset) to a **crown jewel** (a high-value asset — production data stores, admin identities, KMS keys — classified by catalog rules you can tune). Attack Path v2 derives edges from about 25 catalog-driven sources (IAM policy analysis, network exposure, security-group matches, KMS grants, CDR behavior, public exposure) and verifies each edge across five security domains before marking it CONFIRMED. Each hop is annotated with MITRE ATT&CK techniques, and capability accumulates along the path — what the attacker can do grows hop by hop.
+An **attack path** is a verified chain of steps from an **entry point** (an internet-reachable or externally exposed asset) to a **crown jewel** (a high-value asset such as production data stores, admin identities or KMS keys, classified by catalog rules you can tune). Onam derives each step from evidence (IAM policy analysis, network exposure, security-group matches, KMS grants, CDR behavior, public exposure) and verifies it before marking it CONFIRMED. Each hop is annotated with MITRE ATT&CK techniques, and capability accumulates along the path, what the attacker can do grows hop by hop.
 
 A **choke point** is a node that many paths pass through. The console ranks the top 5 — fixing one choke point severs every path through it, which is why choke points are usually the highest-leverage work on the board.
 
 ## Compliance mapping
 
-Rules are mapped to the controls they evidence across **${fmt(FRAMEWORKS)} frameworks** (119 with automated checks): CIS Benchmarks, NIST 800-53, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP, and more. One finding can count against controls in several frameworks; fixing it moves all of those scores at once. Per-framework reports show control-by-control pass rates with the underlying findings as evidence. Details in [Framework Coverage](/docs/compliance/frameworks).
+Rules are mapped to the controls they evidence across the compliance frameworks your auditors ask for: CIS Benchmarks, NIST 800-53, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP, and more. One finding can count against controls in several frameworks; fixing it moves all of those scores at once. Per-framework reports show control-by-control pass rates with the underlying findings as evidence. Details in [Framework Coverage](/docs/compliance/frameworks).
 
 ## Risk in dollars: FAIR
 
@@ -232,7 +229,7 @@ Every input is visible: default per-record costs by industry (healthcare $10.93,
 | Asset relationship | A typed edge between assets: assumes, contains, can-read, exposes |
 | Security graph | Assets plus relationships plus findings, stored as a traversable graph |
 | Finding | One rule failing on one resource, with evidence and remediation |
-| Rule | A single check (${fmt(CSPM_POSTURE_RULES)} posture rule definitions), mapped to framework controls |
+| Rule | A single check, mapped to framework controls |
 | Engine | A service that evaluates one security domain and emits findings |
 | Scan run | One execution of the pipeline; every finding references its run |
 | Severity | Rule-assigned impact level: Critical, High, Medium, Low, Info |
@@ -247,7 +244,7 @@ Every input is visible: default per-record costs by industry (healthcare $10.93,
 ## Next steps
 
 - [Quickstart](/docs/getting-started/quickstart) — put the model into practice on your first account.
-- [Architecture Overview](/docs/architecture/overview) — the 30 engines and the pipeline in full detail.
+- [Platform overview](/platform): every capability on one platform.
 - [Attack Path](/docs/features/attack-path) — derivation, verification, and choke-point ranking in depth.
 - [Risk Quantification](/docs/features/risk-quantification) — the full FAIR methodology and tenant overrides.
 `,

@@ -212,7 +212,7 @@ const CLIPS: Clip[] = [
     key: "compliance",
     label: "Compliance",
     icon: CheckSquare,
-    title: "Six frameworks, scored live",
+    title: "Your frameworks, scored live",
     sub: "CIS · NIST · SOC 2 · PCI · HIPAA · ISO — every failing control mapped to a resource",
     nav: "compliance",
     page: {
@@ -321,7 +321,7 @@ export function ProductDemo({
         <div className={cn("rounded-sm border border-line bg-white  overflow-hidden", list.length > 1 ? "mt-8" : "mt-10")}>
           {/* A picture of a screen: one image with a text label for assistive tech; the scaled
               console text inside is part of the picture, not page text. */}
-          <div role="img" aria-label={`Recreation of the Onam console with sample data: ${clip.title}. ${clip.sub}`}>
+          <div role="img" data-copy-rule="sample" aria-label={`Recreation of the Onam console with sample data: ${clip.title}. ${clip.sub}`}>
             <div aria-hidden="true">
               {/* key resets the animation on tab change so it plays from t=0 */}
               <ConsoleStage key={clip.key} clip={clip} compact={compact} />
@@ -336,7 +336,7 @@ export function ProductDemo({
         <div className="mt-6 grid md:grid-cols-[1fr_auto] gap-4 items-center">
           <div>
             <div className="font-display font-semibold text-xl text-ink">{clip.title}</div>
-            <div className="text-sm text-body mt-1">{clip.sub}</div>
+            <div className="text-sm text-body mt-1" data-copy-rule="sample">{clip.sub}</div>
           </div>
           <div className="flex gap-3">
             <MiniStat label="Clip length" value={`${clip.duration}s`} />

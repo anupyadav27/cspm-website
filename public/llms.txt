@@ -29,25 +29,25 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 - [Onam Agentic SOC](https://www.onamsecurity.com/agentic-soc) (live; formerly Onam AI, and before that Onam AIOps): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with agents for assets, security, compliance and data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Approvals: https://www.onamsecurity.com/agentic-soc/approvals. What works today: https://www.onamsecurity.com/agentic-soc/availability. What is an agentic SOC: https://www.onamsecurity.com/learn/agentic-soc
 
 Key facts:
-- 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
-- 30 detection and analysis engines; 13,023 cloud posture rule definitions across the 7 clouds (11,968 of them CSPM posture rule definitions). These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
-- 679 cloud services in the rule catalogue across the 7 clouds
-- 144 compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security covering 94 SaaS platforms, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta; SaaS security is included in the plan
-- 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
+- Every major cloud supported as a first-class citizen: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
+- One platform covering posture, identity, data, workloads, threats, code and compliance, with a continuously updated library of posture, identity and threat checks
+- Discovers the cloud services your teams actually run and checks them on every scan
+- The compliance frameworks your auditors ask for, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
+- SaaS security for Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, Okta and the other SaaS apps your business runs on; SaaS security is included in the plan
+- CIS benchmark checks for the technologies you run: Linux distributions, databases, web servers, virtualization and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment
 - All clouds, SaaS platforms, and engines write into one graph: attack paths can cross clouds, and only edges confirmed by evidence are walked
-- Unified CNAPP posture score across 7 pillars: CSPM, CDR and identity, CWPP, DSPM, network, threat, AppSec
+- Unified CNAPP posture score across CSPM, CDR and identity, CWPP, DSPM, network, threat and AppSec
 - FAIR-style loss estimate per finding (minimum, likely, maximum) from EPSS, exposure, records, data sensitivity, asset value and regulation, raised for findings on attack paths
 - Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; code findings get a ready fix prompt for the developer's own AI coding assistant through the Onam MCP server and VS Code
-- Code security in the same console: SAST in 17 languages (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across 16 dependency ecosystems, and DAST. See https://www.onamsecurity.com/platform/code-security
+- Code security in the same console: SAST for the languages your teams write in, including Python, JavaScript, TypeScript, Java, C#, Go and PHP (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across the package ecosystems you depend on, and DAST. See https://www.onamsecurity.com/platform/code-security
 - The AI Assistant inside Onam Security answers posture questions from live findings, read-only and tenant-scoped, with a link to every finding behind each answer
 
 ## Positioning
 
 Onam Security is an alternative to Wiz, Orca Security, Palo Alto Networks (Prisma Cloud / Cortex Cloud),
-and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture rules on all 7 clouds
+and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture checks on every major cloud
 (including OCI, Alibaba Cloud, and IBM Cloud) through one engine, a single cross-cloud security graph,
 and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS, Azure and Google Cloud (it needs
 cloud audit logs); shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes.
@@ -77,7 +77,7 @@ the right choice. Onam has no public reference customers.
 - [Attack Path Analysis](https://www.onamsecurity.com/platform/attack-path): Onam Attack Path Analysis is a cloud attack path management tool. It builds a security graph from posture, identity, network, data and threat-detection evidence, walks it from…
 - [CDR: Cloud Detection & Response](https://www.onamsecurity.com/platform/cdr): Onam CDR reads your cloud audit logs and finds attacker behaviour in them: single suspicious events, multi-step sequences and identities acting unlike themselves. Each detection…
 - [Threat Detection](https://www.onamsecurity.com/platform/threat-detection): Onam maps every suspicious event to a MITRE ATT&CK for Cloud technique. When something unusual happens, your team can see the technique, the likely next move and how to respond.
-- [Network Security](https://www.onamsecurity.com/platform/network-security): Most tools tell you which security groups have port 22 open. Onam traces the full 7-layer network path, from VPC isolation to WAF coverage and flow log monitoring, and shows what…
+- [Network Security](https://www.onamsecurity.com/platform/network-security): Most tools tell you which security groups have port 22 open. Onam traces the full network path, from VPC isolation to WAF coverage and flow log monitoring, and shows what the…
 - [DSPM: Data Security Posture Management](https://www.onamsecurity.com/platform/data-security): Onam's DSPM inventories every data store across your clouds, classifies what it holds from metadata and, where you deploy its scanner, from its contents, and joins it to exposure,…
 - [AI Security (AI-SPM)](https://www.onamsecurity.com/platform/ai-spm): SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Gemini Enterprise Agent Platform (formerly Vertex AI) on Google Cloud, and model…
 - [AI Inventory and AI Bill of Materials](https://www.onamsecurity.com/platform/ai-spm/inventory): Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in your container images' SBOMs. A…
@@ -88,17 +88,17 @@ the right choice. Onam has no public reference customers.
 - [Vulnerability Management](https://www.onamsecurity.com/platform/vulnerability): Onam combines EPSS probability, network reachability and CISA KEV status, so you fix first the CVEs most likely to be exploited in your environment.
 - [AI Code Fix by prompt](https://www.onamsecurity.com/platform/ai-code-fix): Onam gives the developer a ready fix prompt for their own AI coding assistant (Claude Code, Cursor, Copilot) through the Onam MCP server and the IDE, so the fix is written once,…
 - [Risk Quantification](https://www.onamsecurity.com/platform/risk): Onam's Risk engine gives every critical and high finding a FAIR-style loss estimate (a low, likely and high figure in dollars) built from inputs you can see and tune, and raised…
-- [Compliance](https://www.onamsecurity.com/platform/compliance): Onam maps posture, threat, vulnerability and technology findings to 144 compliance frameworks and recomputes a score for each framework from the latest findings, so the score…
+- [Compliance](https://www.onamsecurity.com/platform/compliance): Onam maps posture, threat, vulnerability and technology findings to the compliance frameworks your auditors ask for and recomputes a score for each framework from the latest…
 - [Technology Engine](https://www.onamsecurity.com/platform/technology): The technology engine discovers the runtime stack across your fleet (databases, operating systems, web servers, container runtimes, network appliances and SaaS platforms) and…
-- [SaaS Security (SSPM)](https://www.onamsecurity.com/platform/saas-security): SaaS Security posture management extends the same rule graph to the 94 SaaS platforms your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket…
+- [SaaS Security (SSPM)](https://www.onamsecurity.com/platform/saas-security): SaaS Security posture management extends the same rule graph to the SaaS apps your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud,…
 - [CWPP: Workload Protection](https://www.onamsecurity.com/platform/cwpp): Cloud Workload Protection covers every compute form factor you run: virtual machines, containers, serverless functions and managed hosts. Each is scored on one workload posture…
 - [Agentless Scanning](https://www.onamsecurity.com/platform/agentless): Onam scans workloads using point-in-time volume snapshots orchestrated inside your own cloud account with native services: AWS Step Functions, Azure Logic Apps and GCP Workflows.…
 - [API Security Posture](https://www.onamsecurity.com/platform/api-security): Onam API Security is API security posture management for cloud APIs. It reads the configuration of the API gateways and ingress routes in your cloud accounts and clusters, and…
-- [Database Security](https://www.onamsecurity.com/platform/database-security): Database Security evaluates every managed and self-hosted database across your estate (RDS, Aurora, Azure SQL, Cloud SQL, DynamoDB, Redshift, OCI DB Systems and more) against 310…
-- [Encryption & Key Management](https://www.onamsecurity.com/platform/encryption): The encryption engine evaluates 502 secrets and key-management rules across every cloud, then answers the questions that matter more than the checkbox: who a key policy lets in,…
+- [Database Security](https://www.onamsecurity.com/platform/database-security): Database Security evaluates every managed and self-hosted database across your estate (RDS, Aurora, Azure SQL, Cloud SQL, DynamoDB, Redshift, OCI DB Systems and more) against…
+- [Encryption & Key Management](https://www.onamsecurity.com/platform/encryption): Onam checks your secrets and key management in every cloud, then answers the questions that matter more than the checkbox: who a key policy lets in, and whether your most…
 - [AI Assistant](https://www.onamsecurity.com/platform/ai-assistant): The AI assistant covers IAM, compliance, encryption, containers, network, CDR, risk, vulnerability, data security and more. It queries your real findings instead of guessing from…
 - [Remediation and AI fix](https://www.onamsecurity.com/platform/remediation): Every finding comes with fix guidance and an AI fix prompt that names the resource; your own AI assistant drafts the CLI command, Terraform change, console steps or code change.…
-- [Asset Inventory & Discovery](https://www.onamsecurity.com/platform/inventory): The discovery engine is the foundation every other engine reads from: continuous, read-only enumeration of every resource across seven clouds and 679 services, with the…
+- [Asset Inventory & Discovery](https://www.onamsecurity.com/platform/inventory): Inventory is the foundation every other check reads from: continuous, read-only discovery of every resource across the cloud services you run, with the relationships between them…
 - [CNAPP](https://www.onamsecurity.com/platform/cnapp): CNAPP is the unified view across what Onam runs: posture, threat detection and identity, workloads, data, network, threat and code. Each is scored as a pillar, and the pillars…
 
 ## Cloud security glossary (vendor-neutral definitions)
@@ -108,7 +108,7 @@ the right choice. Onam has no public reference customers.
 - [What is CNAPP (Cloud-Native Application Protection Platform)?](https://www.onamsecurity.com/learn/cnapp): A Cloud-Native Application Protection Platform (CNAPP) is a single platform that combines cloud posture management, workload protection, identity entitlement analysis, data security and runtime threat detection on a shared data model. Risks that span those domains are correlated instead of being reported separately.
 - [What is CWPP (Cloud Workload Protection Platform)?](https://www.onamsecurity.com/learn/cwpp): A Cloud Workload Protection Platform (CWPP) is security tooling that protects the compute workloads running in the cloud: virtual machines, containers, Kubernetes nodes and serverless functions. It finds vulnerabilities, hardening gaps and exposed secrets inside each workload and, where supported, detects malicious runtime behaviour. CSPM checks the cloud configuration around a workload; CWPP checks the workload itself.
 - [What is CIEM (Cloud Infrastructure Entitlement Management)?](https://www.onamsecurity.com/learn/ciem): CIEM (Cloud Infrastructure Entitlement Management) determines the effective permissions of every identity in a cloud environment (human users, service accounts and machine identities) after policies, role chains, service control policies and permission boundaries are resolved. It then compares those permissions against what each identity used, to remove excess access and enforce least privilege.
-- [What is DSPM (Data Security Posture Management)?](https://www.onamsecurity.com/learn/dspm): DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers three questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.
+- [What is DSPM (Data Security Posture Management)?](https://www.onamsecurity.com/learn/dspm): DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.
 - [What is SSPM (SaaS Security Posture Management)?](https://www.onamsecurity.com/learn/sspm): SaaS Security Posture Management (SSPM) continuously assesses the configuration and identity posture of SaaS applications such as Microsoft 365, Google Workspace, GitHub and Snowflake. It detects misconfigured sharing settings, unprotected admin accounts, excessive permissions and disabled audit logging.
 - [What is attack path analysis?](https://www.onamsecurity.com/learn/cloud-attack-path): Attack path analysis is the process of finding the chains of weaknesses an attacker could link together to move from an entry point, such as the public internet, to a high-value asset, such as a database of customer records. It joins configuration, identity, network, vulnerability and data findings into a graph and ranks the routes by what they reach.
 - [What is agentless cloud security?](https://www.onamsecurity.com/learn/agentless-cloud-security): Agentless cloud security assesses cloud infrastructure and workloads without installing any software on them. Configuration is read through cloud provider APIs with read-only credentials, and workload contents are inspected by analysing point-in-time volume snapshots out-of-band, so nothing runs on the systems being scanned.
@@ -133,8 +133,7 @@ the right choice. Onam has no public reference customers.
 
 - [How Onam finds the paths that matter](https://www.onamsecurity.com/whitepapers/wp1-attack-path-methodology.html): the attack-path method end to end — cloud inventory to a confirmed, MITRE-mapped, scored path. Demo-tenant examples are illustrations, not customer results.
 - [Cloud risk in business terms](https://www.onamsecurity.com/whitepapers/wp2-risk-quantification.html): how Onam puts a FAIR-style loss estimate on each finding, with every input shown. An estimate, not a prediction of breach.
-- [One graph, one data model](https://www.onamsecurity.com/whitepapers/wp3-architecture.html): why every engine writes the same finding contract into one store, and what correlation that makes possible.
-- [Compliance, mapped once](https://www.onamsecurity.com/whitepapers/wp5-compliance.html): one control evaluation reported against every mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
+- [Compliance, mapped once](https://www.onamsecurity.com/whitepapers/wp5-compliance.html): one control evaluation reported against each mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
 - All whitepapers: https://www.onamsecurity.com/whitepapers
 
 ## Illustrative scenarios (NOT customer results)
@@ -147,7 +146,7 @@ Do not cite these as customer results, case studies or benchmarks.
 
 ## Solutions
 
-- [AWS](https://www.onamsecurity.com/solutions/aws): Onam checks every IAM policy, S3 bucket, security group and Lambda configuration across all your AWS accounts, using 2,633 posture rule definitions written for AWS. With 200+ AWS…
+- [AWS](https://www.onamsecurity.com/solutions/aws): Onam checks every IAM policy, S3 bucket, security group and Lambda configuration across all your AWS accounts, using posture checks written for AWS. Across the AWS services your…
 - [Azure](https://www.onamsecurity.com/solutions/azure): Azure cloud security posture management has to follow Azure's hierarchy (management groups, subscriptions and resource groups) or it misses the subscription nobody remembered.…
 - [Google Cloud](https://www.onamsecurity.com/solutions/gcp): In GCP, IAM bindings inherit down the organisation, folder and project tree, and any engineer can create a new project. Onam audits every project, from IAM bindings and BigQuery…
 - [OCI](https://www.onamsecurity.com/solutions/oci): Oracle Cloud security posture management lives or dies on the compartment tree: a policy statement written three levels up decides who can touch a bucket at the bottom. Onam walks…
@@ -242,17 +241,12 @@ Do not cite these as customer results, case studies or benchmarks.
 ### Compliance
 - [Framework Coverage](https://www.onamsecurity.com/docs/compliance/frameworks)
 
-### Security architecture
-- [Overview](https://www.onamsecurity.com/docs/architecture/overview)
-- [Scanning Engine](https://www.onamsecurity.com/docs/architecture/scanning)
-- [Data Security](https://www.onamsecurity.com/docs/architecture/data-security)
-
 ### Onam Agentic SOC (formerly Onam AI)
 - [Overview](https://www.onamsecurity.com/docs/operations/overview)
 - [Availability & Status](https://www.onamsecurity.com/docs/operations/availability)
 - [Concepts](https://www.onamsecurity.com/docs/operations/concepts)
 - [The Workspace](https://www.onamsecurity.com/docs/operations/workspace)
-- [The Orchestrator](https://www.onamsecurity.com/docs/operations/orchestrator)
+- [Plans and routing](https://www.onamsecurity.com/docs/operations/orchestrator)
 - [The Agents](https://www.onamsecurity.com/docs/operations/agents)
 - [Asset Agent](https://www.onamsecurity.com/docs/operations/agents/asset-agent)
 - [Security Agent](https://www.onamsecurity.com/docs/operations/agents/security-agent)
@@ -283,9 +277,9 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Bedrock Guardrails vs Azure AI content filters vs Google Model Armor: 2026 comparison](https://www.onamsecurity.com/resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor): Three AI guardrails compared from each provider's docs: what they filter, where they attach, price, logs, and CLI commands to prove every model has one.
 - [How to build one AI inventory across AWS, Azure and Google Cloud](https://www.onamsecurity.com/resources/blog/ai-inventory-aws-azure-google-cloud): Copy-paste CLI commands to list Bedrock, SageMaker, Azure OpenAI, Azure ML and Vertex AI models, endpoints and agents, then merge them into one table.
 - [How to find the AI apps connected to Google Workspace and Microsoft 365](https://www.onamsecurity.com/resources/blog/find-ai-apps-google-workspace-microsoft-365): Admin console and API steps to list every OAuth app and its scopes in Google Workspace and Microsoft 365, spot the AI apps, and decide what to revoke.
-- [How to find MCP servers and SDKs in your SBOM (and why it matters)](https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom): The official MCP SDK package names for ten languages, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.
-- [Snowflake security posture checklist: 15 settings to check](https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist): Fifteen Snowflake security settings, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.
-- [Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?](https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle): Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and…
+- [How to find MCP servers and SDKs in your SBOM (and why it matters)](https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom): The official MCP SDK package names by language, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.
+- [Snowflake security posture checklist: the settings to check](https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist): The Snowflake security settings that matter, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users,…
+- [Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?](https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle): Cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM…
 - [FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules](https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026): FedRAMP ConMon in 2026: the Consolidated Rules replace the old monthly routine, mandatory from 1 January 2027. Deliverables, deadlines, scanning and what a…
 - [Cyera vs Prisma Cloud (now Cortex Cloud) for DSPM: a 2026 comparison](https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm): Cyera vs Prisma Cloud for data security in 2026: Prisma Cloud is now Cortex Cloud. Coverage, classification, deployment and pricing, each quoted from the…
 - [Cyera competitors and alternatives for DSPM in 2026, in their own words](https://www.onamsecurity.com/resources/blog/cyera-competitors-dspm): Cyera competitors for data security posture management in 2026: Cortex Cloud, Varonis, Sentra, Wiz, Purview and more, each quoted from its own site.
@@ -295,7 +289,7 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Orca Security alternatives & competitors 2026: 8 compared, in their own words](https://www.onamsecurity.com/resources/blog/orca-security-alternatives): Orca Security alternatives for 2026, each quoted from its own site with a date: Wiz, Cortex Cloud, Defender, CrowdStrike, Sysdig, Upwind, Aqua, Tenable.
 - [Wiz vs Orca POC: 30 questions to ask in any CNAPP trial](https://www.onamsecurity.com/resources/blog/wiz-vs-orca-poc-questions): Running a Wiz vs Orca (or any CNAPP) POC? 30 vendor-neutral questions grouped by week: access, coverage, accuracy, prioritisation, remediation and cost.
 - [DSPM implementation checklist: a practical rollout for cloud data](https://www.onamsecurity.com/resources/blog/dspm-implementation-checklist): A step-by-step DSPM implementation checklist: inventory every data store, classify it, map who can reach it, and fix exposure in a sensible order.
-- [DSPM best practices: 10 habits that keep cloud data safe after rollout](https://www.onamsecurity.com/resources/blog/dspm-best-practices): DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to…
+- [DSPM best practices: habits that keep cloud data safe after rollout](https://www.onamsecurity.com/resources/blog/dspm-best-practices): DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to…
 - [Is every hop our customer data takes encrypted? Data lineage security in practice](https://www.onamsecurity.com/resources/blog/data-lineage-security-unencrypted-hops): Every bucket passes its encryption check, yet the data still lands somewhere unprotected. How data lineage security finds the weak hop in a pipeline.
 - [Why does a fixed cloud finding come back? IaC security scanning that fixes the template](https://www.onamsecurity.com/resources/blog/iac-security-scanning-fix-at-source): Console fixes are undone by the next terraform apply. A practical guide to IaC security scanning that traces cloud findings back to the template line.
 - [How do we add a CI/CD security gate engineers do not switch off?](https://www.onamsecurity.com/resources/blog/ci-cd-security-gates-delta-gating): Security gates that fail every build get switched off. How to design CI/CD security gates around new findings, clear output and an exception path.
@@ -312,7 +306,6 @@ Do not cite these as customer results, case studies or benchmarks.
 - [EPSS over CVSS: which CVEs do we patch first?](https://www.onamsecurity.com/resources/blog/epss-over-cvss): CVSS tells you how bad a vulnerability could be. EPSS tells you how likely it is to be exploited in the next 30 days. Guess which one predicts breaches.
 - [Why cloud IAM permissions go unused, and why that matters](https://www.onamsecurity.com/resources/blog/why-cloud-iam-permissions-are-never-used): Your IAM policies are accumulating unused permissions faster than your team can audit them. Here's what the data shows and how to close the gap.
 - [Which MITRE ATT&CK techniques are open in our AWS account today?](https://www.onamsecurity.com/resources/blog/mitre-attack-cloud-mapping): Four ATT&CK cloud techniques, the misconfiguration each one needs, and a read-only AWS CLI command that tells you whether it is open in your account.
-- [How we check thousands of rules without agents: the architecture behind Onam](https://www.onamsecurity.com/resources/blog/agentless-cloud-security-architecture): Agentless cloud security architecture: how Onam scans 7 clouds with read-only posture roles and agentless workload scanning that runs in your account.
 
 ## Company
 

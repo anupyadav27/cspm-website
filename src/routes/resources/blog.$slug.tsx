@@ -74,7 +74,7 @@ export const Route = createFileRoute("/resources/blog/$slug")({
     const answer = p.body ? splitAnswer(p.body).answer : undefined;
     return seo({
       title: p.seoTitle ?? `${p.title} | Onam Security`,
-      description: answer ? plainAnswer(answer) : p.excerpt,
+      description: p.seoDescription ?? (answer ? plainAnswer(answer) : p.excerpt),
       path: `/resources/blog/${p.slug}`,
       ogType: "article",
     });
@@ -103,7 +103,7 @@ ${p.excerpt}
 
 The full article is not published yet. In the meantime:
 
-- Read the [platform overview](/docs/architecture/overview) for how Onam works.
+- Read the [platform overview](/platform) for how Onam works.
 - Browse the [documentation](/docs).
 - Book time with the team via [Request a demo](/request-demo).
 `;

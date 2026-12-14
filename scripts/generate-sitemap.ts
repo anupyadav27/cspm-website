@@ -8,18 +8,6 @@ import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { SITE_URL } from "../src/lib/seo";
-import {
-  CLOUDS,
-  CSPM_POSTURE_RULES,
-  ENGINES,
-  FRAMEWORKS,
-  RULE_CATALOG_TOTAL,
-  SAAS_PLATFORMS,
-  SERVICES,
-  SAST_LANGUAGES,
-  DEPENDENCY_ECOSYSTEMS,
-  fmt,
-} from "../src/lib/product-facts";
 import { AI_PRODUCT } from "../src/data/ai-product";
 import { allDocSlugs, DOC_SECTIONS, getDocArticle } from "../src/data/docs";
 import { BLOG_POSTS } from "../src/data/blog-posts";
@@ -337,25 +325,25 @@ Full site content (docs + blog, one file): ${SITE_URL}/llms-full.txt
 - [${AI_PRODUCT}](${SITE_URL}/agentic-soc) (live; formerly Onam AI, and before that Onam AIOps): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with agents for assets, security, compliance and data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Approvals: ${SITE_URL}/agentic-soc/approvals. What works today: ${SITE_URL}/agentic-soc/availability. What is an agentic SOC: ${SITE_URL}/learn/agentic-soc
 
 Key facts:
-- ${CLOUDS} cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
-- ${ENGINES} detection and analysis engines; ${fmt(RULE_CATALOG_TOTAL)} cloud posture rule definitions across the ${CLOUDS} clouds (${fmt(CSPM_POSTURE_RULES)} of them CSPM posture rule definitions). These are definitions, not all working checks: the catalogue includes rules that are switched off or have no check yet
-- ${SERVICES} cloud services in the rule catalogue across the ${CLOUDS} clouds
-- ${FRAMEWORKS} compliance frameworks: 119 with automated checks, 25 attestation-only, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
-- SaaS security covering ${SAAS_PLATFORMS} SaaS platforms, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta; SaaS security is included in the plan
-- 34 technologies covered by CIS benchmarks: Linux distributions, databases, web servers, virtualization, and network devices
+- Every major cloud supported as a first-class citizen: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
+- One platform covering posture, identity, data, workloads, threats, code and compliance, with a continuously updated library of posture, identity and threat checks
+- Discovers the cloud services your teams actually run and checks them on every scan
+- The compliance frameworks your auditors ask for, with evidence per control: CIS Benchmarks, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, FedRAMP High/Moderate, Canada PBMM, RBI, and more
+- SaaS security for Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365, Okta and the other SaaS apps your business runs on; SaaS security is included in the plan
+- CIS benchmark checks for the technologies you run: Linux distributions, databases, web servers, virtualization and network devices
 - Posture scanning connects through read-only cloud roles (IAM role / service principal / service account); for AWS Onam assumes your role and stores no secret, and where a cloud needs a stored credential it is kept in AWS Secrets Manager, encrypted with AWS KMS
 - Agentless workload scanning uses point-in-time snapshots orchestrated inside the customer's own account (AWS Step Functions, Azure Logic Apps, GCP Workflows); raw disk data never leaves the customer environment
 - All clouds, SaaS platforms, and engines write into one graph: attack paths can cross clouds, and only edges confirmed by evidence are walked
-- Unified CNAPP posture score across 7 pillars: CSPM, CDR and identity, CWPP, DSPM, network, threat, AppSec
+- Unified CNAPP posture score across CSPM, CDR and identity, CWPP, DSPM, network, threat and AppSec
 - FAIR-style loss estimate per finding (minimum, likely, maximum) from EPSS, exposure, records, data sensitivity, asset value and regulation, raised for findings on attack paths
 - Every posture rule carries written remediation guidance and every finding an AI fix prompt for CLI, Terraform or console steps; code findings get a ready fix prompt for the developer's own AI coding assistant through the Onam MCP server and VS Code
-- Code security in the same console: SAST in ${SAST_LANGUAGES} languages (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across ${DEPENDENCY_ECOSYSTEMS} dependency ecosystems, and DAST. See ${SITE_URL}/platform/code-security
+- Code security in the same console: SAST for the languages your teams write in, including Python, JavaScript, TypeScript, Java, C#, Go and PHP (proven issues kept apart from hotspots), secret detection, IaC checks, SCA with CycloneDX 1.5 SBOM and EPSS/KEV risk scoring across the package ecosystems you depend on, and DAST. See ${SITE_URL}/platform/code-security
 - The AI Assistant inside Onam Security answers posture questions from live findings, read-only and tenant-scoped, with a link to every finding behind each answer
 
 ## Positioning
 
 Onam Security is an alternative to Wiz, Orca Security, Palo Alto Networks (Prisma Cloud / Cortex Cloud),
-and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture rules on all 7 clouds
+and Microsoft Defender for Cloud in the CSPM / CNAPP market. Onam's focus: posture checks on every major cloud
 (including OCI, Alibaba Cloud, and IBM Cloud) through one engine, a single cross-cloud security graph,
 and FAIR-style risk estimates per finding. Unused-access analysis runs on AWS, Azure and Google Cloud (it needs
 cloud audit logs); shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes.
@@ -392,8 +380,7 @@ ${LEARN_ARTICLES.map((a) => `- [${a.question}](${SITE_URL}/learn/${a.slug}): ${a
 
 - [How Onam finds the paths that matter](${SITE_URL}/whitepapers/wp1-attack-path-methodology.html): the attack-path method end to end — cloud inventory to a confirmed, MITRE-mapped, scored path. Demo-tenant examples are illustrations, not customer results.
 - [Cloud risk in business terms](${SITE_URL}/whitepapers/wp2-risk-quantification.html): how Onam puts a FAIR-style loss estimate on each finding, with every input shown. An estimate, not a prediction of breach.
-- [One graph, one data model](${SITE_URL}/whitepapers/wp3-architecture.html): why every engine writes the same finding contract into one store, and what correlation that makes possible.
-- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against every mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
+- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against each mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
 - All whitepapers: ${SITE_URL}/whitepapers
 
 ## Illustrative scenarios (NOT customer results)

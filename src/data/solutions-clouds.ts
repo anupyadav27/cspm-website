@@ -1,6 +1,5 @@
 import { ExposureMark, Network, KeyRound, Eye, Layers, GitBranch, ShieldCheck, Globe2, Server, Cpu, Boxes } from "@/components/site/icons";
 import type { CloudSolutionData, CloudRelated } from "@/components/site/CloudSolutionTemplate";
-import { CLOUDS, FRAMEWORKS } from "@/lib/product-facts";
 
 /**
  * Internal links every cloud page carries, plus per-cloud extras below.
@@ -34,7 +33,7 @@ const CLOUD_RELATED_BASE: CloudRelated[] = [
     blurb: "Effective permissions after role chains, SCPs and permission boundaries.",
   },
   {
-    label: `Compliance: ${FRAMEWORKS} frameworks`,
+    label: "Compliance: major frameworks",
     href: "/platform/compliance",
     blurb: "CIS, NIST, ISO 27001, PCI-DSS and more, scored on every scan.",
   },
@@ -53,13 +52,13 @@ export const awsData: CloudSolutionData = {
     ...CLOUD_RELATED_BASE,
   ],
   headline: "Stop AWS misconfigurations before attackers find them first",
-  sub: "Onam checks every IAM policy, S3 bucket, security group and Lambda configuration across all your AWS accounts, using 2,633 posture rule definitions written for AWS. With 200+ AWS services across global regions, that is a lot of configuration to keep track of by hand.",
+  sub: "Onam checks every IAM policy, S3 bucket, security group and Lambda configuration across all your AWS accounts, using posture checks written for AWS. Across the AWS services your teams actually run, in every region, that is a lot of configuration to keep track of by hand.",
   docsHref: "/docs/onboarding/aws",
   stats: [
-    { value: "2,633", label: "posture rule definitions on AWS" },
-    { value: "147", label: "AWS services in the catalog" },
+    { value: "Every account", label: "Organizations-aware multi-account scanning" },
+    { value: "Effective", label: "IAM permissions after SCPs and boundaries" },
     { value: "Read-only", label: "posture scanning role" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "IAM Users, Roles & Policies",
@@ -140,7 +139,7 @@ export const awsData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map AWS findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS AWS Foundations Benchmark (several versions) and the CIS AWS service benchmarks, NIST 800-53, PCI DSS, SOC 2, and FedRAMP Moderate and High. Custom rules can carry their own framework mappings for internal standards.`,
+      a: `Among the compliance frameworks Onam maps: CIS AWS Foundations Benchmark (several versions) and the CIS AWS service benchmarks, NIST 800-53, PCI DSS, SOC 2, and FedRAMP Moderate and High. Custom rules can carry their own framework mappings for internal standards.`,
     },
   ],
 };
@@ -154,14 +153,14 @@ export const azureData: CloudSolutionData = {
   ],
   headline: "Azure CSPM across every subscription, from Entra ID to NSG rules",
   metaDescription:
-    "Azure CSPM: 2,173 posture rule definitions across 121 Azure services, mapped to CIS Microsoft Azure Foundations 5.0, NIST 800-53 and ISO 27001, for every subscription.",
+    "Azure CSPM: posture checks across your Azure services, mapped to CIS Microsoft Azure Foundations, NIST 800-53 and ISO 27001, for every subscription.",
   sub: "Azure cloud security posture management has to follow Azure's hierarchy (management groups, subscriptions and resource groups) or it misses the subscription nobody remembered. Onam scans the scope you grant, from Entra ID conditional access and Defender for Cloud plan settings to NSG rules and Key Vault configuration, and re-checks every resource on every scan.",
   docsHref: "/docs/onboarding/azure",
   stats: [
-    { value: "2,173", label: "posture rule definitions on Azure" },
-    { value: "121", label: "Azure services in the catalog" },
+    { value: "Every subscription", label: "from management groups down" },
+    { value: "Entra ID", label: "conditional access analysed" },
     { value: "Multi-tenant", label: "Entra ID support" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "Entra ID (Azure AD)",
@@ -242,7 +241,7 @@ export const azureData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map Azure findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS Microsoft Azure Foundations Benchmark (several versions, up to 5.0) and the CIS Azure compute, database, storage and AKS benchmarks, ISO 27001:2022, NIST 800-53, GDPR and SOC 2. Custom rules can carry their own framework mappings.`,
+      a: `Among the compliance frameworks Onam maps: CIS Microsoft Azure Foundations Benchmark (several versions, up to 5.0) and the CIS Azure compute, database, storage and AKS benchmarks, ISO 27001:2022, NIST 800-53, GDPR and SOC 2. Custom rules can carry their own framework mappings.`,
     },
     {
       q: "Does Onam map the Microsoft cloud security benchmark (MCSB)?",
@@ -272,10 +271,10 @@ export const gcpData: CloudSolutionData = {
   sub: "In GCP, IAM bindings inherit down the organisation, folder and project tree, and any engineer can create a new project. Onam audits every project, from IAM bindings and BigQuery permissions to GKE configs and VPC firewall rules.",
   docsHref: "/docs/onboarding/gcp",
   stats: [
-    { value: "1,558", label: "posture rule definitions on GCP" },
-    { value: "99", label: "GCP services in the catalog" },
+    { value: "Every project", label: "org, folder and project tree" },
+    { value: "IAM + BigQuery", label: "permission graph" },
     { value: "Org-wide", label: "folder & project traversal" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "IAM & Service Accounts",
@@ -348,7 +347,7 @@ export const gcpData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map GCP findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS GCP Foundation Benchmark, CIS GKE, NIST 800-53, ISO 27001:2022 and SOC 2. Custom rules can carry their own framework mappings.`,
+      a: `Among the compliance frameworks Onam maps: CIS GCP Foundation Benchmark, CIS GKE, NIST 800-53, ISO 27001:2022 and SOC 2. Custom rules can carry their own framework mappings.`,
     },
   ],
 };
@@ -362,14 +361,14 @@ export const ociData: CloudSolutionData = {
   ],
   headline: "OCI security posture management across every compartment",
   metaDescription:
-    "OCI CSPM: 2,163 posture rule definitions across 69 Oracle Cloud services, mapped to the CIS OCI Benchmark 3.0 and CIS OKE. Read-only onboarding, every compartment.",
+    "OCI CSPM: posture checks across your Oracle Cloud services, mapped to the CIS OCI Benchmark and CIS OKE. Read-only onboarding, every compartment.",
   sub: "Oracle Cloud security posture management lives or dies on the compartment tree: a policy statement written three levels up decides who can touch a bucket at the bottom. Onam walks every compartment, evaluates IAM policy statements against that tree, and re-checks Compute, OKE, Object Storage, Autonomous Database, VCN and Vault configuration on every scan, mapped to the CIS Oracle Cloud Infrastructure Benchmark.",
   docsHref: "/docs/onboarding/oci",
   stats: [
-    { value: "2,163", label: "posture rule definitions on OCI" },
-    { value: "69", label: "OCI services in the catalog" },
+    { value: "Read-only", label: "OCI user and group" },
+    { value: "Autonomous DB", label: "and VCN security lists checked" },
     { value: "Nested", label: "compartment traversal" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "IAM Users, Groups & Policies",
@@ -449,11 +448,11 @@ export const ociData: CloudSolutionData = {
     },
     {
       q: "What does OCI CSPM cover in Onam?",
-      a: "Configuration across 69 OCI services: IAM policies, users, groups and dynamic groups; compartments; Compute and VCN security lists, NSGs and route tables; Object Storage; Autonomous Database, MySQL and Data Safe; OKE; Vault and keys; Logging, Audit and Cloud Guard. It reads configuration through OCI APIs and does not read the data in your stores.",
+      a: "Configuration across the OCI services you run: IAM policies, users, groups and dynamic groups; compartments; Compute and VCN security lists, NSGs and route tables; Object Storage; Autonomous Database, MySQL and Data Safe; OKE; Vault and keys; Logging, Audit and Cloud Guard. It reads configuration through OCI APIs and does not read the data in your stores.",
     },
     {
       q: "Which frameworks do you map OCI findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS Oracle Cloud Infrastructure Benchmark, CIS OKE, NIST 800-53, FedRAMP Moderate and High, ISO 27001:2022 and SOC 2.`,
+      a: `Among the compliance frameworks Onam maps: CIS Oracle Cloud Infrastructure Benchmark, CIS OKE, NIST 800-53, FedRAMP Moderate and High, ISO 27001:2022 and SOC 2.`,
     },
   ],
 };
@@ -467,14 +466,14 @@ export const alicloudData: CloudSolutionData = {
   ],
   headline: "Alibaba Cloud CSPM, region by region, alongside your other clouds",
   metaDescription:
-    "Alibaba Cloud CSPM: 1,735 posture rule definitions across 91 services (RAM, OSS, ECS, ACK, RDS, VPC), mapped to CIS Alibaba Cloud and CIS ACK.",
+    "Alibaba Cloud CSPM: posture checks for RAM, OSS, ECS, ACK, RDS and VPC, mapped to CIS Alibaba Cloud and CIS ACK, region by region.",
   sub: "Alibaba Cloud often runs alongside AWS and Azure, in China and international regions alike. Onam brings the same rule-driven posture coverage to it: RAM policies, OSS buckets, RDS instances and VPC configurations, evaluated by the same engine as your other clouds.",
   docsHref: "/docs/onboarding/alicloud",
   stats: [
-    { value: "1,735", label: "posture rule definitions on Alibaba Cloud" },
-    { value: "91", label: "Alibaba Cloud services in the catalog" },
+    { value: "Read-only", label: "RAM user for posture scanning" },
+    { value: "RAM + OSS", label: "identity and storage exposure checked" },
     { value: "China + intl", label: "regions scanned" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "RAM Users, Roles & Policies",
@@ -545,7 +544,7 @@ export const alicloudData: CloudSolutionData = {
     },
     {
       q: "Are China regions handled differently?",
-      a: "No. China regions are scanned with the same rules and the same read-only RAM user as international regions. Onam itself is hosted in a region you choose (US, Europe, India or others) to meet your compliance requirements.",
+      a: "No. China regions are scanned with the same rules and the same read-only RAM user as international regions.",
     },
     {
       q: "Do you require agents?",
@@ -553,7 +552,7 @@ export const alicloudData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map Alibaba Cloud findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS Alibaba Cloud Foundation Benchmark (including 2.0), CIS ACK, NIST 800-53, ISO 27001:2022 and SOC 2.`,
+      a: `Among the compliance frameworks Onam maps: CIS Alibaba Cloud Foundation Benchmark (including 2.0), CIS ACK, NIST 800-53, ISO 27001:2022 and SOC 2.`,
     },
     {
       q: "How is Onam different from Alibaba Cloud Security Center's CSPM?",
@@ -561,7 +560,7 @@ export const alicloudData: CloudSolutionData = {
     },
     {
       q: "What does Alibaba Cloud CSPM cover in Onam?",
-      a: "Configuration across 91 Alibaba Cloud services, including RAM identities and policies, OSS buckets, ECS and security groups, VPC, ACK clusters, RDS, KMS, ActionTrail and Log Service. Findings are prioritized by severity and joined to the attack-path graph.",
+      a: "Configuration across the Alibaba Cloud services you run, including RAM identities and policies, OSS buckets, ECS and security groups, VPC, ACK clusters, RDS, KMS, ActionTrail and Log Service. Findings are prioritized by severity and joined to the attack-path graph.",
     },
   ],
 };
@@ -575,14 +574,14 @@ export const ibmData: CloudSolutionData = {
   ],
   headline: "IBM Cloud security posture, from VPC network rules to IAM",
   metaDescription:
-    "IBM Cloud security posture: 571 posture rule definitions across 68 services (VPC security groups, network ACLs, flow logs, IAM, COS, IKS), mapped to CIS IBM Cloud.",
+    "IBM Cloud security posture: checks for VPC security groups, network ACLs, flow logs, IAM, COS and IKS, mapped to CIS IBM Cloud.",
   sub: "IBM Cloud security starts with the network: security groups, network ACLs, floating IPs and public gateways decide what the internet can reach. Onam checks those alongside IAM access groups and trusted profiles, Cloud Object Storage, Key Protect, IKS and OpenShift clusters. Every check is read-only, repeated on every scan, and mapped to CIS IBM Cloud and NIST 800-53.",
   docsHref: "/docs/onboarding/ibm",
   stats: [
-    { value: "571", label: "posture rule definitions on IBM Cloud" },
-    { value: "68", label: "IBM Cloud services in the catalog" },
+    { value: "Enterprise-wide", label: "account-group traversal" },
+    { value: "Access groups", label: "and policy graph" },
     { value: "VPC", label: "security groups, ACLs & flow logs checked" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Per control", label: "compliance evidence for your auditors" },
   ],
   services: [
     "IAM Users, Access Groups & Trusted Profiles",
@@ -676,7 +675,7 @@ export const ibmData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map IBM Cloud findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS IBM Cloud Foundations Benchmark, NIST 800-53, FedRAMP Moderate and High, ISO 27001:2022, SOC 2 and GDPR.`,
+      a: `Among the compliance frameworks Onam maps: CIS IBM Cloud Foundations Benchmark, NIST 800-53, FedRAMP Moderate and High, ISO 27001:2022, SOC 2 and GDPR.`,
     },
   ],
 };
@@ -694,7 +693,7 @@ export const kubernetesData: CloudSolutionData = {
   sub: "Privileged pods, exposed dashboards and RBAC bindings that grant cluster-admin are the Kubernetes misconfigurations that open a cluster to attack. Onam audits every cluster object without deploying a sidecar or daemonset.",
   docsHref: "/docs/onboarding/kubernetes",
   stats: [
-    { value: "1,023", label: "Kubernetes rule definitions (not all are working checks yet)" },
+    { value: "RBAC", label: "effective-permission graph" },
     { value: "EKS / AKS / GKE", label: "+ self-managed" },
     { value: "Agentless", label: "no sidecar, no daemonset" },
     { value: "CIS", label: "Kubernetes benchmarks mapped" },
@@ -772,7 +771,7 @@ export const kubernetesData: CloudSolutionData = {
     },
     {
       q: "Which frameworks do you map Kubernetes findings to?",
-      a: `Among the ${FRAMEWORKS} frameworks Onam maps: CIS Kubernetes Benchmark, CIS EKS / AKS / GKE / OKE, PCI DSS and SOC 2.`,
+      a: `Among the compliance frameworks Onam maps: CIS Kubernetes Benchmark, CIS EKS / AKS / GKE / OKE, PCI DSS and SOC 2.`,
     },
   ],
 };

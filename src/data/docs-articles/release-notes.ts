@@ -33,16 +33,16 @@ Until now, a check that needed a setting Onam's read-only discovery could not re
 
 ## July 2026
 
-Headline changes this month: Attack Path v2 on a Neo4j graph with a first-class choke-points view, CDR relaunched as Behavioral Analysis with three-tier detection across all 7 providers, the master rule registry crossing 10,000 rules with 78 framework mappings, regulatory and breach-cost modeling in the FAIR risk engine, and a completely new website and documentation portal.
+Headline changes this month: Attack Path v2 with a first-class choke-points view, CDR relaunched as Behavioral Analysis with layered detection across every supported cloud, a larger rule registry with wider framework mappings, regulatory and breach-cost modeling in the FAIR risk engine, and a completely new website and documentation portal.
 
 ### Attack Path v2
 
-Attack Path v2 replaces the June 2026 graph engine with a rebuilt architecture on a Neo4j property graph. Paths are computed by BFS traversal from exposed entry points to crown jewels, with edges derived from a catalog of ~25 derivers (IAM policy, network exposure, security-group rule match, KMS access, CDR behavioral signals, public exposure, and more).
+Attack Path v2 replaces the June 2026 attack path view. Paths now run from exposed entry points to crown jewels, and every step is backed by evidence (IAM policy, network exposure, security-group rule match, KMS access, CDR behavioral signals, public exposure, and more).
 
 **What's new:**
 
-- Neo4j property graph replaces the previous relational graph store — path queries that took seconds now return interactively
-- Every edge is verified across 5 security domains before it is marked **CONFIRMED**; unverified edges never appear in a path
+- Path queries that took seconds now return interactively
+- Every edge is verified before it is marked **CONFIRMED**; unverified edges never appear in a path
 - Per-hop MITRE ATT&CK technique chains — each hop in a path carries the specific techniques an attacker would use, with capability accumulation along the path
 - **Choke points** are now first-class: the new choke-points view ranks the **Top 5 choke points** — single fixes that sever the largest number of attack paths
 - Crown-jewel and entry-point classification is catalog-driven, so newly discovered asset types are classified automatically
@@ -63,9 +63,9 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 
 ### CDR is now Behavioral Analysis
 
-The CDR engine has been renamed **Behavioral Analysis** and expanded from a subset of log sources to audit and activity logs from **all 7 providers**. Console navigation and the \`/api/v1/cdr\` API prefix are unchanged — only the product name and coverage changed.
+The CDR engine has been renamed **Behavioral Analysis** and expanded from a subset of log sources to audit and activity logs from **every supported cloud**. Console navigation and the \`/api/v1/cdr\` API prefix are unchanged, only the product name and coverage changed.
 
-Detection runs in three tiers:
+Detection runs in tiers:
 
 - **L1 — single-event rules**: individual audit events matched against threat, CIEM, and data-security detection rules
 - **L2 — multi-event correlation**: scenarios that correlate sequences of events into a single detection
@@ -94,21 +94,11 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 3 @ 19,27: When logs were last read and attack paths last updated.
 :::
 
-### Rule catalog passes 10,000 rules; framework mappings reach 78
+### Rule catalog and framework mappings expanded
 
-The master rule registry now contains **10,864 rules**:
+The master rule registry grew across AWS, Azure, GCP, OCI and Kubernetes, with rule metadata for Alibaba Cloud and IBM Cloud, and the CIEM engine now ships its own identity-specific rule set for every supported cloud.
 
-| Target | Rules | Coverage |
-| --- | --- | --- |
-| AWS | 2,278 | 157 services |
-| Azure | 3,319 | 112 services |
-| GCP | 2,676 | 47 services |
-| OCI | 1,451 | 42 services |
-| Kubernetes | 718 | 51 resource kinds |
-
-Rule metadata additionally covers Alibaba Cloud (1,541 rules) and IBM Cloud (613 rules), and the CIEM engine ships its own identity-specific rule set: AWS 530, Azure 202, GCP 176, Alibaba Cloud 114, IBM Cloud 110, OCI 107, Kubernetes 103.
-
-Framework mappings expanded to **78 compliance frameworks**, including CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP Moderate and High, RBI and Canada PBMM. See [Framework Coverage](/docs/compliance/frameworks) for the full list.
+Framework mappings expanded to include CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP Moderate and High, RBI and Canada PBMM. See [Framework Coverage](/docs/compliance/frameworks) for the full list.
 
 ### FAIR risk engine: regulatory multipliers and per-record cost benchmarks
 
@@ -146,7 +136,7 @@ Data-sensitivity multipliers remain tenant-overridable: restricted ×3.0, confid
 
 ## June 2026
 
-A major platform release: four new security engines, a unified findings architecture, and a complete overhaul of the posture snapshot and data pipeline — the consolidation from 11 single-purpose engines toward today's 29-engine platform.
+A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and reworked posture results.
 
 ### New engine: Attack Path Analysis
 
@@ -164,7 +154,7 @@ The Attack Path engine replaced the retired threat-v1 engine with a ground-up re
 
 ### New engine: CDR — Cloud Detection & Response
 
-Three-tier behavioral threat detection running as an independent continuous pipeline, outside the main scan DAG. (Renamed **Behavioral Analysis** in July 2026.)
+Layered behavioral threat detection that runs continuously, between scheduled scans. (Renamed **Behavioral Analysis** in July 2026.)
 
 **What's new:**
 
@@ -195,8 +185,8 @@ Unified code security platform with SAST, DAST, SCA, and IaC scanning.
 
 **What's new:**
 
-- SAST: static analysis across 9 languages
-- DAST: 479 active test payloads across 12 vulnerability classes
+- SAST: static analysis for the main languages your teams write in
+- DAST: active test payloads across the common web vulnerability classes
 - SCA: full dependency graph with CVE + EPSS + KEV enrichment
 - IaC: Terraform, CloudFormation, Helm, Kubernetes manifests, ARM templates, Bicep, Pulumi
 - CycloneDX SBOM generation for all repositories and services
@@ -210,8 +200,8 @@ The Technology Engine was significantly expanded.
 
 **What's new:**
 
-- **5,025 detection rules** (up from ~2,000) across 34 self-hosted technologies in 9 categories — databases, Linux/OS, network devices, web servers, virtualization, containers, DevOps, SaaS platforms, and data platforms
-- 4 sub-engines now running independently: tech-discovery, tech-inventory, tech-check, tech-ciem
+- **A much larger detection rule set** for self-hosted technology: databases, Linux/OS, network devices, web servers, virtualization, containers, DevOps, SaaS platforms, and data platforms
+- Technology discovery, inventory, checks and identity analysis now run independently, so one slow step no longer delays the others
 - CIEM behavioral analysis integrated via the tech-ciem sub-engine
 - Runtime technology inventory correlated with CVE data for version-aware vulnerability detection
 - Supported technologies include Java, Python, Node.js, Go, Ruby, PHP, .NET, Nginx, Apache, Redis, PostgreSQL, MySQL, MongoDB, Elasticsearch, Kafka, and RabbitMQ
@@ -259,25 +249,11 @@ All findings tables now carry 6 mandatory scope columns. Findings tables without
 | \`region\` | Cloud region (DEFAULT 'global' for global services) |
 | \`scan_run_id\` | Argo DAG run ID for traceability |
 
-### Rule count
-
-With June's engine additions, the combined catalog crossed **10,000 active detection rules**. Counts that remain stable as of this release:
-
-| Engine | Rules |
-| --- | --- |
-| Cloud posture (master rule registry) | 10,000+ |
-| Technology Engine | 5,025 |
-| DAST payloads | 479 |
-| IAM Security | 57 |
-| Data Security | 62 |
-
-Behavioral detection content (CDR) is database-managed and updated continuously, so it is not counted here. See the July 2026 entry above for the current per-provider registry breakdown.
-
 ### Fixed
 
 - **Attack path**: fixed duplicate node naming in the attack path graph causing display errors in the path visualizer
-- **Compliance**: fixed stuck scans caused by a rule-control-mapping data gap — 565 previously invisible failing controls now visible
-- **AI Security**: fixed Bedrock API error handling (4-bug chain); 510 AI findings now flowing to \`security_findings\`
+- **Compliance**: fixed stuck scans caused by a rule-control-mapping data gap; failing controls that were previously invisible are now visible
+- **AI Security**: fixed Bedrock API error handling; AI findings now appear alongside every other finding
 - **Network Security**: fixed INSERT-only path for network findings — now upserts with \`last_seen_at\` tracking
 - **Narrative engine**: fixed infinite scan poll loop; fixed the discoveries-to-DI database migration; silenced rule-control-mapping noise
 
@@ -285,22 +261,22 @@ Behavioral detection content (CDR) is database-managed and updated continuously,
 
 ## May 2026
 
-This month's release focused on three themes: **discovery catalog completeness** (165 cloud resources backfilled), **investigation journey UX** for inventory and the threat center, and the **SecOps engine** (code-repo onboarding, account-ID propagation, security-blocker remediation).
+This month's release focused on **discovery catalog completeness** (cloud resource types backfilled), **investigation journey UX** for inventory and the threat center, and the **SecOps engine** (code-repo onboarding, account-ID propagation, security-blocker remediation).
 
 | Highlight | What changed | Where it shows up |
 | --- | --- | --- |
-| 165 cloud resources backfilled | IBM Cloud (99 types) and Kubernetes (66 types) now have complete catalog entries — every discovery emits a normalized item record | Inventory asset list shows full type coverage for IBM and K8s |
-| Investigation journeys | Asset-centric journey for Inventory · attack-path-first journey for Threat Center · 5 new tabs per asset | Click any asset or attack path for the new side-panel view |
+| Cloud resource types backfilled | IBM Cloud and Kubernetes resource types now have complete catalog entries, every discovery emits a normalized item record | Inventory asset list shows full type coverage for IBM and K8s |
+| Investigation journeys | Asset-centric journey for Inventory · attack-path-first journey for Threat Center · new tabs per asset | Click any asset or attack path for the new side-panel view |
 | SecOps engine | VCS provider tiles for GitHub / GitLab / Bitbucket / Azure Repos · account-ID propagation across SAST, DAST, and SCA findings · Q1 audit blockers cleared | Onboarding → Code Repositories shows VCS tiles with status |
-| Technology engine | Linux support — package managers, installed software inventory, OS config, kernel parameters · ~150 new tech rules | Tech Discovery and Tech Check now include Linux workloads |
+| Technology engine | Linux support: package managers, installed software inventory, OS config, kernel parameters · new tech rules | Tech Discovery and Tech Check now include Linux workloads |
 | Billing engine | Commercial subscription management, payment integration, audit trail | Settings → Billing shows the full subscription lifecycle |
 
 ### Discovery engine
 
 **New**
 
-- **IBM Cloud catalog backfill** — 99 IBM Cloud resource types that previously lacked a canonical catalog entry now emit a complete record, including VPC, VSI, Cloud Object Storage, IAM, Key Protect, Activity Tracker, and IBM Kubernetes Service workloads
-- **Kubernetes catalog backfill** — 66 Kubernetes resource types (ClusterRoles, NetworkPolicies, PersistentVolumes, Ingress, HPA, PodDisruptionBudgets, and others) now emit complete catalog items
+- **IBM Cloud catalog backfill**: IBM Cloud resource types that previously lacked a canonical catalog entry now emit a complete record, including VPC, VSI, Cloud Object Storage, IAM, Key Protect, Activity Tracker, and IBM Kubernetes Service workloads
+- **Kubernetes catalog backfill**: Kubernetes resource types (ClusterRoles, NetworkPolicies, PersistentVolumes, Ingress, HPA, PodDisruptionBudgets, and others) now emit complete catalog items
 
 **Changed**
 
@@ -344,7 +320,7 @@ This month's release focused on three themes: **discovery catalog completeness**
 
 **New**
 
-- **Linux technology support** — technology discovery and check now scan Linux-based workloads: package managers (apt, yum, rpm), installed software inventory, OS configuration, and kernel parameters. Adds ~150 new technology rules.
+- **Linux technology support**: technology discovery and check now scan Linux-based workloads: package managers (apt, yum, rpm), installed software inventory, OS configuration, and kernel parameters. Adds new technology rules.
 
 ### Billing engine
 
@@ -401,7 +377,7 @@ As published in May; most of these shipped in the June and July releases above.
 ## Next steps
 
 - [Attack Path](/docs/features/attack-path) — how the v2 graph, choke points, and MITRE chains work
-- [CDR / Behavioral Analysis](/docs/features/cdr) — the three-tier detection model in depth
+- [CDR / Behavioral Analysis](/docs/features/cdr): the layered detection model in depth
 - [Risk Quantification](/docs/features/risk-quantification) — the full FAIR model, multipliers, and benchmarks
 - [Quickstart](/docs/getting-started/quickstart) — connect your first cloud account
 `,

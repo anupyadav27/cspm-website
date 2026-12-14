@@ -51,7 +51,7 @@ export function IllustrativeFrame({
         data-scroll-region=""
         aria-label={`${title}: illustrative mockup with sample data. ${caption}`}
       >
-        <div aria-hidden="true">{children}</div>
+        <div aria-hidden="true" data-copy-rule="sample">{children}</div>
       </div>
       <figcaption className="border-t border-line bg-surface px-4 py-2.5 text-xs leading-relaxed text-caption">
         {caption} Illustrative mockup drawn from the design specification with sample data, not a

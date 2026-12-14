@@ -3,7 +3,6 @@ import {
   Cpu, Box, Bug, Terminal, TrendingUp, CheckSquare, Layers,
   Radar, Blocks, Server, Webhook, HardDrive, Lock, Bot, Wrench, Boxes, ShieldHalf, Wand2,
 } from "@/components/site/icons";
-import { SERVICES, CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD as BY_CLOUD, CIEM_RULES, SAST_LANGUAGES, SAST_SECURITY_RULES_TOTAL, DEPENDENCY_ECOSYSTEMS, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
 import { AI_PRODUCT } from "@/data/ai-product";
 
@@ -27,10 +26,10 @@ export const platformPages: Record<string, ProductPageData> = {
   "code-security": {
     hideDemo: true,
     stats: [
-      { v: fmt(SAST_SECURITY_RULES_TOTAL), l: "code rules and secret detectors" },
-      { v: String(SAST_LANGUAGES), l: "languages scanned" },
-      { v: String(DEPENDENCY_ECOSYSTEMS), l: "dependency ecosystems" },
-      { v: "479", l: "DAST test payloads" },
+      { v: "SAST", l: "data-flow rules written by Onam, no third-party packs" },
+      { v: "SCA", l: "dependency risk with EPSS and CISA KEV, plus a CycloneDX SBOM" },
+      { v: "Secrets", l: "built-in secret detection over every file" },
+      { v: "DAST", l: "rate-limited tests against your running app" },
     ],
     risk: {
       title: "The cost of a noisy scanner",
@@ -53,7 +52,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "The first scan of a mature repository returns a wall of findings, and most of them are pattern matches nobody can act on without reading the code. The one real injection flaw is in there somewhere, ranked next to a hundred hotspots with the same severity. The dependency report is no better: sorted by CVSS, it puts a theoretical 9.8 above a medium-rated bug that attackers are exploiting this week. The team triages for a day, fixes nothing important, and stops opening the report.",
     mechanism: [
       "You give Onam a repository's HTTPS address and a branch (GitHub, GitLab or Bitbucket) and, if you want dynamic testing, the URL of a running app you are authorised to test. Each scan runs as its own isolated job against a shallow clone of that branch, and the clone is deleted when the scan ends.",
-      "Static analysis runs on Onam's own engine with three kinds of Onam rules: data-flow rules that follow untrusted input to a dangerous call across functions and files in the repository, code-structure rules that match the shape of the code, and reviewed pattern rules. No third-party rule packs are used. Pattern rules that were judged code-quality rather than security are dropped before a scan runs.",
+      "Static analysis runs on Onam's own engine with Onam's own rules: data-flow rules that follow untrusted input to a dangerous call across functions and files in the repository, code-structure rules that match the shape of the code, and reviewed pattern rules. No third-party rule packs are used. Pattern rules that were judged code-quality rather than security are dropped before a scan runs.",
       "Every result is graded by how much the rule can prove. Data-flow and code-structure matches become Security issues and keep the severity the rule asserts; pattern matches become Hotspots to review, capped at medium, so they can never outrank a confirmed flaw. Each finding carries the file, line, rule, CWE and OWASP category.",
       "Dependency analysis reads manifests and lockfiles itself, matches each component against OSV and NVD advisories, adds EPSS exploit probability and CISA KEV membership, and turns them into a single 0–10 risk score. The same pass produces a CycloneDX 1.5 SBOM for the repository.",
       "IaC templates and Dockerfiles in the same clone are checked in the same scan, and secret rules run over every file. If you gave a target URL, dynamic testing discovers the app's endpoints and sends rate-limited test payloads at them.",
@@ -62,7 +61,7 @@ export const platformPages: Record<string, ProductPageData> = {
     whatYouGet: [
       "Confirmed issues kept apart from hotspots: data-flow and code-structure findings first, pattern matches in a separate review list capped at medium",
       "CWE and OWASP on every code finding, with the file, line and rule that produced it",
-      `Coverage for ${SAST_LANGUAGES} languages: Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C`,
+      "Coverage for the languages your teams write in: Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C",
       "Dependency risk beyond CVSS: a 0–10 score built from CVSS, EPSS, CISA KEV and whether a fixed version exists",
       "A CycloneDX 1.5 SBOM per repository, and import of existing CycloneDX or SPDX JSON SBOMs",
       "SBOM governance: license classification and policy checks, an NTIA minimum-elements check, VEX statements and SBOM diffs",
@@ -111,13 +110,13 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: brand400,
     label: "CSPM",
     question: "Are my cloud configs secure right now?",
-    headline: `CSPM across seven clouds, built on ${fmt(CSPM_POSTURE_RULES)} posture rule definitions and run on every scan.`,
+    headline: "CSPM across every major cloud, run on every scan, with a fix for every finding.",
     sub: "Every resource your team deploys is checked again on each scan, so a misconfiguration shows up at the first scan after it is introduced. You don't have to wait for the next audit to find it.",
     painPoint:
       "Your DevOps team ships new resources every week. By Friday a few of them are misconfigured: a security group open to the internet, an S3 bucket with public read, an RDS instance with no encryption. Nobody meant it. They are defaults nobody changed, and manual audits can't keep pace with how fast the cloud changes.",
     mechanism: [
-      `When you connect a cloud account, Onam discovers its resources across ${fmt(SERVICES)} services, with region and account recorded for each. Posture scanning connects through read-only cloud roles: IAM roles, service principals or service accounts.`,
-      `Each resource is evaluated by one cloud-agnostic engine that records PASS, FAIL or ERROR for every rule and resource. The catalogue holds ${fmt(CSPM_POSTURE_RULES)} posture rule definitions (AWS ${fmt(BY_CLOUD.aws)}, Azure ${fmt(BY_CLOUD.azure)}, OCI ${fmt(BY_CLOUD.oci)}, Alibaba ${fmt(BY_CLOUD.alicloud)}, GCP ${fmt(BY_CLOUD.gcp)}, Kubernetes ${fmt(BY_CLOUD.k8s)}, IBM ${fmt(BY_CLOUD.ibm)}); a definition that is switched off or has no check yet is still counted, so not every one runs as a working check today.`,
+      "When you connect a cloud account, Onam discovers its resources across the cloud services you run, with region and account recorded for each. Posture scanning connects through read-only cloud roles: IAM roles, service principals or service accounts.",
+      "Each resource is checked against a continuously updated library of posture checks for its cloud, and every check records PASS, FAIL or ERROR for every resource, so you see what passed as well as what failed.",
       "Every rule carries its severity, rationale, references, remediation guidance, compliance mappings and MITRE ATT&CK tactics and techniques, so each finding arrives with the why and the how-to-fix.",
       "Severity is raised when context makes a finding worse: the resource is exposed and sits on an attack path, it is one of your most valuable assets, or an active threat touches it. Each finding also gets a fix-by date.",
       "Every finding also carries an AI fix prompt, written for your cloud's tooling, that you can paste into an assistant to draft the CLI command, Terraform change or console steps.",
@@ -126,7 +125,7 @@ export const platformPages: Record<string, ProductPageData> = {
     whatYouGet: [
       "Every misconfiguration ranked by severity: Critical, High, Medium, Low",
       "Remediation guidance for each rule, plus an AI fix prompt for CLI, Terraform or console steps",
-      "Compliance mapping: which of the 144 frameworks each finding affects",
+      "Compliance mapping: which compliance frameworks each finding affects",
       "MITRE ATT&CK tactics and techniques on every rule",
       "Resource-level drilldown: every finding linked to the specific resource, account and region",
       "Context-raised severity and a fix-by date per finding",
@@ -136,7 +135,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "How is Onam CSPM different from AWS Security Hub or Azure Defender for Cloud?",
-        a: "Onam runs one rule engine across all seven clouds (AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes), with the same finding format everywhere. Its posture findings also feed Onam's attack path, identity (CIEM) and data security analysis, so a misconfiguration can be judged by what it leads to, not only by its rule severity.",
+        a: "Onam runs one rule engine across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, with the same finding format everywhere. Its posture findings also feed Onam's attack path, identity (CIEM) and data security analysis, so a misconfiguration can be judged by what it leads to, not only by its rule severity.",
       },
       {
         q: "Does connecting my cloud account require write access?",
@@ -194,8 +193,8 @@ export const platformPages: Record<string, ProductPageData> = {
       tagline: "Escalation paths, found per identity",
     },
     stats: [
-      { v: "7", l: "clouds analysed" },
-      { v: fmt(CIEM_RULES), l: "CIEM rules" },
+      { v: "Every cloud", l: "identities analysed on AWS, Azure, Google Cloud, OCI, Alibaba, IBM and Kubernetes" },
+      { v: "Effective", l: "permissions: what an identity can really do" },
       { v: "12 hops", l: "assume-role chains traced" },
       { v: "4 states", l: "per access review" },
     ],
@@ -285,13 +284,13 @@ export const platformPages: Record<string, ProductPageData> = {
     question: "Are my identities configured safely: MFA, keys, passwords, root?",
     headline: "IAM security: identity hygiene checked on every scan, in every cloud.",
     metaDescription:
-      "Onam IAM Security checks identity hygiene on every scan: MFA, access-key age, password policy, root usage and wildcard policies across seven clouds.",
+      "Onam IAM Security checks identity hygiene on every scan: MFA, access-key age, password policy, root usage and wildcard policies in every cloud.",
     sub: "IAM Security is the configuration-hygiene view of Onam's identity engine: MFA, access keys, password policy, root usage, wildcard policies and trust settings, scored per module. For effective permissions, escalation paths and unused access, see CIEM, which runs on the same engine and inventory.",
     painPoint:
       "An engineer leaves the company and their access key keeps working. Root MFA was switched off during a migration and never switched back on. A wildcard policy attached for a one-off script is still on a shared role. None of this needs graph analysis to find. It needs every identity checked, on every scan, in every cloud, and the result kept somewhere people look.",
     mechanism: [
       "After each posture scan, the identity engine loads the findings of every rule scoped to identity security (IAM, MFA, password, root, SSO, Entra ID, RBAC, PIM, service principals, managed identities, service accounts and workload identity) and adds its own detections.",
-      "Each finding is assigned to one of six modules: least privilege, policy analysis, MFA, role management, password policy and access control.",
+      "Each finding is assigned to a module: least privilege, policy analysis, MFA, role management, password policy or access control.",
       "Provider analysers add identity checks for each cloud, such as key and token rotation and dynamic-group scope on OCI, RAM trust and MFA conditions on Alibaba Cloud, and trusted profiles and access groups on IBM Cloud.",
       "The IAM Security screen rolls this up into a posture score, findings by severity, an identity risk trend and an Effective Access panel for looking up any single principal.",
       "The same identities and findings feed CIEM, where effective permissions, escalation paths, unused access and access reviews are worked out.",
@@ -303,7 +302,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Policy hygiene: wildcard actions and resources, admin policies, inline policies",
       "Password policy: minimum length and expiry against CIS and NIST guidance",
       "Trust settings: wildcard trust principals and cross-account roles without ExternalId",
-      "Six IAM modules: each with its own summary and pass rate",
+      "IAM modules for least privilege, policies, MFA, roles, passwords and access, each with its own summary and pass rate",
       "Effective Access lookup: search any principal and see what it can do after explicit denies and SCP denies",
     ],
     faqs: [
@@ -394,7 +393,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Is attack path mapping the same as attack path analysis?",
-        a: "In practice, yes. The two terms are used interchangeably across the industry, and no standards body distinguishes them. Where people do draw a line, mapping tends to mean building the graph of what connects to what, and analysis means searching that graph for routes to critical assets. Onam does both in one pass: the graph is built from scan evidence across 7 clouds, then searched breadth-first from entry points.",
+        a: "In practice, yes. The two terms are used interchangeably across the industry, and no standards body distinguishes them. Where people do draw a line, mapping tends to mean building the graph of what connects to what, and analysis means searching that graph for routes to critical assets. Onam does both in one pass: the graph is built from scan evidence across every connected cloud, then searched breadth-first from entry points.",
       },
       {
         q: "What is cloud attack path management, and how is it different from finding paths?",
@@ -465,10 +464,10 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "How is CDR different from the threat tools built into each cloud?",
-        a: "A cloud's own tool sees that cloud. Onam CDR applies the same detection levels and the same four attack-sequence shapes across seven clouds' audit logs, and every detection is joined to the posture and identity graph, so a suspicious call arrives already linked to the identity that made it and what that identity can reach.",
+        a: "A cloud's own tool sees that cloud. Onam CDR applies the same detection levels and the same attack-sequence shapes across the audit logs of every connected cloud, and every detection is joined to the posture and identity graph, so a suspicious call arrives already linked to the identity that made it and what that identity can reach.",
       },
       {
-        q: "How do the three detection levels differ?",
+        q: "How do the detection levels differ?",
         a: "Level 1 judges one event at a time. Level 2 looks for a pattern across several events inside a time window. Level 3 compares an identity's behaviour with its own learned baseline. Each catches what the one before it cannot: a careful attacker avoids single loud actions, and a new technique matches no written pattern.",
       },
       {
@@ -546,10 +545,10 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: csmPurple,
     label: "Network Security",
     question: "What can be reached from the internet in my cloud?",
-    headline: "Cloud network security that traces all seven layers between the internet and each resource.",
+    headline: "Cloud network security that traces every layer between the internet and each resource.",
     metaDescription:
       "Cloud network security that traces the full path, from VPC isolation to WAF coverage and flow logs, to show what is actually reachable from the internet.",
-    sub: "Most tools tell you which security groups have port 22 open. Onam traces the full 7-layer network path, from VPC isolation to WAF coverage and flow log monitoring, and shows what the internet can reach.",
+    sub: "Most tools tell you which security groups have port 22 open. Onam traces the full network path, from VPC isolation to WAF coverage and flow log monitoring, and shows what the internet can reach.",
     painPoint:
       "Your security group review says port 22 is closed. But the instance sits in a public subnet, behind a load balancer that terminates TLS, in a VPC peered to a shared network where a jump host has SSH open to the world. On paper you are safe. In practice a single hop reaches the database. Reading the rules one at a time misses that. Tracing the path finds it.",
     mechanism: [
@@ -605,9 +604,9 @@ export const platformPages: Record<string, ProductPageData> = {
       "DSPM from Onam Security: find every cloud data store, classify what it holds, and see who can reach it, how it is exposed and where its data flows.",
     sub: "Onam's DSPM inventories every data store across your clouds, classifies what it holds from metadata and, where you deploy its scanner, from its contents, and joins it to exposure, identity, encryption and lineage, so a sensitive store is never judged on its own.",
     stats: [
-      { v: "1,321", l: "data protection rules" },
-      { v: "310", l: "storage & database rules" },
-      { v: "7", l: "clouds" },
+      { v: "Labels", l: "PII, PHI and financial data found and classified" },
+      { v: "Stores", l: "storage and databases checked for exposure and encryption" },
+      { v: "Every cloud", l: "AWS, Azure, Google Cloud, OCI, Alibaba, IBM and Kubernetes" },
       { v: "Metadata + content", l: "classification" },
     ],
     risk: {
@@ -681,7 +680,7 @@ export const platformPages: Record<string, ProductPageData> = {
     // The recreated console demo shows generic CSPM, not AI; the AI docs carry the real redacted screens.
     hideDemo: true,
     stats: [
-      { v: "3", l: "clouds for managed AI: AWS, Azure, Google Cloud" },
+      { v: "Managed AI", l: "on AWS, Azure and Google Cloud" },
       { v: "K8s", l: "self-hosted AI: inventory, exposure and configuration rules" },
       { v: "AI-BOM", l: "from the SBOMs Onam builds for your container images" },
       { v: "0", l: "agents installed: read-only" },
@@ -761,8 +760,8 @@ export const platformPages: Record<string, ProductPageData> = {
     docsHref: "/docs/ai-security/discovery-and-bom",
     hideDemo: true,
     stats: [
-      { v: "3", l: "clouds for managed AI: AWS, Azure, Google Cloud" },
-      { v: "175", l: "AI products in the coverage catalogue 1.0" },
+      { v: "Managed AI", l: "on AWS, Azure and Google Cloud" },
+      { v: "Catalogue", l: "of AI products recognised in your estate" },
       { v: "AI-BOM", l: "from the SBOMs Onam builds for your container images" },
       { v: "0", l: "agents installed: read-only" },
     ],
@@ -775,12 +774,12 @@ export const platformPages: Record<string, ProductPageData> = {
       "AI inventory and AI bill of materials (AI-BOM): managed AI on AWS, Azure and Google Cloud, plus AI libraries and MCP SDKs from the SBOMs Onam builds for your container images.",
     sub: "Managed AI services on AWS, Azure and Google Cloud come from read-only cloud roles. The AI bill of materials lists the AI libraries and MCP SDKs in your container images' SBOMs. A Coverage tab shows, per AI product, what Onam can see.",
     painPoint:
-      "Ask three teams which AI services they use and you get three different lists. A notebook started for a test, a Bedrock model wired into one service, an AI SDK added to an image last sprint: none of it reached the security team's list, because nobody had to ask before starting it.",
+      "Ask each team which AI services they use and you get a different list every time. A notebook started for a test, a Bedrock model wired into one service, an AI SDK added to an image last sprint: none of it reached the security team's list, because nobody had to ask before starting it.",
     mechanism: [
       "The posture scan records each managed AI resource and its settings through the same read-only cloud roles that feed CSPM: Amazon SageMaker, and Amazon Bedrock knowledge bases (inventory only), on AWS; Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces on Azure; Vertex AI endpoints, datasets and Workbench instances on Google Cloud.",
       "The AI bill of materials is a view of the SBOMs Onam builds for your container images, filtered to AI libraries and MCP SDKs. It answers \"which AI software do we ship?\" and lives under Inventory › Libraries (AI-BOM).",
       "Self-hosted AI on connected Kubernetes clusters joins the same inventory, and so, being verified, do AI apps in connected Google Workspace tenants.",
-      "The Coverage tab lists each AI product in the AI product catalogue (175 in catalogue 1.0: cloud, self-run, SaaS and code) with its connection state, how Onam reads it, and its checks active versus waiting for verification.",
+      "The Coverage tab lists each AI product in the AI product catalogue (cloud, self-run, SaaS and code) with its connection state, how Onam reads it, and its checks active versus waiting for verification.",
     ],
     whatYouGet: [
       "One inventory of managed AI services on AWS, Azure and Google Cloud",
@@ -1234,15 +1233,15 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: emerald400,
     label: "Compliance",
     question: "Am I ready for my next audit today?",
-    headline: "Continuous compliance across 144 frameworks, 119 of them with automated checks, with evidence collected for each control.",
+    headline: "Continuous compliance with evidence collected for each control, ready for your next audit.",
     metaDescription:
-      "Continuous compliance: Onam maps findings to 144 compliance frameworks (119 with automated checks), keeps a score per framework, collects evidence per control and exports PDF and CSV reports.",
-    sub: "Onam maps posture, threat, vulnerability and technology findings to 144 compliance frameworks and recomputes a score for each framework from the latest findings, so the score shows where you stand today. Of those, 119 have automated checks; the other 25 are tracked for your own evidence.",
+      "Continuous compliance: Onam maps findings to CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS and HIPAA, scores each framework and exports audit evidence.",
+    sub: "Onam maps posture, threat, vulnerability and technology findings to the compliance frameworks your auditors ask for and recomputes a score for each framework from the latest findings, so the score shows where you stand today. Frameworks with automated checks fill in from your scans; attestation-only frameworks are tracked for your own evidence.",
     painPoint:
       "The auditor arrives on Monday. Your team spent last week screenshotting console pages and stitching evidence into a spreadsheet. Meanwhile production picked up new resources that are not in the evidence pack at all. The gap between what you can prove and what is running is where audits fail and remediation plans balloon.",
     mechanism: [
-      "Posture, threat-detection, vulnerability and technology findings are mapped to the controls they affect across 144 frameworks. They include CIS benchmarks for clouds and technologies, NIST 800-53 and 800-171, ISO 27001:2022, PCI DSS, HIPAA, GDPR, SOC 2, FedRAMP Moderate and High, RBI, Canada PBMM and more.",
-      "Of the 144, 119 have automated checks: at least one working Onam check is linked, so findings appear against their controls without you doing anything (this does not mean every control is automated). The other 25 are attestation-only: Onam tracks status, owners and evidence, and makes no scan claim.",
+      "Posture, threat-detection, vulnerability and technology findings are mapped to the controls they affect across the compliance frameworks your auditors ask for. They include CIS benchmarks for clouds and technologies, NIST 800-53 and 800-171, ISO 27001:2022, PCI DSS, HIPAA, GDPR, SOC 2, FedRAMP Moderate and High, RBI, Canada PBMM and more.",
+      "Most frameworks have automated checks: at least one working Onam check is linked, so findings appear against their controls without you doing anything (this does not mean every control is automated). The rest are attestation-only: Onam tracks status, owners and evidence, and makes no scan claim.",
       "Each control is assessed as pass, fail, partial, manual review or not applicable, and each framework gets a 0–100% score, recomputed from the latest findings and kept as a trend.",
       "Evidence is collected per control (the resources, their results and timestamps), so nobody has to assemble screenshots.",
       "Every framework drills down from framework to control to resource.",
@@ -1250,7 +1249,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Exceptions and compensating controls are tracked with a justification, an approver and a target date, and are flagged as their expiry nears.",
     ],
     whatYouGet: [
-      "144 frameworks mapped: 119 with automated checks, 25 attestation-only",
+      "Major compliance frameworks mapped, automated where a check exists and attestation-only where it does not",
       "A continuous 0–100% score per framework, with a trend",
       "Evidence per control, with timestamps",
       "Drill-down from framework to control to resource",
@@ -1268,7 +1267,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Which frameworks are supported?",
-        a: "144 in total: 119 with automated checks and 25 attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, the Compliance tab lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest.",
+        a: "The compliance frameworks your auditors ask for, most with automated checks and some attestation-only, where Onam tracks your evidence but makes no scan claim. They include CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, plus CIS benchmarks for operating systems, databases, web servers and network devices; NIST 800-53 and NIST 800-171; ISO 27001:2022; PCI DSS; HIPAA; GDPR; SOC 2; FedRAMP Moderate and High; RBI for banks and NBFCs; and Canada PBMM. For AI, the Compliance tab lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest.",
       },
       {
         q: "What happens to exceptions in compliance reports?",
@@ -1304,7 +1303,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "The CMDB says you run PostgreSQL and Nginx. In practice, some teams still run Redis 4 long after its end of life, one team pinned Node 12 in a legacy Lambda, and a forgotten instance is running an outdated Elasticsearch open on port 9200. Every one of those has known exploits, and none of them are in your asset inventory.",
     mechanism: [
       "Onam connects to each technology you register, over SQL, SSH or the product's own API, using credentials kept in a secrets store. Where the central engine cannot reach a host, a small scan agent runs the same checks on the host itself.",
-      "The engine identifies the technology running on each workload and evaluates it against the CIS benchmark for that specific product. There are 34 such benchmarks, from PostgreSQL and Nginx to RHEL, Docker, Cisco IOS XE and VMware ESXi.",
+      "The engine identifies the technology running on each workload and evaluates it against the CIS benchmark for that specific product, from PostgreSQL and Nginx to RHEL, Docker, Cisco IOS XE and VMware ESXi.",
       "Each detected technology is checked against version-specific security rules covering defaults, hardening, and end-of-life status.",
       "Findings are joined to the identity, network, and vulnerability graph so an EOL database that is internet-reachable ranks appropriately.",
       "Each benchmark is written for a named product, so adding a technology means adding its benchmark pack, not writing rules from scratch.",
@@ -1314,8 +1313,8 @@ export const platformPages: Record<string, ProductPageData> = {
       "Version currency analysis",
       "End-of-life detection",
       "Default configuration checks (databases, web servers, frameworks)",
-      "34 CIS technology benchmarks, each for a named product",
-      "8,991 technology control rows across those benchmarks",
+      "CIS technology benchmarks, each for a named product",
+      "Control-level results across those benchmarks",
       "Shadow IT surface area",
       "Technology risk scoring",
     ],
@@ -1326,7 +1325,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Which technologies are covered?",
-        a: "34 CIS benchmarks, grouped into nine families. Databases: PostgreSQL, MySQL, MariaDB, MongoDB, Cassandra, Oracle DB, SQL Server, IBM Db2. Operating systems: RHEL, Ubuntu, Debian, CentOS, SUSE. Web and application servers: Nginx, Apache HTTP, IIS, Tomcat, WebSphere. Containers and virtualisation: Docker, VMware ESXi. Network appliances: Cisco ASA, Cisco IOS XE, Cisco IOS XR, Cisco NX-OS, Palo Alto, FortiGate, Check Point. SaaS and DevOps: Microsoft 365, SharePoint, Google Workspace, Dynamics 365, Snowflake, GitLab.",
+        a: "CIS benchmarks for the technologies you run, grouped into families. Databases: PostgreSQL, MySQL, MariaDB, MongoDB, Cassandra, Oracle DB, SQL Server, IBM Db2. Operating systems: RHEL, Ubuntu, Debian, CentOS, SUSE. Web and application servers: Nginx, Apache HTTP, IIS, Tomcat, WebSphere. Containers and virtualisation: Docker, VMware ESXi. Network appliances: Cisco ASA, Cisco IOS XE, Cisco IOS XR, Cisco NX-OS, Palo Alto, FortiGate, Check Point. SaaS and DevOps: Microsoft 365, SharePoint, Google Workspace, Dynamics 365, Snowflake, GitLab.",
       },
       {
         q: "Does the Technology Engine need agents?",
@@ -1357,14 +1356,14 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: violet400,
     label: "SaaS Security (SSPM)",
     question: "Who can reach your data in Microsoft 365, Google Workspace, and GitHub?",
-    headline: `SSPM: posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake and ${SAAS_PLATFORMS - 4} more SaaS platforms.`,
-    sub: `SaaS Security posture management extends the same rule graph to the ${SAAS_PLATFORMS} SaaS platforms your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, SharePoint, Dynamics 365 and Okta, all included in the plan. It applies 433 CIS Benchmark rules across six SaaS benchmarks.`,
+    headline: "SSPM: posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake and the other SaaS apps you run.",
+    sub: "SaaS Security posture management extends the same rule graph to the SaaS apps your company runs on, such as Microsoft 365, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, SharePoint, Dynamics 365 and Okta, all included in the plan. It applies the CIS Benchmarks published for SaaS platforms.",
     painPoint:
       "A cloud posture tool will tell you an S3 bucket is public. It will say nothing about the SharePoint site shared with 'anyone with the link', the Microsoft 365 global admin without MFA, the stale Google Workspace guest account from a contractor who left in 2023, or the Snowflake service account holding ACCOUNTADMIN. Attackers go after exactly these accounts, and a cloud posture tool never sees them.",
     mechanism: [
       "Each SaaS platform is connected through a dedicated read-only connector: Microsoft Graph with OAuth 2.0, Google Admin SDK with service-account impersonation, Snowflake private-key JWT, GitHub and GitLab app tokens, and a Bitbucket Cloud workspace connection.",
       "Discovery enumerates tenants, users, admin roles, sharing settings, audit-log configuration, and data-exposure surfaces without any agent or browser extension.",
-      "Findings are evaluated against 433 CIS rules: Microsoft 365 (130), GitLab (122), Google Workspace (89), Snowflake (39), SharePoint (37) and Dynamics 365 (16).",
+      "Findings are evaluated against the CIS Benchmarks for Microsoft 365, GitLab, Google Workspace, Snowflake, SharePoint and Dynamics 365.",
       "SaaS findings write into the same findings model as cloud findings, so a SaaS identity risk and a cloud identity risk appear in one queue rather than two consoles.",
       "Because identity is shared, an Okta or Entra ID account that federates into AWS is traced through to the cloud permissions it unlocks on the attack-path graph.",
     ],
@@ -1381,7 +1380,7 @@ export const platformPages: Record<string, ProductPageData> = {
     faqs: [
       {
         q: "Which SaaS platforms does Onam support today?",
-        a: `Onam covers ${SAAS_PLATFORMS} SaaS platforms, included in the plan. They include Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. Each is a read-only connector using the platform's official API. GitHub, Bitbucket Cloud and Okta have posture checks but no CIS rule pack yet. Adding a platform is a connector plus a rule pack, so the list grows without changes to how you consume findings.`,
+        a: `Onam covers the SaaS apps your business runs on, included in the plan. They include Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. Each is a read-only connector using the platform's official API. GitHub, Bitbucket Cloud and Okta have posture checks but no CIS rule pack yet. Adding a platform is a connector plus a rule pack, so the list grows without changes to how you consume findings.`,
       },
       {
         q: "Is this a separate product from CSPM?",
@@ -1415,9 +1414,9 @@ export const platformPages: Record<string, ProductPageData> = {
     painPoint:
       "Configuration scanning sees an EC2 instance with a sensible security group and calls it healthy. It cannot see the unpatched OpenSSL inside the AMI, the root-owned SSH key baked into the image, the container running as privileged, or the Lambda with an outdated runtime. The workload is where the exploit lands, and most posture tools never look inside it.",
     mechanism: [
-      "Workload discovery inventories every VM, container, serverless function and managed host across all seven supported clouds via read-only APIs.",
+      "Workload discovery inventories every VM, container, serverless function and managed host across every supported cloud via read-only APIs.",
       "The agentless scanner takes point-in-time volume snapshots inside your own account and analyses them out-of-band, so no software runs on the workload itself.",
-      "Each workload is evaluated against the compute and workload rule set (219 dedicated posture rules), plus operating-system CIS benchmarks for Ubuntu, RHEL, SUSE, Debian and CentOS.",
+      "Each workload is evaluated against dedicated compute and workload posture checks, plus operating-system CIS benchmarks for Ubuntu, RHEL, SUSE, Debian and CentOS.",
       "Vulnerability, container image, and host signal data is joined onto the same workload record, so one view shows configuration, packages, and exposure together.",
       "Workload health rolls up into a single CWPP pillar score that trends over time and feeds the unified CNAPP score.",
     ],
@@ -1524,7 +1523,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "APIs multiply faster than anything else in a cloud estate. A team ships an API Gateway for a prototype, wires it to a Lambda, disables the authoriser 'just for testing', and moves on. Two years later it is still public, still unauthenticated, still has no WAF, still has no logging. It is also one of the cheapest ways into your account. Nobody removed it because nobody knew it was still there.",
     mechanism: [
       "Onam reads API resources from the cloud inventory it already collects through read-only roles: AWS API Gateway REST and HTTP APIs, stages and API keys; Azure API Management; Google API Gateway and Apigee; OCI API Gateway; Alibaba Cloud API Gateway; and Kubernetes Ingress and Gateway API objects.",
-      "Posture rules in the application and API domain (241 in the rule catalogue) check authentication and authorisers, usage plans with rate, burst and quota limits, request validation, access logging and tracing, private networking, and Lambda function URL authentication and CORS.",
+      "Posture rules in the application and API domain check authentication and authorisers, usage plans with rate, burst and quota limits, request validation, access logging and tracing, private networking, and Lambda function URL authentication and CORS.",
       "Gateway-specific checks then look at each API in context. On AWS: a public stage with no authoriser, no throttling or no WAF web ACL; API keys older than 90 days; a backend integration that points at a private IP range or a cloud metadata endpoint (an SSRF pivot); missing mutual TLS; exposed GraphQL APIs; and sensitive fields in an attached OpenAPI definition.",
       "On the other clouds: Azure API Management without an auth policy, rate-limit policy or WAF; Apigee environments without an auth or quota policy; OCI deployments without authentication or rate limiting, gateways without TLS enforcement, and wildcard CORS; Alibaba API groups that are not HTTPS-only or lack traffic control; Kubernetes ingresses without TLS or an auth annotation, and gateways without an HTTPS listener.",
       "Each finding names the API resource, a severity and a remediation step. Depth varies by cloud: AWS API Gateway has the widest set of checks today.",
@@ -1589,16 +1588,16 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: orange400,
     label: "Database Security",
     question: "Are your databases encrypted, private, audited, and backed up?",
-    headline: "Database security for managed and self-hosted databases, checked against 310 posture rules and CIS engine benchmarks.",
-    sub: "Database Security evaluates every managed and self-hosted database across your estate (RDS, Aurora, Azure SQL, Cloud SQL, DynamoDB, Redshift, OCI DB Systems and more) against 310 storage and database posture rules, plus CIS benchmarks for the database engines themselves.",
+    headline: "Database security for managed and self-hosted databases, checked against posture rules and CIS engine benchmarks.",
+    sub: "Database Security evaluates every managed and self-hosted database across your estate (RDS, Aurora, Azure SQL, Cloud SQL, DynamoDB, Redshift, OCI DB Systems and more) against storage and database posture rules, plus CIS benchmarks for the database engines themselves.",
     painPoint:
       "Nobody intends to leave a database public. It happens because a read replica inherits a subnet group nobody reviewed, or a snapshot gets shared to make a staging refresh easier and never gets unshared, or audit logging was on in the original instance but not the one restored from backup. Each step was reasonable. The result is a production database with customer data and a path in from the internet.",
     mechanism: [
       "Every database resource is discovered across AWS, Azure, GCP, OCI, IBM Cloud, Alibaba and Kubernetes through read-only APIs.",
-      "Cloud-level posture is evaluated against 310 storage and database rules covering encryption at rest and in transit, public accessibility, backup retention, deletion protection, and audit configuration.",
+      "Cloud-level posture is evaluated against storage and database rules covering encryption at rest and in transit, public accessibility, backup retention, deletion protection, and audit configuration.",
       "Engine-level hardening is evaluated against CIS benchmarks for the database software itself: PostgreSQL, MySQL, MariaDB, MSSQL, Oracle, IBM Db2, MongoDB and Cassandra.",
       "Database findings are joined with the labels DSPM assigns, so a public or unencrypted database labelled as holding PII is raised to critical, above the same misconfiguration on a scratch database.",
-      "Each database gets a posture score across six domains (access control, encryption, network, audit logging, backup and recovery, and configuration), so the weakest area is visible at a glance.",
+      "Each database gets a posture score across access control, encryption, network, audit logging, backup and recovery, and configuration, so the weakest area is visible at a glance.",
     ],
     whatYouGet: [
       "Complete database inventory: managed services and self-hosted engines",
@@ -1643,7 +1642,7 @@ export const platformPages: Record<string, ProductPageData> = {
     label: "Encryption & Key Management",
     question: "Is everything encrypted, and who can decrypt it?",
     headline: "Encryption and key management checks across KMS, Key Vault, Cloud KMS and OCI Vault.",
-    sub: "The encryption engine evaluates 502 secrets and key-management rules across every cloud, then answers the questions that matter more than the checkbox: who a key policy lets in, and whether your most sensitive data sits behind a key you control.",
+    sub: "Onam checks your secrets and key management in every cloud, then answers the questions that matter more than the checkbox: who a key policy lets in, and whether your most sensitive data sits behind a key you control.",
     painPoint:
       "Your compliance report says 100% encryption at rest. It is technically true and nearly useless. The bucket is encrypted with an AWS-managed key that every principal in the account can use. The key that protects your customer database has no rotation policy and a key policy with a wildcard principal. A certificate on your main load balancer expires in nine days. 'Encrypted' passed the audit; none of this did.",
     mechanism: [
@@ -1651,7 +1650,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "A coverage analyzer walks the resource inventory and identifies which resources are unencrypted, encrypted with provider-managed keys, or encrypted with customer-managed keys.",
       "Key policies are parsed for wildcard principals, other accounts and grants, so a key that more than its owners can use is flagged. Each key is also mapped to the resources that depend on it, so you know the impact of disabling or deleting it before anyone does.",
       "Certificate inventory tracks issuer, algorithm, and expiry across ACM and equivalent services, with lead-time alerting before expiry.",
-      "Rotation state, deletion protection, and key-material origin are checked against 502 secrets and key-management rules mapped to CIS, NIST and PCI-DSS controls.",
+      "Rotation state, deletion protection, and key-material origin are checked against secrets and key-management rules mapped to CIS, NIST and PCI-DSS controls.",
       "DSPM labels are joined in: sensitive data on an unencrypted store is critical, sensitive data on a provider-managed key is high, and changes between scans (encryption removed, rotation switched off, a key scheduled for deletion) are caught as drift.",
     ],
     whatYouGet: [
@@ -1761,7 +1760,7 @@ export const platformPages: Record<string, ProductPageData> = {
       "Every finding also carries an AI fix prompt that names the resource and your cloud's tooling; paste it into your own assistant to draft the CLI command, Terraform change or console steps, then review before applying.",
       "Code findings reach your developers' own AI coding assistant through the Onam MCP server and Fix with your AI in VS Code. Onam Security does not write code into your repository.",
       "Vulnerable dependencies show the fixed version from the advisory where one exists, so the upgrade to make is named rather than left for someone to research.",
-      `Where you want Onam to do the work, ${AI_PRODUCT} investigates, identifies the owner and raises a Jira or ServiceNow ticket for it and carries out the fix after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking always goes through your own tools. Four agents work today: Asset, Security, Compliance and Data.`,
+      `Where you want Onam to do the work, ${AI_PRODUCT} investigates, identifies the owner and raises a Jira or ServiceNow ticket for it and carries out the fix after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking always goes through your own tools. Agents for assets, security, compliance and data work today.`,
     ],
     whatYouGet: [
       "Remediation guidance per rule, plus an AI fix prompt for CLI, Terraform or console steps",
@@ -1783,7 +1782,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
       {
         q: "Can Onam carry out the fix for us?",
-        a: `Yes, with ${AI_PRODUCT}. It investigates the finding, identifies the owner and carries out the fix only after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking goes through your own tools. Four agents work today over Onam Security data: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default.`,
+        a: `Yes, with ${AI_PRODUCT}. It investigates the finding, identifies the owner and carries out the fix only after your team approves that exact change. Every change carries its undo plan, shown before you approve. Blocking goes through your own tools. Agents for assets, security, compliance and data work today over Onam Security data. Auto-run of safe fixes is off by default.`,
       },
       {
         q: "How do I know a fix worked?",
@@ -1804,19 +1803,19 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: blue400,
     label: "Asset Inventory & Discovery",
     question: "What do you run across every cloud, in one list?",
-    headline: `Cloud asset inventory across seven clouds and ${fmt(SERVICES)} services, with the links between resources mapped.`,
-    sub: `The discovery engine is the foundation every other engine reads from: continuous, read-only enumeration of every resource across seven clouds and ${fmt(SERVICES)} services, with the relationships between them modelled as a graph.`,
+    headline: "Cloud asset inventory across every cloud you run, with the links between resources mapped.",
+    sub: "Inventory is the foundation every other check reads from: continuous, read-only discovery of every resource across the cloud services you run, with the relationships between them mapped.",
     painPoint:
       "Ask three teams how many cloud accounts the company has and you will get three numbers. The spreadsheet is a year old, the tagging standard was adopted by two of nine teams, and the account someone opened for a proof of concept in 2022 is still running, still billed, and still has a production database in it. Every security control you own applies only to the resources you know about.",
     mechanism: [
-      `Discovery enumerates every resource across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes (${fmt(SERVICES)} services in total) using read-only credentials.`,
+      "Discovery finds every resource across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, in the cloud services your teams actually run, using read-only credentials.",
       "Each resource is normalised into a shared model, so an AWS security group and an Azure network security group are comparable objects rather than two vendor formats.",
       "Relationships are modelled explicitly: which instance sits in which subnet, which role is assumed by which function, which volume is attached where. Together they form the graph that attack-path analysis walks.",
       "Discovery runs on every scan, so new resources appear in inventory at the next scan and deleted resources are retired rather than lingering.",
-      "Every other engine reads from this inventory, which is why a resource cannot be evaluated by one engine and invisible to another.",
+      "Every other check reads from this inventory, so a resource cannot be checked in one place and invisible in another.",
     ],
     whatYouGet: [
-      `Unified inventory across seven clouds and ${fmt(SERVICES)} services`,
+      "Unified inventory across every cloud you run",
       "Normalised resource model: comparable objects across providers",
       "Relationship graph: the dependency map attack paths are computed on",
       "Refreshed on every scan, with new resources picked up at the next scan",
@@ -1827,8 +1826,8 @@ export const platformPages: Record<string, ProductPageData> = {
     ],
     faqs: [
       {
-        q: "How many services does discovery cover?",
-        a: `${fmt(SERVICES)} services across seven providers: 148 on AWS, 123 on Azure, 102 on GCP, 91 on Alibaba Cloud, 78 on Kubernetes, 69 on OCI and 68 on IBM Cloud. Coverage expands with each rule-catalogue release.`,
+        q: "Which services does discovery cover?",
+        a: "The cloud services your teams actually run on AWS, Azure, GCP, Alibaba Cloud, Kubernetes, OCI and IBM Cloud, discovered automatically. Coverage expands with each rule-catalogue release.",
       },
       {
         q: "Does discovery need write access?",
@@ -1857,20 +1856,20 @@ export const platformPages: Record<string, ProductPageData> = {
     iconColor: brand400,
     label: "CNAPP",
     question: "What is our overall cloud security posture, in one number?",
-    headline: "CNAPP: one posture score built from seven separately scored pillars.",
+    headline: "CNAPP: one posture score built from separately scored pillars.",
     sub: "CNAPP is the unified view across what Onam runs: posture, threat detection and identity, workloads, data, network, threat and code. Each is scored as a pillar, and the pillars roll up into one posture score that a board can read and an engineer can drill into.",
     painPoint:
       "Every security tool reports its own number. Posture says 74. The vulnerability scanner reports thousands of open CVEs. The compliance tool says 88% CIS. The identity tool lists hundreds of over-privileged roles. None of them are wrong and none of them combine, so the answer to 'are we getting better' becomes a quarterly slide someone assembles by hand from four exports.",
     mechanism: [
-      "Seven pillars are scored on a common 0–100 scale: posture (CSPM), threat detection with IAM posture (CDR), workloads (CWPP), data (DSPM), network, threat, and code (AppSec).",
-      "Each pillar's score comes from its own engine. For posture, it is the share of checks that pass.",
+      "Each pillar is scored on a common 0 to 100 scale: posture (CSPM), threat detection with IAM posture (CDR), workloads (CWPP), data (DSPM), network, threat, and code (AppSec).",
+      "Each pillar's score comes from the findings in that area. For posture, it is the share of checks that pass.",
       "The pillars are combined with fixed weights into one overall score with a risk band: low, medium, high or critical. A pillar with no data is left out and the remaining weights are rebalanced.",
       "Each overall score is stored, so the trend over time shows whether posture is improving.",
       "Behind the pillars sits one findings model: findings from every engine land in the same place, and severity is raised for a finding on an attack path that is internet-exposed, on a high-value asset, on a likely-exploited CVE or touched by an active threat actor, with a fix-by date per finding.",
     ],
     whatYouGet: [
       "One posture score with a risk band, trended over time",
-      "Seven pillar scores: posture, threat detection and IAM, workloads, data, network, threat, code",
+      "Pillar scores for posture, threat detection and IAM, workloads, data, network, threat and code",
       "Fixed pillar weights, rebalanced when a pillar has no data",
       "Drill-down from pillar to the findings behind it",
       "Context-raised severity and a fix-by date per finding",

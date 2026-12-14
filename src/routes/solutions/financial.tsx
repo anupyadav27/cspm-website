@@ -10,7 +10,7 @@ export const Route = createFileRoute("/solutions/financial")({
     const { financialData } = await import("@/data/solutions-industries");
     return {
       seo: {
-        title: "Cloud Security for Financial Services: PCI-DSS & RBI Evidence | Onam",
+        title: "Cloud Security for Financial Services: PCI & RBI | Onam",
         description: financialData.metaDescription ?? financialData.sub,
         path: "/solutions/financial",
       },

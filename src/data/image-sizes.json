@@ -3,30 +3,6 @@
   920,
   440
  ],
- "/diagrams/arch-data-flow.svg": [
-  920,
-  384
- ],
- "/diagrams/arch-multi-cloud.svg": [
-  920,
-  524
- ],
- "/diagrams/arch-multi-tenant.svg": [
-  920,
-  344
- ],
- "/diagrams/arch-overview.svg": [
-  792,
-  566
- ],
- "/diagrams/arch-scan-pipeline.svg": [
-  920,
-  384
- ],
- "/diagrams/arch-security-pillars.svg": [
-  792,
-  395
- ],
  "/diagrams/ciem-effective-access.svg": [
   920,
   300
@@ -135,18 +111,6 @@
   920,
   320
  ],
- "/diagrams/ops-agent-roster.svg": [
-  960,
-  560
- ],
- "/diagrams/ops-agent-turn.svg": [
-  960,
-  330
- ],
- "/diagrams/ops-approval-flow.svg": [
-  960,
-  330
- ],
  "/diagrams/p-compliance.svg": [
   380,
   480
@@ -155,10 +119,6 @@
   380,
   480
  ],
- "/diagrams/p-cspm.svg": [
-  380,
-  416
- ],
  "/diagrams/p-iam.svg": [
   380,
   480
@@ -166,10 +126,6 @@
  "/diagrams/p-vuln.svg": [
   380,
   480
- ],
- "/diagrams/platform-overview.svg": [
-  920,
-  430
  ],
  "/diagrams/rbac-sso.svg": [
   920,

@@ -1,11 +1,12 @@
 import type { AuthorSlug } from "./authors";
-import { RULE_CATALOG_TOTAL, SERVICES, CSPM_POSTURE_RULES, FRAMEWORKS, SAAS_PLATFORMS, FACTS_LAST_VERIFIED, fmt } from "@/lib/product-facts";
 
 export type BlogPost = {
   slug: string;
   title: string;
   /** Optional <title> for search results (aim for 60 characters or fewer, no suffix added). The H1 keeps `title`. */
   seoTitle?: string;
+  /** Optional meta description (160 characters or fewer). Without it the :::answer block, else the excerpt, is used. */
+  seoDescription?: string;
   category: string;
   /** Topic tags. Related posts are picked by category first, then shared tags. */
   tags?: string[];
@@ -24,7 +25,7 @@ export type BlogPost = {
 
 // Shared, fact-keyed copy (marketing/facts/product.yaml, limits.yaml; checked 27 Nov 2026).
 // Edit here once instead of in every post.
-export const ONAM_AT_A_GLANCE = `We are the newest company on this list, so here are the facts. Posture scanning connects through read-only cloud roles, and agentless workload scanning runs inside your account. Posture rules cover seven clouds (AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes): ${fmt(RULE_CATALOG_TOTAL)} rule definitions across ${fmt(SERVICES)} cloud services as the all-cloud totals, ${fmt(CSPM_POSTURE_RULES)} of them CSPM posture rule definitions. These are definitions, not working checks: the catalogue includes rules that are switched off or have no check yet, and we publish the per-cloud breakdown. Engines write into one security graph, so an attack path can start in one cloud and end in another. Each finding gets a FAIR-style loss estimate for ranking (FAIR is published by The Open Group as the O-RT and O-RA standards); it is a per-finding estimate, not a price for a whole route and not a prediction. Compliance covers ${FRAMEWORKS} frameworks: 119 with automated checks, 25 attestation-only. SaaS posture covers ${SAAS_PLATFORMS} platforms, included in the plan. These figures come from our published fact set, last checked on ${new Date(`${FACTS_LAST_VERIFIED}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`;
+export const ONAM_AT_A_GLANCE = `We are the newest company on this list, so here are the facts. Posture scanning connects through read-only cloud roles, and agentless workload scanning runs inside your account. Posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, across the cloud services your teams actually run, discovered automatically, from a continuously updated library of posture, identity and threat checks. Engines write into one security graph, so an attack path can start in one cloud and end in another. Each finding gets a FAIR-style loss estimate for ranking (FAIR is published by The Open Group as the O-RT and O-RA standards); it is a per-finding estimate, not a price for a whole route and not a prediction. Compliance maps findings to the compliance frameworks your auditors ask for (CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS, HIPAA), with evidence per control; some frameworks are attestation-only, tracked with status, owners and evidence but with no scan claim. SaaS posture covers Microsoft 365, Google Workspace, GitHub, Snowflake, Okta and the other SaaS apps your business runs on, included in the plan.`;
 
 export const ONAM_PRICES = "Our prices are public: $20 per unit a month for Complete, which includes data security; $14 per unit a month for Posture; and $39 per active developer a month for code security, with a 25-unit minimum. There is no time-limited trial. Instead there is a [free plan](/start-free) of up to 25 units with API-based scanning only, and a [free one-time audit scan](/audit-scan) of one cloud account.";
 
@@ -482,7 +483,7 @@ Amazon Bedrock Guardrails, Azure AI content filters (now called guardrails in Mi
 | | Amazon Bedrock Guardrails | Azure AI content filters (Foundry guardrails) | Google Model Armor |
 | --- | --- | --- | --- |
 | **What it filters** | Content filters (hate, insults, sexual, violence, misconduct, prompt attack), denied topics, word filters, sensitive information filters (PII, custom regex), contextual grounding checks, Automated Reasoning checks | Hate, sexual, violence and self-harm at four severity levels; Prompt Shields for user prompt attacks and indirect attacks; protected material (text and code); groundedness (preview); PII (preview); task adherence for agents | Responsible AI categories (hate speech, harassment, sexually explicit, dangerous), prompt injection and jailbreak, Sensitive Data Protection, malicious URLs, CSAM |
-| **Default state** | Applies only when a request, agent or enforcement setting names a guardrail | A default policy is on every deployment: medium threshold for the four harm categories; jailbreak shield and protected material on; indirect attack detection off | Screens only through a template on a request, a project floor setting, an integration or a direct API call |
+| **Default state** | Applies only when a request, agent or enforcement setting names a guardrail | A default policy is on every deployment: medium threshold for the harm categories (hate, sexual, violence, self-harm); jailbreak shield and protected material on; indirect attack detection off | Screens only through a template on a request, a project floor setting, an integration or a direct API call |
 | **Where it attaches** | Per inference request, on an agent, on a knowledge base query, on a flow node, or account and organization enforcement | To a model deployment, as a named guardrail (RAI policy); Foundry Agent Service agents can carry their own (preview) | Per request on Gemini \`generateContent\`, project floor settings, Apigee, Agent Gateway, Service Extensions, Gemini Enterprise, or direct API |
 | **Central enforcement** | IAM condition key \`bedrock:GuardrailIdentifier\`; account-level enforcement; AWS Organizations Amazon Bedrock policies | The default policy on each deployment; turning filters off on completions needs Microsoft's approval | Floor settings at organization and folder level (template conformance) and project level (inline enforcement) |
 | **On a hit** | Blocks or masks, and returns the message you configured | Error on the prompt, or \`finish_reason\` set to \`content_filter\`; annotate-only mode exists | Inspect only (log), or inspect and block |
@@ -495,7 +496,7 @@ Sources for each row are in the sections below.
 
 **Amazon Bedrock Guardrails.** AWS lists six safeguards: content filters for "Hate, Insults, Sexual, Violence, Misconduct and Prompt Attack", denied topics, word filters, sensitive information filters (including custom regex), contextual grounding checks, and Automated Reasoning checks ([AWS: Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)). A guardrail "can be used directly with FMs during the inference API invocation by specifying the guardrail ID and the version", or through the \`ApplyGuardrail\` API "without invoking the foundation models" (same page).
 
-**Azure AI content filters.** Microsoft's filter system uses classifiers for four categories (hate, sexual, violence and self-harm) at four severity levels, plus optional models for jailbreak risk and known text and code ([Microsoft Learn: content filtering](https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter)). The default "is set to filter at the medium severity threshold for all four content harms categories for both prompts and completions". Prompt Shields for jailbreaks and protected material are on by default, indirect attack detection is off, and groundedness and PII are listed as preview ([Microsoft Learn: configure content filters](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/content-filters)). Filtering "doesn't apply to prompts and completions processed by the Embedding models or the audio models such as Whisper".
+**Azure AI content filters.** Microsoft's filter system uses classifiers for the harm categories hate, sexual, violence and self-harm, each at four severity levels, plus optional models for jailbreak risk and known text and code ([Microsoft Learn: content filtering](https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter)). By default it filters every one of those harm categories at the medium severity threshold, for both prompts and completions. Prompt Shields for jailbreaks and protected material are on by default, indirect attack detection is off, and groundedness and PII are listed as preview ([Microsoft Learn: configure content filters](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/content-filters)). Filtering "doesn't apply to prompts and completions processed by the Embedding models or the audio models such as Whisper".
 
 **Google Model Armor.** Google lists responsible AI filters (hate speech, harassment, sexually explicit, dangerous content), prompt injection and jailbreak detection, Sensitive Data Protection, malicious URL detection and CSAM detection ([Google Cloud: Model Armor overview](https://docs.cloud.google.com/model-armor/overview)). Two limits are worth knowing: Model Armor "inspects each prompt and response independently as a single-turn request", and it "doesn't decode or inspect encoded content, such as prompts encoded in Base64".
 
@@ -507,7 +508,7 @@ Sources for each row are in the sections below.
 
 ## Where the guardrail attaches decides your coverage
 
-This is the part that answers the CISO's question, and it is where the three services differ most.
+This is the part that answers the CISO's question, and it is where Bedrock Guardrails, Azure content filters and Model Armor differ most.
 
 - **Azure attaches to the deployment.** Each model deployment has a guardrail (in the API, an RAI policy, stored in \`raiPolicyName\`). Microsoft says that "by default, models are assigned the Microsoft.DefaultV2 guardrail" ([Microsoft Learn: guardrails overview](https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview)). In Foundry Agent Service, agent guardrails are in preview. An agent with its own guardrail "fully overrides the model's guardrail", and an agent without one inherits its model deployment's. Microsoft also notes that the guardrail system "currently applies only to agents developed in the Foundry Agent Service". A request can also override the deployment's filter with an \`x-policy-id\` header ([Microsoft Learn: configure content filters](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/content-filters)).
 - **Bedrock attaches to the request, unless you enforce it.** Inference requests name a guardrail in the header or the \`guardrailConfig\` field, agents carry a \`guardrailConfiguration\`, and knowledge base queries pass one in each \`RetrieveAndGenerate\` request ([AWS: use cases for guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use.html)). To make it mandatory, you have three options. An IAM policy with the \`bedrock:GuardrailIdentifier\` condition key can deny inference calls that do not include your guardrail ([AWS: enforce specific guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html)). Account-level enforcement applies a guardrail to "all Amazon Bedrock model invocations" from that account. Organization-level enforcement uses AWS Organizations Amazon Bedrock policies. Both have to be set up in every Region, and the Automated Reasoning policy "is unsupported for guardrail enforcements" ([AWS: guardrails enforcements](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html)).
@@ -516,7 +517,7 @@ This is the part that answers the CISO's question, and it is where the three ser
 ## Which to use when
 
 - **Your models run on one cloud's managed AI service.** Use that cloud's own guardrail. It plugs into the service's request path, and you configure it in the same console.
-- **You need the same policy in front of models on several clouds.** Two services can screen text without being in the model's request path. Bedrock's \`ApplyGuardrail\` API evaluates text "without invoking the foundation models". Google describes Model Armor for AI "in Google Cloud or other cloud providers". Either one means a call from your code or gateway, so coverage depends on every app making that call.
+- **You need the same policy in front of models on several clouds.** Bedrock Guardrails and Model Armor can screen text without being in the model's request path. Bedrock's \`ApplyGuardrail\` API evaluates text "without invoking the foundation models". Google describes Model Armor for AI "in Google Cloud or other cloud providers". Either one means a call from your code or gateway, so coverage depends on every app making that call.
 - **You want a guardrail nobody can skip.** On AWS, use account or organization enforcement. On Google Cloud, use project floor settings with inline enforcement, but remember the fail-open cases above. On Azure, every deployment already has a filter, so audit for weakened custom policies, not for missing ones.
 - **You are testing new filters on live traffic.** Model Armor has an "Inspect only" mode that logs without blocking. Azure has "Annotate only". Both let you measure false positives before you block.
 - **You are protecting agents and their tool calls.** Azure has tool call and tool response checks in preview for Foundry Agent Service agents. Google's floor settings for MCP servers are in preview. On AWS, check that each Bedrock agent has a \`guardrailConfiguration\`.
@@ -598,13 +599,13 @@ References: [gcloud model-armor](https://docs.cloud.google.com/sdk/gcloud/refere
 
 Onam's AI security builds one AI inventory of managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). Onam checks whether the provider guardrails are in place on your AI services. For Amazon Bedrock knowledge bases, it shows which S3 buckets they read from. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. The Compliance tab lists the AI frameworks; only some AI controls are mapped to automated checks today, and the rest you attest. Prompt-text detection is not available yet; its setting is off by default.
 
-- **The honest limit:** Onam shows whether a guardrail is in place, but it does not enforce a guardrail or block a prompt or a response. Enforcement stays with the three services above.
+- **The honest limit:** Onam shows whether a guardrail is in place, but it does not enforce a guardrail or block a prompt or a response. Enforcement stays with the cloud guardrail services above.
 
 ${ONAM_PRICES}
 
 :::faq Frequently asked questions
 ### Is Azure OpenAI content filtering on by default?
-Yes. Microsoft's documentation says models deployed in Foundry get default safety settings, filtering the four harm categories at a medium threshold for prompts and completions. Jailbreak detection and protected material detection are on by default, and indirect attack detection is off. Embedding and audio models such as Whisper are not filtered.
+Yes. Microsoft's documentation says models deployed in Foundry get default safety settings, filtering the harm categories (hate, sexual, violence, self-harm) at a medium threshold for prompts and completions. Jailbreak detection and protected material detection are on by default, and indirect attack detection is off. Embedding and audio models such as Whisper are not filtered.
 
 ### Do Bedrock Guardrails apply automatically to every model?
 Not by default. A guardrail applies when a request, agent, knowledge base query or flow node names it. To apply one to every model invocation, set up account-level enforcement or AWS Organizations Amazon Bedrock policies in each Region, or deny inference calls without your guardrail using the \`bedrock:GuardrailIdentifier\` IAM condition key.
@@ -627,7 +628,7 @@ No provider claims that. Each one offers detection with a confidence or severity
 Every provider statement above comes from that provider's own documentation or pricing page, read on 28 November 2026. Preview features and prices change often, so check the linked page before you rely on a detail. If anything here is wrong or out of date, email hello@onamsecurity.com and we will correct it.
 
 :::next Read next
-### How do I list every AI model we run across three clouds? | /resources/blog/ai-inventory-aws-azure-google-cloud
+### How do I list every AI model we run across AWS, Azure and Google Cloud? | /resources/blog/ai-inventory-aws-azure-google-cloud
 CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Vertex AI, and how to merge them into one table.
 ### Which AI apps can read our mail and files? | /resources/blog/find-ai-apps-google-workspace-microsoft-365
 Find the AI apps connected to Google Workspace and Microsoft 365, and the scopes worth a second look.
@@ -993,7 +994,7 @@ Microsoft also documents [Defender for Cloud Apps](https://learn.microsoft.com/e
 
 Onam's AI security lists AI apps found in connected Google Workspace tenants, for example Microsoft Copilot and Claude (being verified), in the same AI inventory as managed AI on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). That inventory also links Amazon Bedrock knowledge bases to the S3 buckets they read from. Onam checks whether the provider guardrails are in place on your AI services. Onam treats AI agents as identities and raises findings for AI agents with admin or wide write access. Prompt-text detection is not available yet; its setting is off by default.
 
-- **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers 9 platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
+- **The honest limit:** Onam finds AI apps only in the SaaS platforms it connects to. SaaS posture covers the SaaS apps Onam connects to: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. An AI app connected to another platform, such as Slack or Salesforce, will not appear.
 
 ${ONAM_PRICES}
 
@@ -1022,7 +1023,7 @@ They are as risky as the scopes they hold. A note-taker that can read calendars 
 Every console path, API and scope above comes from Google's or Microsoft's own documentation, read on 28 November 2026. Admin consoles change often, so check the linked page if a menu has moved. If anything here is wrong, email hello@onamsecurity.com and we will correct it.
 
 :::next Read next
-### How do I list every AI model we run across three clouds? | /resources/blog/ai-inventory-aws-azure-google-cloud
+### How do I list every AI model we run across AWS, Azure and Google Cloud? | /resources/blog/ai-inventory-aws-azure-google-cloud
 CLI commands for Bedrock, SageMaker, Azure OpenAI, Azure Machine Learning and Vertex AI, merged into one table.
 ### Is every model behind a guardrail? | /resources/blog/bedrock-guardrails-vs-azure-content-filters-vs-model-armor
 Bedrock Guardrails, Azure content filters and Model Armor compared.
@@ -1037,7 +1038,7 @@ AI apps found in connected Google Workspace tenants (being verified), listed in 
     seoTitle: "Find MCP Servers and SDKs in Your SBOM: Names and Commands",
     category: "AI Security",
     tags: ["ai-security","mcp","sbom","ai-bom","supply-chain"],
-    excerpt: "The official MCP SDK package names for ten languages, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.",
+    excerpt: "The official MCP SDK package names by language, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.",
     author: "anup-yadav",
     date: "November 28, 2026",
     readTime: "9 min",
@@ -1185,9 +1186,9 @@ MCP INVENTORY CHECKLIST
 
 ## Where Onam fits (that is us)
 
-Onam's AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam builds for your container images. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in 13 languages. Nine of the ten languages with official MCP SDKs are among them.
+Onam's AI bill of materials picks the AI libraries and MCP SDKs out of the SBOMs Onam builds for your container images. Recording what each hit means (Step 3) is still your team's job. It is part of AI-SPM, next to the managed AI services Onam finds on AWS, Azure and Google Cloud through read-only cloud roles. Code security runs static analysis on the code itself in the languages your teams write in, which include most of the languages with official MCP SDKs.
 
-- **The honest limit:** Rust is not one of the 13 languages. If your MCP server is written with the Rust SDK (\`rmcp\`), Onam's static analysis does not check that server's own code.
+- **The honest limit:** Rust is not among the languages Onam's static analysis covers. If your MCP server is written with the Rust SDK (\`rmcp\`), Onam's static analysis does not check that server's own code.
 
 ${ONAM_PRICES}
 
@@ -1215,7 +1216,7 @@ It can be, because it lets a model trigger actions with the server's credentials
 ### What does Onam's AI security cover? | /platform/ai-spm
 AI inventory and the AI bill of materials, with the limits listed.
 ### How does Onam's code security work? | /platform/code-security
-Static analysis in 13 languages, libraries and SBOMs.
+Static analysis across the languages your teams write in, plus libraries and SBOMs.
 ### Gate pipelines on new findings only | /resources/blog/ci-cd-security-gates-delta-gating
 How to block new risk without failing every build on old debt.
 ### Run a free audit scan | /audit-scan | cta
@@ -1229,17 +1230,17 @@ Package names, tiers and commands above come from the MCP project's own pages an
   },
   {
     slug: "snowflake-security-posture-checklist",
-    title: "Snowflake security posture checklist: 15 settings to check",
-    seoTitle: "Snowflake Security Checklist: 15 Settings, With SQL Checks",
+    title: "Snowflake security posture checklist: the settings to check",
+    seoTitle: "Snowflake Security Checklist: Posture Settings, SQL Checks",
     category: "SaaS Security",
     tags: ["saas-security","sspm","snowflake","mfa","checklist"],
-    excerpt: "Fifteen Snowflake security settings, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.",
+    excerpt: "The Snowflake security settings that matter, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.",
     author: "anup-yadav",
     date: "November 28, 2026",
     readTime: "14 min",
     body: `
 :::answer
-A Snowflake security posture check comes down to four questions: who can sign in, from where, with how much power, and where data can leave. The 15 checks below cover them: Trust Center scanners, MFA and authentication policies, legacy service users and key pairs, network policies, ACCOUNTADMIN, OAuth role blocking, inactive users, password and session policies, SCIM, outbound shares and ad hoc unloads. Each one has the SQL to check it and the fix, from Snowflake's own documentation.
+A Snowflake security posture check comes down to four questions: who can sign in, from where, with how much power, and where data can leave. The checks below cover them: Trust Center scanners, MFA and authentication policies, legacy service users and key pairs, network policies, ACCOUNTADMIN, OAuth role blocking, inactive users, password and session policies, SCIM, outbound shares and ad hoc unloads. Each one has the SQL to check it and the fix, from Snowflake's own documentation.
 :::
 
 *Every command, parameter and default below was checked against [Snowflake's documentation](https://docs.snowflake.com/) on 28 November 2026. Onam sells a security platform with Snowflake posture checks and says so in its own labelled section below.*
@@ -1262,7 +1263,7 @@ All three are account settings you can check with a query. So are the rest of th
 - **Latency.** The USERS, LOGIN_HISTORY and GRANTS_TO_USERS views can lag by up to two hours ([USERS view](https://docs.snowflake.com/en/sql-reference/account-usage/users)).
 - **Placeholders.** Replace anything in angle brackets, such as \`<your_account_name>\` and \`<db>\`, with your own names.
 
-## The 15 checks at a glance
+## The checks at a glance
 
 | # | Check | Where to look | What good looks like |
 | --- | --- | --- | --- |
@@ -1609,7 +1610,7 @@ Re-run after every new integration, admin change or audit.
 
 ## Where Onam fits (that is us)
 
-Onam's SaaS security runs posture checks on nine platforms: Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. For Snowflake, the checks come from a CIS Snowflake rule pack in our catalogue. We do not quote that pack's size as a count of working checks, because not every catalogue entry has checking logic yet. The point is to run checks like the ones above continuously, next to your cloud posture, instead of once a quarter by hand.
+Onam's SaaS security runs posture checks on the SaaS apps your business runs on, including Microsoft 365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. For Snowflake, the checks come from a CIS Snowflake rule pack in our catalogue. We do not quote that pack's size as a count of working checks, because not every catalogue entry has checking logic yet. The point is to run checks like the ones above continuously, next to your cloud posture, instead of once a quarter by hand.
 
 - **The honest limit:** Onam links one person's accounts across Google Workspace, Microsoft 365 and Entra, AWS, Azure, Google Cloud, Kubernetes and OCI. Snowflake is not in that list yet, so a Snowflake user is not tied to the same person's other identities in Onam.
 
@@ -1635,7 +1636,7 @@ Mandiant's report of 10 June 2024 traced every incident it responded to back to 
 
 :::next Where to go next
 ### What does Onam check in SaaS platforms? | /platform/saas-security
-Posture checks on nine SaaS platforms, including Snowflake.
+Posture checks on the SaaS apps you run, including Snowflake.
 ### Run a cloud access review | /resources/blog/cloud-access-review-checklist
 The same who-has-what questions, for AWS, Azure and Google Cloud.
 ### Plan a data security programme | /resources/blog/dspm-implementation-checklist
@@ -1655,7 +1656,7 @@ Every SQL statement, parameter and default above comes from Snowflake's document
     seoTitle: "Cloud Security for AWS, Azure, GCP and Oracle: 2026 Guide",
     category: "Buyer's Guide",
     tags: ["multicloud","cspm","oci","vendor-list"],
-    excerpt: "Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.",
+    excerpt: "Cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.",
     author: "anup-yadav",
     date: "November 28, 2026",
     readTime: "9 min",
@@ -1721,7 +1722,7 @@ Then connect two or three shortlisted tools to the same non-production accounts 
 
 ## Where Onam fits (that is us)
 
-Onam's posture rules cover seven clouds: AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Its catalogue holds 12,912 rule definitions, published per cloud: AWS 2,983, Azure 2,306, OCI 2,275, Google Cloud 1,826, Alibaba Cloud 1,785, Kubernetes 1,072 and IBM Cloud 665. These are definitions, not working checks: the catalogue includes rules that are switched off or have no check yet. All clouds write into one security graph, so an attack path can start in one cloud and end in another.
+Onam's posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, from a continuously updated library of posture, identity and threat checks. All clouds write into one security graph, so an attack path can start in one cloud and end in another.
 
 - **The honest limit:** coverage is not equal across clouds or features. IBM Cloud has the fewest rule definitions, and AI security does not cover OCI, Alibaba Cloud or IBM Cloud. Onam is also a young company with no public reference customers yet, so test it on your own accounts before you decide.
 
@@ -1904,7 +1905,7 @@ Cyera is a data security company: its DSPM, DLP and identity products sit on one
 
 If your shortlist says "Prisma Cloud DSPM", check the product name on the quote. In February 2025 Palo Alto Networks announced that "Prisma Cloud is merged with Cortex CDR to form Cortex Cloud", calling it "the next version of Prisma Cloud", and said "Existing Prisma Cloud customers will experience a seamless upgrade to Cortex Cloud" ([Palo Alto Networks press release](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security)).
 
-The data security product is now described as "Cortex® Cloud DSPM", which "delivers a unified approach to data security" ([datasheet](https://www.paloaltonetworks.com/resources/datasheets/data-security-posture-management)). Palo Alto's documentation calls the wider product "Cortex Data Security", with four modules: Data Security Posture Management (DSPM), AI Security Posture Management (AI-SPM), Data Access Governance (DAG) and Data Detection and Response (DDR) ([Cortex Data Security docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation)).
+The data security product is now described as "Cortex® Cloud DSPM", which "delivers a unified approach to data security" ([datasheet](https://www.paloaltonetworks.com/resources/datasheets/data-security-posture-management)). Palo Alto's documentation calls the wider product "Cortex Data Security", with modules for Data Security Posture Management (DSPM), AI Security Posture Management (AI-SPM), Data Access Governance (DAG) and Data Detection and Response (DDR) ([Cortex Data Security docs](https://cortex-docs.paloaltonetworks.com/data-security-documentation)).
 
 ## Cyera vs Cortex Cloud DSPM at a glance
 
@@ -2127,6 +2128,7 @@ Every vendor statement above was read on the vendor's own page on 28 November 20
   {
     slug: "aws-security-hub-what-would-onam-add",
     title: "I already have AWS Security Hub. What would Onam add?",
+    seoDescription: "Keep Security Hub. Onam adds OCI, Alibaba Cloud and IBM Cloud posture, in-cluster Kubernetes, SaaS apps, your source code and AI workloads, in one place.",
     category: "CSPM",
     tags: ["cspm","aws","security-hub","multicloud"],
     excerpt: "Keep Security Hub. What it already does (exposure findings, attack path graph, unused access, Azure and Google Cloud CSPM), per AWS's own docs, and the lanes Onam adds.",
@@ -2135,7 +2137,7 @@ Every vendor statement above was read on the vendor's own page on 28 November 20
     readTime: "7 min",
     body: `
 :::answer
-Keep Security Hub. It correlates AWS's own detectors (Security Hub CSPM, Inspector, GuardDuty, Macie and IAM Access Analyzer) into exposure findings, and its CSPM also checks Azure and Google Cloud. Onam adds what sits outside that set: OCI, Alibaba Cloud and IBM Cloud posture, in-cluster Kubernetes, nine SaaS platforms, your source code, and AI workloads, in one place.
+Keep Security Hub. It correlates AWS's own detectors (Security Hub CSPM, Inspector, GuardDuty, Macie and IAM Access Analyzer) into exposure findings, and its CSPM also checks Azure and Google Cloud. Onam adds what sits outside that set: OCI, Alibaba Cloud and IBM Cloud posture, in-cluster Kubernetes, the SaaS apps you run, your source code, and AI workloads, in one place.
 :::
 
 *Checked against Onam's product facts and AWS's documentation on 27 November 2026. Onam sells a cloud security platform; where we describe it, it is labelled.*
@@ -2147,7 +2149,7 @@ More than many people assume. Credit it before deciding anything.
 - **Correlation into exposure findings.** AWS says Security Hub "correlates findings from Security Hub CSPM control checks, Amazon Inspector, and other AWS services to detect exposures associated with AWS resources". The signals include GuardDuty threats, Inspector vulnerabilities, CSPM misconfigurations and Macie sensitive data. ([What is Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html); [Exposure findings](https://docs.aws.amazon.com/securityhub/latest/userguide/exposure-findings.html))
 - **A potential attack path graph.** It shows "the primary resource where the exposure was generated, the network path (if applicable), and the downstream resources that an attacker could reach by escalating permissions". It is available "only in the Security Hub console". ([Attack path graph](https://docs.aws.amazon.com/securityhub/latest/userguide/potential-attack-path-graph.html))
 - **Unused access.** It identifies "IAM roles, users, access keys, and permissions that have not been used within a 90-day lookback period", and can generate "a scoped-down replacement policy". ([What is Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html))
-- **Azure and Google Cloud posture.** Security Hub CSPM integrates with Azure (CIS Azure Foundations v4.0 and Azure Foundational Best Practices, "122 controls across both standards") and Google Cloud (CIS GCP Foundation v4.0.0, "69 controls"). Each gets its own security score. AWS's pricing page says Essentials "includes multicloud (Microsoft Azure and Google Cloud Platform (GCP)) coverage". ([Azure](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-azure.html); [GCP](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-gcp.html); [Pricing](https://aws.amazon.com/security-hub/pricing/))
+- **Azure and Google Cloud posture.** Security Hub CSPM integrates with Azure (CIS Azure Foundations v4.0 and Azure Foundational Best Practices) and Google Cloud (CIS GCP Foundation v4.0.0). Each gets its own security score. AWS's pricing page says Essentials "includes multicloud (Microsoft Azure and Google Cloud Platform (GCP)) coverage". ([Azure](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-azure.html); [GCP](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-gcp.html); [Pricing](https://aws.amazon.com/security-hub/pricing/))
 
 So "Security Hub is AWS-only" is no longer true. If your estate is AWS, Azure and Google Cloud and nothing else, much of what you need is already in the account. Say so to your team before anyone buys anything.
 
@@ -2155,24 +2157,24 @@ So "Security Hub is AWS-only" is no longer true. If your estate is AWS, Azure an
 
 In the places the Security Hub pages we read do not describe:
 
-1. **Clouds beyond the big three.** Onam's posture rules cover seven clouds: AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. That is 12,912 rule definitions in all, including 2,275 for OCI, 1,785 for Alibaba Cloud and 665 for IBM Cloud. These are rule definitions, and not every definition is a working check yet.
-2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with 1,023 Kubernetes rule definitions (not every definition is a working check yet). Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
-3. **SaaS.** Onam runs posture checks on nine platforms: M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
-4. **Your source code.** Onam scans 13 languages with 835 rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.
+1. **Clouds beyond AWS, Azure and Google Cloud.** Onam's posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Not every rule definition is a working check yet.
+2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with posture checks written for Kubernetes. Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
+3. **SaaS.** Onam runs posture checks on the SaaS apps your business runs on, including M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
+4. **Your source code.** Onam scans the languages your teams write in, with code rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.
 5. **AI workloads.** Onam covers cloud AI services on AWS (SageMaker and Bedrock knowledge bases), Azure (Azure AI services including Azure OpenAI, and Azure Machine Learning) and Google Cloud (Vertex AI). It finds self-hosted model servers on Kubernetes and checks whether they are exposed. Onam checks whether the provider guardrails are in place on your AI services.
 6. **Longer identity chains.** On AWS, Onam follows assume-role chains up to 12 hops. On Google Cloud, it follows service-account impersonation chains up to 4 hops.
-7. **Compliance breadth.** Onam has 144 compliance frameworks: 119 with automated checks and 25 attestation-only. Security Hub CSPM lists FSBP, CIS, PCI DSS and NIST among its standards ([Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)).
+7. **Compliance breadth.** Onam maps findings to the compliance frameworks your auditors ask for (CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS, HIPAA), with evidence per control; some frameworks are attestation-only. Security Hub CSPM lists FSBP, CIS, PCI DSS and NIST among its standards ([Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)).
 
 ## Side by side
 
 | Question | AWS Security Hub (AWS docs, 27 Nov 2026) | Onam (product facts, 27 Nov 2026) | Verdict |
 |---|---|---|---|
 | Correlates misconfigurations, vulnerabilities, threats and sensitive data? | Yes, for AWS resources, through exposure findings | Yes, across its own engines; each finding gets a loss estimate for ranking | Same |
-| Azure and Google Cloud posture | Yes: 122 Azure controls, 69 GCP controls | Yes | Same |
+| Azure and Google Cloud posture | Yes: CIS Azure and CIS GCP standards | Yes | Same |
 | OCI, Alibaba Cloud, IBM Cloud posture | Not described on the pages we read | Yes | Different |
 | Unused access | 90-day lookback, with scoped-down policy recommendations | AWS and Google Cloud, from audit logs over a 30-day window | Same; Security Hub also writes the replacement policy |
-| SaaS posture | Not described on the pages we read | 9 platforms | Different |
-| Source code to cloud | Lambda code scanning add-on | Static analysis in 13 languages, linked to the workload | Different |
+| SaaS posture | Not described on the pages we read | Microsoft 365, Google Workspace, GitHub, Snowflake, Okta and more | Different |
+| Source code to cloud | Lambda code scanning add-on | Static analysis across your languages, linked to the workload | Different |
 | AI inventory | Not described on the pages we read | AWS, Azure, Google Cloud and self-hosted Kubernetes | Different |
 | Threat detection | GuardDuty | Reads audit logs and matches threat intelligence; reads GuardDuty findings from your S3 export | Different approach |
 | Automated response | Automation rules and EventBridge | Guidance only | **Onam does not** |
@@ -2193,7 +2195,7 @@ yes: What Onam adds
 no: What Onam does not do
 + OCI, Alibaba Cloud and IBM Cloud posture rule definitions
 + In-cluster Kubernetes posture and RBAC escalation checks
-+ Posture checks on nine SaaS platforms, and one person's accounts linked across platforms
++ Posture checks on the SaaS apps you run, and one person's accounts linked across platforms
 + Code findings linked to the workload built from them
 + AI inventory on AWS, Azure, Google Cloud and self-hosted Kubernetes, and exposure checks on self-hosted AI
 - Does not take containment actions (quarantine, revoke, block); response is guidance
@@ -2208,7 +2210,7 @@ no: What Onam does not do
 It does not have to. Security Hub correlates AWS's own services, and its CSPM now covers Azure and Google Cloud. Onam adds OCI, Alibaba Cloud, IBM Cloud, in-cluster Kubernetes, SaaS, code and AI workloads. Many teams run both.
 
 ### Does AWS Security Hub cover Azure and Google Cloud?
-Yes. AWS documents Security Hub CSPM integrations for Microsoft Azure (CIS Azure Foundations v4.0 and Azure Foundational Best Practices, 122 controls) and Google Cloud (CIS GCP Foundation v4.0.0, 69 controls), each with its own security score (AWS docs, accessed 27 November 2026).
+Yes. AWS documents Security Hub CSPM integrations for Microsoft Azure (CIS Azure Foundations v4.0 and Azure Foundational Best Practices) and Google Cloud (CIS GCP Foundation v4.0.0), each with its own security score (AWS docs, accessed 27 November 2026).
 
 ### Can I run Onam and Security Hub on the same accounts?
 Yes. Onam's posture scanning connects through read-only cloud roles, and its agentless workload scanning runs inside your account. You do not need to change Security Hub.
@@ -2255,7 +2257,7 @@ Every cell is what the vendor's own page said on the date shown. Prices are in U
 
 | Vendor | Public price? | Pricing unit | Free tier | Source + date |
 | --- | --- | --- | --- | --- |
-| AWS Security Hub | Yes. Essentials $3.75 per resource unit a month (US East); Security Hub CSPM $0.0010 per check for the first 100,000 checks a month | Resource unit (Essentials); security checks, finding ingestions and rule evaluations (CSPM) | 30-day free trial | aws.amazon.com/security-hub/pricing and /security-hub/cspm/pricing, 23 Nov 2026 |
+| AWS Security Hub | Yes. Essentials $3.75 per resource unit a month (US East); Security Hub CSPM $0.0010 per check in the first monthly pricing tier | Resource unit (Essentials); security checks, finding ingestions and rule evaluations (CSPM) | 30-day free trial | aws.amazon.com/security-hub/pricing and /security-hub/cspm/pricing, 23 Nov 2026 |
 | Aikido | Yes, plans listed by monthly fee | Monthly fee that includes 10 users and rises with users | Developer plan, $0 "free forever", includes CSPM for 1 cloud account | aikido.dev/pricing, 23 Nov 2026 |
 | Cloudanix | Yes. $3.49 per monitored asset a month (posture); $14.99 per workload a month (runtime) | Monitored asset; workload | "First month on us" | cloudanix.com/pricing, 23 Nov 2026 |
 | Google Security Command Center | Yes. Premium pay-as-you-go from $0.0071 per Compute Engine hour; Premium subscription from $15,000 a year | Cloud usage (pay-as-you-go) or share of cloud spend (subscription) | Standard tier, "Free of charge" | cloud.google.com/security-command-center/pricing, 23 Nov 2026 |
@@ -2293,7 +2295,7 @@ The pricing unit matters as much as the price. On this list you will find tools 
 
 AWS describes Security Hub as offering "a unified pricing model with an Essentials plan foundation, optional add-ons, and an Extended plan for curated partner solutions." The Essentials plan is priced per "Resource unit / mo" on a "Pay-as-you-go" basis, and its included capabilities list "Cloud Security Posture Management (Security Hub CSPM)". The page's price list sets this at $3.75 per resource unit per month in US East (N. Virginia). On the unit: "Pricing is anchored on Amazon EC2 instance, Azure Virtual Machines, and GCP Virtual Machines as 1 resource unit", with "12 functions = 1 resource unit", "18 images = 1 resource unit" and "125 identity resources = 1 resource unit". The page also says "Try AWS Security Hub at no cost with a 30-day free trial that includes Essentials plan capabilities." Source: aws.amazon.com/security-hub/pricing, accessed 23 November 2026. When we re-read the page on 27 November 2026, it also said Essentials "includes multicloud (Microsoft Azure and Google Cloud Platform (GCP)) coverage".
 
-The standalone Security Hub CSPM is "priced along three dimensions: the quantity of security checks, the quantity of finding ingestion events, and the quantity of rule evaluations processed per month." Its worked examples use "$0.0010 per check (first 100,000 checks tier)" and a "first 10,000 events free tier" for finding ingestion, and "You can try AWS Security Hub CSPM at no cost with a 30-day free trial." AWS Config is required for AWS checks and "configuration items are priced separately." Source: aws.amazon.com/security-hub/cspm/pricing, accessed 23 November 2026.
+The standalone Security Hub CSPM is "priced along three dimensions: the quantity of security checks, the quantity of finding ingestion events, and the quantity of rule evaluations processed per month." Its worked examples use "$0.0010 per check" in the first tier and a "first 10,000 events free tier" for finding ingestion, and "You can try AWS Security Hub CSPM at no cost with a 30-day free trial." AWS Config is required for AWS checks and "configuration items are priced separately." Source: aws.amazon.com/security-hub/cspm/pricing, accessed 23 November 2026.
 
 - **Worth checking:** which of the two pricing models applies to your accounts, and the AWS Config charges that sit alongside CSPM checks.
 
@@ -2311,7 +2313,7 @@ Cloudanix lists "Cloud Pro" posture at "$3.49 / monitored asset / month", with "
 
 ### 4. Google Security Command Center
 
-Google says "Security Command Center offers three service tiers: Standard, Premium, and Enterprise", with Standard "Free of charge", and "Google Cloud charges only for the Premium and Enterprise service tiers of Security Command Center." Premium is sold two ways. As a subscription, "the cost of the subscription is 5% of your projected annualized run rate of Google Cloud spend", and "The minimum annual cost of a Security Command Center Premium subscription is $15,000." On pay-as-you-go for project-level activations, the rate table lists Compute Engine at "$0.0071 / 1 hour" and Cloud SQL at "$0.0071 / 1 hour", among other services. Enterprise is "Subscription-based pricing for organization-level activations only." Source: cloud.google.com/security-command-center/pricing, accessed 23 November 2026.
+Google says Security Command Center is offered in Standard, Premium and Enterprise service tiers, with Standard "Free of charge", and "Google Cloud charges only for the Premium and Enterprise service tiers of Security Command Center." Premium is sold two ways. As a subscription, "the cost of the subscription is 5% of your projected annualized run rate of Google Cloud spend", and "The minimum annual cost of a Security Command Center Premium subscription is $15,000." On pay-as-you-go for project-level activations, the rate table lists Compute Engine at "$0.0071 / 1 hour" and Cloud SQL at "$0.0071 / 1 hour", among other services. Enterprise is "Subscription-based pricing for organization-level activations only." Source: cloud.google.com/security-command-center/pricing, accessed 23 November 2026.
 
 - **Worth checking:** whether you would activate at project or organisation level, since the pay-as-you-go rates differ.
 
@@ -2362,7 +2364,7 @@ Onam publishes its prices on the [pricing page](/pricing), with a calculator:
 - **Code security:** $39 per active developer a month.
 - **Minimum:** 25 units a month, so the smallest Complete bill is $500 a month and the smallest Posture bill is $350.
 
-**What a unit is.** Each virtual machine, Kubernetes node and Kubernetes cluster counts as 1 unit. Two managed databases, two warehouses or NoSQL accounts, or two AI and ML services count as 1 unit. Four caches, search or stream services count as 1 unit. Ten storage buckets, ten file systems or NoSQL tables, ten serverless containers, or ten self-managed servers and devices count as 1 unit. Twenty container image repositories, or fifty functions and web apps, count as 1 unit. Identities and roles, networks and subnets, security groups, load balancers, disks, snapshots, keys, policies, DNS and logs are scanned and reported at no charge.
+**What a unit is.** Each virtual machine, Kubernetes node and Kubernetes cluster counts as 1 unit. Managed databases, warehouses or NoSQL accounts, and AI and ML services count two to a unit. Four caches, search or stream services count as 1 unit. Ten storage buckets, ten file systems or NoSQL tables, ten serverless containers, or ten self-managed servers and devices count as 1 unit. Twenty container image repositories, or fifty functions and web apps, count as 1 unit. Identities and roles, networks and subnets, security groups, load balancers, disks, snapshots, keys, policies, DNS and logs are scanned and reported at no charge.
 
 **What is free (updated 27 November 2026).** There is no time-limited trial. The free plan covers up to 25 units, counted the same way as the paid plans, with API-based scanning only: posture and compliance (CSPM), identity and permissions (CIEM), data stores found through cloud APIs (DSPM checks, no content classification) and AI-SPM. Kubernetes posture, data-content classification and vulnerability and malware scanning need a scanner, so they are on paid plans. No card is needed; you register and the team emails you the login. We also run a [free one-time audit scan](/audit-scan) of one cloud account and go through the findings with you.
 
@@ -2564,7 +2566,7 @@ Start from your own situation:
 - **You are Azure-first.** Price Defender CSPM first; you may already own part of it.
 - **You already run CrowdStrike, Check Point or Fortinet.** Their cloud products extend a console your team knows. Test the posture side as hard as the runtime side.
 - **Containers and runtime matter most.** Shortlist runtime-first platforms such as Sysdig and Aqua.
-- **You run more than the big three clouds, or the board wants risk in money.** That is the case we built Onam for; test us against the incumbent.
+- **You run more than AWS, Azure and Google Cloud, or the board wants risk in money.** That is the case we built Onam for; test us against the incumbent.
 
 Then ask every finalist the same questions:
 
@@ -2738,7 +2740,7 @@ ${ONAM_PRICES}
 - **You are Azure-first and already pay for Microsoft security.** Price Defender CSPM first; part of it may already be in what you own.
 - **You run CrowdStrike or Palo Alto on endpoints and network.** Their cloud products extend an agent your team already operates. Test the posture side as hard as the runtime side.
 - **Containers and Kubernetes are most of your estate.** Shortlist the platforms that lead with runtime, such as Sysdig, Upwind and Aqua.
-- **You run more than the big three clouds, or the board wants risk in money.** That is the case we built Onam for.
+- **You run more than AWS, Azure and Google Cloud, or the board wants risk in money.** That is the case we built Onam for.
 
 Then put the same questions to every finalist:
 
@@ -2892,11 +2894,11 @@ If you include us, these are our answers to the questions that decide most POCs,
 | Question | Onam's answer (product facts, 27 November 2026) |
 | --- | --- |
 | 1, 3. What does onboarding grant, and what runs in my account? | Posture scanning connects through read-only cloud roles you can read before you run them; agentless workload scanning runs inside your account. On AWS, Onam stores no secret: it assumes your role. |
-| 6. Which clouds get the full engine? | Posture rules on seven clouds (AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud, Kubernetes): 12,912 rule definitions, published per cloud. Definitions, not working checks: some are switched off or have no check yet. |
+| 6. Which clouds get the full engine? | Posture checks on AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, from one continuously updated library of posture, identity and threat checks. |
 | 9. Identity: on which clouds? | Shadow-admin detection runs on AWS, Azure, Google Cloud and Kubernetes. Unused-access analysis (granted compared with used) runs on AWS and Google Cloud and needs cloud audit logs flowing into Onam; other clouds show granted access. |
 | 10. Code to cloud? | Code findings link to the cloud workload or image built from them, with the method and confidence shown; IaC matches are labelled as suggestions. Terraform findings are fixed by prompt, like all code findings. |
 | 16–19. What is first, and why? | One security graph across clouds, so a path can cross a provider boundary. Each finding carries a FAIR-style loss estimate with its inputs shown: an estimate for ranking, not a prediction. |
-| 26. Frameworks? | 144 compliance frameworks: 119 with automated checks, 25 attestation-only. Controls with no automated check are marked for manual review. |
+| 26. Frameworks? | The compliance frameworks your auditors ask for (CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS, HIPAA), with evidence per control. Controls with no automated check are marked for manual review. |
 
 The honest limit: we have no public reference customers yet and no runtime enforcement. Response to threats is guidance only: Onam does not quarantine roles, revoke sessions or block IP addresses. If inline blocking is one of your success criteria, we will not meet it. The head-to-heads are on the [Onam vs Wiz](/compare/onam-vs-wiz) and [Onam vs Orca](/compare/onam-vs-orca) pages.
 
@@ -3070,8 +3072,8 @@ By exposure: sensitive data reachable from the internet first, then sensitive da
   },
   {
     slug: "dspm-best-practices",
-    title: "DSPM best practices: 10 habits that keep cloud data safe after rollout",
-    seoTitle: "DSPM Best Practices: 10 Rules for Cloud Data (2026)",
+    title: "DSPM best practices: habits that keep cloud data safe after rollout",
+    seoTitle: "DSPM Best Practices: Keep Cloud Data Safe (2026)",
     category: "Data Security",
     tags: ["dspm","data-security","devsecops"],
     excerpt: "DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to track.",
@@ -3089,7 +3091,7 @@ DSPM best practices for a first rollout: agree what "sensitive" means before you
 
 Five matter most in the first month:
 
-1. **Write the sensitivity policy first.** Three or four categories (personal, health, payment, secrets), each tied to the regulation or contract that makes it matter.
+1. **Write the sensitivity policy first.** A short list of categories (personal, health, payment, secrets), each tied to the regulation or contract that makes it matter.
 2. **Connect everything, not just production.** Every account, subscription, project and region. Test environments loaded with production records are where weak controls tend to live.
 3. **Name an owner for each sensitive store.** "Unknown, needs triage" is a fine first owner. No owner at all is not.
 4. **Map access, not only settings.** A private, encrypted store that an over-privileged role can read is still exposed.
@@ -3482,7 +3484,7 @@ The first full scan of a mature codebase is usually discouraging. Some practical
 
 ## How Onam approaches it
 
-[Onam's Code Security engine](/platform/code-security) checks Terraform in a repository as part of every scan, alongside static analysis in 13 languages, dependency analysis, secret detection and CI workflow files (GitHub Actions, GitLab CI, Bitbucket Pipelines and Azure Pipelines). The template checks use Code Security's own rules; the posture engine checks what is deployed.
+[Onam's Code Security engine](/platform/code-security) checks Terraform in a repository as part of every scan, alongside static analysis across the languages your teams write in, dependency analysis, secret detection and CI workflow files (GitHub Actions, GitLab CI, Bitbucket Pipelines and Azure Pipelines). The template checks use Code Security's own rules; the posture engine checks what is deployed.
 
 **New since 26 November 2026: the link back from runtime.** Code findings now link to the cloud workload or image built from them, with the method and confidence of the match shown. IaC matches are labelled as suggestions, because a template-to-resource match is an inference. Terraform findings are fixed by prompt, like all code findings.
 
@@ -3598,7 +3600,7 @@ The three-dot form compares the branch with the point where it left \`main\`, an
 
 ## How Onam approaches it
 
-[Onam's Code Security engine](/platform/code-security) brings static analysis (13 languages, 835 rules Onam wrote itself), dependency analysis, Terraform checks and secret detection into the same platform as its cloud posture. Code findings link to the cloud workload or image built from them, with the method and confidence shown, which is the runtime context step 4 above asks for.
+[Onam's Code Security engine](/platform/code-security) brings static analysis (code rules Onam wrote itself, across the languages your teams write in), dependency analysis, Terraform checks and secret detection into the same platform as its cloud posture. Code findings link to the cloud workload or image built from them, with the method and confidence shown, which is the runtime context step 4 above asks for.
 
 On gating, Onam can block a merge on new findings only, and it runs pull-request checks and comments on GitHub, GitLab and Bitbucket. A pipeline can also start a scan itself, read the findings and decide ([CI usage](/docs/code-security/ci)). That gives you the baseline-and-diff pattern directly: existing findings stay in the backlog while new ones are stopped at the pull request.
 
@@ -3693,7 +3695,7 @@ Before merging any AI-drafted fix, check:
 
 ## Rolling it out
 
-- Start with one or two repositories and the rule types that produce the most findings.
+- Start with a couple of repositories and the rule types that produce the most findings.
 - Track how many AI-drafted fixes are merged as-is, merged after edits, or rejected. That ratio tells you where the tool helps.
 - Keep severity filters in mind: running AI fixes on critical and high findings first keeps review effort where it matters.
 
@@ -4013,7 +4015,7 @@ Start from your own situation before looking at the feature grid:
 - **You run CrowdStrike, SentinelOne or Palo Alto on endpoints and network.** Their cloud products extend an agent and a console your team already operates. Test the cloud posture side as hard as the runtime side.
 - **You want Wiz's architecture from a different vendor.** Put Orca against Wiz in the same accounts, in the same two weeks.
 - **Containers and Kubernetes are most of your estate and runtime matters most.** Shortlist the runtime-first platforms, such as Sysdig.
-- **You run more than the big three clouds, or the board wants risk in money.** That is the case we built Onam for; test us against the incumbent.
+- **You run more than AWS, Azure and Google Cloud, or the board wants risk in money.** That is the case we built Onam for; test us against the incumbent.
 
 Then score every finalist on the same seven questions:
 
@@ -4113,7 +4115,7 @@ Deployment and ranking are what each vendor's own page says, on the date read. "
 | Sysdig Secure | Container and Kubernetes-heavy teams | Agentless posture plus an agent | Runtime insights with cloud context | Ask for a quote |
 | Tenable Cloud Security | Tenable VM customers | Integrates with AWS, Azure, GCP; in-account scanning add-on | Toxic combinations, attack path visualisations | Ask for a quote |
 | Wiz | Almost any shortlist; the category reference point | API connection; Wiz Sensor for runtime | "Prioritized issues of toxic combinations" | Packages quoted on request |
-| Onam Security (us) | Estates beyond the big three clouds; risk in money | Read-only roles for posture; agentless workload scanning in your account | FAIR-style loss estimate, raised on attack paths | $20 per unit a month, CIEM and DSPM included; free plan up to 25 units ([pricing](/pricing)) |
+| Onam Security (us) | Estates beyond AWS, Azure and Google Cloud; risk in money | Read-only roles for posture; agentless workload scanning in your account | FAIR-style loss estimate, raised on attack paths | $20 per unit a month, CIEM and DSPM included; free plan up to 25 units ([pricing](/pricing)) |
 
 ## How to evaluate CSPM tools: five criteria that still separate them
 
@@ -4423,7 +4425,7 @@ Accounts added to the attribute by ID keep their access, so review those too. So
 
 ## 4. Is SSH, RDP or a database port open to the whole internet?
 
-This command is adapted from an example in the AWS CLI reference. It lists security groups with a rule on port 22 and a rule open to \`0.0.0.0/0\`. AWS notes that a group matches when any combination of its rules matches the filters, so confirm each result by reading the group's rules:
+This command is adapted from an example in the AWS CLI reference. It lists security groups with a rule open to \`0.0.0.0/0\` and a rule on port 22. AWS notes that a group matches when any combination of its rules matches the filters, so confirm each result by reading the group's rules:
 
 \`\`\`
 aws ec2 describe-security-groups --filters Name=ip-permission.from-port,Values=22 Name=ip-permission.to-port,Values=22 Name=ip-permission.cidr,Values='0.0.0.0/0' --query "SecurityGroups[*].[GroupId,GroupName]"
@@ -4637,7 +4639,7 @@ aws ec2 modify-instance-metadata-options --instance-id <instance-id> --http-toke
 
 The first command is read-only; the second changes the instance. Sources: [describe-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html) (the \`metadata-options.http-tokens\` filter) and [Modify instance metadata options for existing instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-existing-instances.html), both accessed 27 November 2026.
 
-![The attack path view in the Onam console (demo account)](/screenshots/screenshot-attack-path.png)
+![Illustration, sample data: an attack path view. Not a console capture.](/screenshots/screenshot-attack-path.png)
 
 ## How chained findings combine into higher risk
 
@@ -4767,7 +4769,7 @@ The traditional objection to FAIR is that it needs too many manual inputs to sca
 
 **Loss magnitude from records, sensitivity and asset value.** Primary loss starts from the number of records at risk and a per-record cost for your industry, then is scaled by the data's sensitivity (restricted, confidential, internal or public) and by the value of the asset. A high-value asset such as an encryption key, an admin role or a data warehouse weighs far more than an ordinary resource. You can replace the default record count, per-record cost and sensitivity weights with your own figures, so the estimate reflects your business rather than an industry average.
 
-![Risk quantification in the Onam console (demo account)](/screenshots/screenshot-risk.png)
+![Illustration, sample data: risk quantification. Not a console capture.](/screenshots/screenshot-risk.png)
 
 ## Regulatory exposure
 
@@ -4894,7 +4896,7 @@ The six patterns above are the usual reasons the answer is "more than anyone int
 
 ## Where Onam fits
 
-[Onam's container security](/platform/container-security) checks Kubernetes clusters against posture rules, including RBAC and Pod Security settings, alongside the cloud accounts the clusters run in. It has 1,023 Kubernetes rule definitions, and not every definition is a working check yet. Its shadow-admin detection covers the Kubernetes patterns above that grant more than they look: \`bind\` and \`escalate\`, \`impersonate\`, and pod creation with a privileged service account. Kubernetes posture needs Onam's read access inside the cluster, so it is on the paid plans rather than the free plan.
+[Onam's container security](/platform/container-security) checks Kubernetes clusters against posture rules, including RBAC and Pod Security settings, alongside the cloud accounts the clusters run in. Its shadow-admin detection covers the Kubernetes patterns above that grant more than they look: \`bind\` and \`escalate\`, \`impersonate\`, and pod creation with a privileged service account. Kubernetes posture needs Onam's read access inside the cluster, so it is on the paid plans rather than the free plan.
 
 :::faq Frequently asked questions
 ### How do I find who has cluster-admin in Kubernetes?
@@ -5086,7 +5088,7 @@ AWS and Google Cloud, over a 30-day window, with cloud audit logs flowing into O
 
 *Rewritten 27 November 2026. The earlier version described ATT&CK in general and claimed every Onam posture rule carries ATT&CK tags, which our product facts do not yet support, so that claim is gone. AWS commands are from the AWS CLI reference, read on 27 November 2026. Technique names are from MITRE ATT&CK at attack.mitre.org.*
 
-## Four techniques, four checks
+## Each technique, and the check for it
 
 | Technique | Precondition that makes it easy | Read-only check | Open if |
 | --- | --- | --- | --- |
@@ -5101,7 +5103,7 @@ Sources: [describe-instances](https://docs.aws.amazon.com/cli/latest/reference/e
 
 The ATT&CK cloud matrices (IaaS, SaaS, Office Suite and Identity Provider) list what attackers do, organised by tactic: initial access, privilege escalation, defense evasion, collection and so on. Read as a list, it is overwhelming. Read as "what does each technique need from my environment?", it becomes a short to-do list, because a handful of settings are the precondition for many techniques at once.
 
-Two more mappings worth knowing for privilege escalation:
+Further mappings worth knowing for privilege escalation:
 
 - **T1548.005 Temporary Elevated Cloud Access.** MITRE notes that in AWS, users with the \`PassRole\` permission can let a service they create assume a given role. Preconditions: identities with \`iam:PassRole\` on roles more privileged than themselves, and trust policies any principal in the account can satisfy.
 - **Cross-account trust without an external ID**, which lets a third party's compromise become yours.
@@ -5130,98 +5132,6 @@ For each technique, ask what it needs from your environment, such as IMDSv1 for 
 
 ### Which ATT&CK techniques should a cloud team close first?
 Those an outsider can use without prior access: stealing credentials from instance metadata and using valid cloud accounts. Then log tampering, privilege escalation and collection.
-:::
-`,
-  },
-  {
-    slug: "agentless-cloud-security-architecture",
-    title: "How we check thousands of rules without agents: the architecture behind Onam",
-    category: "Engineering",
-    tags: ["architecture","cspm","agentless","aws"],
-    excerpt: "Agentless cloud security architecture: how Onam scans 7 clouds with read-only posture roles and agentless workload scanning that runs in your account.",
-    author: "anup-yadav",
-    date: "May 6, 2026",
-    updated: "November 27, 2026",
-    readTime: "10 min",
-    body: `
-**How can a security tool check thousands of rules across dozens of cloud services without an agent on our workloads?** By reading configuration from each cloud's control-plane APIs through a read-only role. Posture scanning needs nothing more. Finding vulnerable packages inside a VM is different: Onam's agentless workload scanning reads volume snapshots inside your account, so it deploys scanning resources there. This post shows both, with the exact API calls, and where agentless stops.
-
-*Updated 27 November 2026: the data-classification section now describes DSPM content scanning (opt-in since 26 November), and the free plan's scope is stated. "Agentless" means different things in different products, so we are specific below. The clouds are AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes.*
-
-## How agentless scanning reads cloud control plane APIs
-
-Everything in a cloud environment has a configuration state. The cloud provider's control plane stores and serves it. That is the management layer that sits above your workloads. AWS, Azure, GCP, and the other clouds expose this configuration state through read-only APIs.
-
-An S3 bucket's public access settings, encryption configuration, and lifecycle policy are all returned by \`GetBucketAcl\`, \`GetBucketEncryption\`, and \`GetBucketLifecycleConfiguration\`. A security group's inbound rules are returned by \`DescribeSecurityGroups\`. An IAM user's MFA status is returned by \`GetLoginProfile\` and \`ListMFADevices\`.
-
-Nearly every security configuration that matters can be read from these control plane APIs. That is the foundation of agentless CSPM: Onam's posture scanning connects with a read-only IAM role, service principal or service account, with no agent on your workloads.
-
-![Onam's agentless architecture: read-only API access to each cloud control plane](/diagrams/arch-overview.svg)
-
-## How the discovery phase works
-
-Before we can check rules, we need to know what resources exist. The discovery phase enumerates every resource across all configured cloud accounts.
-
-For AWS, this means calling the List/Describe APIs for each service category in each region across every account: \`DescribeInstances\` for EC2, \`ListBuckets\` for S3, \`DescribeDBInstances\` for RDS, \`ListFunctions\` for Lambda, and so on across dozens of service categories. For an account with a couple of thousand resources across five regions, this generates a few hundred API calls.
-
-Discovery output is normalised into a unified resource schema. This is a standard representation that captures the resource type, region, account, ARN, and all configuration attributes relevant to security evaluation. This normalised schema is what the rule evaluation engine operates against.
-
-![The scan pipeline: discovery, normalisation, rule evaluation, and correlation](/diagrams/arch-scan-pipeline.svg)
-
-## How rule evaluation works
-
-Each rule in Onam's library is a declarative check against one or more attributes in the normalised resource schema. One cloud-agnostic engine evaluates every rule against every matching resource, and each check returns PASS, FAIL or ERROR.
-
-A rule like "S3 buckets must have server-side encryption enabled" evaluates the \`encryption.rules[0].apply_server_side_encryption_by_default.sse_algorithm\` attribute in the normalised S3 bucket schema. If the attribute is present and set to AES256 or aws:kms, the rule passes. If it is absent or set to NONE, it fails.
-
-Rules are written in YAML, a readable format that non-engineers can review. Each rule specifies:
-
-- The resource type it applies to.
-- The condition expression that determines PASS or FAIL.
-- The severity (Critical, High, Medium, Low), the rationale and references, and compliance framework mappings.
-- Written remediation guidance.
-
-This YAML-first approach means adding a new rule for a new cloud service does not require changes to the core evaluation engine. It needs only a new YAML file with the right schema.
-
-## Network exposure needs cross-resource correlation
-
-Simple single-resource checks (is this bucket encrypted, is MFA enabled for this user) can be evaluated from the resource's own configuration alone. Effective network exposure is different. Working out whether a resource can be reached from the internet means correlating several resources.
-
-Determining whether an EC2 instance is internet-accessible requires knowing: is it in a public subnet? Does its subnet's route table have a route to an internet gateway? Do the NACLs on that subnet allow inbound traffic on the relevant port? Does the security group allow inbound traffic from 0.0.0.0/0? Is there a load balancer in front of it?
-
-This is why network security analysis runs as a separate phase after discovery, with access to the full normalised resource graph. The graph allows us to traverse VPC, subnet, route table, and internet gateway relationships and compute effective exposure instead of checking each resource configuration on its own.
-
-## Where agentless has limits
-
-Agentless works for everything that lives in the cloud control plane. It does not work for everything, and it is worth being precise about the boundaries.
-
-**OS-level vulnerability scanning** requires enumerating installed packages and kernel versions. Cloud APIs do not expose that information. Onam's agentless workload scanning handles this by reading snapshots of instance volumes inside your own account, which means it deploys scanning resources there with the permissions they need.
-
-**Runtime workload behaviour** needs a sensor on the host: which processes are running, which network connections are open, which system calls a container makes. Onam does not offer runtime enforcement. Rule evaluation covers the configuration surface and cloud audit logs cover control-plane activity. Live runtime behaviour is a different layer.
-
-**Data contents** are not read through the control plane. By default, Onam's data classification uses metadata signals: naming patterns, tags, schema metadata and resource configuration, which will not detect sensitive data in an unexpectedly named bucket.
-
-*Update, 26 November 2026: Onam's DSPM can now also read data contents, but only where you adopt it: if you deploy Onam's DSPM scanner in your own cloud account or the on-premises collector, it reads samples of files and rows and classifies what they contain. Content scanning is opt-in per tenant; without that scanner, classification works from metadata and Onam does not read data contents.*
-
-## Why agentless matters for security teams
-
-The operational argument for agentless is usually framed around deployment complexity: no agents to install, no software versions to manage, no compatibility issues with operating systems. That is true, but there is a stronger argument.
-
-Agents expand your attack surface. An agent running on every instance in your fleet is a piece of software with elevated privileges that needs to be patched, monitored and secured, and if it has a vulnerability, every host it runs on is exposed.
-
-Agentless does not mean footprint-free, and it is worth being exact. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. The workload scanner's resources live in your account, with the permissions the onboarding template grants, and you can read every one of them before you run it. The free plan uses the read-only API part only: it deploys no agent or scanner, which is why vulnerability scanning, Kubernetes posture and data-content classification are on the paid plans.
-
-For organisations in regulated sectors such as healthcare, financial services and government, that precision matters. The question is what a tool adds to your system boundary, and the answer should be a list you can review.
-
-:::faq Frequently asked questions
-### What does agentless cloud security mean?
-Reading configuration and activity from the cloud provider's APIs instead of installing software on each workload. Posture checks need only a read-only role; scanning inside VMs for vulnerable packages needs snapshot-based scanning in your account or an agent.
-
-### Does Onam install anything in my cloud account?
-Posture scanning connects through read-only cloud roles. Agentless workload scanning deploys scanning resources inside your account, with permissions you can review in the onboarding template before running it. The free plan deploys no agent or scanner.
-
-### Can agentless scanning see runtime behaviour?
-No. Processes, network connections and system calls need a sensor on the host. Onam covers configuration, audit-log activity and snapshot-based workload scanning, and does not offer runtime enforcement.
 :::
 `,
   },

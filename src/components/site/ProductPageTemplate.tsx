@@ -13,7 +13,6 @@ import { ProductDemo, type ClipKey } from "@/components/site/DemoVideos";
 import { HeroIllustration, type HeroImage } from "@/components/site/HeroIllustration";
 import { VideoSection } from "@/components/site/VideoEmbed";
 import type { VideoKey } from "@/data/videos";
-import { CLOUDS, CSPM_POSTURE_RULES, FRAMEWORKS, SERVICES, fmt } from "@/lib/product-facts";
 import { WhatYouGetGrid } from "@/components/site/product/ProductSections";
 import { HowItWorksStepper } from "@/components/site/product/HowItWorksStepper";
 import { WholePicture } from "@/components/site/product/DataFlow";
@@ -72,10 +71,10 @@ function useEngineContext(data: ProductPageData) {
 }
 
 const defaultStats = [
-  { v: fmt(CSPM_POSTURE_RULES), l: "posture rule definitions" },
-  { v: String(CLOUDS), l: "cloud providers" },
-  { v: String(SERVICES), l: "cloud services" },
-  { v: String(FRAMEWORKS), l: "compliance frameworks" },
+  { v: "Every cloud", l: "AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes" },
+  { v: "Read-only", l: "cloud roles: nothing to install for posture scanning" },
+  { v: "Every finding", l: "comes with fix guidance and an AI fix prompt" },
+  { v: "Per control", l: "audit evidence for the frameworks your auditors ask for" },
 ];
 
 const anchors = [

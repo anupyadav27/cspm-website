@@ -208,7 +208,7 @@ Detections from credentialed database connections (for example PostgreSQL, MySQL
 
 ## Identity posture rules
 
-CIEM findings sit alongside the identity rules in Onam's posture catalogue — 1,459 rules in the identity domain — which the [IAM Security](/docs/features/iam-security) view covers: MFA, key age, password policy, root usage and wildcard policies.
+CIEM findings sit alongside the identity rules in Onam's posture catalogue, which the [IAM Security](/docs/features/iam-security) view covers: MFA, key age, password policy, root usage and wildcard policies.
 `,
   },
   {

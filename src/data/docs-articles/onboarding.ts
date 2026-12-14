@@ -204,7 +204,7 @@ This auto-deploys the role to all existing accounts in your organization — and
 
 ## What gets scanned
 
-Onam evaluates **157 AWS services** against **2,278 posture rules**, plus 530 identity-focused CIEM rules — part of the 10,000+ rule registry that spans all seven supported clouds. New AWS services are added on a quarterly cadence.
+Onam checks the AWS services you run against its AWS posture rules, plus identity-focused CIEM rules, from the same rule registry used for every supported cloud. New AWS services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -239,7 +239,7 @@ The same role also powers behavioral threat detection: Onam's [CDR engine](/docs
 ## Next steps
 
 - [Connect Microsoft Azure](/docs/onboarding/azure) — repeat the process for your next cloud; Onam covers all 7.
-- [CSPM](/docs/features/cspm) — how the 2,278 AWS rules become prioritized findings.
+- [CSPM](/docs/features/cspm): how AWS posture rules become prioritized findings.
 - [CDR](/docs/features/cdr) — turn on CloudTrail-based threat detection for this account.
 - [Book a demo](/request-demo) — walk through your first scan results with an Onam engineer.
 `,
@@ -430,7 +430,7 @@ az role assignment create \\
 
 ## What gets scanned
 
-Onam evaluates **112 Azure services** against **3,319 posture rules**, plus 202 identity-focused CIEM rules — the largest per-cloud rule set in Onam's 10,000+ rule registry. New services are added on a quarterly cadence.
+Onam checks the Azure services you run against its Azure posture rules, plus identity-focused CIEM rules. New services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -690,7 +690,7 @@ Contact hello@onamsecurity.com to enable Workload Identity Federation for your O
 
 ## What gets scanned
 
-Onam evaluates **47 GCP services** against **2,676 posture rules**, plus 176 identity-focused CIEM rules — part of the 10,000+ rule registry spanning all seven supported clouds. New services are added on a quarterly cadence.
+Onam checks the GCP services you run against its GCP posture rules, plus identity-focused CIEM rules, from the same rule registry used for every supported cloud. New services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -738,8 +738,8 @@ rm cspm-key-new.json
 ## Next steps
 
 - [Connect Kubernetes clusters](/docs/onboarding/kubernetes) — add in-cluster visibility for your GKE clusters.
-- [CSPM](/docs/features/cspm) — how the 2,676 GCP rules become prioritized findings.
-- [Compliance frameworks](/docs/compliance/frameworks) — map GCP findings to CIS, NIST, PCI-DSS and the rest of the 144 frameworks.
+- [CSPM](/docs/features/cspm): how GCP posture rules become prioritized findings.
+- [Compliance frameworks](/docs/compliance/frameworks): map GCP findings to CIS, NIST, PCI-DSS and the other frameworks you report on.
 - [Book a demo](/request-demo) — walk through your first scan results with an Onam engineer.
 `,
   },
@@ -815,7 +815,7 @@ cat ~/.oci/cspm/cspm_api_key_public.pem
 2. Click **Create Policy**
 3. Name: \`CspmScannerPolicy\`
 4. Compartment: **root** (tenancy level — required for full coverage)
-5. Enter the two policy statements below and click **Create**
+5. Enter the policy statements below and click **Create**
 
 \`\`\`
 Allow group CspmScanners to inspect all-resources in tenancy
@@ -919,7 +919,7 @@ You receive an in-app notification and an email when the scan completes.
 
 ## What gets scanned
 
-Onam evaluates **42 OCI services** against **1,451 posture rules**, plus 107 identity-focused CIEM rules — part of the 10,000+ rule registry spanning all seven supported clouds. New services are added on a quarterly cadence.
+Onam checks the OCI services you run against its OCI posture rules, plus identity-focused CIEM rules, from the same rule registry used for every supported cloud. New services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -964,8 +964,8 @@ openssl rsa -pubout \\
 ## Next steps
 
 - [Connect Alibaba Cloud](/docs/onboarding/alicloud) — repeat the process for your next cloud; Onam covers all 7.
-- [CSPM](/docs/features/cspm) — how the 1,451 OCI rules become prioritized findings.
-- [Compliance](/docs/features/compliance) — map OCI findings to CIS, ISO 27001, PCI-DSS and the rest of the 144 frameworks.
+- [CSPM](/docs/features/cspm): how OCI posture rules become prioritized findings.
+- [Compliance](/docs/features/compliance): map OCI findings to CIS, ISO 27001, PCI-DSS and the other frameworks you report on.
 - [Book a demo](/request-demo) — walk through your first scan results with an Onam engineer.
 `,
   },
@@ -1148,7 +1148,7 @@ Contact hello@onamsecurity.com to configure multi-account Resource Directory sca
 
 ## What gets scanned
 
-Onam evaluates **20+ Alibaba Cloud services** against **1,541 posture rules**, plus 114 identity-focused CIEM rules — part of the 10,000+ rule registry spanning all seven supported clouds. New services are added on a quarterly cadence.
+Onam checks the Alibaba Cloud services you run against its Alibaba Cloud posture rules, plus identity-focused CIEM rules, from the same rule registry used for every supported cloud. New services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -1194,7 +1194,7 @@ aliyun ram DeleteAccessKey \\
 ## Next steps
 
 - [Connect IBM Cloud](/docs/onboarding/ibm) — repeat the process for your next cloud; Onam covers all 7.
-- [CSPM](/docs/features/cspm) — how the 1,541 Alibaba Cloud rules become prioritized findings.
+- [CSPM](/docs/features/cspm): how Alibaba Cloud posture rules become prioritized findings.
 - [CDR](/docs/features/cdr) — turn on ActionTrail-based threat detection for this account.
 - [Book a demo](/request-demo) — walk through your first scan results with an Onam engineer.
 `,
@@ -1368,7 +1368,7 @@ Each sub-account requires its own API key connected in the Onam console.
 
 ## What gets scanned
 
-Onam evaluates **15+ IBM Cloud services** against **613 posture rules**, plus 110 identity-focused CIEM rules — part of the 10,000+ rule registry spanning all seven supported clouds. New services are added on a quarterly cadence.
+Onam checks the IBM Cloud services you run against its IBM Cloud posture rules, plus identity-focused CIEM rules, from the same rule registry used for every supported cloud. New services are added on a quarterly cadence.
 
 | Category | Services scanned |
 | --- | --- |
@@ -1409,8 +1409,8 @@ ibmcloud iam service-api-key-delete OLD_KEY_UUID $SERVICE_ID
 ## Next steps
 
 - [Connect Kubernetes clusters](/docs/onboarding/kubernetes) — add in-cluster visibility for your IKS clusters.
-- [CSPM](/docs/features/cspm) — how the 613 IBM Cloud rules become prioritized findings.
-- [Compliance](/docs/features/compliance) — map IBM Cloud findings to CIS, NIST, ISO 27001 and the rest of the 144 frameworks.
+- [CSPM](/docs/features/cspm): how IBM Cloud posture rules become prioritized findings.
+- [Compliance](/docs/features/compliance): map IBM Cloud findings to CIS, NIST, ISO 27001 and the other frameworks you report on.
 - [Book a demo](/request-demo) — walk through your first scan results with an Onam engineer.
 `,
   },
@@ -1427,7 +1427,7 @@ This guide walks you through connecting a Kubernetes cluster to Onam — any CNC
 
 ## How the connection works
 
-Onam talks directly to the Kubernetes API server using a dedicated **ServiceAccount** whose ClusterRole allows exactly three verbs: \`get\`, \`list\`, and \`watch\`. At scan time, Onam enumerates cluster objects — workloads, RBAC bindings, network policies, admission configuration — and evaluates them against **718 Kubernetes rules covering 51 resource kinds**, plus 103 identity-focused CIEM rules for RBAC analysis.
+Onam talks directly to the Kubernetes API server using a dedicated **ServiceAccount** whose ClusterRole allows exactly three verbs: \`get\`, \`list\`, and \`watch\`. At scan time, Onam enumerates cluster objects, workloads, RBAC bindings, network policies, admission configuration, and evaluates them against Onam's Kubernetes posture rules, plus identity-focused CIEM rules for RBAC analysis.
 
 - **Nothing runs in your cluster.** No DaemonSet, no operator, no sidecars — Onam is a read-only API client, so there is zero workload overhead.
 - **RBAC is the enforcement boundary.** The ClusterRole you apply has no \`create\`, \`update\`, \`patch\`, or \`delete\` verb, and the Kubernetes API server rejects anything beyond it.
@@ -1595,7 +1595,7 @@ When both connections exist, Onam's Container Security engine correlates them �
 
 ## Enable audit-log ingestion for CDR
 
-Onam's [CDR engine](/docs/features/cdr) ingests Kubernetes audit logs through the Discovery & Inventory pipeline and runs three detection tiers over them: single-event rules (L1), multi-event correlation scenarios (L2), and statistical behavior baselines (L3). Audit logging is off by default on most distributions — enable it per platform:
+Onam's [CDR engine](/docs/features/cdr) ingests Kubernetes audit logs through the Discovery & Inventory pipeline and runs its detection tiers over them: single-event rules (L1), multi-event correlation scenarios (L2), and statistical behavior baselines (L3). Audit logging is off by default on most distributions, enable it per platform:
 
 | Distribution | How to enable audit logs |
 | --- | --- |
@@ -1608,7 +1608,7 @@ Detections include anonymous API access, \`exec\` into production pods, ClusterR
 
 ## What gets scanned
 
-Onam evaluates **51 Kubernetes resource kinds** against **718 posture rules**, plus 103 CIEM rules focused on RBAC and identity — part of the 10,000+ rule registry spanning all seven supported clouds.
+Onam checks the Kubernetes resource kinds in your clusters against its Kubernetes posture rules, plus CIEM rules focused on RBAC and identity, from the same rule registry used for every supported cloud.
 
 | Area | Resource kinds (examples) | Example checks |
 | --- | --- | --- |

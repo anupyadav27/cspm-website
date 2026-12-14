@@ -137,7 +137,7 @@ Only if Onam can reach the cluster's API server, for example a public endpoint r
 ### Will Onam find staff using AI tools on their laptops?
 No. Onam sees AI in the cloud accounts, clusters and SaaS platforms you connect. AI apps found in a connected Google Workspace tenant appear under **AI in SaaS** (being verified); a tool running only on a laptop does not.
 ### Where is our data hosted?
-In the region you choose, such as the US, Europe or India, to meet your compliance requirements.
+Data residency is agreed with you during onboarding.
 ### Does this make us compliant with the EU AI Act?
 No tool does that on its own. The Compliance tab lists the AI frameworks, including selected EU AI Act controls; only some AI controls are mapped to automated checks today, and the rest you attest. Most of the Act is about how you build, document and govern AI, which you evidence yourself. See [AI compliance mappings](/docs/ai-security/compliance).
 :::
@@ -457,7 +457,7 @@ The pass rate counts fully automated controls and the controls you have attested
 :::hero light
 eyebrow: Does it cover our clouds?
 title: AWS, Azure, Google Cloud and Kubernetes today. Pick yours to see exactly what.
-lead: Managed AI services on three clouds, plus self-hosted AI on any connected cluster. Oracle Cloud, Alibaba Cloud and IBM Cloud AI services are not covered today.
+lead: Managed AI services on AWS, Azure and Google Cloud, plus self-hosted AI on any connected cluster. Oracle Cloud, Alibaba Cloud and IBM Cloud AI services are not covered today.
 chips: AWS · Azure · Google Cloud · Kubernetes
 :::
 
@@ -490,7 +490,7 @@ Open AI Security's **Coverage** tab. It lists each AI product, whether Onam is c
 
 :::screen /screens/ai-security/ais-coverage.webp
 url: app.onamsecurity.com/ui/ai-security?tab=coverage
-alt: The AI Security Coverage tab: a catalogue of 175 AI products split into cloud, self-run, SaaS and code, counters for products covered, checks active, checks waiting and products blocked, and a table of AWS Bedrock and SageMaker products with connection, read method and check counts.
+alt: The AI Security Coverage tab: a catalogue of AI products split into cloud, self-run, SaaS and code, counters for products covered, checks active, checks waiting and products blocked, and a table of AWS Bedrock and SageMaker products with connection, read method and check counts.
 size: 1440x1004
 hidpi: yes
 caption: ${CAPTURED} The counts are that workspace's.

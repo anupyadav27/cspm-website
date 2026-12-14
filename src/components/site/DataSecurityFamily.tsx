@@ -42,7 +42,7 @@ const members: {
     asks: "Is each database hardened, private, audited and backed up?",
     covers: "Managed and self-hosted databases, down to CIS benchmarks for the engine itself.",
     gives:
-      "A six-domain posture score per database, ranked higher where DSPM found sensitive data.",
+      "A posture score per database across access, encryption, network, audit, backup and configuration, ranked higher where DSPM found sensitive data.",
   },
   {
     key: "encryption",

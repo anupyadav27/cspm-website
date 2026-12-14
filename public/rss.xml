@@ -50,15 +50,15 @@
       <title>How to find MCP servers and SDKs in your SBOM (and why it matters)</title>
       <link>https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/find-mcp-sdks-in-your-sbom</guid>
-      <description>The official MCP SDK package names for ten languages, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.</description>
+      <description>The official MCP SDK package names by language, jq and grep commands to find them in CycloneDX or SPDX SBOMs, and what to record for every hit.</description>
       <category>AI Security</category>
       <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
     </item>
     <item>
-      <title>Snowflake security posture checklist: 15 settings to check</title>
+      <title>Snowflake security posture checklist: the settings to check</title>
       <link>https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/snowflake-security-posture-checklist</guid>
-      <description>Fifteen Snowflake security settings, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.</description>
+      <description>The Snowflake security settings that matter, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.</description>
       <category>SaaS Security</category>
       <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
     </item>
@@ -66,7 +66,7 @@
       <title>Which cloud security platforms cover AWS, Azure, Google Cloud and Oracle Cloud in one place?</title>
       <link>https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/cloud-security-aws-azure-google-cloud-oracle</guid>
-      <description>Fifteen cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.</description>
+      <description>Cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.</description>
       <category>Buyer's Guide</category>
       <pubDate>Fri, 27 Nov 2026 18:30:00 GMT</pubDate>
     </item>
@@ -143,7 +143,7 @@
       <pubDate>Sun, 04 Oct 2026 18:30:00 GMT</pubDate>
     </item>
     <item>
-      <title>DSPM best practices: 10 habits that keep cloud data safe after rollout</title>
+      <title>DSPM best practices: habits that keep cloud data safe after rollout</title>
       <link>https://www.onamsecurity.com/resources/blog/dspm-best-practices</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/dspm-best-practices</guid>
       <description>DSPM best practices for a first rollout and after: owners, label confidence, access mapping, following copies, fixing in the pipeline, and five numbers to track.</description>
@@ -279,14 +279,6 @@
       <pubDate>Tue, 19 May 2026 18:30:00 GMT</pubDate>
     </item>
     <item>
-      <title>How we check thousands of rules without agents: the architecture behind Onam</title>
-      <link>https://www.onamsecurity.com/resources/blog/agentless-cloud-security-architecture</link>
-      <guid isPermaLink="true">https://www.onamsecurity.com/resources/blog/agentless-cloud-security-architecture</guid>
-      <description>Agentless cloud security architecture: how Onam scans 7 clouds with read-only posture roles and agentless workload scanning that runs in your account.</description>
-      <category>Engineering</category>
-      <pubDate>Tue, 05 May 2026 18:30:00 GMT</pubDate>
-    </item>
-    <item>
       <title>What is an agentic SOC?</title>
       <link>https://www.onamsecurity.com/learn/agentic-soc</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/learn/agentic-soc</guid>
@@ -330,7 +322,7 @@
       <title>What is DSPM (Data Security Posture Management)?</title>
       <link>https://www.onamsecurity.com/learn/dspm</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/learn/dspm</guid>
-      <description>DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers three questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.</description>
+      <description>DSPM (Data Security Posture Management) is the continuous discovery and classification of sensitive data across cloud storage, databases and warehouses, combined with an assessment of who and what can reach it. It answers questions a configuration check cannot: where sensitive data lives, how sensitive it is, and whether any identity or network path exposes it.</description>
       <category>Learn</category>
       <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
     </item>

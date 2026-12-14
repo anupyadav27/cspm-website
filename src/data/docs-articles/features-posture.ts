@@ -1,13 +1,14 @@
 import type { DocArticle } from "./types";
-import { CSPM_POSTURE_RULES, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
     slug: "features/cspm",
     title: "CSPM: Cloud Security Posture Management",
     breadcrumb: "Features / CSPM",
+    description:
+      "CSPM is the core posture engine of the Onam platform. It evaluates every resource in your connected clouds against its posture rules on every scan.",
     body: `
-CSPM is the core posture engine of the Onam platform. It evaluates every resource in your connected clouds against **${fmt(CSPM_POSTURE_RULES)} posture rule definitions**, records a PASS, FAIL or ERROR result for each rule-resource pair, and turns every FAIL into a severity-ranked finding with remediation guidance, MITRE ATT&CK mapping, and compliance citations.
+CSPM is the core posture engine of the Onam platform. It evaluates every resource in your connected clouds against a continuously updated library of posture checks, records a PASS, FAIL or ERROR result for each rule-resource pair, and turns every FAIL into a severity-ranked finding with remediation guidance, MITRE ATT&CK mapping, and compliance citations.
 
 This page explains what the rule registry covers per cloud, how a single rule is evaluated, how the severity model works, how to suppress findings you have accepted, and how PASS/FAIL results roll up into compliance scores.
 
@@ -30,28 +31,16 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 CSPM answers one question on every scan: **is every resource configured the way it should be?** Public buckets, unencrypted databases, permissive security groups, disabled audit logging, missing MFA, stale credentials — each is a rule, and each rule is evaluated on every scan.
 
 - **Read-only.** Posture scanning connects through read-only cloud roles — the IAM role, service principal, or service account you created at onboarding. Posture scanning installs nothing and modifies nothing in your cloud.
-- **All 7 clouds.** AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes are covered by the same rule format and the same finding schema.
+- **Every major cloud.** AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes are covered by the same rule format and the same finding schema.
 - **Every finding is actionable.** A finding carries the failing resource, the rule rationale, the rule's remediation guidance, the MITRE ATT&CK technique it maps to, the compliance controls it affects, and an AI fix prompt that drafts the CLI command, Terraform change or console steps for your cloud.
 
 > CSPM checks deployed resources through cloud APIs. Templates — Terraform, CloudFormation, Kubernetes manifests and Dockerfiles — are scanned before deployment by [IaC Scanning](/docs/features/iac-scanning) in Code Security, which has its own rules, separate from the posture rules.
 
 ## Rule coverage by cloud
 
-The posture catalogue holds **${fmt(CSPM_POSTURE_RULES)} rule definitions** across seven clouds. A definition that is switched off or has no check yet is still counted, so not every definition runs as a working check today; Kubernetes in particular has far fewer working checks than definitions.
-
-| Cloud | Posture rule definitions |
-| --- | --- |
-| AWS | 2,633 |
-| Azure | 2,173 |
-| OCI | 2,163 |
-| Alibaba Cloud | 1,735 |
-| GCP | 1,558 |
-| Kubernetes | 1,023 |
-| IBM Cloud | 571 |
+The posture catalogue covers AWS, Azure, OCI, Alibaba Cloud, GCP, Kubernetes and IBM Cloud, across the cloud services your teams actually run. Not every rule definition runs as a working check today; Kubernetes in particular has fewer working checks than the other clouds.
 
 Every rule ships with metadata: severity, domain, rationale, remediation guidance, references, compliance mappings, and MITRE ATT&CK tactics and techniques.
-
-![How the CSPM engine fits into the platform](/diagrams/p-cspm.svg)
 
 ## How a rule evaluates
 
@@ -121,7 +110,7 @@ Creating a suppression requires admin rights. At the compliance level, exception
 
 ## Compliance mapping
 
-Rules are mapped to the controls they evidence across **144 compliance frameworks** (119 with automated checks) — including CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR and FedRAMP. The mapping is maintained in one catalog, so one scan produces evidence for every mapped framework at once:
+Rules are mapped to the controls they evidence across the compliance frameworks your auditors ask for, including CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR and FedRAMP. The mapping is maintained in one catalog, so one scan produces evidence for every mapped framework at once:
 
 1. A rule evaluates PASS or FAIL per resource.
 2. Each result is attributed to every control the rule maps to.
@@ -191,7 +180,7 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 
 ## What IAM Security covers
 
-Identity findings are grouped into six modules, each with its own summary and pass rate.
+Identity findings are grouped into modules, each with its own summary and pass rate.
 
 | Module | What it checks | Example findings |
 | --- | --- | --- |
@@ -202,7 +191,7 @@ Identity findings are grouped into six modules, each with its own summary and pa
 | Password policy | Account password strength and rotation | Minimum length too short, passwords never expire |
 | Access control | Console access, root usage, key rotation | Root account activity, old access keys |
 
-Coverage spans all seven clouds: AWS IAM; Azure Entra ID, service principals, managed identities, RBAC and PIM; GCP service accounts and workload identity; OCI IAM; Alibaba Cloud RAM; IBM Cloud IAM; and Kubernetes RBAC.
+Coverage spans every major cloud: AWS IAM; Azure Entra ID, service principals, managed identities, RBAC and PIM; GCP service accounts and workload identity; OCI IAM; Alibaba Cloud RAM; IBM Cloud IAM; and Kubernetes RBAC.
 
 ## How it works
 
@@ -237,7 +226,7 @@ Each finding carries remediation steps, MITRE ATT&CK mapping, and the compliance
 
 ## IAM Security vs CIEM
 
-They are two views of one identity engine and share one inventory:
+They are complementary views of the same identity data and share one inventory:
 
 | | IAM Security | CIEM |
 | --- | --- | --- |
@@ -300,9 +289,9 @@ The resulting edge types read like attacker verbs: \`CAN_ASSUME\`, \`CAN_REACH\`
 
 A candidate edge is not enough — a security group may permit traffic that IAM forbids, or a policy may grant access a network path never reaches. Every edge is marked **CONFIRMED**, **BLOCKED** or **GAP** from the evidence behind it. Only confirmed edges are walked, which is why the engine produces paths that can actually be taken instead of every theoretical route.
 
-## Path traversal
+## How paths are found
 
-The engine runs **BFS traversal from entry points toward crown jewels**:
+Onam walks **from entry points toward crown jewels**:
 
 - **Entry points** — the internet, admin and other identities, CI/CD, third parties, and other clouds, each with its own starting likelihood. Classification is catalog-driven, so new exposure patterns are added without code changes.
 - **Crown jewels** — data stores such as S3 buckets, RDS and DynamoDB, encryption keys, and other targets the catalog marks as high value. Stores that [Data Security](/docs/features/data-security) finds sensitive are flagged as crown jewels too.
@@ -365,7 +354,7 @@ Choke points are the resources that many attack paths share. Fixing one choke po
     title: "Threat Detection",
     breadcrumb: "Features / Threat Detection",
     body: `
-Onam detects threats on three planes at once: **posture rules** that find exploitable configuration before an attacker does, **behavioral detection** that watches audit logs for active attack activity, and **correlation** that stitches findings and detections into attack paths and incidents. This page explains how the three planes divide the work, how MITRE ATT&CK ties every result together, and how an analyst moves from alert to resolution in the console.
+Onam detects threats on complementary planes at once: **posture rules** that find exploitable configuration before an attacker does, **behavioral detection** that watches audit logs for active attack activity, and **correlation** that stitches findings and detections into attack paths and incidents. This page explains how the three planes divide the work, how MITRE ATT&CK ties every result together, and how an analyst moves from alert to resolution in the console.
 
 :::screen /screens/threats/threats-detections.webp
 url: app.onamsecurity.com/ui/threats/detections
@@ -378,27 +367,25 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 3 @ 19,27: When logs were last read and attack paths last updated.
 :::
 
-## The three detection planes
+## The detection planes
 
 | Plane | Engine | Input | Output |
 | --- | --- | --- | --- |
 | Posture | [CSPM](/docs/features/cspm) and the domain engines | Resource configuration snapshots | PASS/FAIL findings — what could be exploited |
-| Behavioral | [CDR](/docs/features/cdr) | Audit and activity logs from all 7 clouds | Detections and incidents — what is being exploited |
+| Behavioral | [CDR](/docs/features/cdr) | Audit and activity logs from every connected cloud | Detections and incidents, what is being exploited |
 | Correlation | [Attack Path](/docs/features/attack-path) and Investigation | Findings plus detections | Attack paths, choke points |
 
 The planes are complementary by design. Posture without behavior tells you where you are weak but not whether anyone is acting on it. Behavior without posture buries you in alerts with no context. Correlation is what turns both into a decision: this detection, on this misconfigured resource, on a confirmed path to a crown jewel — act now.
 
 ## Posture detection
 
-The posture plane evaluates **10,000+ rules** against every resource on every scan across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes. Rules are YAML-defined, deterministic, and binary — PASS or FAIL — so results are reproducible and auditable. Domain engines extend the same model into their specialties: network exposure, data classification, container and Kubernetes posture, encryption, databases, and AI services.
-
-![The scan pipeline — discovery, per-engine evaluation, findings](/diagrams/arch-scan-pipeline.svg)
+The posture plane evaluates a continuously updated library of posture checks against every resource on every scan across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes. Rules are YAML-defined, deterministic, and binary, PASS or FAIL, so results are reproducible and auditable. Domain engines extend the same model into their specialties: network exposure, data classification, container and Kubernetes posture, encryption, databases, and AI services.
 
 Posture findings are pre-breach signals: a public snapshot, an admin role without MFA, a security group open to the internet. They are ranked by severity (Critical to Info) and feed the risk engine, the compliance engine, and the attack path graph.
 
 ## Behavioral detection
 
-The behavioral plane ingests audit logs from all seven providers — CloudTrail, Azure Monitor, GCP Cloud Audit Logs, OCI Audit, Alibaba ActionTrail, IBM activity logs, and Kubernetes audit events — and runs a three-tier detection model:
+The behavioral plane ingests audit logs from every connected cloud: CloudTrail, Azure Monitor, GCP Cloud Audit Logs, OCI Audit, Alibaba ActionTrail, IBM activity logs, and Kubernetes audit events. It runs a layered detection model:
 
 - **L1 — single-event rules.** One log event matches a known-bad pattern: root login, CloudTrail tampering, privileged pod creation.
 - **L2 — multi-event correlation scenarios.** A sequence of events forms an attack narrative: new key created, used from a new IP, followed by mass data reads.
@@ -456,8 +443,10 @@ A typical analyst flow from alert to resolution:
     slug: "features/cdr",
     title: "CDR: Cloud Detection & Response",
     breadcrumb: "Features / CDR",
+    description:
+      "Onam CDR provides continuous behavioral threat detection across your cloud audit logs from every connected cloud, and groups activity into incidents.",
     body: `
-Onam CDR provides continuous behavioral threat detection across your cloud audit logs — ingesting activity from **all 7 supported providers** and running a three-tier detection model that catches everything from known attack signatures to multi-step attack sequences to subtle deviations from an entity's normal behavior.
+Onam CDR provides continuous behavioral threat detection across your cloud audit logs. It ingests activity from **every connected cloud** and runs a layered detection model that catches everything from known attack signatures to multi-step attack sequences to subtle deviations from an entity's normal behavior.
 
 This page covers the log sources per provider, the L1/L2/L3 detection model, how detections correlate into incidents, and how to configure and tune CDR for your accounts.
 
@@ -488,9 +477,9 @@ CDR ingests audit and activity logs from every connected provider using the same
 
 Network flow logs are also read where you already export them: VPC Flow Logs on AWS, NSG flow logs on Azure and VPC flow logs on Google Cloud. On AWS, GuardDuty findings are read when GuardDuty exports them to S3. Onam does not turn logging on for you.
 
-## The three-tier detection model
+## The layered detection model
 
-CDR layers three detection tiers over the same log stream. Detection content is managed server-side and updated continuously, so new attack techniques are covered without any action on your part.
+CDR layers its detection tiers over the same log stream. Detection content is managed server-side and updated continuously, so new attack techniques are covered without any action on your part.
 
 | Tier | Model | What it catches |
 | --- | --- | --- |
@@ -517,14 +506,14 @@ L2 scenarios watch for sequences that are individually unremarkable but damning 
 
 L3 builds a per-entity behavioral profile over rolling windows of 7 to 30 days, depending on the behavior — typical API call rate and distribution, normal geographic regions, standard hours of activity, usual services accessed, and typical data transfer volumes. Detections fire when behavior deviates sharply:
 
-- API call rate deviates more than 3 standard deviations from baseline
+- API call rate deviates more than 3σ from baseline
 - Activity at unusual hours or from a new geographic region
 - First-ever access to a service or resource class
 - Incremental permission escalation across multiple sessions
 
 ## Incident correlation
 
-Individual detections are automatically grouped into incidents using temporal proximity and shared-entity analysis. Example — three detections within four minutes:
+Individual detections are automatically grouped into incidents using temporal proximity and shared-entity analysis. Example: related detections within a few minutes of each other:
 
 1. L1: unusual cross-account role assumption from an external IP
 2. L3: the same role's API call rate at 12x its baseline

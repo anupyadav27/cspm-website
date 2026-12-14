@@ -35,7 +35,11 @@ const SOCIALS: { label: string; href: string; icon?: LucideIcon; text?: string }
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
-const linkCls = `inline-flex min-h-8 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:min-h-6 ${FOCUS}`;
+// Hit area at least 44 px tall (WCAG 2.5.5) with no visual change: padding grows the box to 44 px and
+// an equal negative margin gives the space back. min-h counts the padding (border-box), so the
+// content minimum stays 32 px (24 px on lg) and a link that wraps keeps its height. Width: pr-4 -mr-4
+// adds 16 px on the right and gives it back, so a short link ("AWS", "Blog") is at least 44 px wide.
+const linkCls = `inline-flex min-h-11 min-w-11 py-1.5 -my-1.5 pr-4 -mr-4 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:py-2.5 lg:-my-2.5 ${FOCUS}`;
 const headCls = "font-mono text-xs uppercase tracking-[0.04em] text-ink";
 
 function FooterLink({ l }: { l: NavItem }) {
@@ -87,7 +91,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Logo />
+            <Logo className="min-h-11 -my-[7px]" />
             <span className="text-sm text-caption">© 2026 Onam Security</span>
             {FOOTER_LEGAL.map((l) => (
               <FooterLink key={l.href} l={l} />
@@ -106,13 +110,18 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 title={s.label}
-                className={`${s.icon ? "w-8" : "px-2"} grid h-8 place-items-center rounded-sm border border-line bg-white text-caption hover:border-line-strong hover:text-brand ${FOCUS}`}
+                // 44 px hit area around the unchanged 32 px badge: -m-1.5 gives the space back.
+                className="group -m-1.5 grid min-h-11 min-w-11 place-items-center p-1.5 text-caption hover:text-brand focus-visible:outline-none"
               >
-                {s.icon ? (
-                  <s.icon className="h-4 w-4" />
-                ) : (
-                  <span className="text-xs font-medium">{s.text}</span>
-                )}
+                <span
+                  className={`${s.icon ? "w-8" : "px-2"} grid h-8 place-items-center rounded-sm border border-line bg-white group-hover:border-line-strong group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand`}
+                >
+                  {s.icon ? (
+                    <s.icon className="h-4 w-4" />
+                  ) : (
+                    <span className="text-xs font-medium">{s.text}</span>
+                  )}
+                </span>
               </a>
             ))}
           </div>

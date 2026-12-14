@@ -1,5 +1,4 @@
 import type { ProductSections } from "./product-sections.types";
-import { SERVICES, fmt } from "@/lib/product-facts";
 import { AI_PRODUCT } from "./ai-product";
 import { SecretMark,
   AlertTriangle, BarChart3, BookOpenText, Boxes, Calculator, CalendarCheck, ClipboardCheck,
@@ -84,13 +83,13 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Map findings to controls",
         body: "Posture, threat-detection, vulnerability and technology findings are mapped to the controls they affect, across CIS benchmarks, NIST, ISO 27001:2022, PCI DSS, SOC 2 and more.",
-        proof: "144 compliance frameworks",
+        proof: "The frameworks your auditors ask for",
         icon: Layers,
       },
       {
         title: "Separate automated from attested",
-        body: "Of the 144 frameworks, 119 have automated checks (at least one working Onam check linked, not every control automated). The other 25 are attestation-only, no scan claim.",
-        proof: "119 with automated checks",
+        body: "Frameworks with automated checks have at least one working Onam check linked (not every control is automated). The rest are attestation-only, with no scan claim.",
+        proof: "Automated where a check exists",
         icon: ListChecks,
       },
       {
@@ -115,7 +114,7 @@ export const sectionsB: Record<string, ProductSections> = {
     outcomes: [
       {
         title: "Know which frameworks are automated",
-        body: "144 frameworks mapped: 119 with automated checks, and 25 attestation-only where Onam tracks status, owners and evidence.",
+        body: "Major compliance frameworks mapped, automated where a check exists and attestation-only where Onam tracks status, owners and evidence.",
         icon: ShieldCheck,
         chips: ["CIS AWS", "NIST 800-53", "ISO 27001:2022", "PCI DSS", "SOC 2", "FedRAMP"],
       },
@@ -153,20 +152,20 @@ export const sectionsB: Record<string, ProductSections> = {
     steps: [
       {
         title: "Connect to each technology",
-        body: "Onam connects over SQL, SSH or the product's own API, with credentials in a secrets store. Hosts the engine cannot reach run a small scan agent.",
+        body: "Onam connects over SQL, SSH or the product's own API, with credentials in a secrets store. Hosts Onam cannot reach run a small scan agent.",
         proof: "SQL · SSH · product API",
         icon: Plug,
       },
       {
         title: "Identify what is running",
-        body: "The engine identifies the technology running on each workload and evaluates it against the CIS benchmark for that specific product.",
-        proof: "34 CIS technology benchmarks",
+        body: "Onam identifies the technology running on each workload and checks it against the CIS benchmark for that specific product.",
+        proof: "CIS benchmarks for named products",
         icon: ScanSearch,
       },
       {
         title: "Check versions, defaults, end-of-life",
         body: "Version-specific security rules check each detected technology for defaults, hardening and end-of-life status.",
-        proof: "8,991 technology control rows",
+        proof: "Results per control",
         icon: ListChecks,
       },
       {
@@ -195,7 +194,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "Defaults held to product benchmarks",
-        body: "Default configuration checks for databases, web servers and frameworks, across 34 CIS benchmarks and 8,991 control rows.",
+        body: "Default configuration checks for databases, web servers and frameworks, held to the CIS benchmark for each product.",
         icon: ShieldCheck,
         chips: ["PostgreSQL", "Nginx", "RHEL", "Docker", "Cisco IOS XE", "VMware ESXi"],
       },
@@ -229,7 +228,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Evaluate against CIS rules",
         body: "Findings are evaluated against CIS rules for Microsoft 365, GitLab, Google Workspace, Snowflake, SharePoint and Dynamics 365.",
-        proof: "433 CIS rules",
+        proof: "CIS Benchmarks for SaaS",
         icon: ListChecks,
       },
       {
@@ -275,7 +274,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "CIS scores with per-control evidence",
-        body: "CIS scoring with per-control evidence for the six benchmarked platforms. GitHub, Bitbucket Cloud and Okta have posture checks, no CIS pack yet.",
+        body: "CIS scoring with per-control evidence for the CIS-benchmarked platforms. GitHub, Bitbucket Cloud and Okta have posture checks, no CIS pack yet.",
         icon: ClipboardCheck,
       },
     ],
@@ -286,7 +285,7 @@ export const sectionsB: Record<string, ProductSections> = {
     steps: [
       {
         title: "Discover every compute workload",
-        body: "VMs, containers, serverless functions and managed hosts are inventoried across the seven supported clouds through read-only APIs.",
+        body: "VMs, containers, serverless functions and managed hosts are inventoried across every supported cloud through read-only APIs.",
         proof: "VMs · containers · serverless · hosts",
         icon: ScanSearch,
       },
@@ -298,7 +297,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Evaluate posture and OS hardening",
         body: "Each workload is checked against the compute and workload rule set, plus CIS benchmarks for Ubuntu, RHEL, SUSE, Debian and CentOS.",
-        proof: "219 dedicated posture rules",
+        proof: "Workload posture plus OS benchmarks",
         icon: ListChecks,
       },
       {
@@ -422,7 +421,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Apply API posture rules",
         body: "Rules check authentication and authorisers, rate, burst and quota limits, request validation, access logging and tracing, private networking and Lambda function URLs.",
-        proof: "241 application and API rules",
+        proof: "API gateways on every major cloud",
         icon: ListChecks,
       },
       {
@@ -486,11 +485,11 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Check cloud-level posture",
         body: "Encryption at rest and in transit, public accessibility, backup retention, deletion protection and audit configuration are evaluated for each database.",
-        proof: "310 storage and database rules",
+        proof: "Encryption, exposure, backup, audit",
         icon: ListChecks,
       },
       {
-        title: "Check engine hardening",
+        title: "Check database hardening",
         body: "CIS benchmarks check the database software: PostgreSQL, MySQL, MariaDB, MSSQL, Oracle, IBM Db2, MongoDB and Cassandra. This uses an optional read-only database account.",
         icon: Database,
       },
@@ -500,7 +499,7 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: AlertTriangle,
       },
       {
-        title: "Score six posture domains",
+        title: "Score each database",
         body: "Each database is scored across access control, encryption, network, audit logging, backup and recovery, and configuration, so the weakest area stands out.",
         icon: Gauge,
       },
@@ -559,7 +558,7 @@ export const sectionsB: Record<string, ProductSections> = {
       {
         title: "Check rotation and certificate expiry",
         body: "Certificate expiry is tracked with lead-time alerts, and rotation state, deletion protection and key-material origin are checked against CIS, NIST and PCI-DSS controls.",
-        proof: "502 secrets and key-management rules",
+        proof: "Mapped to CIS, NIST, PCI DSS",
         icon: CalendarCheck,
       },
       {
@@ -744,9 +743,9 @@ export const sectionsB: Record<string, ProductSections> = {
     stepsHeading: "From read-only enumeration to a resource graph",
     steps: [
       {
-        title: "Enumerate every resource",
-        body: "Discovery enumerates resources across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes using read-only credentials.",
-        proof: `${fmt(SERVICES)} services, seven clouds`,
+        title: "Find your resources",
+        body: "Discovery finds resources across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes using read-only credentials.",
+        proof: "The cloud services you run",
         icon: ScanSearch,
       },
       {
@@ -765,16 +764,16 @@ export const sectionsB: Record<string, ProductSections> = {
         icon: RotateCcw,
       },
       {
-        title: "Feed every other engine",
-        body: "Every other engine reads from this inventory, so a resource cannot be evaluated by one engine and invisible to another.",
+        title: "One list for every check",
+        body: "Every other check reads from this inventory, so a resource cannot be checked in one place and invisible in another.",
         icon: Share2,
       },
     ],
-    outcomesHeading: "One list of what runs across seven clouds",
+    outcomesHeading: "One list of what runs across every cloud",
     outcomes: [
       {
-        title: "One inventory across seven clouds",
-        body: `Resources across seven clouds and ${fmt(SERVICES)} services in one view, with multi-account and multi-subscription rollup.`,
+        title: "One inventory across every cloud",
+        body: "Resources across every cloud and service you run in one view, with multi-account and multi-subscription rollup.",
         icon: Boxes,
       },
       {
@@ -806,17 +805,17 @@ export const sectionsB: Record<string, ProductSections> = {
   },
 
   cnapp: {
-    stepsHeading: "From seven pillars to one posture score",
+    stepsHeading: "From pillar scores to one posture score",
     steps: [
       {
-        title: "Score seven pillars",
-        body: "Posture, threat detection with IAM posture, workloads, data, network, threat and code are each scored on a common 0–100 scale.",
+        title: "Score each pillar",
+        body: "Posture, threat detection with IAM posture, workloads, data, network, threat and code are each scored on a common 0 to 100 scale.",
         proof: "CSPM · CDR · CWPP · DSPM · AppSec",
         icon: Layers,
       },
       {
-        title: "Score each from its engine",
-        body: "Each pillar's score comes from its own engine. For posture, it is the share of checks that pass.",
+        title: "Score from real findings",
+        body: "Each pillar's score comes from the findings in that area. For posture, it is the share of checks that pass.",
         icon: Gauge,
       },
       {
@@ -832,7 +831,7 @@ export const sectionsB: Record<string, ProductSections> = {
       },
       {
         title: "Raise severity with context",
-        body: "Every engine's findings share one model. Severity rises on an internet-exposed attack path, a high-value asset, a likely-exploited CVE or active threat-actor activity.",
+        body: "All findings share one model. Severity rises on an internet-exposed attack path, a high-value asset, a likely-exploited CVE or active threat-actor activity.",
         proof: "Fix-by date per finding",
         icon: AlertTriangle,
       },
@@ -846,7 +845,7 @@ export const sectionsB: Record<string, ProductSections> = {
         chips: ["Low", "Medium", "High", "Critical"],
       },
       {
-        title: "Seven pillar scores side by side",
+        title: "Pillar scores side by side",
         body: "Separate scores for posture, threat detection and IAM, workloads, data, network, threat and code.",
         icon: Layers,
         chips: ["CSPM", "CDR", "CWPP", "DSPM", "AppSec"],

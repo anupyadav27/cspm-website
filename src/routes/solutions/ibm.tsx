@@ -10,7 +10,7 @@ export const Route = createFileRoute("/solutions/ibm")({
     const { ibmData } = await import("@/data/solutions-clouds");
     return {
       seo: {
-        title: "IBM Cloud Security: Network & Posture Management (CSPM) | Onam",
+        title: "IBM Cloud Security: Network & Posture (CSPM) | Onam",
         description: ibmData.metaDescription ?? ibmData.sub,
         path: "/solutions/ibm",
         image: "/og/solutions-ibm.png",

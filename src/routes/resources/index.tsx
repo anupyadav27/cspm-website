@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { BLOG_POSTS } from "@/data/blog-posts";
-import { ArrowRight, Cloud, ShieldCheck, Layers, BadgeCheck, BookOpen, Library } from "@/components/site/icons";
+import { ArrowRight, Cloud, ShieldCheck, BadgeCheck, BookOpen, Library } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
 import { ResourceSignup } from "@/components/site/ResourceSignup";
 import { Backdrop } from "@/components/site/system";
@@ -75,18 +75,6 @@ const categories: Category[] = [
     ],
   },
   {
-    title: "Onam Security architecture",
-    desc: "How Onam Security scans, stores, and secures your data.",
-    color: "#17703A",
-    bg: "#E7F2EA",
-    Icon: Layers,
-    links: [
-      { label: "Platform Overview", to: "/docs/architecture/overview" },
-      { label: "Scanning Engine", to: "/docs/architecture/scanning" },
-      { label: "Data Security", to: "/docs/architecture/data-security" },
-    ],
-  },
-  {
     title: "Compliance & Trust",
     desc: "Framework coverage and our security posture.",
     color: "#8A5A00",
@@ -103,10 +91,8 @@ const LIBRARY: { title: string; items: { label: string; href: string; internal?:
   {
     title: "Technical whitepapers",
     items: [
-      { label: "The full library (all four)", href: "/whitepapers/Onam-Whitepaper-Library.pdf" },
       { label: "How Onam finds the attack path", href: "/whitepapers/wp1-attack-path-methodology.pdf" },
       { label: "Cloud risk in dollars (FAIR)", href: "/whitepapers/wp2-risk-quantification.pdf" },
-      { label: "One graph, one data model", href: "/whitepapers/wp3-architecture.pdf" },
       { label: "Compliance, mapped once", href: "/whitepapers/wp5-compliance.pdf" },
     ],
   },

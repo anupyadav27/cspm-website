@@ -348,7 +348,8 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between gap-4 px-4 md:px-8 xl:px-0">
-        <Logo />
+        {/* min-h-11: a 44 px hit area inside the 64 px bar; the mark itself is unchanged. */}
+        <Logo className="min-h-11" />
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center">

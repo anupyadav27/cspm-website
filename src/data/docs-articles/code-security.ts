@@ -195,9 +195,9 @@ An SBOM view shows total components, vulnerable packages, total CVEs and license
     title: "Static analysis (SAST)",
     breadcrumb: "Code Security / SAST",
     body: `
-Application code is scanned by Onam's own static analysis engine. It reads each file into a syntax tree and runs three kinds of rules, all written and maintained by Onam, then grades every result by how much its rule can prove. No third-party rule packs are used.
+Application code is scanned by Onam's own static analysis engine. It reads each file into a syntax tree and runs data-flow, code-structure and pattern rules, all written and maintained by Onam, then grades every result by how much its rule can prove. No third-party rule packs are used.
 
-![Three kinds of rule, two kinds of result](/diagrams/code-sec-sast-tiers.svg)
+![Kinds of rule and kinds of result](/diagrams/code-sec-sast-tiers.svg)
 
 ## Languages
 
@@ -221,7 +221,7 @@ The same scan also checks files that are not application code: GitHub Actions wo
 
 Rust and other languages not listed here are not analysed today. PHP, Kotlin, Swift and Scala were added in November 2026.
 
-## The three kinds of rule
+## Kinds of rule
 
 1. **Data-flow rules** — follow untrusted input (a request parameter, a header, a file) to a dangerous call (a query, a shell, a file path, an outbound request), and stay quiet when the value passes through a sanitiser first. They follow the value **across functions and files** within the repository, so input that enters in one function and reaches the dangerous call in another is traced. Data-flow rules exist for Python, JavaScript/TypeScript, Java, C#, Go, Ruby, PHP, Kotlin, Swift and Scala.
 2. **Code-structure rules** — match the shape of the code in its syntax tree rather than its text: a security setting switched off, a weak algorithm, a call that is unsafe whatever its input. Because they understand the code, comments and strings do not trigger them.
@@ -268,7 +268,7 @@ Before scanning, the clone is pruned of \`node_modules\`, \`vendor\`, build outp
 Static analysis moved from the open-source Semgrep engine, with community rule packs, to Onam's own engine and Onam's own rules. Onam's engine has been the default for every language since 25 October 2026. Rule names did not change: existing findings keep the rule name they had. The first scan of each repository after the switch can still show a different number of findings from the scan before it:
 
 - **Some findings disappear.** The old community rule packs are switched off, so results that only those packs produced are gone.
-- **Some findings are new.** 145 new Onam rules, including rules for secrets, GitHub Actions workflows, Terraform, npm config and HTML templates, find things the old setup did not.
+- **Some findings are new.** New Onam rules, including rules for secrets, GitHub Actions workflows, Terraform, npm config and HTML templates, find things the old setup did not.
 - **A few findings change severity or list.** A result can move between security issue and hotspot when Onam's engine can prove more, or less, than the old one.
 
 Nothing you need to do: each scan already produces a fresh list, so there is no old status to carry over. Compare the first scan after the switch against the one before it, not against the trend line.

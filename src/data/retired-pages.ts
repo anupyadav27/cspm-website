@@ -50,6 +50,18 @@ export const RETIRED_PAGES: Record<string, string> = {
   "/onam-ai/architecture": "/agentic-soc",
   "/docs/operations/architecture": "/agentic-soc",
   // end phase 4
+  // copy-rule pass (Release 2, 14 Dec 2026, owner decisions 2 and 3): architecture pages removed,
+  // each 301s in one hop to the page that now carries the customer-facing content.
+  "/docs/architecture/overview": "/platform",
+  "/docs/architecture/scanning": "/platform/agentless",
+  "/docs/architecture/data-security": "/trust",
+  "/whitepapers/wp3-architecture.html": "/platform",
+  "/whitepapers/wp3-architecture.pdf": "/platform",
+  // The one-PDF library bundled the architecture paper; the separate papers stay.
+  "/whitepapers/Onam-Whitepaper-Library.pdf": "/whitepapers",
+  "/resources/blog/agentless-cloud-security-architecture": "/learn/agentless-cloud-security",
+  // The /blog/<slug> alias, so its trailing-slash form also lands in one hop.
+  "/blog/agentless-cloud-security-architecture": "/learn/agentless-cloud-security",
 };
 
 /** Whole retired sections: any path under the prefix goes to the target. */

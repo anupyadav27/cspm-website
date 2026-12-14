@@ -38,7 +38,7 @@ const ogImage = (slug: string) => (OG_CARDS.has(slug) ? `/og/learn-${slug}.png` 
 /** The closing call to action, matched to the explainer's product. */
 const PRODUCT_CTA: Record<LearnProduct, { line: string; to: string; label: string; demo: string }> = {
   security: {
-    line: "Connect a read-only role for posture scanning. Your first findings arrive with the first scan — across seven clouds and your SaaS platforms.",
+    line: "Connect a read-only role for posture scanning. Your first findings arrive with the first scan, across every major cloud and the SaaS apps you run.",
     to: "/platform",
     label: "Explore Onam Security",
     demo: "security",
