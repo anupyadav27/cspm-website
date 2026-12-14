@@ -177,9 +177,17 @@ function isRedirectOnly(rel: string): boolean {
   return /throw redirect\(/.test(src) && !/component:/.test(src);
 }
 
+/** A route that sets robots "noindex" (e.g. /start-free/thanks) must not be in the sitemap:
+ *  Search Console flags "Submitted URL marked noindex" (alert seen 14 Dec 2026). */
+function isNoindex(rel: string): boolean {
+  const src = readFileSync(join(routesDir, rel), "utf8");
+  return /name:\s*"robots",\s*content:\s*"[^"]*noindex/.test(src);
+}
+
 function fileToPath(rel: string): string | null {
   if (rel === "__root.tsx" || rel.includes("$") || rel.includes("[.]")) return null;
   if (REDIRECT_ONLY_ROUTES.has(rel.replaceAll("\\", "/")) || isRedirectOnly(rel)) return null;
+  if (isNoindex(rel)) return null;
   let p = rel.slice(0, -".tsx".length).replaceAll("\\", "/").replaceAll(".", "/");
   if (p === "index") return "/";
   if (p.endsWith("/index")) p = p.slice(0, -"/index".length);
