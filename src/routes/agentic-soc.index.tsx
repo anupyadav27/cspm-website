@@ -227,7 +227,7 @@ function Hero() {
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
-                  className="text-brand-on-dark hover:text-white hover:underline"
+                  className="-my-3 inline-flex min-h-11 items-center text-brand-on-dark hover:text-white hover:underline"
                 >
                   {n.label}
                 </a>
@@ -505,10 +505,10 @@ function ControlSection() {
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <BrandButton to="/agentic-soc/approvals" variant="secondary">
+            <BrandButton to="/agentic-soc/approvals" variant="secondary" className="min-h-11">
               Approvals and governance <ArrowRight className="h-4 w-4" />
             </BrandButton>
-            <BrandButton to="/agentic-soc/availability" variant="secondary">
+            <BrandButton to="/agentic-soc/availability" variant="secondary" className="min-h-11">
               <Eye className="h-4 w-4" /> What works today
             </BrandButton>
           </div>
@@ -524,8 +524,8 @@ function FaqSection() {
       <div className="max-w-3xl divide-y divide-line rounded-sm border border-line bg-white">
         {FAQS.map((f) => (
           <details key={f.q} className="group p-5">
-            <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
-              <span className="flex items-center justify-between gap-4">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-ink marker:hidden">
+              <span className="flex w-full items-center justify-between gap-4">
                 {f.q}
                 <span className="text-caption transition group-open:rotate-45" aria-hidden="true">
                   +

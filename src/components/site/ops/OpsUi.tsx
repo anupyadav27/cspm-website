@@ -61,13 +61,12 @@ export function IllustrativeFrame({
   );
 }
 
-/** An AI reply's avatar: the agent field mark (never the Onam logo, owner rule 12 Dec 2026). `label` names the agent. */
-function AgentDot({ color, label }: { color: string; label: string }) {
+/** An AI reply's avatar: the agent field mark (never the Onam logo, owner rule 12 Dec 2026). The reply names the agent. */
+function AgentDot({ color }: { color: string; label?: string }) {
   return (
     <span
       className="grid h-6 w-6 shrink-0 place-items-center rounded-sm text-white"
       style={{ backgroundColor: color }}
-      title={label}
       aria-hidden
     >
       <AgentMark className="h-4 w-4" strokeWidth={1.75} />

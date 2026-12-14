@@ -187,7 +187,7 @@ function LearnPage() {
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
-              <Link to="/learn" className="inline-flex min-h-6 items-center hover:text-brand">Learn</Link>
+              <Link to="/learn" className="-my-2.5 inline-flex min-h-11 items-center hover:text-brand">Learn</Link>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden />
               <span className="text-ink">{article.term}</span>
             </nav>
@@ -211,7 +211,7 @@ function LearnPage() {
                   <Link
                     to="/company/team/$slug"
                     params={{ slug: author.slug }}
-                    className="inline-flex min-h-6 items-center font-medium text-ink hover:text-brand"
+                    className="-my-2.5 inline-flex min-h-11 items-center font-medium text-ink hover:text-brand"
                   >
                     By {author.name}, {author.role}
                   </Link>
@@ -258,7 +258,7 @@ function LearnPage() {
             </h3>
             <div className="flex flex-wrap gap-x-6 gap-y-1">
               {relatedDeeper.map((r) => (
-                <a key={r.href} href={r.href} className="ledger-link inline-flex min-h-8 items-center text-sm">
+                <a key={r.href} href={r.href} className="ledger-link inline-flex min-h-11 items-center text-sm">
                   {r.label}
                 </a>
               ))}

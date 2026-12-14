@@ -149,10 +149,8 @@ function StatusLedger() {
       <dl>
         {SUMMARY.map(({ label, items }) => (
           <div key={label} className="border-b border-line px-5 py-4">
-            <div>
-              <dt className="text-sm font-semibold text-ink">{label}</dt>
-              <dd className="mt-0.5 text-sm text-body">{items}</dd>
-            </div>
+            <dt className="text-sm font-semibold text-ink">{label}</dt>
+            <dd className="mt-0.5 text-sm text-body">{items}</dd>
           </div>
         ))}
       </dl>

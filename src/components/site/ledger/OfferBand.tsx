@@ -136,7 +136,7 @@ export function OfferBand({
         </div>
         {tertiary && (
           <p className="mt-5">
-            <OfferLinkEl link={tertiary} className="ledger-link inline-flex min-h-8 items-center text-base font-semibold">
+            <OfferLinkEl link={tertiary} className="ledger-link inline-flex min-h-11 items-center text-base font-semibold">
               {tertiary.label} &gt;
             </OfferLinkEl>
           </p>
