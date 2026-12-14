@@ -1,9 +1,11 @@
-import { AppWindow, ArrowDown, ArrowRight, Bot, Cloud, FileCode2, Play, Shield, ShieldHalf } from "@/components/site/icons";
+import { ArrowRight, Play, Shield, ShieldHalf } from "@/components/site/icons";
 import { BrandButton } from "@/components/site/BrandButton";
 import { Backdrop } from "@/components/site/system";
 import { CLOUDS } from "@/lib/product-facts";
 import { cn } from "@/lib/utils";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { FREE_UNITS } from "@/data/pricing";
+import { HeroDemoCard } from "@/components/site/home/HeroDemoCard";
 
 /**
  * Homepage top: the hero and the Onam Security spotlight (the priced attack path, used
@@ -12,56 +14,32 @@ import { AI_PRODUCT } from "@/data/ai-product";
  */
 
 /* ============================ HERO ============================
- * Owner decision 17 Nov 2026: Onam is Onam Security — cloud, SaaS and code security —
- * with Onam AI, the AI security analyst. Estate, FinOps and DRM are retired.
- *
- * Dark and single-column on purpose. The layered platform picture (PlatformLayers) sits
- * directly under it and IS the hero visual.
- *
- * Colours are the brand's dark theme, already checked against #16191A for WCAG AA
- * (blue_lt #7CC7C4 5.86:1, sub_dk #85898A 8.52:1).
+ * Two products (owner, 11 Dec 2026): Onam Security (finds and ranks; fixes by prompt) and Onam Agentic SOC (the AI SOC
+ * that fixes, with your approval; live, owner ruling 12 Dec 2026). The hero visual is the demo card (HeroDemoCard).
+ * Colours are the Field Ledger night tokens in styles.css, contrast-checked there.
  */
-/** What Onam sells, in the order of src/data/pricing.ts, plus Onam AI. */
-const HERO_LINES = [
-  { label: "Cloud security", Icon: Cloud, color: "#084A50" },
-  { label: "SaaS security", Icon: AppWindow, color: "#084A50" },
-  { label: "Code security", Icon: FileCode2, color: "#084A50" },
-  { label: AI_PRODUCT, Icon: Bot, color: "#084A50" },
-];
-
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-night">
       <Backdrop tone="night" color="#084A50" pattern="grid" />
 
-      {/* Phase 2 (SPEC 1.3, 5.2): below 640 the buttons come straight after the H1 and the H1 is 34 px, so the CTA
-          block ends above the consent strip on a 375 x 667 first visit. Layout only; the words do not change. */}
-      <div className="relative max-w-5xl mx-auto flex flex-col items-center px-6 pt-8 sm:pt-14 md:pt-20 pb-28 md:pb-36 text-center animate-slide-up">
-        <ul className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-on-night-muted">
-          {HERO_LINES.map(({ label, Icon, color }) => (
-            <li key={label} className="inline-flex items-center gap-1.5">
-              <Icon className="w-[18px] h-[18px]" style={{ color: `color-mix(in srgb, ${color} 55%, #FFFFFF)` }} />
-              {label}
-            </li>
-          ))}
-        </ul>
-
-        {/* Conversion audit F6 (27 Nov 2026): the H1 says the outcome, not the product list, and
-            makes no claim that needs a number. */}
-        <h1 className="mt-6 font-display font-semibold text-white text-h1-sm leading-[1.08] sm:text-5xl md:text-6xl lg:text-6xl tracking-tight md:leading-[1.02] text-balance">
-          Find what's exposed in your cloud and{" "}
-          <span className="text-brand-on-dark">fix the risks that matter first.</span>
+      {/* Release 2 phase 3: the round-2 hero, re-tokened (BRAND-IDENTITY-DIRECTION.md section 8). H1 is one
+          sentence (the single-sentence draft in section 8, for mkt-editor and aud-claims). Below 640 the buttons
+          come straight after the H1 so the CTA block ends above the consent strip (phase 2 SPEC 5.2). The demo card
+          and caption end at least 24 px above the fold at 1440 x 900 (round-2 fix list item 3). */}
+      <div className="relative mx-auto flex max-w-[1248px] flex-col items-center px-4 pt-6 sm:px-6 pb-24 text-center sm:pt-8 md:pb-32">
+        <p className="text-sm font-medium text-on-night-muted">{HERO_EYEBROW}</p>
+        <h1 className="mt-3 max-w-[60rem] font-display font-semibold text-on-night text-h1-sm leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
+          Security agents work each finding to a verified fix,{" "}
+          <span className="text-brand-on-dark">with your approval.</span>
         </h1>
 
-        <p className="order-3 mt-6 text-base sm:order-none sm:text-lg text-on-night-muted leading-relaxed max-w-[45rem] mx-auto text-pretty">
-          {/* 720 px, not 672: at 672 the metric-matched fallback wraps to 4 lines and the text face to 3, a 0.22 CLS
-              shift at 1440 when the font swaps in (phase 2 round 2, C10). At 720 both wrap to 3. */}
-          For teams on AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud or IBM Cloud. Onam ranks
-          what an attacker could actually use and shows the fix. {AI_PRODUCT}, your AI security analyst, answers
-          questions about your findings.
+        <p className="order-3 mt-4 max-w-[52rem] text-base leading-relaxed text-on-night-muted text-pretty sm:order-none sm:text-lg">
+          Onam Security finds and ranks risk across your cloud, SaaS and code. {AI_PRODUCT} routes each finding to its
+          owner, raises the ticket and carries out the fix once you approve it.
         </p>
 
-        <div className="order-2 mt-6 sm:order-none sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="order-2 mt-6 flex flex-wrap items-center justify-center gap-3 sm:order-none">
           <BrandButton to="/start-free" search={{ from: "/" }} size="lg">
             Start free <ArrowRight className="w-4 h-4" />
           </BrandButton>
@@ -69,23 +47,23 @@ export function Hero() {
             Book a demo
           </BrandButton>
         </div>
-        <p className="order-4 mt-4 sm:order-none text-sm text-on-night-muted">
-          Free for up to 25 units, with read-only scanning. No card.{" "}
-          <a href="/pricing" className="font-semibold text-white underline underline-offset-4 hover:decoration-2">
+        <p className="order-4 mt-3 text-sm text-on-night-muted sm:order-none">
+          Free for up to {FREE_UNITS} units, with read-only scanning. No card.{" "}
+          <a href="/pricing" className="font-semibold text-on-night underline underline-offset-4 hover:decoration-2">
             See pricing
-          </a>{" "}
-          ·{" "}
-          <a
-            href="#platform"
-            className="inline-flex min-h-6 items-center gap-1 font-semibold text-white underline-offset-4 hover:underline"
-          >
-            How it fits together <ArrowDown className="w-3.5 h-3.5" />
           </a>
         </p>
+
+        <div className="order-5 mt-8 w-full sm:order-none">
+          <HeroDemoCard />
+        </div>
       </div>
     </section>
   );
 }
+
+/** The category line over the H1 (keeps "agentic SOC" next to the H1 for search, plan 03 section 4). */
+const HERO_EYEBROW = "Cloud, SaaS and code security, with an agentic SOC";
 
 /* ============================ SECURITY SPOTLIGHT ============================
  * Security is still the biggest product, so it gets the first deep section — and the

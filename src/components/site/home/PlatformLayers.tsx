@@ -76,7 +76,7 @@ function AgentMark() {
  *
  * Facts: false-positive flagging has no cleared fact (limits.yaml soc_false_positive_flagging), so it is
  * not shown; routing and Jira/ServiceNow tickets are live (soc_routing_to_owner, soc_jira_servicenow_tickets).
- * Earlier note (threat-engine): AI review only labels likely false positives (secops_fix routers/triage.py);
+ * Earlier note (threat-engine): AI review triage lives in secops_fix routers/triage.py (not claimed here);
  * Jira / ServiceNow tickets carry fix steps, commands and the AI fix prompt (bff/_ticket_content.py);
  * the VS Code step uses the customer's own coding agent and the ticketing system's MCP server.
  * Example rows only: no counts, no customer data. Estate, FinOps and DRM are retired.
@@ -479,7 +479,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
         />
         <span className="truncate">
           <b className="font-semibold text-ink">{AI_PRODUCT}:</b>{" "}
-          {still ? "Done. The real threats are handed to you." : `${STEPS[step].doing}…`}
+          {still ? "Done. What needs a person is handed over." : `${STEPS[step].doing}…`}
         </span>
       </p>
     </div>
@@ -566,8 +566,8 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
         </section>
         <section>
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <p className="text-sm font-semibold text-ink">Hands you the real threats</p>
-            <span className="text-xs text-caption">True positives only</span>
+            <p className="text-sm font-semibold text-ink">Hands you what needs a person</p>
+            <span className="text-xs text-caption">Ranked by real risk</span>
           </div>
           <Handover step={step} still={still} />
         </section>
