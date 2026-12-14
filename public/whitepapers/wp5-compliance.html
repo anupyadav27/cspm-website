@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How Onam evaluates a control once and reports it against every framework you track, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
+<meta name="description" content="How Onam evaluates a control once and reports it against the frameworks your auditors ask for, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Onam Security">
 <meta property="og:title" content="Compliance, mapped once">
-<meta property="og:description" content="How Onam evaluates a control once and reports it against every framework you track, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
+<meta property="og:description" content="How Onam evaluates a control once and reports it against the frameworks your auditors ask for, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
 <meta property="og:url" content="https://www.onamsecurity.com/whitepapers/wp5-compliance.html">
 <meta property="og:image" content="https://www.onamsecurity.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compliance, mapped once">
-<meta name="twitter:description" content="How Onam evaluates a control once and reports it against every framework you track, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
+<meta name="twitter:description" content="How Onam evaluates a control once and reports it against the frameworks your auditors ask for, and reads each gap alongside the attack paths it sits on. Onam Security technical whitepaper 05.">
 <meta name="twitter:image" content="https://www.onamsecurity.com/og-image.png">
 <link rel="canonical" href="https://www.onamsecurity.com/whitepapers/wp5-compliance.html">
 <title>Compliance, mapped once</title><style>
@@ -85,12 +85,12 @@ strong{color:var(--navy2)}
 <div class="page cover"><div class="mark">ONAM SECURITY</div>
 <div class="kicker">TECHNICAL WHITEPAPER &middot; 05</div>
 <h1>Compliance, mapped once</h1>
-<div class="sub">How Onam evaluates a control once and reports it against every framework you track, and reads each gap alongside the attack paths it sits on.</div>
+<div class="sub">How Onam evaluates a control once and reports it against the frameworks your auditors ask for, and reads each gap alongside the attack paths it sits on.</div>
 <div class="chips"><span class="chip">One rule → many controls</span><span class="chip">Rules as code</span><span class="chip">Major frameworks</span><span class="chip">Evidence per control</span><span class="chip">Gap → attack path</span></div>
 <div class="foot"><span>onamsecurity.com</span><span>One graph &middot; risk in business terms &middot; continuous evaluation</span></div></div>
 <div id="pages" data-run="ONAM &middot; COMPLIANCE, MAPPED ONCE"></div>
 <div id="flow" hidden>
-<section class="nav" data-break="after"><div class="cap">THE ARGUMENT, IN ORDER</div><div class="map"><a class="maprow" href="#s00"><span class="mn">00</span><span class="mt">Executive summary</span><span class="ml">Evaluate the control once.</span></a><a class="maprow" href="#s01"><span class="mn">01</span><span class="mt">One finding, many controls</span><span class="ml">Frameworks disagree about wording far more than they disagree about controls.</span></a><a class="maprow" href="#s02"><span class="mn">02</span><span class="mt">Rules as code — why coverage extends itself</span><span class="ml">A new rule extends every framework it maps to, and a new framework inherits every rule already written.</span></a><a class="maprow" href="#s03"><span class="mn">03</span><span class="mt">Frameworks supported</span><span class="ml">Coverage here means continuous evaluation, not an audit export generated the week before.</span></a><a class="maprow" href="#s04"><span class="mn">04</span><span class="mt">Compliance meets the attack path</span><span class="ml">Control failures of equal audit weight are not equal risk.</span></a><a class="maprow" href="#s05"><span class="mn">05</span><span class="mt">What framework count does and does not prove</span><span class="ml">A large framework number proves breadth of mapping.</span></a><a class="maprow" href="#s06"><span class="mn">06</span><span class="mt">Summary</span><span class="ml">Fix the condition once; every framework that maps to it updates itself.</span></a></div></section>
+<section class="nav" data-break="after"><div class="cap">THE ARGUMENT, IN ORDER</div><div class="map"><a class="maprow" href="#s00"><span class="mn">00</span><span class="mt">Executive summary</span><span class="ml">Evaluate the control once.</span></a><a class="maprow" href="#s01"><span class="mn">01</span><span class="mt">One finding, many controls</span><span class="ml">Frameworks disagree about wording far more than they disagree about controls.</span></a><a class="maprow" href="#s02"><span class="mn">02</span><span class="mt">Rules as code: why coverage extends itself</span><span class="ml">A new rule extends every framework it maps to, and a new framework inherits every rule already written.</span></a><a class="maprow" href="#s03"><span class="mn">03</span><span class="mt">Frameworks supported</span><span class="ml">Coverage here means continuous evaluation, not an audit export generated the week before.</span></a><a class="maprow" href="#s04"><span class="mn">04</span><span class="mt">Compliance meets the attack path</span><span class="ml">Control failures of equal audit weight are not equal risk.</span></a><a class="maprow" href="#s05"><span class="mn">05</span><span class="mt">What framework count does and does not prove</span><span class="ml">A large framework number proves breadth of mapping.</span></a><a class="maprow" href="#s06"><span class="mn">06</span><span class="mt">Summary</span><span class="ml">Fix the condition once; every framework that maps to it updates itself.</span></a></div></section>
 <h2 id="s00" data-sec="00" data-title="Executive summary"><span class="n">00</span>Executive summary</h2>
 <p class="lead">Evaluate the control once. Report it against every framework.</p>
 <p>Compliance work is mostly duplication: the same control, re-checked and re-evidenced for PCI, then SOC 2, then ISO, then a customer questionnaire. Onam removes the duplication by decoupling the check from the framework. Rules are evaluated once as code; a single finding maps to many controls across many frameworks at once.</p>
@@ -104,7 +104,7 @@ strong{color:var(--navy2)}
 <p class="lead">A new rule extends every framework it maps to, and a new framework inherits every rule already written.</p>
 <p>Onam&#x27;s rules are versioned YAML the platform loads and evaluates; nothing is hardcoded. This is what makes framework coverage compound rather than accumulate by hand. When a new rule is added, it automatically extends every framework whose controls it maps to. When a new framework is onboarded, its controls map to existing rule IDs — no new checks to write.</p>
 <ol>
-<li><strong>Add a rule.</strong> A new YAML rule ships; every mapped framework gains coverage for the condition it checks.</li>
+<li><strong>Add a rule.</strong> A new YAML rule ships; each mapped framework gains coverage for the condition it checks.</li>
 <li><strong>Add a framework.</strong> A new framework&#x27;s controls map to existing rule IDs; coverage appears without new detection code.</li>
 <li><strong>Add a rule of your own.</strong> A rule written for an internal standard joins the same library, and its framework mappings decide which reports it appears in.</li>
 </ol>
@@ -128,7 +128,7 @@ strong{color:var(--navy2)}
 <h2 id="s06" data-sec="06" data-title="Summary"><span class="n">06</span>Summary</h2>
 <p class="lead">Fix the condition once; every framework that maps to it updates itself.</p>
 <ul>
-<li>One evaluated condition maps to many controls across every framework you track: fix once, update everywhere.</li>
+<li>One evaluated condition maps to many controls across the frameworks your auditors ask for: fix once, update everywhere.</li>
 <li>Rules-as-code means coverage extends automatically when either a rule or a framework is added.</li>
 <li>A control gap that sits on an attack path is not the same as one that reaches nothing — and the risk view raises the finding behind it.</li>
 <li>Framework count is a coverage feature. The architecture that produces the mapping is the differentiator.</li>

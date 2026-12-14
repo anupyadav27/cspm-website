@@ -212,7 +212,7 @@ const CLIPS: Clip[] = [
     key: "compliance",
     label: "Compliance",
     icon: CheckSquare,
-    title: "Every framework, scored live",
+    title: "Your frameworks, scored live",
     sub: "CIS · NIST · SOC 2 · PCI · HIPAA · ISO — every failing control mapped to a resource",
     nav: "compliance",
     page: {

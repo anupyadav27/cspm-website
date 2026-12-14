@@ -512,7 +512,7 @@ function PriceCalculator() {
 /* -------------------------------------------------------------- page data */
 
 const cloudCommon = [
-  "Every capability across every major cloud: posture (CSPM, KSPM), identity (CIEM), data (DSPM)",
+  "Posture (CSPM, KSPM), identity (CIEM) and data (DSPM) on every major cloud",
   "Every compliance framework Onam maps, with evidence per control",
   "CIEM and identity attack paths",
   "Threat detection mapped to MITRE ATT&CK",

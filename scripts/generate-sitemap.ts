@@ -380,7 +380,7 @@ ${LEARN_ARTICLES.map((a) => `- [${a.question}](${SITE_URL}/learn/${a.slug}): ${a
 
 - [How Onam finds the paths that matter](${SITE_URL}/whitepapers/wp1-attack-path-methodology.html): the attack-path method end to end — cloud inventory to a confirmed, MITRE-mapped, scored path. Demo-tenant examples are illustrations, not customer results.
 - [Cloud risk in business terms](${SITE_URL}/whitepapers/wp2-risk-quantification.html): how Onam puts a FAIR-style loss estimate on each finding, with every input shown. An estimate, not a prediction of breach.
-- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against every mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
+- [Compliance, mapped once](${SITE_URL}/whitepapers/wp5-compliance.html): one control evaluation reported against each mapped framework, with each gap read alongside the attack paths it sits on, and evidence per control for your auditor.
 - All whitepapers: ${SITE_URL}/whitepapers
 
 ## Illustrative scenarios (NOT customer results)

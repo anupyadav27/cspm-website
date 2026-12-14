@@ -62,7 +62,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
       {
         title: "Asset Inventory",
         href: "/platform/inventory",
-        desc: "Every cloud service you run, one list",
+        desc: "The cloud services you run, one list",
       },
     ],
   },

@@ -99,7 +99,7 @@ export const SCENARIOS: Scenario[] = [
     challenge:
       "Cross-tenant risk is correlated by hand across six consoles. One blind spot in a shared component can breach many customers at once.",
     brings:
-      "One graph across every tenant. A shared operator role surfaces as the choke point for the most cross-tenant paths — verified across identity, network, data, workload and threat evidence, and MITRE-mapped.",
+      "One graph across every tenant. A shared operator role surfaces as the choke point for the most cross-tenant paths, verified across identity, network, data, workload and threat evidence, and MITRE-mapped.",
     advantage:
       "Scope that one operator role and the largest block of cross-tenant paths collapses together — measured, not guessed.",
     differentiator:

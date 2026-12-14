@@ -54,6 +54,8 @@ export const RETIRED_PAGES: Record<string, string> = {
   // The one-PDF library bundled the architecture paper; the separate papers stay.
   "/whitepapers/Onam-Whitepaper-Library.pdf": "/whitepapers",
   "/resources/blog/agentless-cloud-security-architecture": "/learn/agentless-cloud-security",
+  // The /blog/<slug> alias, so its trailing-slash form also lands in one hop.
+  "/blog/agentless-cloud-security-architecture": "/learn/agentless-cloud-security",
 };
 
 /** Whole retired sections: any path under the prefix goes to the target. */
@@ -72,4 +74,17 @@ export function retiredTarget(path: string): string | undefined {
   if (RETIRED_PAGES[p]) return RETIRED_PAGES[p];
   for (const [prefix, target] of RETIRED_PREFIXES) if (p.startsWith(prefix)) return target;
   return undefined;
+}
+
+/**
+ * The 301 Location for a request to a retired address, or undefined (phase 4, 14 Dec 2026).
+ * Runs in src/server.ts before the router, so "/onam-ai/" goes straight to "/agentic-soc" in one hop
+ * instead of the router's trailing-slash 307 first. The query string is kept.
+ */
+export function retiredRedirectLocation(pathname: string, search = ""): string | undefined {
+  const target = retiredTarget(pathname);
+  if (!target) return undefined;
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (target === clean && pathname === clean) return undefined;
+  return target + search;
 }

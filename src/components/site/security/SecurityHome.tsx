@@ -122,7 +122,7 @@ export function OutcomeStrip() {
   // Copy rule (owner, 13 Dec 2026): capability tiles, no counts.
   const items = [
     { value: "Every cloud", label: "AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud, Kubernetes" },
-    { value: "Every service", label: "the cloud services you run, discovered automatically" },
+    { value: "Your services", label: "the cloud services you run, discovered automatically" },
     { value: "Every scan", label: "posture, identity and threat checks re-run" },
     { value: "Per control", label: "audit evidence for major compliance frameworks" },
   ];
@@ -1136,7 +1136,7 @@ export function StatsSection() {
   // Copy rule (owner, 13 Dec 2026): no counts. The tiles name what is covered instead.
   const stats = [
     { v: "Every cloud", label: "AWS to IBM Cloud", sub: "AWS · Azure · GCP · OCI · Alibaba Cloud · IBM Cloud · Kubernetes", accent: "#084A50" },
-    { v: "Every service", label: "Discovered automatically", sub: "The cloud services your teams actually run, listed in every connected account", accent: "#B42318" },
+    { v: "Your services", label: "Discovered automatically", sub: "The cloud services your teams actually run, listed in every connected account", accent: "#B42318" },
     { v: "Every scan", label: "Posture, identity and threat checks", sub: "A continuously updated library across posture, network, data, code and identity", accent: "#17703A" },
     { v: "Per control", label: "Audit evidence", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#8A5A00" },
     { v: "One graph", label: "Findings linked", sub: "Posture, identity, data, workloads, threats, code and compliance together", accent: "#084A50" },

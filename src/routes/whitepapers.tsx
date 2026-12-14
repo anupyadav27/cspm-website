@@ -76,7 +76,7 @@ const papers: Paper[] = [
     n: "03",
     title: "Compliance, mapped once",
     pill: "Framework mapping",
-    desc: "How Onam evaluates a control once and reports it against every framework you track — and reads each gap alongside the attack paths it sits on.",
+    desc: "How Onam evaluates a control once and reports it against the frameworks your auditors ask for, and reads each gap alongside the attack paths it sits on.",
     points: [
       "One control evaluation, many framework projections",
       "Many compliance frameworks over a single control set",

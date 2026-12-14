@@ -92,7 +92,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Connect through read-only roles",
         body: "Onam discovers each connected account's resources across the cloud services you run, with region and account recorded. Posture scanning uses read-only IAM roles, service principals or service accounts.",
-        proof: "Every cloud service you run",
+        proof: "The cloud services you run",
         icon: Plug,
       },
       {

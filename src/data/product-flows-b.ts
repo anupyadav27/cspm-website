@@ -828,12 +828,12 @@ export const flowsB: Record<string, FlowData> = {
       name: "Onam Discovery",
       sub: "The inventory every check reads from",
       steps: [
-        "Find every resource",
+        "Find your resources",
         "Normalise into one model",
         "Map relationships",
         "Refresh every scan",
       ],
-      footer: "Every cloud service you run",
+      footer: "The cloud services you run",
     },
     visual: {
       kind: "hub",

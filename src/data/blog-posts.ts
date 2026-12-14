@@ -5,6 +5,8 @@ export type BlogPost = {
   title: string;
   /** Optional <title> for search results (aim for 60 characters or fewer, no suffix added). The H1 keeps `title`. */
   seoTitle?: string;
+  /** Optional meta description (160 characters or fewer). Without it the :::answer block, else the excerpt, is used. */
+  seoDescription?: string;
   category: string;
   /** Topic tags. Related posts are picked by category first, then shared tags. */
   tags?: string[];
@@ -1229,7 +1231,7 @@ Package names, tiers and commands above come from the MCP project's own pages an
   {
     slug: "snowflake-security-posture-checklist",
     title: "Snowflake security posture checklist: the settings to check",
-    seoTitle: "Snowflake Security Posture Checklist, With SQL Checks",
+    seoTitle: "Snowflake Security Checklist: Posture Settings, SQL Checks",
     category: "SaaS Security",
     tags: ["saas-security","sspm","snowflake","mfa","checklist"],
     excerpt: "The Snowflake security settings that matter, each with the SQL to check it and the fix: MFA, authentication and network policies, ACCOUNTADMIN, service users, shares.",
@@ -2126,6 +2128,7 @@ Every vendor statement above was read on the vendor's own page on 28 November 20
   {
     slug: "aws-security-hub-what-would-onam-add",
     title: "I already have AWS Security Hub. What would Onam add?",
+    seoDescription: "Keep Security Hub. Onam adds OCI, Alibaba Cloud and IBM Cloud posture, in-cluster Kubernetes, SaaS apps, your source code and AI workloads, in one place.",
     category: "CSPM",
     tags: ["cspm","aws","security-hub","multicloud"],
     excerpt: "Keep Security Hub. What it already does (exposure findings, attack path graph, unused access, Azure and Google Cloud CSPM), per AWS's own docs, and the lanes Onam adds.",
@@ -2154,7 +2157,7 @@ So "Security Hub is AWS-only" is no longer true. If your estate is AWS, Azure an
 
 In the places the Security Hub pages we read do not describe:
 
-1. **Clouds beyond AWS, Azure and Google Cloud.** Onam's posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, with OCI, Alibaba Cloud and IBM Cloud checked as fully as the others.
+1. **Clouds beyond AWS, Azure and Google Cloud.** Onam's posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Not every rule definition is a working check yet.
 2. **Inside your Kubernetes clusters.** Onam reads cluster workloads, RBAC and exposure, with posture checks written for Kubernetes. Shadow-admin detection covers Kubernetes \`bind\`, \`escalate\` and \`impersonate\`, as well as AWS, Azure and Google Cloud.
 3. **SaaS.** Onam runs posture checks on the SaaS apps your business runs on, including M365, SharePoint, Google Workspace, GitHub, GitLab, Bitbucket Cloud, Snowflake, Dynamics 365 and Okta. It also links one person's accounts across Google Workspace, Microsoft 365/Entra, AWS, Azure, Google Cloud, Kubernetes and OCI, so you can see who is admin in several places at once.
 4. **Your source code.** Onam scans the languages your teams write in, with code rules it wrote itself. A code finding links to the cloud workload or image built from it, with the method and confidence shown. AWS sells Lambda code scanning as a Security Hub add-on ([Pricing](https://aws.amazon.com/security-hub/pricing/)). Compare the two on scope, not on name.

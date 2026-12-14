@@ -743,9 +743,9 @@ export const sectionsB: Record<string, ProductSections> = {
     stepsHeading: "From read-only enumeration to a resource graph",
     steps: [
       {
-        title: "Find every resource",
+        title: "Find your resources",
         body: "Discovery finds resources across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes using read-only credentials.",
-        proof: "Every cloud service you run",
+        proof: "The cloud services you run",
         icon: ScanSearch,
       },
       {

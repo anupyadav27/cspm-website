@@ -136,7 +136,7 @@ Data-sensitivity multipliers remain tenant-overridable: restricted ×3.0, confid
 
 ## June 2026
 
-A major platform release: new security engines for attack paths, CDR, risk quantification and code security, unified findings, and a complete overhaul of the posture snapshot and data pipeline.
+A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and faster, more complete posture results.
 
 ### New engine: Attack Path Analysis
 
@@ -154,7 +154,7 @@ The Attack Path engine replaced the retired threat-v1 engine with a ground-up re
 
 ### New engine: CDR — Cloud Detection & Response
 
-Layered behavioral threat detection running as an independent continuous pipeline, outside the main scan DAG. (Renamed **Behavioral Analysis** in July 2026.)
+Layered behavioral threat detection that runs continuously, between scheduled scans. (Renamed **Behavioral Analysis** in July 2026.)
 
 **What's new:**
 
@@ -201,7 +201,7 @@ The Technology Engine was significantly expanded.
 **What's new:**
 
 - **A much larger detection rule set** for self-hosted technology: databases, Linux/OS, network devices, web servers, virtualization, containers, DevOps, SaaS platforms, and data platforms
-- Sub-engines now running independently: tech-discovery, tech-inventory, tech-check, tech-ciem
+- Technology discovery, inventory, checks and identity analysis now run independently, so one slow step no longer delays the others
 - CIEM behavioral analysis integrated via the tech-ciem sub-engine
 - Runtime technology inventory correlated with CVE data for version-aware vulnerability detection
 - Supported technologies include Java, Python, Node.js, Go, Ruby, PHP, .NET, Nginx, Apache, Redis, PostgreSQL, MySQL, MongoDB, Elasticsearch, Kafka, and RabbitMQ
@@ -253,7 +253,7 @@ All findings tables now carry 6 mandatory scope columns. Findings tables without
 
 - **Attack path**: fixed duplicate node naming in the attack path graph causing display errors in the path visualizer
 - **Compliance**: fixed stuck scans caused by a rule-control-mapping data gap; failing controls that were previously invisible are now visible
-- **AI Security**: fixed Bedrock API error handling; AI findings now flowing to \`security_findings\`
+- **AI Security**: fixed Bedrock API error handling; AI findings now appear alongside every other finding
 - **Network Security**: fixed INSERT-only path for network findings — now upserts with \`last_seen_at\` tracking
 - **Narrative engine**: fixed infinite scan poll loop; fixed the discoveries-to-DI database migration; silenced rule-control-mapping noise
 
