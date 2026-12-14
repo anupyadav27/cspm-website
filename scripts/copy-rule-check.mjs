@@ -33,9 +33,7 @@ const reportPath = args.includes("--report") ? args[args.indexOf("--report") + 1
 const checkAll = args.includes("--all");
 
 /** Routes owned by another Release 2 phase until it merges (see the file comment). */
-const PENDING_OWNERS = [
-  { re: /^\/$/, owner: "phase 3 (home)" },
-];
+const PENDING_OWNERS = [];
 
 /** Route-level exceptions: a field on a route that is legal text, not marketing copy. */
 const ROUTE_ALLOW = [
