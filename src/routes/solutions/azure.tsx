@@ -10,7 +10,7 @@ export const Route = createFileRoute("/solutions/azure")({
     const { azureData } = await import("@/data/solutions-clouds");
     return {
       seo: {
-        title: "Azure CSPM: Cloud Security Posture Management for Azure | Onam",
+        title: "Azure CSPM: Cloud Security Posture Management | Onam",
         description: azureData.metaDescription ?? azureData.sub,
         path: "/solutions/azure",
         image: "/og/solutions-azure.png",

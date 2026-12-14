@@ -1,6 +1,5 @@
 import { Landmark, FileCheck2, ShieldAlert, Lock, FileSearch, ScrollText, Radar, Boxes, ClipboardList, GitPullRequest, CalendarCheck } from "@/components/site/icons";
 import type { IndustrySolutionData } from "@/components/site/IndustrySolutionTemplate";
-import { CLOUDS, CSPM_POSTURE_RULES, FRAMEWORKS, fmt } from "@/lib/product-facts";
 
 export const financialData: IndustrySolutionData = {
   breadcrumb: "Solutions · Financial Services",
@@ -10,10 +9,10 @@ export const financialData: IndustrySolutionData = {
     "Cloud security for financial services: banks, fintechs, insurers and asset managers get a continuous, auditable evidence trail across every cloud account.",
   sub: "Banks, NBFCs, fintechs, insurers and asset managers have to show auditors evidence for each control. Onam keeps that evidence per control and refreshes it on every scan, across every cloud account, so preparing for the next regulatory exam means exporting a report instead of collecting screenshots.",
   stats: [
-    { value: String(FRAMEWORKS), label: "frameworks mapped" },
+    { value: "PCI DSS + RBI", label: "frameworks mapped, with SOC 2 and ISO 27001" },
     { value: "Per control", label: "evidence collection" },
-    { value: fmt(CSPM_POSTURE_RULES), label: "posture rule definitions" },
-    { value: String(CLOUDS), label: "clouds supported" },
+    { value: "Every scan", label: "evidence refreshed" },
+    { value: "Every major cloud", label: "AWS, Azure, Google Cloud, OCI, Alibaba, IBM, Kubernetes" },
   ],
   useCases: [
     {
@@ -62,7 +61,7 @@ export const financialData: IndustrySolutionData = {
     },
     {
       q: "Which frameworks does Onam map for financial services?",
-      a: `PCI DSS, SOC 2, ISO 27001:2022, GDPR, NIST 800-53, and the RBI frameworks for banks and NBFCs, among the ${FRAMEWORKS} frameworks Onam maps. Each gets a score from the latest findings, evidence per control and PDF or CSV export.`,
+      a: "PCI DSS, SOC 2, ISO 27001:2022, GDPR, NIST 800-53, and the RBI frameworks for banks and NBFCs, among the compliance frameworks Onam maps. Each gets a score from the latest findings, evidence per control and PDF or CSV export.",
     },
     {
       q: "How is our data segregated from other Onam customers?",
@@ -79,10 +78,10 @@ export const healthcareData: IndustrySolutionData = {
     "Healthcare cloud security and HIPAA compliance: continuous visibility into every PHI-adjacent cloud control for health systems, payers and digital health.",
   sub: "HIPAA asks you to safeguard electronic PHI wherever it lives, and in the cloud that means configuration: encryption, access and exposure on every store that may hold it. Onam gives health systems, payers and digital health companies visibility into those controls, re-checked on every scan.",
   stats: [
-    { value: String(FRAMEWORKS), label: "frameworks mapped" },
+    { value: "HIPAA", label: "with NIST 800-53, SOC 2 and ISO 27001 mapped" },
     { value: "Every scan", label: "PHI posture re-checked" },
     { value: "Per control", label: "HIPAA evidence" },
-    { value: String(CLOUDS), label: "clouds supported" },
+    { value: "Every major cloud", label: "AWS, Azure, Google Cloud, OCI, Alibaba, IBM, Kubernetes" },
   ],
   useCases: [
     {
@@ -165,7 +164,7 @@ export const governmentData: IndustrySolutionData = {
     { value: "FedRAMP", label: "Moderate and High mapped" },
     { value: "Rev 5", label: "NIST 800-53 control catalog" },
     { value: "Per control", label: "timestamped evidence" },
-    { value: String(CLOUDS), label: "clouds supported" },
+    { value: "Every major cloud", label: "accounts in your boundary" },
   ],
   useCases: [
     {
@@ -215,7 +214,7 @@ export const governmentData: IndustrySolutionData = {
     { title: "Built for continuous monitoring", body: "Control status re-checked on every scan, with a score and trend per framework and evidence exportable on demand." },
     { title: "From framework to the failing resource", body: "Drill down from a framework to a control to the resources that fail it, with each finding's remediation guidance, so the people who own the fix see exactly what to change." },
     { title: "Findings per account", body: "Compliance status is available per connected cloud account, so you can report on the accounts that make up a system's authorization boundary." },
-    { title: "Hosted in the region you choose", body: "Onam is hosted in a customer-chosen region (US, Europe, India or others) to meet your compliance requirements." },
+    { title: "Read-only access, role-based inside Onam", body: "Posture scanning connects through read-only cloud roles, and role-based access inside Onam controls who sees and exports evidence for each system." },
   ],
   faqs: [
     {
@@ -247,8 +246,8 @@ export const governmentData: IndustrySolutionData = {
       a: "Connect the cloud accounts that make up the system. Compliance status is available per account, and you can drill from a framework down to the controls and resources inside those accounts.",
     },
     {
-      q: "Where is Onam hosted?",
-      a: "In a region you choose (US, Europe, India or other regions) to meet your compliance requirements. Posture scanning connects through read-only cloud roles; snapshot-based workload scanning, if you enable it, runs inside your own account.",
+      q: "How does Onam access the accounts in my boundary?",
+      a: "Data residency is agreed with you during onboarding. Posture scanning connects through read-only cloud roles; snapshot-based workload scanning, if you enable it, runs inside your own account.",
     },
   ],
 };

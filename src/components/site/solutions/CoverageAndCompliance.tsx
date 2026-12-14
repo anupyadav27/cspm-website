@@ -12,7 +12,6 @@ import { SecretMark,
   Layers,
   type LucideIcon,
 } from "@/components/site/icons";
-import { FRAMEWORKS, fmt } from "@/lib/product-facts";
 import { CLOUD_SERVICE_ICONS } from "@/data/cloud-service-icons";
 
 /**
@@ -167,11 +166,11 @@ export function FrameworkWall({
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">{heading}</h2>
           <p className="mt-4 text-base leading-relaxed text-body">{lead}</p>
           <div className="mt-8 rounded-sm bg-night p-6 text-white">
-            <div className="font-display text-4xl font-semibold leading-none">{fmt(FRAMEWORKS)}</div>
-            <div className="mt-2 text-base font-semibold">compliance frameworks in Onam</div>
+            <div className="font-display text-4xl font-semibold leading-none">Per control</div>
+            <div className="mt-2 text-base font-semibold">evidence for the frameworks your auditors ask for</div>
             <div className="mt-4 flex flex-wrap gap-2 text-sm">
-              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">119 with automated checks</span>
-              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">25 attestation-only</span>
+              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">Automated checks</span>
+              <span className="rounded-sm bg-white/10 px-3 py-1 ring-1 ring-white/15">Attestation where a check cannot prove it</span>
             </div>
             <Link
               to="/platform/compliance"

@@ -1,4 +1,3 @@
-import { RULE_CATALOG_TOTAL, SERVICES, SAAS_PLATFORMS, ENGINES, fmt } from "@/lib/product-facts";
 /**
  * Comparison pages — /compare/onam-vs-*
  *
@@ -84,8 +83,8 @@ export type VendorQuotes = {
 /** The seven questions. Identical on every page — they are criteria, not claims. */
 export const QUESTIONS: { q: string; onam: string }[] = [
   {
-    q: "How many clouds get first-class treatment?",
-    onam: `Posture rules cover seven clouds through one rule engine: AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. ${fmt(RULE_CATALOG_TOTAL)} posture rule definitions across ${fmt(SERVICES)} cloud services: the all-cloud totals, not a per-cloud figure, and definitions rather than working checks. Depth is not identical everywhere: unused-permission analysis runs on AWS, Azure and Google Cloud, and the deepest identity analysis is on AWS. Ask any vendor for the per-cloud breakdown rather than the headline number.`,
+    q: "Which clouds get first-class treatment?",
+    onam: "Posture checks cover every major cloud through one rule engine: AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, across the cloud services your teams actually run. Depth is not identical everywhere: unused-permission analysis runs on AWS, Azure and Google Cloud, and the deepest identity analysis is on AWS. Ask any vendor how deep each cloud goes rather than for a headline number.",
   },
   {
     q: "Is the analysis cross-cloud, or per-cloud silos side by side?",
@@ -105,11 +104,11 @@ export const QUESTIONS: { q: string; onam: string }[] = [
   },
   {
     q: "Is compliance evidence continuous or point-in-time?",
-    onam: "Findings are mapped to 144 compliance frameworks (119 with automated checks, 25 attestation-only) and the scores are recomputed from the latest findings on every scan, with evidence per control, a trend per framework and PDF, CSV or Excel export for your auditor.",
+    onam: "Findings are mapped to the compliance frameworks your auditors ask for (CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS, HIPAA), with automated checks where a cloud API can prove a control and attestation where it cannot, and the scores are recomputed from the latest findings on every scan, with evidence per control, a trend per framework and PDF, CSV or Excel export for your auditor.",
   },
   {
     q: "Does coverage span code to runtime?",
-    onam: `Code Security (SAST, secrets, IaC, dependencies and DAST), posture, attack paths, identity (CIEM), data, containers and Kubernetes, SaaS posture across ${SAAS_PLATFORMS} platforms, and cloud detection and response: ${ENGINES} engines on one platform. Code findings link to the cloud workload or container image built from them.`,
+    onam: "Code Security (SAST, secrets, IaC, dependencies and DAST), posture, attack paths, identity (CIEM), data, containers and Kubernetes, SaaS posture for Microsoft 365, Google Workspace, GitHub, Snowflake, Okta and the other SaaS apps your business runs on, and cloud detection and response, all on one platform. Code findings link to the cloud workload or container image built from them.",
   },
 ];
 
