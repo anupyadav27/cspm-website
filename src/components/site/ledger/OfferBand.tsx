@@ -150,7 +150,7 @@ export function OfferBand({
               <OfferLinkEl
                 key={r.to + r.label}
                 link={r}
-                className="inline-flex min-h-8 items-center text-ink underline decoration-line-strong decoration-1 underline-offset-[3px] hover:text-brand hover:decoration-2"
+                className="-my-1.5 inline-flex min-h-11 items-center text-ink underline decoration-line-strong decoration-1 underline-offset-[3px] hover:text-brand hover:decoration-2"
               >
                 {r.label}
               </OfferLinkEl>
