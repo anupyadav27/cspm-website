@@ -113,7 +113,6 @@ function Article() {
   const { post } = Route.useLoaderData();
   const { answer, rest: body } = splitAnswer(post.body ?? fallbackBody(post));
   const related = relatedPosts(post);
-  const ctaFrom = `/resources/blog/${post.slug}`;
   const author = getAuthor(post.author);
   const reviewer = post.reviewedBy ? getAuthor(post.reviewedBy) : undefined;
 
@@ -191,14 +190,14 @@ function Article() {
         </section>
 
         <section className="order-3 w-full max-w-3xl mx-auto px-6 pt-8 pb-8 sm:order-none sm:pb-0">
-          {/* Ruled note (SPEC 9.2, decision 1): the audit scan folds into Start free, so the button became a
-              Start free text link; the sentence is unchanged. */}
+          {/* Ruled note (SPEC 9.2): a text link, not a button. The sentence offers the audit scan, so the link goes
+              to /audit-scan (go-live SEO fix, 14 Dec 2026: text and link agree). */}
           <div className="border-y border-line py-4">
             <p className="text-sm text-body">
               <span className="font-semibold text-ink">Would rather we looked for you?</span>{" "}
               We run a free one-time audit scan of one cloud account and go through the results with you. No charge, no commitment.{" "}
-              <Link to="/start-free" search={{ from: ctaFrom } as never} className="ledger-link font-semibold">
-                Start free
+              <Link to="/audit-scan" className="ledger-link font-semibold">
+                Book the free audit scan
               </Link>
             </p>
           </div>

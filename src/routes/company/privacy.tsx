@@ -111,9 +111,8 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Your rights",
     body: (
       <>
-        {/* TODO(owner): add the grievance officer's name and contact required under India's Digital Personal Data
-            Protection Act, 2023. Left blank on purpose: the address must come from the owner, not be invented. */}
-        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
+        <p>Depending on your jurisdiction, you may have the right to access, correct, delete, port, or restrict processing of your personal data. To exercise any of these rights, email <a href="mailto:privacy@onamsecurity.com" className="ledger-link font-semibold">privacy@onamsecurity.com</a>. We will respond within the timelines required by applicable law.</p>
+        <p>Grievance Officer: under India's Digital Personal Data Protection Act, 2023, you can raise a grievance about how we process your personal data with our Grievance Officer at <a href="mailto:privacy@onamsecurity.com" className="ledger-link font-semibold">privacy@onamsecurity.com</a>. We will acknowledge and resolve grievances within the timelines the Act sets.</p>
       </>
     ),
   },
@@ -135,7 +134,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Questions about this policy or your data can be sent to{" "}
-        <a href="mailto:hello@onamsecurity.com" className="ledger-link font-semibold">hello@onamsecurity.com</a>.
+        <a href="mailto:privacy@onamsecurity.com" className="ledger-link font-semibold">privacy@onamsecurity.com</a>.
       </p>
     ),
   },
