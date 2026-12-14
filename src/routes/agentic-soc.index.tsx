@@ -147,7 +147,7 @@ function AgenticSocPage() {
 }
 
 /** AI product teal, lightened to read as text on the night band. */
-// --soc-accent is only set by a background option under review (styles.css, html[data-bg]); unset, this is today's colour.
+// --soc-accent comes from the site background (styles.css, [data-band="soc-hero"]); the fallback is the plain night band's colour.
 const ON_NIGHT = "var(--soc-accent, color-mix(in srgb, #084A50 50%, #FFFFFF))";
 
 function Hero() {

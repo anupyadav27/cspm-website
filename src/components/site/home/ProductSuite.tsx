@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, BookOpen, Check } from "@/components/site/icons";
 import { cn } from "@/lib/utils";
 import {
@@ -161,27 +161,14 @@ export function ProductSuite() {
   );
 }
 
-/**
- * Two layouts for the suite panel, under owner review (14 Dec 2026: "the panel is large but the pictures are small"):
- *   1 (default) image-led: a compact header, then the picture across the full card width, then the capabilities.
- *   2 split: text about 40%, the picture about 60% flush to the card edge at its own shape, with callouts pinned to
- *     it; the capabilities run below. Split from 1280 px; stacked (text, then the full-width picture) below that.
- * ?suite=2 shows layout 2 (review only). Both keep the whole picture (no crop or zoom) and its provenance line.
- */
-type SuiteLayout = 1 | 2;
-function useSuiteLayout(): SuiteLayout {
-  const [layout, setLayout] = useState<SuiteLayout>(1);
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("suite") === "2") setLayout(2);
-  }, []);
-  return layout;
-}
-
 const imgSize = (src: string) =>
   src.endsWith(".svg") ? { width: 640, height: 420 } : { width: 1440, height: 714 };
 
+/**
+ * Image-led panel (owner decision 14 Dec 2026): a compact header, then the picture across the full card width, then
+ * the capabilities. The whole picture shows (no crop or zoom) with its provenance line.
+ */
 function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
-  const layout = useSuiteLayout();
   // Security has five engine groups; the panel shows each group's first entries and
   // the product page carries the full list.
   const groups = p.groups.map((g) => ({
@@ -194,42 +181,21 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
       id={`panel-${p.key}`}
       aria-labelledby={`tab-${p.key}`}
       hidden={hidden}
-      data-suite-layout={layout}
       className="mt-6 rounded-sm border border-line bg-surface overflow-hidden"
     >
-      {layout === 1 ? (
-        <>
-          <div className="grid gap-6 p-6 sm:p-10 sm:pb-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-            <PanelIntro p={p} />
-            <div className="min-w-0 lg:justify-self-end">
-              <PanelActions p={p} className="lg:justify-end" />
-            </div>
-          </div>
-          <div className="border-y border-line bg-white px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8">
-            <PanelPicture p={p} />
-          </div>
-          <div className="p-6 sm:p-10">
-            <PanelGroups p={p} groups={groups} wide />
-            <PanelAgent p={p} />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="grid xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="min-w-0 p-6 sm:p-10">
-              <PanelIntro p={p} />
-              <PanelAgent p={p} />
-              <PanelActions p={p} className="mt-8" />
-            </div>
-            <div className="min-w-0 self-start border-t border-line bg-white xl:border-t-0 xl:border-l">
-              <PanelPicture p={p} callouts flush />
-            </div>
-          </div>
-          <div className="border-t border-line p-6 sm:p-10">
-            <PanelGroups p={p} groups={groups} wide />
-          </div>
-        </>
-      )}
+      <div className="grid gap-6 p-6 sm:p-10 sm:pb-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+        <PanelIntro p={p} />
+        <div className="min-w-0 lg:justify-self-end">
+          <PanelActions p={p} className="lg:justify-end" />
+        </div>
+      </div>
+      <div className="border-y border-line bg-white px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8">
+        <PanelPicture p={p} />
+      </div>
+      <div className="p-6 sm:p-10">
+        <PanelGroups p={p} groups={groups} />
+        <PanelAgent p={p} />
+      </div>
     </div>
   );
 }
@@ -289,24 +255,16 @@ function PanelAgent({ p }: { p: SuiteProduct }) {
   );
 }
 
-function PanelGroups({
-  p,
-  groups,
-  wide,
-}: {
-  p: SuiteProduct;
-  groups: SuiteProduct["groups"];
-  wide?: boolean;
-}) {
+function PanelGroups({ p, groups }: { p: SuiteProduct; groups: SuiteProduct["groups"] }) {
   return (
     <div
       className={cn(
         "grid gap-x-8 gap-y-6",
         groups.length > 2 ? "sm:grid-cols-2" : "",
-        wide && groups.length > 2 && "lg:grid-cols-3",
-        wide && groups.length >= 6 && "xl:grid-cols-6",
-        wide && groups.length === 5 && "xl:grid-cols-5",
-        wide && groups.length <= 2 && "lg:grid-cols-2",
+        groups.length > 2 && "lg:grid-cols-3",
+        groups.length >= 6 && "xl:grid-cols-6",
+        groups.length === 5 && "xl:grid-cols-5",
+        groups.length <= 2 && "lg:grid-cols-2",
       )}
     >
       {groups.map((g) => (
@@ -338,21 +296,12 @@ function PanelGroups({
 }
 
 /** The whole picture at its own shape (no crop or zoom), with its provenance line on a solid strip below it. */
-function PanelPicture({
-  p,
-  callouts,
-  flush,
-}: {
-  p: SuiteProduct;
-  callouts?: boolean;
-  flush?: boolean;
-}) {
+function PanelPicture({ p }: { p: SuiteProduct }) {
   const { width, height } = imgSize(p.image);
   const isCapture = !p.image.endsWith(".svg");
-  const pins = callouts ? (p.imageCallouts ?? []) : [];
   return (
     <figure className="m-0">
-      <div className={cn("relative", !flush && isCapture && "border border-b-0 border-line")}>
+      <div className={cn("relative", isCapture && "border border-b-0 border-line")}>
         <img
           src={p.image}
           srcSet={hidpiSrcSet(p.image)}
@@ -362,33 +311,7 @@ function PanelPicture({
           loading="lazy"
           className="block h-auto w-full"
         />
-        {/* Numbered markers sit on margins and gaps of the picture, so none hides data; the words are in the key. */}
-        {pins.map((c, i) => (
-          <span
-            key={c.label}
-            aria-hidden
-            className="pointer-events-none absolute grid h-5 w-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-sm bg-brand font-mono text-xs font-semibold text-white ring-2 ring-white"
-            style={{ left: `${c.x}%`, top: `${c.y}%` }}
-          >
-            {i + 1}
-          </span>
-        ))}
       </div>
-      {pins.length > 0 && (
-        <ol className="flex flex-wrap gap-2 border-t border-line bg-white px-4 py-3">
-          {pins.map((c, i) => (
-            <li
-              key={c.label}
-              className="flex items-center gap-2 rounded-sm border border-line bg-surface px-2 py-1 text-xs font-semibold text-ink"
-            >
-              <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand font-mono text-white">
-                {i + 1}
-              </span>
-              {c.label}
-            </li>
-          ))}
-        </ol>
-      )}
       <figcaption className="border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
         {p.imageLabel}
       </figcaption>

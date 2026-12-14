@@ -212,7 +212,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https
             to issue a 301 — redirect client-side, scoped to our hostnames only so the
@@ -223,12 +223,12 @@ function RootShell({ children }: { children: ReactNode }) {
               '(function(){var h=location.hostname;if((h==="onamsecurity.com"||h==="www.onamsecurity.com")&&(location.protocol!=="https:"||h==="onamsecurity.com"))location.replace("https://www.onamsecurity.com"+location.pathname+location.search+location.hash)})();',
           }}
         />
-        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a to g, e2 or e3, sets html[data-bg] for this tab,
-            ?bg=off clears it. With no option set nothing changes: every [data-bg] rule in styles.css is inert. */}
+        {/* Site backgrounds (direction E3, styles.css): a band's scene loads only once the band is near the viewport,
+            marked [data-bg-in]. Without IntersectionObserver every band is marked at once. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";var ok=/^([a-g]|e2|e3)$/;if(q==="off"){s.removeItem(k);q=null}else if(ok.test(q||"")){s.setItem(k,q)}else{q=s.getItem(k)}if(ok.test(q||""))document.documentElement.setAttribute("data-bg",q);if(q==="e3"&&"IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.setAttribute("data-bg-in","");io.unobserve(x.target)}})},{rootMargin:"600px 0px"});var seen=new WeakSet(),scan=function(){document.querySelectorAll("[data-band]").forEach(function(b){if(!seen.has(b)){seen.add(b);io.observe(b)}})};new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()}}catch(e){}})();',
+              '(function(){try{var io="IntersectionObserver"in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.setAttribute("data-bg-in","");io.unobserve(x.target)}})},{rootMargin:"600px 0px"}):null;var seen=new WeakSet(),scan=function(){document.querySelectorAll("[data-band]").forEach(function(b){if(!seen.has(b)){seen.add(b);if(io)io.observe(b);else b.setAttribute("data-bg-in","")}})};new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()}catch(e){}})();',
           }}
         />
         <HeadContent />
