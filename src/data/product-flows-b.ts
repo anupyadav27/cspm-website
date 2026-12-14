@@ -1,5 +1,4 @@
 import type { FlowData } from "./product-flows.types";
-import { SERVICES, fmt } from "@/lib/product-facts";
 
 /** Dataflow diagrams, batch b. See product-flows.types.ts for the rules. */
 export const flowsB: Record<string, FlowData> = {
@@ -27,7 +26,7 @@ export const flowsB: Record<string, FlowData> = {
         "Run its CIS benchmark",
         "Join to the graph",
       ],
-      footer: "34 CIS benchmarks, each for a named product",
+      footer: "CIS benchmarks, each for a named product",
     },
     visual: {
       kind: "bars",
@@ -86,9 +85,9 @@ export const flowsB: Record<string, FlowData> = {
       },
     ],
     footnote:
-      "Hosts the central engine cannot reach need a small scan agent. SaaS platforms are checked through their API with no agent.",
+      "Hosts Onam cannot reach need a small scan agent. SaaS platforms are checked through their API with no agent.",
     caption:
-      "How the Onam Technology Engine works: databases, operating systems, web servers, containers and virtualisation, network appliances, SaaS and DevOps platforms, and hosts reached through a small scan agent go into the engine. It connects over SQL, SSH or the product's API, identifies the product and version, runs the CIS benchmark written for that product and joins each finding to the identity, network and vulnerability graph. There are 34 such benchmarks. An example chart shows hardening gaps by technology family. The outputs are a runtime inventory, version currency, end-of-life detection, default configuration checks, shadow IT and a technology risk score that ranks internet-reachable workloads higher.",
+      "How the Onam Technology Engine works: databases, operating systems, web servers, containers and virtualisation, network appliances, SaaS and DevOps platforms, and hosts reached through a small scan agent go into the engine. It connects over SQL, SSH or the product's API, identifies the product and version, runs the CIS benchmark written for that product and joins each finding to the identity, network and vulnerability graph. An example chart shows hardening gaps by technology family. The outputs are a runtime inventory, version currency, end-of-life detection, default configuration checks, shadow IT and a technology risk score that ranks internet-reachable workloads higher.",
   },
 
   // saas-security: sub (platforms, 433 rules, six benchmarks), mechanism (read-only connectors, discovery, one queue, federation), whatYouGet, faqs (no CIS pack for GitHub, Bitbucket, Okta; read-only scopes).
@@ -114,7 +113,7 @@ export const flowsB: Record<string, FlowData> = {
         "Run CIS rules",
         "Join the identity graph",
       ],
-      footer: "433 CIS rules across six SaaS benchmarks",
+      footer: "CIS Benchmarks where the platform has one",
     },
     visual: {
       kind: "hub",
@@ -175,7 +174,7 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "GitHub, Bitbucket Cloud and Okta have posture checks but no CIS rule pack yet. Connectors never request write scopes or read message contents.",
     caption:
-      "How Onam SSPM works: Microsoft 365, Google Workspace, SharePoint, Dynamics 365, GitHub, GitLab, Bitbucket Cloud, Snowflake and Okta connect through read-only connectors. Onam enumerates users and admins, reads sharing and audit settings, runs 433 CIS rules across six SaaS benchmarks and joins the identity graph, so an Okta account that federates into the cloud is traced to the access it unlocks. An example tenant shows an admin without MFA, a public share link, audit log gaps and a stale guest. The outputs are a SaaS tenant inventory, MFA gaps, external sharing, audit-log checks, stale identities and a CIS score per platform, all in the same queue as cloud findings.",
+      "How Onam SSPM works: Microsoft 365, Google Workspace, SharePoint, Dynamics 365, GitHub, GitLab, Bitbucket Cloud, Snowflake and Okta connect through read-only connectors. Onam enumerates users and admins, reads sharing and audit settings, runs the CIS Benchmarks for SaaS and joins the identity graph, so an Okta account that federates into the cloud is traced to the access it unlocks. An example tenant shows an admin without MFA, a public share link, audit log gaps and a stale guest. The outputs are a SaaS tenant inventory, MFA gaps, external sharing, audit-log checks, stale identities and a CIS score per platform, all in the same queue as cloud findings.",
   },
 
   // cwpp: sub (four form factors, no agent), mechanism (discovery, snapshots, 219 rules, OS CIS, joined signals, pillar score), whatYouGet, faqs (schedule for deep scans).
@@ -205,7 +204,7 @@ export const flowsB: Record<string, FlowData> = {
         "Run workload posture rules",
         "Join vulnerabilities and exposure",
       ],
-      footer: "219 workload rules plus OS CIS benchmarks",
+      footer: "Workload posture rules plus OS CIS benchmarks",
     },
     visual: {
       kind: "hub",
@@ -266,7 +265,7 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "Deep snapshot scans run on a schedule you set, because they use snapshot capacity in your account.",
     caption:
-      "How Onam CWPP works: virtual machines, containers, serverless functions and managed hosts are discovered through read-only APIs, and volume snapshots taken inside your own account let Onam look inside them with no agent. Onam CWPP runs 219 workload posture rules plus operating-system CIS benchmarks and joins vulnerability and exposure data onto each workload. An example workload runs as root, has a vulnerable package, is internet-reachable and has an outdated runtime. The outputs are a workload inventory, a workload posture score, OS hardening results, packages and vulnerabilities, privileged workloads and serverless posture.",
+      "How Onam CWPP works: virtual machines, containers, serverless functions and managed hosts are discovered through read-only APIs, and volume snapshots taken inside your own account let Onam look inside them with no agent. Onam CWPP runs workload posture rules plus operating-system CIS benchmarks and joins vulnerability and exposure data onto each workload. An example workload runs as root, has a vulnerable package, is internet-reachable and has an outdated runtime. The outputs are a workload inventory, a workload posture score, OS hardening results, packages and vulnerabilities, privileged workloads and serverless posture.",
   },
 
   // agentless: sub (snapshots, native orchestration, data stays), mechanism (read-only role, scan worker, bucket relay, capacity manager, deletion and reconciler), whatYouGet, faqs (six clouds, point-in-time gap covered by CDR).
@@ -445,7 +444,7 @@ export const flowsB: Record<string, FlowData> = {
       "How Onam API Security works: API gateways on AWS, Azure, Google Cloud (API Gateway and Apigee), Oracle Cloud and Alibaba Cloud, plus Kubernetes Ingress and Gateway API objects, are read through read-only access. Onam inventories gateway-managed APIs, runs API posture rules, checks each gateway in context and names a fix for each finding. AWS API Gateway has the widest set of checks. An example shows an API reachable from the internet through a public gateway stage with no authentication and no throttling, whose backend points at a cloud metadata endpoint. The outputs are an API inventory, missing authentication, rate-limit gaps, WAF gaps, TLS gaps, and ageing keys and risky backends.",
   },
 
-  // database-security: sub (310 rules), mechanism (clouds, cloud posture, engine CIS, DSPM labels raise to critical, six-domain score), whatYouGet, faqs (control-plane only; engine checks need a read-only DB account).
+  // database-security: sub (posture rules), mechanism (clouds, cloud posture, engine CIS, DSPM labels raise to critical, six-domain score), whatYouGet, faqs (control-plane only; engine checks need a read-only DB account).
   "database-security": {
     heading: "From every database to the ones that matter most",
     intro:
@@ -475,7 +474,7 @@ export const flowsB: Record<string, FlowData> = {
         "Run engine CIS benchmarks",
         "Weight by DSPM labels",
       ],
-      footer: "310 storage and database posture rules",
+      footer: "Storage and database posture rules",
     },
     visual: {
       kind: "hub",
@@ -536,10 +535,10 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "Cloud posture comes from control-plane APIs. Engine-level CIS checks are optional and need a read-only database account you provide.",
     caption:
-      "How Onam Database Security works: databases on AWS, Azure, Google Cloud, Oracle Cloud, IBM Cloud, Alibaba Cloud and Kubernetes are discovered through read-only APIs, and self-hosted engines can be added with an optional read-only database account. Onam runs 310 storage and database posture rules, CIS benchmarks for the database engines, and weights each finding by the labels DSPM assigns. An example database that is public, unencrypted and labelled as holding PII is raised to critical. The outputs are a database inventory, encryption coverage, public exposure, snapshot exposure, backup and recovery, and privileged account review.",
+      "How Onam Database Security works: databases on AWS, Azure, Google Cloud, Oracle Cloud, IBM Cloud, Alibaba Cloud and Kubernetes are discovered through read-only APIs, and self-hosted engines can be added with an optional read-only database account. Onam runs storage and database posture rules, CIS benchmarks for the database engines, and weights each finding by the labels DSPM assigns. An example database that is public, unencrypted and labelled as holding PII is raised to critical. The outputs are a database inventory, encryption coverage, public exposure, snapshot exposure, backup and recovery, and privileged account review.",
   },
 
-  // encryption: sub (502 rules, who a key lets in), mechanism (key services, coverage analyzer, policy parsing, key-to-resource map, certificates, rotation, DSPM labels, drift), whatYouGet, faqs (metadata only, no decrypt).
+  // encryption: sub (key rules, who a key lets in), mechanism (key services, coverage analyzer, policy parsing, key-to-resource map, certificates, rotation, DSPM labels, drift), whatYouGet, faqs (metadata only, no decrypt).
   encryption: {
     heading: "From encrypted to who can actually decrypt",
     intro:
@@ -563,7 +562,7 @@ export const flowsB: Record<string, FlowData> = {
         "Map keys to resources",
         "Check rotation and expiry",
       ],
-      footer: "502 secrets and key-management rules",
+      footer: "Secrets and key-management rules",
     },
     visual: {
       kind: "hub",
@@ -624,7 +623,7 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "Onam reads key metadata and policy only. It never requests decrypt permission and never handles key material.",
     caption:
-      "How Onam Encryption works: keys, secrets and certificates from AWS KMS, Azure Key Vault, GCP Cloud KMS, OCI Vault, certificate services and secrets managers go into the engine, with DSPM labels showing which data is sensitive. Onam maps encryption coverage, parses key policies, maps each key to the resources that depend on it and checks rotation and expiry against 502 secrets and key-management rules. An example key has a wildcard principal, rotation switched off and is scheduled for deletion. The outputs are a coverage report, key policy reach, key blast radius, encryption drift, rotation compliance and certificate expiry warnings.",
+      "How Onam Encryption works: keys, secrets and certificates from AWS KMS, Azure Key Vault, GCP Cloud KMS, OCI Vault, certificate services and secrets managers go into the engine, with DSPM labels showing which data is sensitive. Onam maps encryption coverage, parses key policies, maps each key to the resources that depend on it and checks rotation and expiry against secrets and key-management rules. An example key has a wildcard principal, rotation switched off and is scheduled for deletion. The outputs are a coverage report, key policy reach, key blast radius, encryption drift, rotation compliance and certificate expiry warnings.",
   },
 
   // ai-assistant: sub (specialists query real findings), mechanism (orchestrator, tenant scope, citations, cross-domain, read-only), whatYouGet, faqs (human approval for fixes, says so when data does not support an answer).
@@ -827,14 +826,14 @@ export const flowsB: Record<string, FlowData> = {
     ],
     engine: {
       name: "Onam Discovery",
-      sub: "The inventory every engine reads from",
+      sub: "The inventory every check reads from",
       steps: [
-        "Enumerate every resource",
+        "Find every resource",
         "Normalise into one model",
         "Map relationships",
         "Refresh every scan",
       ],
-      footer: `${fmt(SERVICES)} services across seven clouds`,
+      footer: "Every cloud service you run",
     },
     visual: {
       kind: "hub",
@@ -895,15 +894,15 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "New resources appear at the next scan, not instantly. Discovery runs as the first stage of every scan.",
     caption:
-      `How Onam Discovery works: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes are enumerated with read-only roles, service principals or service accounts, covering ${fmt(SERVICES)} services. Onam normalises each resource into a shared model, maps the relationships between resources and refreshes the inventory on every scan. An example resource sits in a subnet, has an assumed role and an attached volume, and has no owner tag. The outputs are a unified inventory, a relationship graph that attack paths walk, untagged and orphaned resource reports, resource history, coverage reporting and access through the REST API.`,
+      `How Onam Discovery works: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes are enumerated with read-only roles, service principals or service accounts, covering the cloud services you run. Onam normalises each resource into a shared model, maps the relationships between resources and refreshes the inventory on every scan. An example resource sits in a subnet, has an assumed role and an attached volume, and has no owner tag. The outputs are a unified inventory, a relationship graph that attack paths walk, untagged and orphaned resource reports, resource history, coverage reporting and access through the REST API.`,
   },
 
   // cnapp: sub (seven pillars, one score), mechanism (0–100 pillars, fixed weights, risk band, rebalancing, trend, one findings model with context-raised severity and fix-by date), whatYouGet, faqs (CIEM is not a pillar).
   cnapp: {
-    heading: "From seven pillar scores to one posture score",
+    heading: "From pillar scores to one posture score",
     intro:
       "Onam scores posture, threat detection and identity, workloads, data, network, threat and code as separate pillars, then combines them into one score you can trend and drill into.",
-    stages: ["Your engines", "Score each pillar", "Combine with weights", "What you get"],
+    stages: ["Your findings", "Score each pillar", "Combine with weights", "What you get"],
     inputs: [
       { label: "Posture (CSPM)", icon: "ShieldCheck", hint: "Share of checks passing" },
       { label: "Threat detection and IAM", icon: "Radar", hint: "CDR" },
@@ -915,7 +914,7 @@ export const flowsB: Record<string, FlowData> = {
     ],
     engine: {
       name: "Onam CNAPP",
-      sub: "Seven pillars, one posture score",
+      sub: "Every pillar, one posture score",
       steps: [
         "Score each pillar 0–100",
         "Apply fixed weights",
@@ -983,6 +982,6 @@ export const flowsB: Record<string, FlowData> = {
     footnote:
       "A pillar with no data is left out and the other weights are rebalanced. CIEM feeds the attack path graph, not a pillar.",
     caption:
-      "How Onam CNAPP works: seven pillars, each scored by its own engine on a 0 to 100 scale, go in: posture from CSPM, threat detection with IAM posture from CDR, workloads from CWPP, data from DSPM, network, threat, and code from AppSec. Onam combines them with fixed weights, rebalances when a pillar has no data and assigns a risk band of low, medium, high or critical. An example chart shows pillar scores side by side. The outputs are one posture score with a risk band, the pillar scores, a trend over time, drill-down to findings, context-raised severity and a fix-by date on every finding.",
+      "How Onam CNAPP works: the pillars, each scored on a 0 to 100 scale from its own findings, go in: posture from CSPM, threat detection with IAM posture from CDR, workloads from CWPP, data from DSPM, network, threat, and code from AppSec. Onam combines them with fixed weights, rebalances when a pillar has no data and assigns a risk band of low, medium, high or critical. An example chart shows pillar scores side by side. The outputs are one posture score with a risk band, the pillar scores, a trend over time, drill-down to findings, context-raised severity and a fix-by date on every finding.",
   },
 };

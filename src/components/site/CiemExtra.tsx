@@ -190,8 +190,8 @@ export function CiemExtra() {
             </table>
           </ScrollRegion>
           <p className="mt-4 text-xs text-caption text-center">
-            Identity hygiene (MFA, key age, password policy, root usage) is covered on all seven
-            clouds through{" "}
+            Identity hygiene (MFA, key age, password policy, root usage) is covered on every major
+            cloud through{" "}
             <Link to="/platform/iam" className="text-brand hover:underline">
               IAM Security
             </Link>

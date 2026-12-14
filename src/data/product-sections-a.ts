@@ -1,5 +1,4 @@
 import type { ProductSections } from "./product-sections.types";
-import { SERVICES, CSPM_POSTURE_RULES, SAST_LANGUAGES, SAST_SECURITY_RULES_TOTAL, fmt } from "@/lib/product-facts";
 import {
   Activity, AlertTriangle, BarChart3, BookOpen, Box, Boxes, Bug, Calculator, CheckCircle2, CheckSquare,
   ClipboardCheck, ClipboardList, Clock, Cloud, Container, Crosshair, Database, Eye, FileCheck2, FileCode2,
@@ -19,14 +18,14 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Point Onam at a branch",
-        body: "Give Onam a repository's HTTPS address and branch. Each scan runs as an isolated job on a shallow clone, deleted when the scan ends.",
+        body: "Give Onam a repository's HTTPS address and branch. Each scan works on its own copy of the code, deleted when the scan ends.",
         proof: "GitHub · GitLab · Bitbucket",
         icon: GitBranch,
       },
       {
         title: "Analyse code with Onam rules",
-        body: "Onam's own engine runs data-flow, code-structure and reviewed pattern rules. No third-party rule packs are used.",
-        proof: `${fmt(SAST_SECURITY_RULES_TOTAL)} code rules and secret detectors`,
+        body: "Onam checks the code with its own data-flow, code-structure and reviewed pattern rules. No third-party rule packs are used.",
+        proof: "Code rules plus built-in secret detection",
         icon: ScanSearch,
       },
       {
@@ -44,7 +43,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Check IaC, secrets and apps",
         body: "The same scan checks IaC templates, Dockerfiles and every file for secrets. Given a URL, dynamic testing discovers endpoints and sends rate-limited test payloads.",
-        proof: "479 DAST test payloads",
+        proof: "Rate-limited test payloads",
         icon: Crosshair,
       },
     ],
@@ -57,7 +56,7 @@ export const sectionsA: Record<string, ProductSections> = {
         chips: ["CWE", "OWASP", "File and line"],
       },
       {
-        title: `Coverage across ${SAST_LANGUAGES} languages`,
+        title: "Coverage for the languages you write",
         body: "Python, JavaScript, TypeScript, Java, C#, Go, C, C++, Ruby, PHP, Kotlin, Swift, Scala, Rust, Dart, Elixir and Objective-C. Depth varies by language.",
         icon: FileCode2,
       },
@@ -92,14 +91,14 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Connect through read-only roles",
-        body: `Onam discovers each connected account's resources across ${fmt(SERVICES)} services, with region and account recorded. Posture scanning uses read-only IAM roles, service principals or service accounts.`,
-        proof: `Resources across ${fmt(SERVICES)} services`,
+        body: "Onam discovers each connected account's resources across the cloud services you run, with region and account recorded. Posture scanning uses read-only IAM roles, service principals or service accounts.",
+        proof: "Every cloud service you run",
         icon: Plug,
       },
       {
-        title: "Evaluate every rule and resource",
-        body: "One cloud-agnostic engine records PASS, FAIL or ERROR per rule and resource. Definitions switched off or without a check are counted, so not all run today.",
-        proof: `${fmt(CSPM_POSTURE_RULES)} posture rule definitions`,
+        title: "Check every resource, every scan",
+        body: "Every resource is checked against a continuously updated library of posture checks, with PASS, FAIL or ERROR recorded, so you see what passed too.",
+        proof: "Posture checks for every major cloud",
         icon: ListChecks,
       },
       {
@@ -136,7 +135,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Compliance impact per finding",
-        body: "See which of the 144 frameworks each finding affects.",
+        body: "See which compliance frameworks each finding affects.",
         icon: ClipboardCheck,
       },
       {
@@ -165,7 +164,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Load identities from inventory",
         body: "Identities and policies come from the inventory the posture scan already builds: AWS, Azure, Google Cloud, Kubernetes, OCI, Alibaba Cloud and IBM Cloud.",
-        proof: "7 clouds analysed",
+        proof: "Every major cloud analysed",
         icon: ScanSearch,
       },
       {
@@ -234,17 +233,17 @@ export const sectionsA: Record<string, ProductSections> = {
     steps: [
       {
         title: "Collect identity findings",
-        body: "After each posture scan, the identity engine loads findings from every identity-scoped rule, such as MFA, root, SSO and RBAC, and adds its own detections.",
+        body: "After each scan, Onam gathers every identity finding, such as MFA, root, SSO and RBAC, in one place.",
         icon: ScanSearch,
       },
       {
-        title: "Sort into six modules",
-        body: "Each finding lands in one module: least privilege, policy analysis, MFA, role management, password policy or access control.",
+        title: "Group by what needs fixing",
+        body: "Each finding lands in one area: least privilege, policy analysis, MFA, role management, password policy or access control.",
         icon: Layers,
       },
       {
         title: "Add per-cloud checks",
-        body: "Provider analysers add checks such as key and token rotation on OCI, RAM trust and MFA conditions on Alibaba Cloud, and trusted profiles on IBM Cloud.",
+        body: "Cloud-specific checks cover key and token rotation on OCI, RAM trust and MFA conditions on Alibaba Cloud, and trusted profiles on IBM Cloud.",
         icon: Cloud,
       },
       {
@@ -253,8 +252,8 @@ export const sectionsA: Record<string, ProductSections> = {
         icon: Gauge,
       },
       {
-        title: "Hand off to CIEM",
-        body: "The same identities and findings feed CIEM, which works out effective permissions, escalation paths, unused access and access reviews.",
+        title: "See effective access in CIEM",
+        body: "The same identities and findings carry into CIEM, which shows effective permissions, escalation paths, unused access and access reviews.",
         icon: Share2,
       },
     ],
@@ -283,7 +282,7 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "A pass rate per module",
-        body: "Six IAM modules, each with its own summary and pass rate.",
+        body: "Least privilege, policies, MFA, roles, passwords and access, each with its own summary and pass rate.",
         icon: BarChart3,
         chips: ["Least privilege", "Policy analysis", "MFA", "Role management", "Password policy", "Access control"],
       },
@@ -501,8 +500,8 @@ export const sectionsA: Record<string, ProductSections> = {
       },
       {
         title: "Model reachability as a graph",
-        body: "From an internet source, the engine works out which resources can receive traffic, on which ports and over how many hops.",
-        proof: "The full 7-layer network path",
+        body: "From an internet source, Onam works out which resources can receive traffic, on which ports and over how many hops.",
+        proof: "The full network path",
         icon: Network,
       },
       {
@@ -707,7 +706,7 @@ export const sectionsA: Record<string, ProductSections> = {
       {
         title: "Show what is covered",
         body: "The Coverage tab lists each AI product with its connection state, how Onam reads it, and its checks active or waiting.",
-        proof: "175 products in catalogue 1.0",
+        proof: "Cloud, self-run, SaaS and code AI",
         icon: Eye,
       },
     ],

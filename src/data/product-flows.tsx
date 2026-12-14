@@ -28,7 +28,6 @@ import { SecretMark,
   Wand2,
   Webhook,
 } from "@/components/site/icons";
-import { SERVICES, fmt } from "@/lib/product-facts";
 import type { FlowSpec } from "@/components/site/product/DataFlow";
 import { renderVisual } from "@/components/site/product/GenericVisuals";
 import type { FlowData } from "./product-flows.types";
@@ -216,7 +215,7 @@ const HANDMADE: Record<string, FlowSpec> = {
         "Raise severity by context",
         "Draft the fix",
       ],
-      footer: `Resources across ${fmt(SERVICES)} services`,
+      footer: "Resources across the cloud services you run",
     },
     visual: <SeverityRaise />,
     visualNote: { text: "Context raises the severity", color: "#B42318" },

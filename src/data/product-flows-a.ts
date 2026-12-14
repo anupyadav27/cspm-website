@@ -99,8 +99,8 @@ export const flowsA: Record<string, FlowData> = {
   iam: {
     heading: "From every identity setting to a hygiene score",
     intro:
-      "Onam checks each identity's configuration on every scan, in each connected cloud, and sorts what it finds into six modules with a score.",
-    stages: ["Your clouds", "Check every identity", "Sort into modules", "What you get"],
+      "Onam checks each identity's configuration on every scan, in each connected cloud, and groups what it finds into areas, each with a score.",
+    stages: ["Your clouds", "Check every identity", "Group what needs fixing", "What you get"],
     inputs: [
       { label: "AWS" },
       { label: "Microsoft Azure" },
@@ -113,12 +113,12 @@ export const flowsA: Record<string, FlowData> = {
     ],
     engine: {
       name: "Onam IAM Security",
-      sub: "The hygiene view of the identity engine",
+      sub: "Identity hygiene in every cloud",
       steps: [
-        "Load identity findings",
-        "Add its own detections",
-        "Sort into six modules",
-        "Score each module",
+        "Gather identity findings",
+        "Add identity-specific checks",
+        "Group by what needs fixing",
+        "Score each area",
       ],
       footer: "Same identities and findings as CIEM",
     },
@@ -180,7 +180,7 @@ export const flowsA: Record<string, FlowData> = {
     footnote:
       "IAM Security flags risky key settings; spotting a key being abused is the job of threat detection and CDR.",
     caption:
-      "How Onam IAM Security works: identities in AWS, Azure, Google Cloud, Kubernetes, Oracle Cloud, Alibaba Cloud and IBM Cloud, plus the identity-scoped findings of each posture scan, go into Onam IAM Security. It loads those findings, adds its own detections, sorts them into six modules and scores each module. The example shows one identity with no MFA, an old access key and a wildcard policy. The outputs are MFA coverage, key and credential age, root account usage, policy hygiene, trust settings and an Effective Access lookup. The same identities and findings feed CIEM.",
+      "How Onam IAM Security works: identities in AWS, Azure, Google Cloud, Kubernetes, Oracle Cloud, Alibaba Cloud and IBM Cloud, plus the identity-scoped findings of each posture scan, go into Onam IAM Security. It gathers those findings, adds identity-specific checks, groups them by what needs fixing and scores each area. The example shows one identity with no MFA, an old access key and a wildcard policy. The outputs are MFA coverage, key and credential age, root account usage, policy hygiene, trust settings and an Effective Access lookup. The same identities and findings feed CIEM.",
   },
 
   // cdr: sub, painPoint (leaked key, ordinary-looking calls), mechanism (audit log sources, levels 1–3, four
@@ -189,7 +189,7 @@ export const flowsA: Record<string, FlowData> = {
     heading: "From audit logs to attacker behaviour, with context",
     intro:
       "Onam reads the audit logs your clouds already produce, finds attacker behaviour in single events, sequences and baselines, and joins each detection to what that identity can reach.",
-    stages: ["Your audit logs", "Three detection levels", "Read the sequence", "What you get"],
+    stages: ["Your audit logs", "Detect at every level", "Read the sequence", "What you get"],
     inputs: [
       { label: "CloudTrail", icon: "ScrollText", hint: "AWS" },
       { label: "Activity Log", icon: "ScrollText", hint: "Azure" },
@@ -537,7 +537,7 @@ export const flowsA: Record<string, FlowData> = {
       "How Onam Security AI-SPM works: SageMaker and Bedrock knowledge bases on AWS, Azure OpenAI and Azure Machine Learning on Azure, Vertex AI on Google Cloud, self-hosted AI on Kubernetes, and the SBOMs Onam builds for your container images go into Onam Security AI-SPM. It inventories AI resources, builds an AI bill of materials, runs AI-native rules and links SageMaker notebooks, Bedrock knowledge bases and Azure AI services accounts to the identity they run as, read-only and with no agent. The example shows an Azure OpenAI account with public network access and key-based sign-in, in the AI inventory, and the execution identity it runs as. The outputs are an AI inventory, an AI bill of materials, configuration findings, self-hosted AI exposure, AI-to-data links and AI identity links.",
   },
 
-  // ai-spm-inventory: sub, stats (3 clouds, 175 catalogue products), mechanism (cloud roles, SBOM filter,
+  // ai-spm-inventory: sub, stats (managed AI clouds, catalogue), mechanism (cloud roles, SBOM filter,
   // cluster and SaaS AI, Coverage tab), faqs (not discovered yet, OpenAI only via AI-BOM). Claims audit 29 Nov 2026: no app grouping (S-17).
   "ai-spm-inventory": {
     heading: "From your accounts and images to one AI inventory",
@@ -1323,8 +1323,8 @@ export const flowsA: Record<string, FlowData> = {
       },
     ],
     footnote:
-      "144 compliance frameworks: 119 with automated checks, 25 attestation-only. Onam gives evidence for an audit; it does not certify.",
+      "Major compliance frameworks, automated where a check exists and attestation-only where it does not. Onam gives evidence for an audit; it does not certify.",
     caption:
-      "How Onam Compliance works: posture, threat-detection, vulnerability and technology findings, plus your own evidence for attestation-only frameworks, go into Onam Compliance. It maps findings to the controls they affect across 144 compliance frameworks, 119 with automated checks and 25 attestation-only, assesses each control, collects evidence per control and scores each framework from the latest findings. The example bars show scores for CIS AWS, SOC 2, ISO 27001, PCI DSS and HIPAA. The outputs are a 0 to 100% score per framework with a trend, control status, evidence per control, drill-down from framework to control to resource, PDF, CSV, Excel and JSON reports, and exceptions with justification and expiry. Onam gives evidence for an audit; it does not certify.",
+      "How Onam Compliance works: posture, threat-detection, vulnerability and technology findings, plus your own evidence for attestation-only frameworks, go into Onam Compliance. It maps findings to the controls they affect across the compliance frameworks your auditors ask for, automated where a check exists and attestation-only where it does not, assesses each control, collects evidence per control and scores each framework from the latest findings. The example bars show scores for CIS AWS, SOC 2, ISO 27001, PCI DSS and HIPAA. The outputs are a 0 to 100% score per framework with a trend, control status, evidence per control, drill-down from framework to control to resource, PDF, CSV, Excel and JSON reports, and exceptions with justification and expiry. Onam gives evidence for an audit; it does not certify.",
   },
 };

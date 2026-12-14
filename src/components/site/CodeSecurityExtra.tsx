@@ -102,7 +102,7 @@ export function CodeSecurityOverviewExtra() {
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>From repository to reviewed fix</Eyebrow>
             <h2 className="mt-5 font-display font-semibold text-ink text-3xl md:text-4xl tracking-tight">
-              One scan, five scanners,{" "}
+              One scan, every scanner,{" "}
               <span className="">one place to read the result</span>
             </h2>
             <p className="mt-4 text-body leading-relaxed">

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/platform/encryption")({
     seo({
       title: "Encryption & Key Management Security | Onam Security",
       description:
-        "Encryption and key management security: 502 secrets and KMS rules across AWS KMS, Azure Key Vault, GCP Cloud KMS and OCI Vault, including key rotation.",
+        "Encryption and key management security across AWS KMS, Azure Key Vault, GCP Cloud KMS and OCI Vault, including key rotation and who a key policy lets in.",
       path: "/platform/encryption",
     }),
   component: () => (
