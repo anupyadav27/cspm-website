@@ -953,7 +953,7 @@ export function PlatformLayers() {
                 type="button"
                 onClick={() => setStopped((v) => !v)}
                 aria-pressed={stopped}
-                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-xs font-medium text-body hover:bg-surface hover:text-ink"
+                className="-my-2.5 inline-flex min-h-11 shrink-0 items-center rounded-md px-2 text-xs font-medium text-body hover:bg-surface hover:text-ink"
               >
                 {stopped ? "Play animation" : "Pause animation"}
               </button>

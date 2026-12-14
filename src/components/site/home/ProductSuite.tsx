@@ -110,7 +110,8 @@ export function ProductSuite() {
                 id={`tab-${p.key}`}
                 aria-selected={on}
                 aria-controls={`panel-${p.key}`}
-                tabIndex={on ? 0 : -1}
+                // Both tabs are in the Tab order (qa-ui round 4: every control reachable by Tab); arrows still move.
+                tabIndex={0}
                 onClick={() => setActive(p.key)}
                 onKeyDown={(e) => {
                   // WAI-ARIA tabs: arrows move between tabs, Home/End jump to the ends.
@@ -201,13 +202,14 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
                 </div>
                 <ul
                   className={cn(
-                    "grid gap-2",
+                    // 44 px targets (WCAG 2.5.5 bar, qa-ui round 4): items grow to 44 px, the gap shrinks to keep the rhythm.
+                    "grid gap-0.5",
                     groups.length <= 2 && g.items.length > 3 && "sm:grid-cols-2",
                   )}
                 >
                   {g.items.map((m) => (
                     <li key={m.title + m.href}>
-                      <Link to={m.href} className="group flex items-start gap-2">
+                      <Link to={m.href} className="group flex min-h-11 items-start gap-2">
                         <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: p.color }} />
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink group-hover:text-brand transition">

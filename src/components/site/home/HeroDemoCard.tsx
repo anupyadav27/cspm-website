@@ -399,7 +399,7 @@ function Scene({
   return (
     <div className="flex h-[520px] flex-col overflow-hidden rounded-xs border border-night-line bg-night-2 text-left md:h-[520px] lg:h-[376px]">
       {/* Window bar */}
-      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-night-line pl-4 pr-1 lg:h-10">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-night-line pl-4 pr-1">
         <Tag tone="muted">{C.tag}</Tag>
         {controls}
       </div>
@@ -487,10 +487,13 @@ function AnimatedCard() {
             onClick={toggle}
             aria-label={label}
             aria-pressed={ended ? undefined : paused}
-            className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xs px-2 text-[13px] font-semibold text-on-night hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-on-dark lg:h-8 lg:border lg:border-night-line"
+            // 44 x 44 hit area at every width; on desktop the visible frame is the 32 px inner box.
+            className="group inline-flex h-11 min-w-11 items-center justify-center rounded-xs text-[13px] font-semibold text-on-night focus:outline-none"
           >
-            <Icon size={14} />
-            <span className="hidden sm:inline">{ended ? "Replay" : paused ? "Play" : "Pause"}</span>
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-xs px-2 group-hover:bg-white/[0.06] group-focus-visible:ring-2 group-focus-visible:ring-brand-on-dark lg:border lg:border-night-line">
+              <Icon size={14} />
+              <span className="hidden sm:inline">{ended ? "Replay" : paused ? "Play" : "Pause"}</span>
+            </span>
           </button>
         }
       />
