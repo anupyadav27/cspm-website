@@ -662,13 +662,14 @@ html[data-bg="e3"] [data-band="footer"][data-bg-in]::before {
      crown-jewel VPC behind the demo card lower down. */
   html[data-bg="e3"] [data-band="hero"]::after {
     /* Phone: one calm motif (the dial with a route cut at its rim) in the top corner instead of the full scenes. */
-    background: url(/bg/e3-hero-m.svg) right -110px top 8px / 340px auto no-repeat;
+    opacity: .6;
+    background: url(/bg/e3-hero-m.svg) right -150px top 0 / 340px auto no-repeat;
   }
   html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
   html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 260px; }
   /* The agents, the approval gate and the person land in the open space under the panel. */
   html[data-bg="e3"] [data-band="soc-hero"]::before {
-    background: url(/bg/e3-soc.svg) left -520px bottom -120px / 1300px auto no-repeat,
+    background: url(/bg/e3-soc.svg) left -600px bottom -60px / 1150px auto no-repeat,
                 #0A2C42 url(/bg/e3-soc-field.svg) center / cover no-repeat;
   }
   html[data-bg="e3"] [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
