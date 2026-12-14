@@ -954,14 +954,14 @@ function PricingPage() {
                   after a person approves that exact change. Book a demo and we will quote.
                 </p>
                 <Link
-                  to="/onam-ai"
+                  to="/agentic-soc"
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
                 >
                   What {AI_PRODUCT} does <ArrowRight className="w-3.5 h-3.5" aria-hidden />
                 </Link>
               </div>
             </div>
-            <BrandButton to="/request-demo" search={{ product: "aiops" }} variant="secondary">
+            <BrandButton to="/request-demo" search={{ product: "agentic-soc" }} variant="secondary">
               Book a demo
             </BrandButton>
           </div>

@@ -25,6 +25,9 @@ import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as WhitepapersRouteImport } from './routes/whitepapers'
 import { Route as WhyOnamRouteImport } from './routes/why-onam'
+import { Route as AgenticSocIndexRouteImport } from './routes/agentic-soc.index'
+import { Route as AgenticSocApprovalsRouteImport } from './routes/agentic-soc.approvals'
+import { Route as AgenticSocAvailabilityRouteImport } from './routes/agentic-soc.availability'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSplatRouteImport } from './routes/blog.$'
 import { Route as CompanyAboutRouteImport } from './routes/company/about'
@@ -183,6 +186,21 @@ const WhitepapersRoute = WhitepapersRouteImport.update({
 const WhyOnamRoute = WhyOnamRouteImport.update({
   id: '/why-onam',
   path: '/why-onam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenticSocIndexRoute = AgenticSocIndexRouteImport.update({
+  id: '/agentic-soc/',
+  path: '/agentic-soc/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenticSocApprovalsRoute = AgenticSocApprovalsRouteImport.update({
+  id: '/agentic-soc/approvals',
+  path: '/agentic-soc/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenticSocAvailabilityRoute = AgenticSocAvailabilityRouteImport.update({
+  id: '/agentic-soc/availability',
+  path: '/agentic-soc/availability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -609,6 +627,8 @@ export interface FileRoutesByFullPath {
   '/trust': typeof TrustRoute
   '/whitepapers': typeof WhitepapersRoute
   '/why-onam': typeof WhyOnamRoute
+  '/agentic-soc/approvals': typeof AgenticSocApprovalsRoute
+  '/agentic-soc/availability': typeof AgenticSocAvailabilityRoute
   '/blog/$': typeof BlogSplatRoute
   '/company/about': typeof CompanyAboutRoute
   '/company/careers': typeof CompanyCareersRoute
@@ -667,6 +687,7 @@ export interface FileRoutesByFullPath {
   '/solutions/kubernetes': typeof SolutionsKubernetesRoute
   '/solutions/oci': typeof SolutionsOciRoute
   '/start-free/thanks': typeof StartFreeThanksRoute
+  '/agentic-soc/': typeof AgenticSocIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -705,6 +726,8 @@ export interface FileRoutesByTo {
   '/trust': typeof TrustRoute
   '/whitepapers': typeof WhitepapersRoute
   '/why-onam': typeof WhyOnamRoute
+  '/agentic-soc/approvals': typeof AgenticSocApprovalsRoute
+  '/agentic-soc/availability': typeof AgenticSocAvailabilityRoute
   '/blog/$': typeof BlogSplatRoute
   '/company/about': typeof CompanyAboutRoute
   '/company/careers': typeof CompanyCareersRoute
@@ -763,6 +786,7 @@ export interface FileRoutesByTo {
   '/solutions/kubernetes': typeof SolutionsKubernetesRoute
   '/solutions/oci': typeof SolutionsOciRoute
   '/start-free/thanks': typeof StartFreeThanksRoute
+  '/agentic-soc': typeof AgenticSocIndexRoute
   '/blog': typeof BlogIndexRoute
   '/compare': typeof CompareIndexRoute
   '/docs': typeof DocsIndexRoute
@@ -803,6 +827,8 @@ export interface FileRoutesById {
   '/trust': typeof TrustRoute
   '/whitepapers': typeof WhitepapersRoute
   '/why-onam': typeof WhyOnamRoute
+  '/agentic-soc/approvals': typeof AgenticSocApprovalsRoute
+  '/agentic-soc/availability': typeof AgenticSocAvailabilityRoute
   '/blog/$': typeof BlogSplatRoute
   '/company/about': typeof CompanyAboutRoute
   '/company/careers': typeof CompanyCareersRoute
@@ -861,6 +887,7 @@ export interface FileRoutesById {
   '/solutions/kubernetes': typeof SolutionsKubernetesRoute
   '/solutions/oci': typeof SolutionsOciRoute
   '/start-free/thanks': typeof StartFreeThanksRoute
+  '/agentic-soc/': typeof AgenticSocIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -902,6 +929,8 @@ export interface FileRouteTypes {
     | '/trust'
     | '/whitepapers'
     | '/why-onam'
+    | '/agentic-soc/approvals'
+    | '/agentic-soc/availability'
     | '/blog/$'
     | '/company/about'
     | '/company/careers'
@@ -960,6 +989,7 @@ export interface FileRouteTypes {
     | '/solutions/kubernetes'
     | '/solutions/oci'
     | '/start-free/thanks'
+    | '/agentic-soc/'
     | '/blog/'
     | '/compare/'
     | '/docs/'
@@ -998,6 +1028,8 @@ export interface FileRouteTypes {
     | '/trust'
     | '/whitepapers'
     | '/why-onam'
+    | '/agentic-soc/approvals'
+    | '/agentic-soc/availability'
     | '/blog/$'
     | '/company/about'
     | '/company/careers'
@@ -1056,6 +1088,7 @@ export interface FileRouteTypes {
     | '/solutions/kubernetes'
     | '/solutions/oci'
     | '/start-free/thanks'
+    | '/agentic-soc'
     | '/blog'
     | '/compare'
     | '/docs'
@@ -1095,6 +1128,8 @@ export interface FileRouteTypes {
     | '/trust'
     | '/whitepapers'
     | '/why-onam'
+    | '/agentic-soc/approvals'
+    | '/agentic-soc/availability'
     | '/blog/$'
     | '/company/about'
     | '/company/careers'
@@ -1153,6 +1188,7 @@ export interface FileRouteTypes {
     | '/solutions/kubernetes'
     | '/solutions/oci'
     | '/start-free/thanks'
+    | '/agentic-soc/'
     | '/blog/'
     | '/compare/'
     | '/docs/'
@@ -1193,6 +1229,8 @@ export interface RootRouteChildren {
   TrustRoute: typeof TrustRoute
   WhitepapersRoute: typeof WhitepapersRoute
   WhyOnamRoute: typeof WhyOnamRoute
+  AgenticSocApprovalsRoute: typeof AgenticSocApprovalsRoute
+  AgenticSocAvailabilityRoute: typeof AgenticSocAvailabilityRoute
   BlogSplatRoute: typeof BlogSplatRoute
   CompanyAboutRoute: typeof CompanyAboutRoute
   CompanyCareersRoute: typeof CompanyCareersRoute
@@ -1249,6 +1287,7 @@ export interface RootRouteChildren {
   SolutionsIbmRoute: typeof SolutionsIbmRoute
   SolutionsKubernetesRoute: typeof SolutionsKubernetesRoute
   SolutionsOciRoute: typeof SolutionsOciRoute
+  AgenticSocIndexRoute: typeof AgenticSocIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
@@ -1382,6 +1421,27 @@ declare module '@tanstack/react-router' {
       path: '/why-onam'
       fullPath: '/why-onam'
       preLoaderRoute: typeof WhyOnamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agentic-soc/': {
+      id: '/agentic-soc/'
+      path: '/agentic-soc'
+      fullPath: '/agentic-soc/'
+      preLoaderRoute: typeof AgenticSocIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agentic-soc/approvals': {
+      id: '/agentic-soc/approvals'
+      path: '/agentic-soc/approvals'
+      fullPath: '/agentic-soc/approvals'
+      preLoaderRoute: typeof AgenticSocApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agentic-soc/availability': {
+      id: '/agentic-soc/availability'
+      path: '/agentic-soc/availability'
+      fullPath: '/agentic-soc/availability'
+      preLoaderRoute: typeof AgenticSocAvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -1993,6 +2053,8 @@ const rootRouteChildren: RootRouteChildren = {
   TrustRoute: TrustRoute,
   WhitepapersRoute: WhitepapersRoute,
   WhyOnamRoute: WhyOnamRoute,
+  AgenticSocApprovalsRoute: AgenticSocApprovalsRoute,
+  AgenticSocAvailabilityRoute: AgenticSocAvailabilityRoute,
   BlogSplatRoute: BlogSplatRoute,
   CompanyAboutRoute: CompanyAboutRoute,
   CompanyCareersRoute: CompanyCareersRoute,
@@ -2050,6 +2112,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsIbmRoute: SolutionsIbmRoute,
   SolutionsKubernetesRoute: SolutionsKubernetesRoute,
   SolutionsOciRoute: SolutionsOciRoute,
+  AgenticSocIndexRoute: AgenticSocIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   LearnIndexRoute: LearnIndexRoute,

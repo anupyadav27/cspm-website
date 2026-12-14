@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { retiredRedirectLocation } from "./data/retired-pages";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -101,6 +102,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Retired addresses (src/data/retired-pages.ts) 301 here, before the router, so a trailing-slash
+    // variant reaches its target in one hop rather than a 307 to the bare path and then the 301.
+    const url = new URL(request.url);
+    const moved = retiredRedirectLocation(url.pathname, url.search);
+    if (moved) {
+      return withSecurityHeaders(new Response(null, { status: 301, headers: { Location: moved } }));
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

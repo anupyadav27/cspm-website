@@ -4,8 +4,8 @@
  * Labels and descriptions are today's (Navbar and Footer at 886dc72, and src/data/product-suite.ts) wherever the
  * item existed; new structure lines come from the SPEC and are placeholders for mkt-writer.
  *
- * Onam Agentic SOC links point at today's 200 URLs (SPEC 2.5). When the /agentic-soc pages ship (phase 4), change
- * them here and nowhere else: AGENTIC_SOC_URLS.
+ * Onam Agentic SOC links live in AGENTIC_SOC_URLS and nowhere else. Phase 4 (14 Dec 2026) moved them to
+ * /agentic-soc/* and removed the architecture link (the page 301s to /agentic-soc).
  */
 import { AI_PRODUCT } from "@/data/ai-product";
 import { SECURITY_GROUPS } from "@/data/product-suite";
@@ -18,12 +18,11 @@ export type NavItem = {
 };
 export type NavGroup = { heading: string; items: NavItem[] };
 
-/** The one place the Agentic SOC URLs flip to /agentic-soc/* in phase 4. */
+/** The one place for the Agentic SOC URLs (moved to /agentic-soc/* in phase 4). */
 export const AGENTIC_SOC_URLS = {
-  overview: "/onam-ai",
-  approvals: "/docs/operations/governance",
-  availability: "/docs/operations/availability",
-  architecture: "/onam-ai/architecture",
+  overview: "/agentic-soc",
+  approvals: "/agentic-soc/approvals",
+  availability: "/agentic-soc/availability",
   agents: "/docs/operations/agents",
   safety: "/docs/operations/security",
   docs: "/docs/operations/overview",
@@ -56,13 +55,12 @@ export const PRODUCTS_MENU = {
       { title: "Your AI security analyst", href: AGENTIC_SOC_URLS.overview },
       { title: "Approvals & governance", href: AGENTIC_SOC_URLS.approvals },
       { title: "What's available today", href: AGENTIC_SOC_URLS.availability },
-      { title: "Architecture", href: AGENTIC_SOC_URLS.architecture },
       { title: "Documentation", href: AGENTIC_SOC_URLS.docs },
     ] as NavItem[],
     demo: {
       title: `Book a demo of ${AI_PRODUCT}`,
       href: "/request-demo",
-      search: { product: "aiops" },
+      search: { product: "agentic-soc" },
     },
   },
 };
@@ -230,8 +228,7 @@ export const FOOTER_COLUMNS: FooterCol[] = [
           { title: "Approvals & governance", href: AGENTIC_SOC_URLS.approvals },
           { title: "Security & AI safety", href: AGENTIC_SOC_URLS.safety },
           { title: "What's available today", href: AGENTIC_SOC_URLS.availability },
-          { title: "Architecture", href: AGENTIC_SOC_URLS.architecture },
-          { title: "Book a demo", href: "/request-demo", search: { product: "aiops" } },
+              { title: "Book a demo", href: "/request-demo", search: { product: "agentic-soc" } },
         ],
       },
     ],

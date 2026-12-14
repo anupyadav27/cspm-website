@@ -11,16 +11,24 @@ import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
+import { toDemoKey, type DemoKey } from "@/lib/demo-product";
 
 const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
 
+/**
+ * The ?product= key a link carries. "agentic-soc" since phase 4 (14 Dec 2026); the old "aiops" is accepted as an
+ * alias. Inside the form the suite key ("aiops") picks the card; the lead is stored with the public key.
+ */
+const toSuiteKey = (k: DemoKey): SuiteKey => (k === "agentic-soc" ? "aiops" : k);
+const suiteToDemoKey = (k: SuiteKey): DemoKey => (k === "aiops" ? "agentic-soc" : k);
+
 /** `from`: the page whose CTA sent the visitor; read by submitLead as the lead's source. */
-type DemoSearch = { product?: SuiteKey; from?: string };
+type DemoSearch = { product?: DemoKey; from?: string };
 
 export const Route = createFileRoute("/request-demo")({
   validateSearch: (search: Record<string, unknown>): DemoSearch => {
-    const raw = typeof search.product === "string" ? search.product.toLowerCase() : "";
-    const out: DemoSearch = PRODUCT_KEYS.includes(raw as SuiteKey) ? { product: raw as SuiteKey } : {};
+    const key = toDemoKey(search.product);
+    const out: DemoSearch = key ? { product: key } : {};
     if (typeof search.from === "string" && search.from) out.from = search.from.slice(0, 200);
     return out;
   },
@@ -86,7 +94,7 @@ function RequestDemo() {
   const { product } = Route.useSearch();
   const [form, setForm] = useState({ email: "", name: "", title: "", company: "", country: "", size: "", message: "" });
   const [selectedClouds, setSelectedClouds] = useState<string[]>([]);
-  const [selectedProducts, setSelectedProducts] = useState<SuiteKey[]>(product ? [product] : []);
+  const [selectedProducts, setSelectedProducts] = useState<SuiteKey[]>(product ? [toSuiteKey(product)] : []);
   const [submitted, setSubmitted] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [sending, setSending] = useState(false);
@@ -129,7 +137,7 @@ function RequestDemo() {
           kind: "demo",
           ...form,
           // No product picked means the visitor wants the whole platform.
-          products: selectedProducts.length ? selectedProducts : PRODUCT_KEYS,
+          products: (selectedProducts.length ? selectedProducts : PRODUCT_KEYS).map(suiteToDemoKey),
           clouds: selectedClouds,
           website,
         },

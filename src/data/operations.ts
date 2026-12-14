@@ -1,6 +1,6 @@
 /**
  * Onam Agentic SOC (formerly Onam AI): the AI SOC that fixes, with your approval. One source of truth for the
- * flagship page (/onam-ai), the design page (/onam-ai/architecture) and the docs section
+ * product pages (/agentic-soc, /agentic-soc/approvals, /agentic-soc/availability) and the docs section
  * (/docs/operations/*, URLs kept stable).
  *
  * Owner decision 17 Nov 2026: "Onam AIOps" is renamed "Onam AI" and serves Onam Security
@@ -16,8 +16,8 @@
  *
  * Owner ruling 12 Dec 2026 (facts: product.yaml ai_product_fix_step; limits.yaml
  * ops_agents_available_today, ops_no_change_execution, soc_undo_applied_fix,
- * soc_routing_to_owner, soc_jira_servicenow_tickets): Onam Agentic SOC is LIVE. Four agents
- * (Asset, Security, Compliance, Data); it carries out a fix after a person approves that exact
+ * soc_routing_to_owner, soc_jira_servicenow_tickets): Onam Agentic SOC is LIVE. Agents for
+ * assets, security, compliance and data (no count on the site, owner decision 14 Dec 2026); it carries out a fix after a person approves that exact
  * change; undo, routing to the owner and Jira/ServiceNow tickets are live. Containment and
  * runtime response through EDR are planned. Auto-run of safe fixes is off by default.
  *
@@ -153,7 +153,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "classify_asset",
       "analyze_dependencies",
     ],
-    tools: ["cei.query", "cei.graph_traverse", "cei.resolve_identity", "cloud.resource.read"],
+    tools: ["inventory.query", "inventory.graph_traverse", "inventory.resolve_identity", "cloud.resource.read"],
     never: [
       "Re-scan your cloud to answer a question",
       "Change anything",
@@ -193,8 +193,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "recommend_remediation",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.risk",
       "engine.policy",
       "cloud.findings.read",
@@ -232,7 +232,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "prepare_audit_package",
     ],
     tools: [
-      "cei.query",
+      "inventory.query",
       "engine.compliance",
       "engine.policy",
       "evidence.store",
@@ -272,8 +272,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "assess_data_risk",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.datasec",
       "engine.risk",
       "cloud.identity.read",
@@ -293,7 +293,7 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Drafts the exact change and how to undo it, for a person to approve.",
     question: "How exactly should this be changed, and how do we undo it?",
     purpose:
-      "Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run, writing nothing outside the proposal.",
+      "Turns an accepted recommendation into a precise change proposal for a person to approve, writing nothing outside the proposal.",
     does: [
       "Builds the exact change artifact and its rollback artifact",
       "Assesses blast radius from recorded dependencies and recent activity",
@@ -308,8 +308,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "simulate_change",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.policy",
       "cloud.config.read",
       "cloud.audit.read",
@@ -331,11 +331,10 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Carries out a fix only after a person approves that exact change; auto-run of safe fixes is off by default.",
     question: "Apply exactly what was approved, check it worked, undo it if not.",
     purpose:
-      "Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.",
+      "Carries out only the change a person approved, and can undo a fix it has applied.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
       "Applies the approved change, nothing wider",
-      "Every change carries its undo plan, shown before you approve",
       "Stores the before state, the commands and the after state as evidence",
     ],
     skills: ["execute_change", "validate_change", "rollback_change", "produce_execution_evidence"],
@@ -350,11 +349,11 @@ export const OPS_AGENTS: OpsAgent[] = [
       "Continue past a failed validation",
     ],
     limits:
-      "Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+      "Runs only the change you approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
 ];
 
-/** Four agents plus the Automation step that drafts and carries out an approved fix. */
+/** The agents plus the Automation step that drafts and carries out an approved fix. */
 export const OPS_AGENT_ROLES = ["Asset", "Security", "Compliance", "Data", "Automation"] as const;
 
 export type OpsFeature = { name: string; status: OpsStatus; detail: string };
@@ -379,7 +378,7 @@ export const OPS_FEATURES: OpsFeature[] = [
       "A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs.",
   },
   {
-    name: "Four agents: Asset, Security, Compliance and Data",
+    name: "Agents for assets, security, compliance and data",
     status: "early",
     detail: "Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first.",
   },
@@ -398,7 +397,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Approval centre",
     status: "early",
     detail:
-      "One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision.",
+      "One queue for every proposed change, with the exact change shown before the decision.",
   },
   {
     name: "Activity and audit trail",
@@ -421,12 +420,12 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Fix carried out after your approval",
     status: "early",
     detail:
-      "The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.",
+      "The Automation step runs only the exact change a person approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default.",
   },
   {
-    name: "Undo plan for every change",
+    name: "Undo of an applied fix",
     status: "early",
-    detail: "Every change carries its undo plan, shown before you approve.",
+    detail: "It can undo a fix it has applied.",
   },
   {
     name: "Routing to the owner",
@@ -509,7 +508,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     title: "Review a newly connected cloud account",
     ask: "We just connected this account. What should I worry about first?",
     agents: "Asset → Security",
-    outcome: "An inventory summary, the crown jewels and the highest-risk findings for the new account, ready to export as a report.",
+    outcome: "An inventory summary, the crown jewels and the highest-risk findings for the new account.",
     approval: "None: read only",
     status: "early",
   },
@@ -525,7 +524,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     title: "Find sensitive data exposed publicly",
     ask: "Which public buckets hold regulated data?",
     agents: "Data → Security",
-    outcome: "Data stores by classification and exposure, without ever reading the data itself.",
+    outcome: "Data stores by classification and exposure.",
     approval: "None: read only",
     status: "early",
   },
@@ -534,7 +533,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Plan the fix for SSH open to the internet on these instances.",
     agents: "Security → Automation planner",
     outcome:
-      "An exact change, its rollback, its blast radius and a dry run, waiting in the approval queue.",
+      "The exact change, waiting in the approval queue for a person to decide.",
     approval: "A human decides",
     status: "early",
   },
@@ -543,8 +542,8 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Apply the approved change to the production security group.",
     agents: "Automation actor",
     outcome:
-      "Only the approved change runs. Every change carries its undo plan, shown before you approve.",
-    approval: "Required; two people for critical changes",
+      "Only the approved change runs, and every step is recorded.",
+    approval: "Required: a person approves that exact change",
     status: "early",
   },
 ];
@@ -570,13 +569,13 @@ export const OPS_RISK_CLASSES: {
   },
   {
     cls: "High",
-    approval: "One approver plus a dry run",
+    approval: "One approver, who sees the exact change first",
     examples: "Narrowing a production security group; changing a production IAM policy",
     color: "#B93815",
   },
   {
     cls: "Critical",
-    approval: "Two distinct approvers, one an organisation admin; dry run; change window",
+    approval: "Two distinct approvers, one an organisation admin",
     examples: "Deleting a production database; changing an organisation-level policy",
     color: "#B42318",
   },

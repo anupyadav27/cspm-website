@@ -43,6 +43,12 @@ const PRODUCT_CTA: Record<LearnProduct, { line: string; to: string; label: strin
     label: "Explore Onam Security",
     demo: "security",
   },
+  "agentic-soc": {
+    line: "See how Onam Agentic SOC routes findings, raises tickets and carries out a fix only after you approve that exact change.",
+    to: "/agentic-soc",
+    label: "Explore Onam Agentic SOC",
+    demo: "agentic-soc",
+  },
 };
 import { seo, SITE_URL, faqJsonLd } from "@/lib/seo";
 import { getAuthor, personJsonLd } from "@/data/authors";
@@ -176,12 +182,12 @@ function LearnPage() {
         <section className="relative overflow-hidden border-b border-line bg-white">
           {(() => {
             const lp = learnProduct(article);
-            const suite = getSuite(lp);
+            const suite = getSuite(lp === "agentic-soc" ? "aiops" : lp);
             return <Backdrop tone="light" color={suite?.color ?? "#084A50"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
-              <Link to="/learn" className="inline-flex min-h-6 items-center hover:text-brand">Learn</Link>
+              <Link to="/learn" className="-my-2.5 -mx-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2 hover:text-brand">Learn</Link>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden />
               <span className="text-ink">{article.term}</span>
             </nav>
@@ -205,7 +211,7 @@ function LearnPage() {
                   <Link
                     to="/company/team/$slug"
                     params={{ slug: author.slug }}
-                    className="inline-flex min-h-6 items-center font-medium text-ink hover:text-brand"
+                    className="-my-2.5 inline-flex min-h-11 items-center font-medium text-ink hover:text-brand"
                   >
                     By {author.name}, {author.role}
                   </Link>
@@ -252,7 +258,7 @@ function LearnPage() {
             </h3>
             <div className="flex flex-wrap gap-x-6 gap-y-1">
               {relatedDeeper.map((r) => (
-                <a key={r.href} href={r.href} className="ledger-link inline-flex min-h-8 items-center text-sm">
+                <a key={r.href} href={r.href} className="ledger-link inline-flex min-h-11 items-center text-sm">
                   {r.label}
                 </a>
               ))}

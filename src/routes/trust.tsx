@@ -109,7 +109,7 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
   },
   {
     name: AI_PRODUCT,
-    href: "/onam-ai",
+    href: "/agentic-soc",
     docs: "/docs/operations/security",
     reads:
       "Your Onam Security data. Answers are produced by Amazon Bedrock in the region agreed with you, one customer's data per request.",

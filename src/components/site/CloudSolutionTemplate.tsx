@@ -250,7 +250,7 @@ export function AcrossThePlatform({
                 <Link to={p.docs} className="inline-flex min-h-8 items-center text-body hover:text-brand">
                   Docs
                 </Link>
-                <Link to="/request-demo" search={{ product: key }} className="inline-flex min-h-8 items-center text-body hover:text-brand">
+                <Link to="/request-demo" search={{ product: key === "aiops" ? "agentic-soc" : key }} className="inline-flex min-h-8 items-center text-body hover:text-brand">
                   Book a demo
                 </Link>
               </div>

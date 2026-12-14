@@ -23,23 +23,23 @@ export function OpsBand() {
             The AI SOC that fixes, with your approval.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-on-night-muted">
-            Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Four agents
-            work today: Asset, Security, Compliance and Data. Answers cite the evidence for every
+            Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Agents for
+            assets, security, compliance and data work today. Answers cite the evidence for every
             number and mask recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after a person approves that exact change,
             with every step on the record.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              to="/onam-ai"
+              to="/agentic-soc"
               className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
             >
               Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/onam-ai/architecture"
+              to="/agentic-soc/approvals"
               className="inline-flex items-center gap-2 rounded-sm border border-line-strong px-5 py-3 text-base font-semibold text-white transition hover:border-line-strong"
             >
-              How it is designed
+              How approvals work
             </Link>
           </div>
         </div>
@@ -59,7 +59,7 @@ export function OpsBand() {
               [
                 Lock,
                 "Fixes after a person approves the exact change",
-                "Diff first, undo plan shown, bound to the exact change.",
+                "The exact change is shown first; only that change runs.",
               ],
             ] as const
           ).map(([Icon, t, b]) => (

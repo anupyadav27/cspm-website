@@ -30,9 +30,9 @@ export const RETIRED_PAGES: Record<string, string> = {
   "/disaster-recovery/objectives": "/platform",
   "/disaster-recovery/drift": "/platform",
   "/platform/drm": "/platform",
-  // Onam AIOps -> Onam AI
-  "/platform/ai-operations": "/onam-ai",
-  "/platform/ai-operations/architecture": "/onam-ai/architecture",
+  // Onam AIOps -> Onam Agentic SOC (targets repointed in phase 4 so each is one hop)
+  "/platform/ai-operations": "/agentic-soc",
+  "/platform/ai-operations/architecture": "/agentic-soc",
   // Docs: retired agents -> the agent list
   "/docs/operations/agents/finops-agent": "/docs/operations/agents",
   "/docs/operations/agents/dr-agent": "/docs/operations/agents",
@@ -40,10 +40,16 @@ export const RETIRED_PAGES: Record<string, string> = {
   // Learn explainers that only sold a retired product
   "/learn/finops": "/learn",
   "/learn/cloud-cost-allocation": "/learn",
-  "/learn/agentic-aiops": "/onam-ai",
+  "/learn/agentic-aiops": "/learn/agentic-soc",
   // Blog posts retired and merged on 27 Nov 2026 (blog review): each 301s to the post that absorbed it
   "/resources/blog/onam-vs-wiz-orca-prisma-cloud": "/resources/blog/wiz-vs-orca-poc-questions",
   "/resources/blog/ai-powered-cloud-remediation": "/resources/blog/ai-sast-remediation-fix-branch",
+  // phase 4 (Release 2, 14 Dec 2026): Onam AI moves to /agentic-soc; architecture pages are removed and
+  // 301 to the product page (owner copy rule, 13 Dec 2026). One hop each.
+  "/onam-ai": "/agentic-soc",
+  "/onam-ai/architecture": "/agentic-soc",
+  "/docs/operations/architecture": "/agentic-soc",
+  // end phase 4
 };
 
 /** Whole retired sections: any path under the prefix goes to the target. */
@@ -62,4 +68,17 @@ export function retiredTarget(path: string): string | undefined {
   if (RETIRED_PAGES[p]) return RETIRED_PAGES[p];
   for (const [prefix, target] of RETIRED_PREFIXES) if (p.startsWith(prefix)) return target;
   return undefined;
+}
+
+/**
+ * The 301 Location for a request to a retired address, or undefined (phase 4, 14 Dec 2026).
+ * Runs in src/server.ts before the router, so "/onam-ai/" goes straight to "/agentic-soc" in one hop
+ * instead of the router's trailing-slash 307 first. The query string is kept.
+ */
+export function retiredRedirectLocation(pathname: string, search = ""): string | undefined {
+  const target = retiredTarget(pathname);
+  if (!target) return undefined;
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (target === clean && pathname === clean) return undefined;
+  return target + search;
 }

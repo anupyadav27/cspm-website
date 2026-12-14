@@ -4,7 +4,7 @@
  * - Two buttons labelled exactly "Start free" and "Book a demo". `lead="start"` (default) makes Start free the
  *   primary; `lead="demo"` reverses them (Onam Agentic SOC pages and Trust). One primary per band.
  * - Start free carries `from` (the current path), as the header does; Book a demo carries `product` where known
- *   (`security` or `aiops`, the request-demo keys) and `from`.
+ *   (`security` or `agentic-soc`, the request-demo keys) and `from`.
  * - Links that used to be buttons (pricing, docs, "how to connect") move to `tertiary` or `related`, so no internal
  *   link is lost.
  * - `compact` is the docs variant (9.3): a 1 px ruled box inside the article column, left-aligned, no ground change.
@@ -15,7 +15,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 export type OfferLink = { label: string; to: string; params?: Record<string, string>; search?: Record<string, string> };
-export type DemoProduct = "security" | "aiops";
+/** Request-demo product keys. "agentic-soc" since phase 4; the form still accepts the old "aiops" as an alias. */
+export type DemoProduct = "security" | "agentic-soc";
 
 export const BTN_PRIMARY =
   "inline-flex min-h-11 items-center justify-center rounded-sm bg-brand px-5 text-base font-semibold text-white transition-colors hover:bg-brand-hover active:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -135,7 +136,7 @@ export function OfferBand({
         </div>
         {tertiary && (
           <p className="mt-5">
-            <OfferLinkEl link={tertiary} className="ledger-link inline-flex min-h-8 items-center text-base font-semibold">
+            <OfferLinkEl link={tertiary} className="ledger-link inline-flex min-h-11 items-center text-base font-semibold">
               {tertiary.label} &gt;
             </OfferLinkEl>
           </p>

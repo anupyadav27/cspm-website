@@ -26,7 +26,7 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 ## Products
 
 - [Onam Security](https://www.onamsecurity.com/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at https://www.onamsecurity.com/pricing. A free one-time audit scan of one cloud account is available: https://www.onamsecurity.com/audit-scan
-- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
+- [Onam Agentic SOC](https://www.onamsecurity.com/agentic-soc) (live; formerly Onam AI, and before that Onam AIOps): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with agents for assets, security, compliance and data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Approvals: https://www.onamsecurity.com/agentic-soc/approvals. What works today: https://www.onamsecurity.com/agentic-soc/availability. What is an agentic SOC: https://www.onamsecurity.com/learn/agentic-soc
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
@@ -103,6 +103,7 @@ the right choice. Onam has no public reference customers.
 
 ## Cloud security glossary (vendor-neutral definitions)
 
+- [What is an agentic SOC?](https://www.onamsecurity.com/learn/agentic-soc): An agentic SOC is a security operations centre in which AI agents do the investigative and administrative work: they read alerts and findings, gather evidence, decide who owns the issue, open tickets and propose or carry out fixes. People set the policy and approve consequential changes. It is also called an AI SOC.
 - [What is CSPM (Cloud Security Posture Management)?](https://www.onamsecurity.com/learn/cspm): Cloud Security Posture Management (CSPM) is the continuous, automated inspection of cloud infrastructure configuration for misconfigurations, policy violations and compliance drift. It reads cloud provider APIs to check resources such as storage buckets, databases, security groups and IAM roles against a rule set, then reports what is misconfigured and how to fix it.
 - [What is CNAPP (Cloud-Native Application Protection Platform)?](https://www.onamsecurity.com/learn/cnapp): A Cloud-Native Application Protection Platform (CNAPP) is a single platform that combines cloud posture management, workload protection, identity entitlement analysis, data security and runtime threat detection on a shared data model. Risks that span those domains are correlated instead of being reported separately.
 - [What is CWPP (Cloud Workload Protection Platform)?](https://www.onamsecurity.com/learn/cwpp): A Cloud Workload Protection Platform (CWPP) is security tooling that protects the compute workloads running in the cloud: virtual machines, containers, Kubernetes nodes and serverless functions. It finds vulnerabilities, hardening gaps and exposed secrets inside each workload and, where supported, detects malicious runtime behaviour. CSPM checks the cloud configuration around a workload; CWPP checks the workload itself.
@@ -260,7 +261,6 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Automation step](https://www.onamsecurity.com/docs/operations/agents/automation-agent)
 - [Governance & Approvals](https://www.onamsecurity.com/docs/operations/governance)
 - [Security & AI Safety](https://www.onamsecurity.com/docs/operations/security)
-- [Architecture](https://www.onamsecurity.com/docs/operations/architecture)
 
 ### Trust
 - [Trust Center](https://www.onamsecurity.com/docs/trust/security)

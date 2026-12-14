@@ -26,7 +26,7 @@ Full site content (docs + blog, one file): https://www.onamsecurity.com/llms-ful
 ## Products
 
 - [Onam Security](https://www.onamsecurity.com/platform): cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, every engine on one security graph. Cloud priced per unit on the Posture or Complete plan, with SaaS security included in the plan; code per developer; or an Enterprise contract; prices at https://www.onamsecurity.com/pricing. A free one-time audit scan of one cloud account is available: https://www.onamsecurity.com/audit-scan
-- [Onam Agentic SOC](https://www.onamsecurity.com/onam-ai) (live; formerly Onam AI): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with four agents today: Asset, Security, Compliance and Data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Design: https://www.onamsecurity.com/onam-ai/architecture
+- [Onam Agentic SOC](https://www.onamsecurity.com/agentic-soc) (live; formerly Onam AI, and before that Onam AIOps): the AI SOC that fixes, with your approval. Your AI security analyst and agentic SOC for Onam Security, with agents for assets, security, compliance and data. Ask about findings, attack paths and data security; every answer cites its evidence and masks sensitive values. It routes each finding to its owner and raises a Jira or ServiceNow ticket for it, and carries out the fix after you approve that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned; blocking goes through your own tools. Approvals: https://www.onamsecurity.com/agentic-soc/approvals. What works today: https://www.onamsecurity.com/agentic-soc/availability. What is an agentic SOC: https://www.onamsecurity.com/learn/agentic-soc
 
 Key facts:
 - 7 cloud providers supported as first-class citizens: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud, Kubernetes
@@ -103,6 +103,7 @@ the right choice. Onam has no public reference customers.
 
 ## Cloud security glossary (vendor-neutral definitions)
 
+- [What is an agentic SOC?](https://www.onamsecurity.com/learn/agentic-soc): An agentic SOC is a security operations centre in which AI agents do the investigative and administrative work: they read alerts and findings, gather evidence, decide who owns the issue, open tickets and propose or carry out fixes. People set the policy and approve consequential changes. It is also called an AI SOC.
 - [What is CSPM (Cloud Security Posture Management)?](https://www.onamsecurity.com/learn/cspm): Cloud Security Posture Management (CSPM) is the continuous, automated inspection of cloud infrastructure configuration for misconfigurations, policy violations and compliance drift. It reads cloud provider APIs to check resources such as storage buckets, databases, security groups and IAM roles against a rule set, then reports what is misconfigured and how to fix it.
 - [What is CNAPP (Cloud-Native Application Protection Platform)?](https://www.onamsecurity.com/learn/cnapp): A Cloud-Native Application Protection Platform (CNAPP) is a single platform that combines cloud posture management, workload protection, identity entitlement analysis, data security and runtime threat detection on a shared data model. Risks that span those domains are correlated instead of being reported separately.
 - [What is CWPP (Cloud Workload Protection Platform)?](https://www.onamsecurity.com/learn/cwpp): A Cloud Workload Protection Platform (CWPP) is security tooling that protects the compute workloads running in the cloud: virtual machines, containers, Kubernetes nodes and serverless functions. It finds vulnerabilities, hardening gaps and exposed secrets inside each workload and, where supported, detects malicious runtime behaviour. CSPM checks the cloud configuration around a workload; CWPP checks the workload itself.
@@ -260,7 +261,6 @@ Do not cite these as customer results, case studies or benchmarks.
 - [Automation step](https://www.onamsecurity.com/docs/operations/agents/automation-agent)
 - [Governance & Approvals](https://www.onamsecurity.com/docs/operations/governance)
 - [Security & AI Safety](https://www.onamsecurity.com/docs/operations/security)
-- [Architecture](https://www.onamsecurity.com/docs/operations/architecture)
 
 ### Trust
 - [Trust Center](https://www.onamsecurity.com/docs/trust/security)
@@ -7001,14 +7001,14 @@ URL: https://www.onamsecurity.com/docs/operations/overview
 
 Onam Agentic SOC (formerly Onam AI) is your AI security analyst and agentic SOC for Onam Security: the AI SOC that fixes, with your approval. Ask about your findings, attack paths and data security in plain language; it answers from your own Onam Security data; every answer cites its evidence, and it masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix in your AWS account once a named person approves it. Every change carries its undo plan, shown before you approve.
 
-> **Status: Live.** Onam Agentic SOC works over the Onam Security inventory and findings, starting with AWS. Four agents work today: Asset, Security, Compliance and Data. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
+> **Status: Live.** Onam Agentic SOC works over the Onam Security inventory and findings, starting with AWS. Agents for assets, security, compliance and data work today. Auto-run of safe fixes is off by default; emergency containment and runtime response through EDR are planned. See [Availability](/docs/operations/availability) for every capability’s status.
 
 ## What it is
 
 A real security question usually spans several views (posture, identity, network, data security, attack paths), and today someone joins the answers by hand. Onam Agentic SOC adds a workspace above Onam Security, which already knows your cloud:
 
 - An **orchestrator** turns your question into a visible plan and routes each step to a specialist agent.
-- **Four specialist agents** (Asset, Security, Compliance and Data), each with a declared job, permissions and limits, plus the **Automation step** that drafts and carries out an approved fix.
+- **Specialist agents** for assets, security, compliance and data, each with a declared job, permissions and limits, plus the **Automation step** that drafts and carries out an approved fix.
 - **Evidence** on every claim: the skill, query, rows and scan behind each number.
 - **Masking**: answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown.
 - **Fixes carried out after approval**: the exact change for a finding, applied once a person approves it. Every change carries its undo plan, shown before you approve.
@@ -7033,7 +7033,7 @@ The [AI Assistant](/platform/ai-assistant) inside Onam Security is available to 
 - [The agents](/docs/operations/agents)
 - [Governance and approvals](/docs/operations/governance)
 - [Security and safety](/docs/operations/security)
-- [Architecture](/docs/operations/architecture)
+- [What works today, and its limits](/agentic-soc/availability)
 
 ---
 
@@ -7058,15 +7058,15 @@ What in Onam Agentic SOC is live today and what is still planned, stated plainly
 | AI Assistant in Onam Security | Available | Ask questions about your posture in plain language; it queries your findings and cites them. Read-only. Part of Onam Security. |
 | Workspace | Live | Ask Onam Agentic SOC in plain language, each reply attributed to the agent that produced it, with a context panel for evidence, tasks and proposed fixes. |
 | Visible plans | Live | A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs. |
-| Four agents: Asset, Security, Compliance and Data | Live | Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first. |
+| Agents for assets, security, compliance and data | Live | Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first. |
 | Sensitive values masked | Live | Answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown. |
 | Every answer cites its evidence | Live | Each number cites the skill, tool, query, rows and scan time that produced it. |
-| Approval centre | Live | One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision. |
+| Approval centre | Live | One queue for every proposed change, with the exact change shown before the decision. |
 | Activity and audit trail | Live | Every turn, tool call, decision and approval recorded append-only, with a hash-chain check that nothing was edited. |
 | Reports | Live | A conversation or task exported with its evidence preserved. |
 | Automatic fixes off by default | Live | Every fix waits for a person, and auto-run of safe fixes is off by default. |
-| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. |
-| Undo plan for every change | Live | Every change carries its undo plan, shown before you approve. |
+| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. |
+| Undo of an applied fix | Live | It can undo a fix it has applied. |
 | Routing to the owner | Live | Each finding goes to the person or team that owns the resource. |
 | Jira and ServiceNow tickets | Live | Raises a Jira or ServiceNow ticket that carries the finding, its evidence and the fix. |
 | Pre-built workflows | In development | Multi-step procedures such as audit preparation and exposure remediation, with approval steps built in. |
@@ -7118,7 +7118,7 @@ The words Onam Agentic SOC uses, each with one meaning. Permissions are only rea
 |---|---|---|
 | **Agent** | A specialist with a declared purpose, level, skills, tools and permissions: a versioned definition, not a prompt | Security Agent, L1 |
 | **Skill** | A declared, versioned capability with typed input and output, a risk level and an evidence contract | `find_public_exposure` |
-| **Tool** | A concrete integration that touches something outside the platform | `cei.query` |
+| **Tool** | A concrete integration that touches something outside the platform | `inventory.query` |
 | **Permission** | Authority for one agent to perform one action on one class of resource through one tool | Security Agent may *read* findings |
 | **Policy** | A rule, held as data, that decides whether something may happen and how many approvals it needs | Production security-group changes are high risk |
 | **Task** | One unit of work with a lifecycle, an owner and a result | Investigate exposure of one instance |
@@ -7162,7 +7162,7 @@ URL: https://www.onamsecurity.com/docs/operations/workspace
 
 The Onam Agentic SOC workspace is shaped like team chat and behaves like an operations console: plans, evidence, approvals and an audit trail around the conversation.
 
-> **Status: Live.** The illustrations on the [product page](/onam-ai#workspace) are mockups with sample data, not screenshots.
+> **Status: Live.** The illustrations on the [product page](/agentic-soc#workspace) are mockups with sample data, not screenshots.
 
 ## Three rules
 
@@ -7259,7 +7259,7 @@ Permission denied is reported as “not authorised”, never as “no data”. A
 ## The specialist agents
 URL: https://www.onamsecurity.com/docs/operations/agents
 
-Onam Agentic SOC has four specialist agents (Asset, Security, Compliance and Data), each with a declared job, level, skills, tools and limits, plus the Automation step, which works in two modes: planner and actor.
+Onam Agentic SOC has specialist agents for assets, security, compliance and data, each with a declared job, level, skills, tools and limits, plus the Automation step, which works in two modes: planner and actor.
 
 ![The orchestrator routes to read-and-recommend agents and proposing agents; proposals pass a human approval gate before the automation actor may execute.](/diagrams/ops-agent-roster.svg)
 
@@ -7321,7 +7321,7 @@ Answers asset questions from Onam Security's own inventory: what exists, how it 
 
 ### Tools its skills may use
 
-`cei.query` · `cei.graph_traverse` · `cei.resolve_identity` · `cloud.resource.read`
+`inventory.query` · `inventory.graph_traverse` · `inventory.resolve_identity` · `cloud.resource.read`
 
 ### What it must never do
 
@@ -7369,7 +7369,7 @@ Determines what is exposed, how it can be reached, how bad that is and what shou
 
 ### Tools its skills may use
 
-`cei.query` · `cei.graph_traverse` · `engine.risk` · `engine.policy` · `cloud.findings.read` · `cloud.config.read` · `cloud.identity.read` · `cloud.audit.read`
+`inventory.query` · `inventory.graph_traverse` · `engine.risk` · `engine.policy` · `cloud.findings.read` · `cloud.config.read` · `cloud.identity.read` · `cloud.audit.read`
 
 ### What it must never do
 
@@ -7416,7 +7416,7 @@ States which controls hold and which do not, and produces evidence an auditor ca
 
 ### Tools its skills may use
 
-`cei.query` · `engine.compliance` · `engine.policy` · `evidence.store` · `cloud.config.read` · `cloud.audit.read`
+`inventory.query` · `engine.compliance` · `engine.policy` · `evidence.store` · `cloud.config.read` · `cloud.audit.read`
 
 ### What it must never do
 
@@ -7462,7 +7462,7 @@ Says what data exists where, how sensitive it is, who can reach it and where it 
 
 ### Tools its skills may use
 
-`cei.query` · `cei.graph_traverse` · `engine.datasec` · `engine.risk` · `cloud.identity.read`
+`inventory.query` · `inventory.graph_traverse` · `engine.datasec` · `engine.risk` · `cloud.identity.read`
 
 ### What it must never do
 
@@ -7494,7 +7494,7 @@ Every agent in Onam Agentic SOC is a versioned definition (purpose, level, skill
 | Authority | Propose |
 | Answers | How exactly should this be changed, and how do we undo it? |
 
-Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run, writing nothing outside the proposal.
+Turns an accepted recommendation into a precise change proposal for a person to approve, writing nothing outside the proposal.
 
 ### What it does
 
@@ -7509,7 +7509,7 @@ Turns an accepted recommendation into a precise, reversible change proposal: the
 
 ### Tools its skills may use
 
-`cei.query` · `cei.graph_traverse` · `engine.policy` · `cloud.config.read` · `cloud.audit.read` · `cloud.change.plan`
+`inventory.query` · `inventory.graph_traverse` · `engine.policy` · `cloud.config.read` · `cloud.audit.read` · `cloud.change.plan`
 
 ### What it must never do
 
@@ -7532,13 +7532,12 @@ Blast radius comes from recorded dependencies and recent activity and may miss t
 | Authority | Execute an approved change |
 | Answers | Apply exactly what was approved, check it worked, undo it if not. |
 
-Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.
+Carries out only the change a person approved, and can undo a fix it has applied.
 
 ### What it does
 
 - Re-reads the target and aborts if it changed since approval
 - Applies the approved change, nothing wider
-- Every change carries its undo plan, shown before you approve
 - Stores the before state, the commands and the after state as evidence
 
 ### Skills it may invoke
@@ -7557,7 +7556,7 @@ Carries out only the change a person approved. Every change carries its undo pla
 
 ### Known limits
 
-Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
+Runs only the change you approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
 
 > Status labels mean exactly what [Availability](/docs/operations/availability) says. Nothing marked “Planned” is offered today.
 
@@ -7590,8 +7589,8 @@ Risk is assigned by policy from the kind of change, resource class, environment,
 |---|---|---|
 | Low | None for reads and analysis; a change such as adding a tag still waits for approval while auto-run is off (the default) | Any read or analysis; adding a tag; enabling a log |
 | Medium | One approver | Resizing a non-production instance; encrypting a new bucket |
-| High | One approver plus a dry run | Narrowing a production security group; changing a production IAM policy |
-| Critical | Two distinct approvers, one an organisation admin; dry run; change window | Deleting a production database; changing an organisation-level policy |
+| High | One approver, who sees the exact change first | Narrowing a production security group; changing a production IAM policy |
+| Critical | Two distinct approvers, one an organisation admin | Deleting a production database; changing an organisation-level policy |
 
 A change is raised one class automatically when the target is production, is on an attack path to a crown jewel, holds regulated data, has no rollback, affects more than ten resources, or falls in a change freeze. **Nothing lowers a class.** Your organisation may set a higher floor, never a lower one.
 
@@ -7662,7 +7661,7 @@ Every factual claim cites the skill, tool, query and rows behind it. Resource, f
 
 ## Models
 
-All inference goes through one model gateway: approved models only, in the region agreed with you, one customer’s data per call. Today it routes to Amazon Bedrock in-region. Customer data is never used to train or fine-tune a model. Agents that propose or act fail safe rather than fall back to a weaker model.
+All inference goes through one model gateway: approved models only, one customer’s data per call. Customer data is never used to train or fine-tune a model. Agents that propose or act fail safe rather than fall back to a weaker model.
 
 ## Runaway protection
 
@@ -7671,52 +7670,6 @@ Every agent level has ceilings on tool calls and time, every task a cost ceiling
 ## Execution sandbox
 
 A fix runs only after a named person approves that exact change, and only that change runs. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.
-
----
-
-## Architecture
-URL: https://www.onamsecurity.com/docs/operations/architecture
-
-The block architecture of Onam Agentic SOC: eight blocks on the request path, a control plane beside them, and three forks: read, execute, infer.
-
-![Block architecture: workspace, entry, orchestration, agents and capability blocks descend to cloud context from Onam Security, approved changes and approved models, with governance, policy, approval and audit beside them.](/diagrams/ops-block-architecture.svg)
-
-## The request path
-
-| Block | Contains | Must never |
-|---|---|---|
-| A · Experience | Workspace UI, embedded panels, API clients | Hold a credential or call a product backend directly |
-| B · Entry | The platform API gateway and the Operations API | Accept a tenant ID from a request body |
-| C · Orchestration | Orchestrator, task service, workflow engine | Read security data, or decide whether a control applies |
-| D · Agents | Agent runtime, registry, context engine, memory | Call a tool directly, or change its own scope |
-| E · Capability | Skill runtime, tool gateway, model gateway | Let unsanitised text back into the model’s context |
-| F · Intelligence | Cloud Context layer | Write anything, or guess an identity mapping |
-| G · Execution | Carrying out the approved change | Start without an approval record |
-| H · Models | Approved model providers | Receive data outside the permitted provider or region |
-
-## The control plane
-
-Governance (settings and approved agents), the policy engine (permissions, risk class), the approval service (the human gate) and audit and evidence (append-only, hash-chained) sit beside every block. They are in the call path, not advisory: each can refuse, and a refusal stops the request.
-
-## Two paths
-
-![Read path with three gates; write path with seven gates including a person approving the exact change.](/diagrams/ops-read-write-paths.svg)
-
-Reading passes entitlement, agent scope and the tenant filter, and returns an answer with evidence. Writing passes entitlement, agent scope, the actor level, an execute permission, a policy risk class, a person approving the exact change and a drift check. Then it runs only the change you approved, and you can undo it.
-
-## Cloud Context layer
-
-A read-only layer over what Onam Security already found. It reads published contract views of its data (never their own tables), resolves every resource to one canonical identity, stamps every row with when it was observed, and says which sources were unavailable. It carries the Onam Security inventory, assets, findings, relationships, exposure, attack paths, compliance results and data classification.
-
-## Five architectural commitments
-
-1. The agent layer never touches a product database directly.
-2. Nothing reaches a customer cloud except through the tool gateway and a person's approval.
-3. No component holds a model SDK; inference goes through the model gateway.
-4. Identity comes only from the platform gateway.
-5. Agent records live alongside the platform’s own, under the same tenancy rules.
-
-The product page has the same design with diagrams: [How Onam Agentic SOC is designed](/onam-ai/architecture).
 
 ---
 
