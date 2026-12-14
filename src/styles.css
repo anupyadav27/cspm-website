@@ -632,10 +632,13 @@ html[data-bg="e3"] [data-band="hero"]::after {
 }
 html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) center / cover no-repeat; }
 html[data-bg="e3"] [data-band="dark"]::before { background-color: #0A2C42; }
-html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 120px; --soc-accent: #BCEAE6; }
+html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 220px; --soc-accent: #BCEAE6; }
 /* Chips and the "On this page" panel become solid night panels over the scene (90%), so their links keep AA. */
 html[data-bg="e3"] [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 44 66 / .9); }
-html[data-bg="e3"] [data-band="soc-hero"]::before { background: #0A2C42 url(/bg/e3-soc.svg) center bottom / cover no-repeat; }
+html[data-bg="e3"] [data-band="soc-hero"]::before {
+  background: url(/bg/e3-soc.svg) center bottom -40px / max(100%, 1600px) auto no-repeat,
+              #0A2C42 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+}
 html[data-bg="e3"] [data-band="s2"]::before { display: none; }
 html[data-bg="e3"] [data-band="s2"][data-bg-in]::before {
   display: block; left: auto; right: max(0px, calc(50% - 760px)); bottom: auto; width: min(720px, 52%); height: 504px;
@@ -663,8 +666,12 @@ html[data-bg="e3"] [data-band="footer"][data-bg-in]::before {
                 url(/bg/e3-hero-r.svg) right -120px bottom 0 / 440px auto no-repeat;
   }
   html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
-  html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 96px; }
-  html[data-bg="e3"] [data-band="soc-hero"]::before { background: #0A2C42 url(/bg/e3-soc.svg) left 46% bottom 0 / 1300px auto no-repeat; }
+  html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 260px; }
+  /* The agents, the approval gate and the person land in the open space under the panel. */
+  html[data-bg="e3"] [data-band="soc-hero"]::before {
+    background: url(/bg/e3-soc.svg) left -520px bottom -120px / 1300px auto no-repeat,
+                #0A2C42 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+  }
   html[data-bg="e3"] [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
   html[data-bg="e3"] [data-band="footer"][data-bg-in]::before { width: 100%; right: 0; bottom: 96px; height: 280px; opacity: .45; }
 }
