@@ -318,7 +318,7 @@ export function EvidenceMock() {
     [
       "Tool",
       <span key="t" className="font-mono">
-        cei.query
+        inventory.query
       </span>,
     ],
     [
@@ -439,8 +439,8 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 const AUDIT_ROWS = [
   ["14:02:11", "you", "conversation.started", "None", "Low"],
   ["14:02:13", "Coordinator", "plan.created", "4 steps", "Low"],
-  ["14:02:19", "Asset Agent", "tool.called · cei.query", "214 rows", "Low"],
-  ["14:02:27", "Security Agent", "tool.called · cei.query", "12 rows", "Low"],
+  ["14:02:19", "Asset Agent", "tool.called · inventory.query", "214 rows", "Low"],
+  ["14:02:27", "Security Agent", "tool.called · inventory.query", "12 rows", "Low"],
   ["14:07:40", "Automation planner", "approval.requested", "sg-example", "High"],
   ["14:21:05", "you", "approval.approved", "hash (sample)", "High"],
 ] as const;

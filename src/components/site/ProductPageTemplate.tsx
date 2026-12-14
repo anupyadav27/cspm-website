@@ -53,7 +53,7 @@ export type ProductPageData = {
   /** The product's own docs; engine pages (/platform/*) default to Onam Security's. */
   docsHref?: string;
   /** Preselects the product on /request-demo; engine pages default to "security". */
-  demoProduct?: "security" | "aiops";
+  demoProduct?: "security" | "agentic-soc";
 };
 
 /** Onam Security's docs home — the same link the Products menu uses for Security. */
@@ -239,7 +239,7 @@ function WhatYouGet({ data }: { data: ProductPageData }) {
 /** Closing offer band (SPEC 9.2): replaces CtaAndRelated; "See pricing" is the tertiary link, related capabilities the link row. */
 function CtaAndRelated({ data }: { data: ProductPageData }) {
   const ctx = useEngineContext(data);
-  const isSoc = data.demoProduct === "aiops";
+  const isSoc = data.demoProduct === "agentic-soc";
   return (
     <OfferBand
       title={`See ${data.label} ${data.ctaWhere ?? "on your own cloud"}`}

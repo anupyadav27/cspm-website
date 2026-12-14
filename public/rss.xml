@@ -287,6 +287,14 @@
       <pubDate>Tue, 05 May 2026 18:30:00 GMT</pubDate>
     </item>
     <item>
+      <title>What is an agentic SOC?</title>
+      <link>https://www.onamsecurity.com/learn/agentic-soc</link>
+      <guid isPermaLink="true">https://www.onamsecurity.com/learn/agentic-soc</guid>
+      <description>An agentic SOC is a security operations centre in which AI agents do the investigative and administrative work: they read alerts and findings, gather evidence, decide who owns the issue, open tickets and propose or carry out fixes. People set the policy and approve consequential changes. It is also called an AI SOC.</description>
+      <category>Learn</category>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What is CSPM (Cloud Security Posture Management)?</title>
       <link>https://www.onamsecurity.com/learn/cspm</link>
       <guid isPermaLink="true">https://www.onamsecurity.com/learn/cspm</guid>

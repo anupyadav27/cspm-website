@@ -74,7 +74,7 @@ export type LeadInput = {
   reason?: string;
   message?: string;
   clouds?: string[];
-  /** Products of interest: security | aiops (aiops = Onam AI; Estate, FinOps, DRM retired 17 Nov 2026). */
+  /** Products of interest: security | agentic-soc ("aiops", the old key, is accepted and stored as agentic-soc). */
   products?: string[];
   /** The page the visitor came from and any UTM tags, so sales can see which pages produce leads. */
   page?: string;
@@ -87,7 +87,9 @@ export type LeadInput = {
   website?: string;
 };
 
-const PRODUCT_KEYS = ["security", "aiops"];
+const PRODUCT_KEYS = ["security", "agentic-soc"];
+/** Old product keys still accepted from forms and links (phase 4, 14 Dec 2026). */
+const PRODUCT_ALIASES: Record<string, string> = { aiops: "agentic-soc" };
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -142,7 +144,8 @@ function validate(raw: unknown): LeadInput {
     products: Array.isArray(d.products)
       ? d.products
           .map((x) => clean(x, 20))
-          .filter((x) => PRODUCT_KEYS.includes(x))
+          .map((x) => PRODUCT_ALIASES[x] ?? x)
+          .filter((x, i, all) => PRODUCT_KEYS.includes(x) && all.indexOf(x) === i)
           .slice(0, 5)
       : [],
     page: clean(d.page, 500),

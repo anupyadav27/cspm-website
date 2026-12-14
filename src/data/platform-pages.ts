@@ -1153,7 +1153,7 @@ export const platformPages: Record<string, ProductPageData> = {
     related: [
       { label: "Onam Code Security", href: "/platform/code-security" },
       { label: "Remediation and AI fix", href: "/platform/remediation" },
-      { label: AI_PRODUCT, href: "/onam-ai" },
+      { label: AI_PRODUCT, href: "/agentic-soc" },
       { label: "What is code security?", href: "/learn/code-security" },
     ],
   },
@@ -1793,7 +1793,7 @@ export const platformPages: Record<string, ProductPageData> = {
     related: [
       { label: "AI Assistant", href: "/platform/ai-assistant" },
       { label: "AI Code Fix by prompt", href: "/platform/ai-code-fix" },
-      { label: AI_PRODUCT, href: "/onam-ai" },
+      { label: AI_PRODUCT, href: "/agentic-soc" },
       { label: "Vulnerability Management", href: "/platform/vulnerability" },
     ],
   },

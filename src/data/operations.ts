@@ -1,6 +1,6 @@
 /**
  * Onam Agentic SOC (formerly Onam AI): the AI SOC that fixes, with your approval. One source of truth for the
- * flagship page (/onam-ai), the design page (/onam-ai/architecture) and the docs section
+ * product pages (/agentic-soc, /agentic-soc/approvals, /agentic-soc/availability) and the docs section
  * (/docs/operations/*, URLs kept stable).
  *
  * Owner decision 17 Nov 2026: "Onam AIOps" is renamed "Onam AI" and serves Onam Security
@@ -16,8 +16,8 @@
  *
  * Owner ruling 12 Dec 2026 (facts: product.yaml ai_product_fix_step; limits.yaml
  * ops_agents_available_today, ops_no_change_execution, soc_undo_applied_fix,
- * soc_routing_to_owner, soc_jira_servicenow_tickets): Onam Agentic SOC is LIVE. Four agents
- * (Asset, Security, Compliance, Data); it carries out a fix after a person approves that exact
+ * soc_routing_to_owner, soc_jira_servicenow_tickets): Onam Agentic SOC is LIVE. Agents for
+ * assets, security, compliance and data (no count on the site, owner decision 14 Dec 2026); it carries out a fix after a person approves that exact
  * change; undo, routing to the owner and Jira/ServiceNow tickets are live. Containment and
  * runtime response through EDR are planned. Auto-run of safe fixes is off by default.
  *
@@ -153,7 +153,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "classify_asset",
       "analyze_dependencies",
     ],
-    tools: ["cei.query", "cei.graph_traverse", "cei.resolve_identity", "cloud.resource.read"],
+    tools: ["inventory.query", "inventory.graph_traverse", "inventory.resolve_identity", "cloud.resource.read"],
     never: [
       "Re-scan your cloud to answer a question",
       "Change anything",
@@ -193,8 +193,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "recommend_remediation",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.risk",
       "engine.policy",
       "cloud.findings.read",
@@ -232,7 +232,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "prepare_audit_package",
     ],
     tools: [
-      "cei.query",
+      "inventory.query",
       "engine.compliance",
       "engine.policy",
       "evidence.store",
@@ -272,8 +272,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "assess_data_risk",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.datasec",
       "engine.risk",
       "cloud.identity.read",
@@ -308,8 +308,8 @@ export const OPS_AGENTS: OpsAgent[] = [
       "simulate_change",
     ],
     tools: [
-      "cei.query",
-      "cei.graph_traverse",
+      "inventory.query",
+      "inventory.graph_traverse",
       "engine.policy",
       "cloud.config.read",
       "cloud.audit.read",
@@ -354,7 +354,7 @@ export const OPS_AGENTS: OpsAgent[] = [
   },
 ];
 
-/** Four agents plus the Automation step that drafts and carries out an approved fix. */
+/** The agents plus the Automation step that drafts and carries out an approved fix. */
 export const OPS_AGENT_ROLES = ["Asset", "Security", "Compliance", "Data", "Automation"] as const;
 
 export type OpsFeature = { name: string; status: OpsStatus; detail: string };
@@ -379,7 +379,7 @@ export const OPS_FEATURES: OpsFeature[] = [
       "A multi-step question becomes a plan you can see (which agent, which skill, in which order) before and while it runs.",
   },
   {
-    name: "Four agents: Asset, Security, Compliance and Data",
+    name: "Agents for assets, security, compliance and data",
     status: "early",
     detail: "Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first.",
   },
@@ -544,7 +544,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     agents: "Automation actor",
     outcome:
       "Only the approved change runs. Every change carries its undo plan, shown before you approve.",
-    approval: "Required; two people for critical changes",
+    approval: "Required: a person approves that exact change",
     status: "early",
   },
 ];

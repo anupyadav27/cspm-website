@@ -227,7 +227,7 @@ export const SUITE: SuiteProduct[] = [
     groups: SECURITY_GROUPS,
     agent: {
       name: AI_PRODUCT,
-      href: "/onam-ai",
+      href: "/agentic-soc",
       status: "early",
     },
   },
@@ -238,7 +238,7 @@ export const SUITE: SuiteProduct[] = [
     name: AI_PRODUCT,
     short: AI_PRODUCT,
     stage: "Your AI security analyst",
-    href: "/onam-ai",
+    href: "/agentic-soc",
     icon: Bot,
     color: AIOPS_COLOR,
     badge: OPS_STATUS.early.label,
@@ -256,31 +256,31 @@ export const SUITE: SuiteProduct[] = [
         items: [
           {
             title: "Assets & blast radius",
-            href: "/onam-ai#agents",
+            href: "/agentic-soc#agents",
             desc: "What you run, how it connects, which assets are crown jewels",
             status: "early",
           },
           {
             title: "Findings & exposure",
-            href: "/onam-ai#agents",
+            href: "/agentic-soc#agents",
             desc: "What is exposed, how it is reached, how bad it is",
             status: "early",
           },
           {
             title: "Attack paths",
-            href: "/onam-ai#use-cases",
+            href: "/agentic-soc#use-cases",
             desc: "A route to a crown-jewel asset, in plain language",
             status: "early",
           },
           {
             title: "Data security",
-            href: "/onam-ai#agents",
+            href: "/agentic-soc#agents",
             desc: "What data is where, and who can reach it",
             status: "early",
           },
           {
             title: "Compliance evidence",
-            href: "/onam-ai#agents",
+            href: "/agentic-soc#agents",
             desc: "Which controls hold, and where the evidence is",
             status: "early",
           },
@@ -291,19 +291,19 @@ export const SUITE: SuiteProduct[] = [
         items: [
           {
             title: "Workspace",
-            href: "/onam-ai#workspace",
+            href: "/agentic-soc#workspace",
             desc: "Ask in plain language; see the plan before it runs",
             status: "early",
           },
           {
             title: "Suggested fixes & approvals",
-            href: "/onam-ai#approvals",
+            href: "/agentic-soc/approvals",
             desc: "Every proposed change waits for a person",
             status: "early",
           },
           {
             title: "Audit trail and approval",
-            href: "/onam-ai#evidence",
+            href: "/agentic-soc#evidence",
             desc: "Every step recorded; every fix waits for a person",
             status: "early",
           },

@@ -180,7 +180,6 @@ export const DOC_SECTIONS: DocSection[] = [
       { title: "Automation step", slug: "operations/agents/automation-agent" },
       { title: "Governance & Approvals", slug: "operations/governance" },
       { title: "Security & AI Safety", slug: "operations/security" },
-      { title: "Architecture", slug: "operations/architecture" },
     ],
   },
   /* ── Platform-wide ── */

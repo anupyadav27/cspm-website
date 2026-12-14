@@ -19,12 +19,13 @@ import { CSPM_POSTURE_RULES, CSPM_POSTURE_RULES_BY_CLOUD, SAAS_PLATFORMS, fmt } 
 /**
  * The product an explainer belongs to; groups /learn. Omitted means Security.
  * Since 17 Nov 2026 Onam sells Onam Security only (Estate, FinOps and DRM retired), so
- * every explainer is Security's; the field stays so a later product can be added back.
+ * explainers were Security's; phase 4 (14 Dec 2026) added the Agentic SOC group (/learn/agentic-soc).
  */
-export type LearnProduct = "security";
+export type LearnProduct = "security" | "agentic-soc";
 
 export const LEARN_PRODUCT_LABEL: Record<LearnProduct, string> = {
   security: "Security",
+  "agentic-soc": "Agentic SOC",
 };
 
 export type LearnArticle = {
@@ -52,6 +53,108 @@ export type LearnArticle = {
 };
 
 export const LEARN_ARTICLES: LearnArticle[] = [
+  {
+    slug: "agentic-soc",
+    product: "agentic-soc",
+    author: "anup-yadav",
+    question: "What is an agentic SOC?",
+    title: "What is an Agentic SOC? AI SOC vs SOAR vs Human SOC",
+    excerpt:
+      "What an agentic SOC is, how AI agents investigate, route and fix findings with human approval, and how an AI SOC compares with SOAR and a human SOC.",
+    term: "Agentic SOC",
+    answer:
+      "An agentic SOC is a security operations centre in which AI agents do the investigative and administrative work: they read alerts and findings, gather evidence, decide who owns the issue, open tickets and propose or carry out fixes. People set the policy and approve consequential changes. It is also called an AI SOC.",
+    readTime: "7 min",
+    body: `
+## Why agentic SOCs exist
+
+Most security teams do not lack findings. They lack the hours it takes to turn a finding into a fix: work out whether it matters, find the system and the person who owns it, write the ticket, agree the change and check it worked. Each step is a hand-off, and each hand-off is a queue.
+
+Traditional automation helped with the steps that never change. It struggles with the steps that need judgement, such as reading a finding in context or working out who owns a resource that nobody tagged. That is the gap AI agents fill.
+
+## How an agentic SOC works
+
+An agentic SOC runs the same loop a good analyst runs, with agents doing the legwork:
+
+1. **Investigate.** An agent reads the alert or finding, pulls in related assets, identities, exposure and history, and explains what is at risk, citing the evidence it used.
+2. **Route.** It works out who owns the affected resource and sends the issue to that person or team, usually as a ticket in the tool they already use, such as Jira or ServiceNow.
+3. **Propose.** It drafts the exact change that would fix the issue, so a reviewer can see what will happen before it happens.
+4. **Approve.** A person approves, edits or rejects the change. Good platforms bind the approval to that exact change, so approving one fix cannot authorise another.
+5. **Act and record.** The approved change is carried out, checked, and recorded with who approved it and when. If it needs reversing, it can be undone.
+
+The agents are specialised: one understands assets and ownership, another exposure and attack paths, another compliance evidence, another sensitive data. A coordinator splits a question between them and joins the answers.
+
+## AI SOC vs SOAR vs a human SOC
+
+| | Human SOC | SOAR | Agentic (AI) SOC |
+| --- | --- | --- | --- |
+| Who does the investigation | Analysts, by hand | Analysts; playbooks gather data | AI agents, with the evidence shown |
+| How work is defined | Runbooks and experience | Fixed playbooks written in advance | Goals and policies; agents plan the steps |
+| Handles the unexpected | Well, but slowly | Poorly: a case outside the playbook stops | Reasonably: agents adapt the plan, and escalate when unsure |
+| Who approves a change | The analyst or change board | Often built into the playbook | A named person, per change, unless a policy allows auto-run |
+| Scales with volume | Only by hiring | For repeatable cases | For investigation, routing and drafting fixes |
+| Main risk | Fatigue and backlog | Brittle playbooks | An agent acting on a wrong conclusion, which approval and evidence guard against |
+
+SOAR and an agentic SOC are not rivals so much as layers. SOAR executes steps someone has written down. An agentic SOC decides which steps a given finding needs, then hands the consequential ones to a person.
+
+## Where people stay in the loop
+
+The useful question is not “is it autonomous?” but “what can it do without asking?”. A sensible default:
+
+- **Reading, investigating and answering** need no approval: they change nothing.
+- **Routing and ticketing** need no approval: they inform people.
+- **Changing your environment** needs a person to approve that exact change, with the change shown first and a way to undo it.
+
+Some teams later allow a narrow class of low-risk fixes to run automatically. That should be a setting you switch on, not a default you discover.
+
+## Will an agentic SOC replace analysts?
+
+No. It removes the research and the paperwork, so analysts spend their time on decisions, edge cases and the threats that need a human. The team gets more done; the accountability stays with people.
+
+## What to ask an agentic SOC vendor
+
+- Does every answer show the evidence behind it, and can you check it?
+- Does a fix run only after a person approves that exact change? Is auto-run off by default?
+- Can an applied fix be undone?
+- Does it route each finding to the owner and raise tickets in the tools you use?
+- Is there a tamper-evident record of every step, decision and approval?
+- Is your data used to train models?
+- What works today, and what is still planned? Ask to see it on your own data.
+
+## Agentic SOC with Onam
+
+[Onam Agentic SOC](/agentic-soc) works through the findings Onam Security already holds. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after a person approves that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. See [how approvals work](/agentic-soc/approvals) and [what works today](/agentic-soc/availability).
+`,
+    faqs: [
+      {
+        q: "Is an AI SOC the same as an agentic SOC?",
+        a: "Mostly, yes. Buyers use the two terms interchangeably. “Agentic” stresses that AI agents plan and carry out multi-step work, such as investigating, routing and proposing a fix, rather than only answering questions or summarising alerts.",
+      },
+      {
+        q: "What is the difference between an AI SOC and SOAR?",
+        a: "SOAR runs playbooks that someone wrote in advance, so it handles repeatable cases well and stops on anything unexpected. An AI SOC uses agents that decide which steps a finding needs, gather the evidence, and hand consequential changes to a person for approval.",
+      },
+      {
+        q: "Will an agentic SOC replace SOC analysts?",
+        a: "No. It takes on investigation, routing and drafting fixes, so analysts spend their time on decisions and edge cases. People keep the accountability, including approving changes.",
+      },
+      {
+        q: "Can an AI agent safely change my cloud?",
+        a: "It can when it proposes and a person decides: the exact change is shown first, a named person approves it, every step is recorded and the change can be undone. Automatic fixes should be a setting you switch on, not the default.",
+      },
+      {
+        q: "What should I ask an agentic SOC vendor?",
+        a: "Whether answers show their evidence, whether fixes run only after approval of the exact change, whether fixes can be undone, whether it routes to owners and raises tickets in your tools, whether there is a tamper-evident record, whether your data trains models, and what is live today versus planned.",
+      },
+    ],
+    related: [
+      { label: "What is CNAPP?", href: "/learn/cnapp" },
+      { label: "What is a cloud attack path?", href: "/learn/cloud-attack-path" },
+      { label: "What is a cloud asset inventory?", href: "/learn/cloud-asset-inventory" },
+      { label: "Onam Agentic SOC", href: "/agentic-soc" },
+      { label: "How approvals work", href: "/agentic-soc/approvals" },
+    ],
+  },
   {
     slug: "cspm",
     author: "anup-yadav",

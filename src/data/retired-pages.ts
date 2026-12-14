@@ -30,9 +30,9 @@ export const RETIRED_PAGES: Record<string, string> = {
   "/disaster-recovery/objectives": "/platform",
   "/disaster-recovery/drift": "/platform",
   "/platform/drm": "/platform",
-  // Onam AIOps -> Onam AI
-  "/platform/ai-operations": "/onam-ai",
-  "/platform/ai-operations/architecture": "/onam-ai/architecture",
+  // Onam AIOps -> Onam Agentic SOC (targets repointed in phase 4 so each is one hop)
+  "/platform/ai-operations": "/agentic-soc",
+  "/platform/ai-operations/architecture": "/agentic-soc",
   // Docs: retired agents -> the agent list
   "/docs/operations/agents/finops-agent": "/docs/operations/agents",
   "/docs/operations/agents/dr-agent": "/docs/operations/agents",
@@ -40,10 +40,16 @@ export const RETIRED_PAGES: Record<string, string> = {
   // Learn explainers that only sold a retired product
   "/learn/finops": "/learn",
   "/learn/cloud-cost-allocation": "/learn",
-  "/learn/agentic-aiops": "/onam-ai",
+  "/learn/agentic-aiops": "/learn/agentic-soc",
   // Blog posts retired and merged on 27 Nov 2026 (blog review): each 301s to the post that absorbed it
   "/resources/blog/onam-vs-wiz-orca-prisma-cloud": "/resources/blog/wiz-vs-orca-poc-questions",
   "/resources/blog/ai-powered-cloud-remediation": "/resources/blog/ai-sast-remediation-fix-branch",
+  // phase 4 (Release 2, 14 Dec 2026): Onam AI moves to /agentic-soc; architecture pages are removed and
+  // 301 to the product page (owner copy rule, 13 Dec 2026). One hop each.
+  "/onam-ai": "/agentic-soc",
+  "/onam-ai/architecture": "/agentic-soc",
+  "/docs/operations/architecture": "/agentic-soc",
+  // end phase 4
 };
 
 /** Whole retired sections: any path under the prefix goes to the target. */

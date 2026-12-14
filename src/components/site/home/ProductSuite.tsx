@@ -319,14 +319,14 @@ export function OnamAiSpotlight() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/onam-ai"
+                to="/agentic-soc"
                 className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
               >
                 Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/request-demo"
-                search={{ product: "aiops" }}
+                search={{ product: "agentic-soc" }}
                 className="inline-flex items-center gap-2 rounded-sm border border-line-strong px-5 py-3 text-base font-semibold text-white transition hover:border-line-strong"
               >
                 Book a demo

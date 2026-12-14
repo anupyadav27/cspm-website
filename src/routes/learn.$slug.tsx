@@ -43,6 +43,12 @@ const PRODUCT_CTA: Record<LearnProduct, { line: string; to: string; label: strin
     label: "Explore Onam Security",
     demo: "security",
   },
+  "agentic-soc": {
+    line: "See how Onam Agentic SOC routes findings, raises tickets and carries out a fix only after you approve that exact change.",
+    to: "/agentic-soc",
+    label: "Explore Onam Agentic SOC",
+    demo: "agentic-soc",
+  },
 };
 import { seo, SITE_URL, faqJsonLd } from "@/lib/seo";
 import { getAuthor, personJsonLd } from "@/data/authors";
@@ -176,7 +182,7 @@ function LearnPage() {
         <section className="relative overflow-hidden border-b border-line bg-white">
           {(() => {
             const lp = learnProduct(article);
-            const suite = getSuite(lp);
+            const suite = getSuite(lp === "agentic-soc" ? "aiops" : lp);
             return <Backdrop tone="light" color={suite?.color ?? "#084A50"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">

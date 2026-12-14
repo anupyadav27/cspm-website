@@ -41,7 +41,7 @@ function Page() {
         <p className="mt-4 max-w-[720px] rounded-xl border border-line bg-white px-4 py-3 text-base leading-relaxed text-body">
           <strong className="text-ink">These comparisons cover Onam Security.</strong> A
           comparison for{" "}
-          <Link to="/onam-ai" className="text-brand underline">{AI_PRODUCT}</Link>, our AI security
+          <Link to="/agentic-soc" className="text-brand underline">{AI_PRODUCT}</Link>, our AI security
           analyst and agentic SOC, is not published yet. Its page says plainly what it does and does not do, or ask
           us on a{" "}
           <Link to="/request-demo" className="text-brand underline">demo</Link>.

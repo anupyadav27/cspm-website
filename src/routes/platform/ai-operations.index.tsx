@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { retiredTarget } from "@/data/retired-pages";
 
-/** Onam AIOps is now Onam AI, at /onam-ai. Retired 17 Nov 2026 — see src/data/retired-pages.ts. */
+/** Onam AIOps is now Onam Agentic SOC, at /agentic-soc. Retired 17 Nov 2026; see src/data/retired-pages.ts. */
 export const Route = createFileRoute("/platform/ai-operations/")({
   beforeLoad: ({ location }) => {
     throw redirect({ href: retiredTarget(location.pathname) ?? "/platform", statusCode: 301 });

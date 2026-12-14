@@ -22,6 +22,7 @@ const COMPARISON: { acronym: string; expands: string; scope: string; slug: strin
 /** Glossary groups, with the product page each one leads to. */
 const GROUPS: { product: LearnProduct; lead: string; href: string; cta: string }[] = [
   { product: "security", lead: "Inventory, posture, identity, data, workloads and code, and how the categories overlap.", href: "/platform", cta: "Onam Security" },
+  { product: "agentic-soc", lead: "What an agentic SOC is, and how it compares with SOAR and a human SOC.", href: "/agentic-soc", cta: "Onam Agentic SOC" },
 ];
 
 const collectionJsonLd = {
