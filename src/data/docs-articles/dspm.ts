@@ -233,7 +233,7 @@ Versioning or lifecycle rules on buckets; backup retention and deletion protecti
 
 ## The governance score
 
-Every store gets a 0–100 score from equally weighted checks: **encrypted at rest**, **not public**, **access logging on**. The possible values are 0, 33, 66 and 100. A score below 80 — that is, any store missing one of the three — is a finding: high below 50, medium otherwise.
+Every store gets a 0–100 score from equally weighted checks: **encrypted at rest**, **not public**, **access logging on**. The possible values are 0, 33, 66 and 100. A score below 80, that is, any store missing one of them, is a finding: high below 50, medium otherwise.
 
 ## Residency
 

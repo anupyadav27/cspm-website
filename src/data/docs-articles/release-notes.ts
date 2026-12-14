@@ -136,7 +136,7 @@ Data-sensitivity multipliers remain tenant-overridable: restricted ×3.0, confid
 
 ## June 2026
 
-A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and faster, more complete posture results.
+A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and reworked posture results.
 
 ### New engine: Attack Path Analysis
 

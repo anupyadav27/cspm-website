@@ -4665,7 +4665,7 @@ Versioning or lifecycle rules on buckets; backup retention and deletion protecti
 
 ## The governance score
 
-Every store gets a 0–100 score from equally weighted checks: **encrypted at rest**, **not public**, **access logging on**. The possible values are 0, 33, 66 and 100. A score below 80 — that is, any store missing one of the three — is a finding: high below 50, medium otherwise.
+Every store gets a 0–100 score from equally weighted checks: **encrypted at rest**, **not public**, **access logging on**. The possible values are 0, 33, 66 and 100. A score below 80, that is, any store missing one of them, is a finding: high below 50, medium otherwise.
 
 ## Residency
 
@@ -8195,7 +8195,7 @@ Data-sensitivity multipliers remain tenant-overridable: restricted ×3.0, confid
 
 ## June 2026
 
-A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and faster, more complete posture results.
+A major platform release: new capabilities for attack paths, CDR, risk quantification and code security, unified findings, and reworked posture results.
 
 ### New engine: Attack Path Analysis
 

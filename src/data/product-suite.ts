@@ -55,7 +55,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
   {
     heading: "Posture & Identity",
     items: [
-      { title: "CNAPP", href: "/platform/cnapp", desc: "One posture score across every layer" },
+      { title: "CNAPP", href: "/platform/cnapp", desc: "One posture score from real findings" },
       { title: "CSPM", href: "/platform/cspm", desc: "Misconfigurations across all clouds" },
       { title: "CIEM", href: "/platform/ciem", desc: "Effective permissions & escalation paths" },
       { title: "IAM Security", href: "/platform/iam", desc: "MFA, keys and policy hygiene" },
