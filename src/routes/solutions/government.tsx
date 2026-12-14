@@ -26,9 +26,9 @@ import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
 // and NIST SP 800-137. Onam claims are the ones already on this page (governmentData).
 // Onam is never described as FedRAMP authorized or as producing an authorization.
 
-const TITLE = "FedRAMP ConMon Tools: Continuous Monitoring Evidence | Onam";
+const TITLE = "FedRAMP ConMon Tools and Software for Continuous Monitoring";
 const DESCRIPTION =
-  "FedRAMP ConMon tools for the cloud-configuration part: NIST 800-53 Rev 5 and FedRAMP Moderate/High evidence each scan, and what Onam does not do.";
+  "FedRAMP ConMon tools and software: which tool type covers each deliverable, and NIST 800-53 Rev 5 evidence re-checked on every scan.";
 
 const DIRECT_ANSWER =
   "FedRAMP continuous monitoring (ConMon) is the work a cloud service provider does after authorization to show its controls still hold. Under the Rev5 process most teams still run, each month it uploads an updated POA&M and inventory and scans for vulnerabilities, with an annual 3PAO assessment. FedRAMP's Consolidated Rules for 2026, mandatory from 1 January 2027, replace this with quarterly Ongoing Certification Reports and at least monthly vulnerability reporting.";
@@ -92,6 +92,38 @@ const DELIVERABLES: DeliverableRow[] = [
   },
 ];
 
+// Tool types, not vendors: buyers searching "conmon tools / software / platform / solutions" (pos 23-49
+// in Search Console to 2026-12-12) want to know what kind of tool covers which deliverable.
+type ToolTypeRow = { type: string; feeds: string; onam: string };
+
+const TOOL_TYPES: ToolTypeRow[] = [
+  {
+    type: "Vulnerability scanner",
+    feeds: "Scans of operating systems, web interfaces, databases and containers; vulnerability reporting",
+    onam: "Partly. Vulnerability findings carry EPSS and KEV context; the authenticated scans your authorization specifies stay with your scanner.",
+  },
+  {
+    type: "Asset inventory",
+    feeds: "The inventory of components inside the authorization boundary",
+    onam: "Yes, for cloud resources: each connected account is discovered on every scan.",
+  },
+  {
+    type: "Cloud posture (CSPM)",
+    feeds: "Evidence that cloud configuration controls still hold",
+    onam: "Yes. This is Onam's part: findings mapped to NIST 800-53 Rev 5 and FedRAMP Moderate and High, re-checked on every scan.",
+  },
+  {
+    type: "POA&M tracker or ticketing",
+    feeds: "The POA&M: each open weakness, its owner and its deadline",
+    onam: "Feeds it: failing controls list the failing resources, exportable as PDF, CSV, Excel or JSON.",
+  },
+  {
+    type: "GRC workspace",
+    feeds: "Control narratives, deviation and significant change requests, the assembled package",
+    onam: "No. Onam exports evidence your team brings into it.",
+  },
+];
+
 const EXTRA_FAQS: IndustryFaq[] = [
   {
     q: "What is ConMon (continuous monitoring) in FedRAMP?",
@@ -112,6 +144,10 @@ const EXTRA_FAQS: IndustryFaq[] = [
   {
     q: "Which evidence collection platforms suit FedRAMP and CUI-handling contractors?",
     a: "Look for one that maps the frameworks you answer to, keeps evidence per control with timestamps, and is honest about the controls it cannot prove from a cloud API. Onam maps FedRAMP Moderate and High, NIST 800-53 Rev 5 and NIST 800-171 (for contractors handling CUI) to cloud checks, and marks process controls for manual review.",
+  },
+  {
+    q: "What is the difference between FedRAMP ConMon software and ConMon services?",
+    a: "ConMon software produces the data: scanners, an asset inventory, cloud posture checks, a POA&M tracker and a GRC workspace. ConMon services are people: advisers and managed providers who prepare the deliverables, and the independent 3PAO that performs the annual assessment. Onam is software for the cloud-configuration part; it is not a services firm.",
   },
   {
     q: "Does Onam replace our 3PAO or submit our ConMon deliverables?",
@@ -242,6 +278,43 @@ function DeliverablesTable() {
                   <td className="px-4 py-4 leading-relaxed">{r.fedramp}</td>
                   <td className="px-4 py-4 leading-relaxed">{r.onam}</td>
                   <td className="px-4 py-4 leading-relaxed">{r.notOnam}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ScrollRegion>
+      </div>
+    </section>
+  );
+}
+
+function ToolTypes() {
+  return (
+    <section id="conmon-tools" className="bg-white border-b border-line py-20 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-3xl">
+          <div className={eyebrow}>ConMon tools</div>
+          <h2 className={h2}>FedRAMP ConMon tools, software and platforms: what each type covers</h2>
+          <p className="mt-4 text-body leading-relaxed">
+            FedRAMP does not endorse ConMon tools, and no single platform produces every deliverable. A ConMon
+            stack usually combines the tool types below. This is what each one feeds and where Onam fits.
+          </p>
+        </div>
+        <ScrollRegion label="FedRAMP ConMon tool types" className="mt-10 rounded-sm border border-line bg-white">
+          <table className="w-full min-w-[680px] text-sm text-left">
+            <thead className="bg-paper-2 text-ink">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">Tool type</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">What it feeds in ConMon</th>
+                <th scope="col" className="px-4 py-3 font-display font-semibold">Onam</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-body align-top">
+              {TOOL_TYPES.map((r) => (
+                <tr key={r.type}>
+                  <th scope="row" className="px-4 py-4 font-semibold text-ink">{r.type}</th>
+                  <td className="px-4 py-4 leading-relaxed">{r.feeds}</td>
+                  <td className="px-4 py-4 leading-relaxed">{r.onam}</td>
                 </tr>
               ))}
             </tbody>
@@ -403,6 +476,7 @@ function GovernmentPage() {
       <DirectAnswer />
       <StatStrip />
       <DeliverablesTable />
+      <ToolTypes />
       <UseCases />
       <Regulations />
       <WhyChoose />

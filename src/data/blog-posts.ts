@@ -1754,8 +1754,8 @@ Every vendor statement above is quoted from that vendor's own page or documentat
   },
   {
     slug: "fedramp-continuous-monitoring-2026",
-    title: "FedRAMP continuous monitoring (ConMon) in 2026: deliverables, tools and the new rules",
-    seoTitle: "FedRAMP ConMon 2026: Deliverables, Tools and New Rules",
+    title: "FedRAMP continuous monitoring (ConMon) in 2026: requirements, deliverables and the new rules",
+    seoTitle: "FedRAMP Continuous Monitoring 2026: Requirements and Rules",
     category: "Compliance",
     tags: ["fedramp","compliance","conmon","government"],
     excerpt: "FedRAMP ConMon in 2026: the Consolidated Rules replace the old monthly routine, mandatory from 1 January 2027. Deliverables, deadlines, scanning and what a tool must produce.",
@@ -1853,7 +1853,7 @@ When you compare tools, ask each one for:
 
 ## Where Onam fits (that is us)
 
-Onam covers the cloud-configuration part of ConMon. It maps cloud findings to NIST 800-53 Rev 5 and the FedRAMP Moderate and High baselines, re-checks them on every scan, and exports per-control evidence as PDF, CSV, Excel or JSON for your team to put into its reports. Details are on the [FedRAMP ConMon page](/solutions/government).
+Onam covers the cloud-configuration part of ConMon. It maps cloud findings to NIST 800-53 Rev 5 and the FedRAMP Moderate and High baselines, re-checks them on every scan, and exports per-control evidence as PDF, CSV, Excel or JSON for your team to put into its reports. Which tool type covers which deliverable is on our [FedRAMP ConMon tools and software](/solutions/government) page.
 
 - **The honest limit:** Onam is not a 3PAO, does not write or submit ConMon deliverables, and does not yet map its output to the Consolidated Rules or the 20x Key Security Indicators. Mapping a baseline is not an authorization, and Onam claims no FedRAMP authorization.
 
@@ -1881,7 +1881,7 @@ No. Onam provides the cloud-configuration findings and per-control evidence that
 
 FedRAMP is changing these rules quickly. Every quotation above was read on fedramp.gov on 28 November 2026; check the linked page before you act on it. If anything here is wrong or out of date, email hello@onamsecurity.com and it will be corrected.
 
-*Read next: [FedRAMP ConMon page](/solutions/government), [compliance frameworks in Onam](/platform/compliance), and [what CSPM is](/learn/cspm).*
+*Read next: [FedRAMP ConMon tools and software](/solutions/government), [compliance frameworks in Onam](/platform/compliance), and [what CSPM is](/learn/cspm).*
 `,
   },
   {
