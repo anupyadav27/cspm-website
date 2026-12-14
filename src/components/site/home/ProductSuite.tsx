@@ -33,12 +33,6 @@ const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
       : p.key === "security"
         ? "Cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, with findings that join up across them."
         : p.blurb,
-  // Copy rule (owner, 13 Dec 2026): no counted phrases. The shared suite data still says "Seven pillars" for CNAPP
-  // (mega menu source, copy-rule maker); this view drops the number where these sections render.
-  groups: p.groups.map((g) => ({
-    ...g,
-    items: g.items.map((i) => (i.title === "CNAPP" ? { ...i, desc: "One posture score across every security area" } : i)),
-  })),
   agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
 }));
 const suite = (k: SuiteKey) => SUITE_VIEW.find((x) => x.key === k)!;
