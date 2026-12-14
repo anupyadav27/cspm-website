@@ -632,7 +632,7 @@ html[data-bg="e3"] [data-band="hero"]::after {
 }
 html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) center / cover no-repeat; }
 html[data-bg="e3"] [data-band="dark"]::before { background-color: #0A2C42; }
-html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 220px; --soc-accent: #BCEAE6; }
+html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 280px; --soc-accent: #BCEAE6; }
 /* Chips and the "On this page" panel become solid night panels over the scene (90%), so their links keep AA. */
 html[data-bg="e3"] [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 44 66 / .9); }
 html[data-bg="e3"] [data-band="soc-hero"]::before {
@@ -661,9 +661,8 @@ html[data-bg="e3"] [data-band="footer"][data-bg-in]::before {
   /* 375 px crops: one large detail per area instead of a shrunken whole. Hero: the cut route at the top, the
      crown-jewel VPC behind the demo card lower down. */
   html[data-bg="e3"] [data-band="hero"]::after {
-    opacity: .5;
-    background: url(/bg/e3-hero-l.svg) left -90px top 0 / 440px auto no-repeat,
-                url(/bg/e3-hero-r.svg) right -120px bottom 0 / 440px auto no-repeat;
+    /* Phone: one calm motif (the dial with a route cut at its rim) in the top corner instead of the full scenes. */
+    background: url(/bg/e3-hero-m.svg) right -110px top 8px / 340px auto no-repeat;
   }
   html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
   html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 260px; }
