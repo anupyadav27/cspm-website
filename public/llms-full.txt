@@ -7000,7 +7000,7 @@ You grant access with a template we provide, run in your own account, so you can
 ## What we store, and where
 
 - **Hosting:** Onam runs on AWS. Data residency is agreed with you during onboarding.
-- **What we store:** configuration and metadata from your clouds, findings, the asset and attack-path graph, and your users' account details, in PostgreSQL and a graph database (Neo4j).
+- **What we store:** configuration and metadata from your clouds, findings, the asset and attack-path graph, and your users' account details, in Onam's own databases on AWS.
 - **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret: Onam assumes your role.
 - **Your source code (AI Code Fix only):** when you run a fix, the repository is cloned for that run and the clone is deleted when it finishes. The Git token is used for that request only and is never stored or logged.
 - **Retention and deletion:** customer data is kept for 30 days after a customer deactivates, then deleted. See [Data Retention](/docs/trust/data-retention).
@@ -7019,7 +7019,7 @@ You grant access with a template we provide, run in your own account, so you can
 
 ## Keeping customers apart
 
-Every customer's data carries a tenant identifier. In our main databases, PostgreSQL row-level security policies make the database itself refuse to return another tenant's rows.
+Every customer's data carries a tenant identifier, and the database itself refuses to return another tenant's rows.
 
 ## Logging and backups
 

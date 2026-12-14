@@ -91,7 +91,6 @@ const LIBRARY: { title: string; items: { label: string; href: string; internal?:
   {
     title: "Technical whitepapers",
     items: [
-      { label: "The full library (PDF)", href: "/whitepapers/Onam-Whitepaper-Library.pdf" },
       { label: "How Onam finds the attack path", href: "/whitepapers/wp1-attack-path-methodology.pdf" },
       { label: "Cloud risk in dollars (FAIR)", href: "/whitepapers/wp2-risk-quantification.pdf" },
       { label: "Compliance, mapped once", href: "/whitepapers/wp5-compliance.pdf" },

@@ -105,21 +105,10 @@ function Page() {
           Onam Security technical whitepapers
         </h1>
         <p className="order-3 mt-4 max-w-[720px] text-base leading-relaxed text-body sm:order-none sm:text-lg">
-          Four papers on how Onam Security actually works — the attack-path method, how a finding
-          gets a loss estimate, why everything writes into one graph, and how one control evaluation
-          reports against many frameworks. Written for engineers and architects who want the
+          Papers on how Onam Security finds and ranks risk: the attack-path method, how a finding
+          gets a loss estimate, and how one control evaluation reports against many frameworks. Written for engineers and architects who want the
           mechanism, not the pitch.
         </p>
-        <div className="order-2 mt-6 sm:order-none sm:mt-7">
-          <BrandButton
-            href="/whitepapers/Onam-Whitepaper-Library.pdf"
-            variant="secondary"
-            size="lg"
-          >
-            <Download className="h-4 w-4" />
-            The whole library as one PDF
-          </BrandButton>
-        </div>
       </div>
       </section>
 

@@ -289,7 +289,7 @@ function TrustPage() {
             <li>
               <strong className="text-ink">What we store:</strong> configuration and metadata
               from your clouds, findings, the asset and attack-path graph, and your users&rsquo;
-              account details, in PostgreSQL and a graph database (Neo4j).
+              account details, in Onam&rsquo;s own databases on AWS.
             </li>
             <li>
               <strong className="text-ink">Your cloud credentials:</strong> where a cloud
@@ -353,9 +353,8 @@ function TrustPage() {
 
         <Section id="isolation" title="Keeping customers apart">
           <p>
-            Every customer&rsquo;s data carries a tenant identifier. In our main databases,
-            PostgreSQL row-level security policies make the database itself refuse to return another
-            tenant&rsquo;s rows.
+            Every customer&rsquo;s data carries a tenant identifier, and the database itself
+            refuses to return another tenant&rsquo;s rows.
           </p>
         </Section>
 

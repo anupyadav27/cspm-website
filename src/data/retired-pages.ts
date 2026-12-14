@@ -51,6 +51,8 @@ export const RETIRED_PAGES: Record<string, string> = {
   "/docs/architecture/data-security": "/trust",
   "/whitepapers/wp3-architecture.html": "/platform",
   "/whitepapers/wp3-architecture.pdf": "/platform",
+  // The one-PDF library bundled the architecture paper; the separate papers stay.
+  "/whitepapers/Onam-Whitepaper-Library.pdf": "/whitepapers",
   "/resources/blog/agentless-cloud-security-architecture": "/learn/agentless-cloud-security",
 };
 
