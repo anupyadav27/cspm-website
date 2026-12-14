@@ -19,6 +19,9 @@ import { AI_PRODUCT } from "@/data/ai-product";
  * shows one name on every page that uses it. (The suite data no longer carries the older name in
  * visible text, so the earlier text-rename helper was removed on 12 Dec 2026.)
  */
+/** Tab labels at phone width, where the full names truncate. */
+const TAB_SHORT: Record<string, string> = { security: "Security", aiops: "Agentic SOC" };
+
 const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   ...p,
   name: p.key === "aiops" ? AI_PRODUCT : p.name,
@@ -27,7 +30,15 @@ const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   blurb:
     p.key === "aiops"
       ? "The AI SOC that fixes, with your approval. Ask about findings, attack paths and data security; every answer cites its evidence and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out a fix only after a person approves that exact change."
-      : p.blurb,
+      : p.key === "security"
+        ? "Cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, with findings that join up across them."
+        : p.blurb,
+  // Copy rule (owner, 13 Dec 2026): no counted phrases. The shared suite data still says "Seven pillars" for CNAPP
+  // (mega menu source, copy-rule maker); this view drops the number where these sections render.
+  groups: p.groups.map((g) => ({
+    ...g,
+    items: g.items.map((i) => (i.title === "CNAPP" ? { ...i, desc: "One posture score across every security area" } : i)),
+  })),
   agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
 }));
 const suite = (k: SuiteKey) => SUITE_VIEW.find((x) => x.key === k)!;
@@ -86,7 +97,7 @@ export function ProductSuite() {
             Onam Security finds the risk. {AI_PRODUCT} helps you work through it.
           </h2>
           <p className="mt-4 text-lg text-body leading-relaxed">
-            Cloud, SaaS and code security on one security graph, and an AI security analyst that
+            Cloud, SaaS and code security in one platform, and an AI security analyst that
             answers from your own findings.
           </p>
         </div>
@@ -137,7 +148,9 @@ export function ProductSuite() {
                       on ? "text-ink" : "text-ink",
                     )}
                   >
-                    {p.name}
+                    {/* Phone: a short label so the tab does not truncate (round 3). */}
+                    <span className="sm:hidden">{TAB_SHORT[p.key] ?? p.name}</span>
+                    <span className="hidden sm:inline">{p.name}</span>
                   </span>
                 </span>
               </button>
@@ -345,6 +358,8 @@ export function OnamAiSpotlight() {
                 className="w-full"
               />
             </div>
+            {/* A drawing, not a console capture (copy rule, 13 Dec 2026). */}
+            <p className="mt-3 text-xs text-on-night-muted">Illustration, sample data</p>
           </div>
         </div>
 
@@ -375,8 +390,8 @@ export function OnamAiSpotlight() {
 export function OneFoundation() {
   const items = [
     {
-      t: "One security graph",
-      b: "Cloud accounts, SaaS platforms and code are connected once. Every engine writes to the same graph, so an attack path can cross clouds and a finding links to everything it touches.",
+      t: "Findings that join up",
+      b: "Cloud accounts, SaaS platforms and code are connected once, so an attack path can cross clouds and a finding links to everything it touches.",
     },
     {
       t: "One console, one login",
