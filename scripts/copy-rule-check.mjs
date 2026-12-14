@@ -47,15 +47,23 @@ const ROUTE_ALLOW = [
 ];
 
 const decode = (s) =>
-  s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, " ")
+  s
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&nbsp;/g, " ")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const attr = (tag, name) => {
   const m = new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec(tag);
   return m ? decode(m[1]) : null;
 };
-const textOf = (html) => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const textOf = (html) =>
+  decode(html.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
 
 /** Remove every element marked data-copy-rule="sample", nesting-aware. */
 export function stripSamples(html) {
@@ -66,7 +74,9 @@ export function stripSamples(html) {
     const tag = open[1];
     const re = new RegExp(`<${tag}\\b[^>]*>|</${tag}\\s*>`, "gi");
     re.lastIndex = open.index + open[0].length;
-    let depth = 1, end = out.length, m;
+    let depth = 1,
+      end = out.length,
+      m;
     while (depth > 0 && (m = re.exec(out))) {
       depth += m[0][1] === "/" ? -1 : 1;
       if (depth === 0) end = m.index + m[0].length;
@@ -85,28 +95,47 @@ export function fieldsOf(rawHtml) {
   for (const m of head.matchAll(/<meta\b[^>]*>/gi)) {
     const k = attr(m[0], "name") || attr(m[0], "property");
     const v = attr(m[0], "content");
-    if (k && v && /description|title|og:|twitter:|keywords/i.test(k) && !/image|url|card|site|type|locale/i.test(k))
+    if (
+      k &&
+      v &&
+      /description|title|og:|twitter:|keywords/i.test(k) &&
+      !/image|url|card|site|type|locale/i.test(k)
+    )
       fields.push([`meta ${k}`, v]);
   }
-  for (const m of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const m of html.matchAll(
+    /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi,
+  )) {
     let strings = [];
     try {
       const walk = (v) => {
-        if (typeof v === "string") { if (!/^https?:\/\//.test(v)) strings.push(v); }
-        else if (Array.isArray(v)) v.forEach(walk);
-        else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!/^(@|url|image|logo|sameAs|datePublished|dateModified|price)/.test(k)) walk(x);
+        if (typeof v === "string") {
+          if (!/^https?:\/\//.test(v)) strings.push(v);
+        } else if (Array.isArray(v)) v.forEach(walk);
+        else if (v && typeof v === "object")
+          for (const [k, x] of Object.entries(v))
+            if (!/^(@|url|image|logo|sameAs|datePublished|dateModified|price)/.test(k)) walk(x);
       };
       walk(JSON.parse(m[1]));
-    } catch { strings = [m[1]]; }
+    } catch {
+      strings = [m[1]];
+    }
     fields.push(["json-ld", strings.join(" | ")]);
   }
   const body = rest.join(" ");
-  for (const m of body.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) fields.push([`h${m[1]}`, textOf(m[2])]);
-  for (const m of body.matchAll(/<img\b[^>]*>/gi)) { const a = attr(m[0], "alt"); if (a) fields.push(["img alt", a]); }
-  for (const m of body.matchAll(/\baria-label="([^"]*)"/gi)) fields.push(["aria-label", decode(m[1])]);
+  for (const m of body.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi))
+    fields.push([`h${m[1]}`, textOf(m[2])]);
+  for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
+    const a = attr(m[0], "alt");
+    if (a) fields.push(["img alt", a]);
+  }
+  for (const m of body.matchAll(/\baria-label="([^"]*)"/gi))
+    fields.push(["aria-label", decode(m[1])]);
   const visible = body
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<template\b[\s\S]*?<\/template>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<template\b[\s\S]*?<\/template>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     // Form option lists ("More than 200") are answers a visitor picks, not claims.
     .replace(/<select\b[\s\S]*?<\/select>/gi, " ");
   fields.push(["body", textOf(visible)]);
@@ -145,9 +174,17 @@ function sourceMode(files) {
     const lines = readFileSync(f, "utf8").split("\n");
     lines.forEach((line, i) => {
       if (/^\s*(\/\/|\/\*|\* |\*\/|\*$)/.test(line) && !/^\s*\*\*/.test(line)) return;
-      for (const h of findCounts(line, { facts })) { n++; console.log(`${f}:${i + 1}  "${h.match}"  … ${h.context}`); }
-      const c = line.match(/\$?\{(?:\w+\()?(ENGINES|SERVICES|CLOUDS|FRAMEWORKS|SAAS_PLATFORMS|CSPM_POSTURE_RULES\w*|RULE_CATALOG\w*|CIEM_RULES|SAST_\w+|DEPENDENCY_ECOSYSTEMS|SERVICES_BY_CLOUD)\b(?!\.)/);
-      if (c) { n++; console.log(`${f}:${i + 1}  \${${c[1]}}  (facts constant in copy)`); }
+      for (const h of findCounts(line, { facts })) {
+        n++;
+        console.log(`${f}:${i + 1}  "${h.match}"  … ${h.context}`);
+      }
+      const c = line.match(
+        /\$?\{(?:\w+\()?(ENGINES|SERVICES|CLOUDS|FRAMEWORKS|SAAS_PLATFORMS|CSPM_POSTURE_RULES\w*|RULE_CATALOG\w*|CIEM_RULES|SAST_\w+|DEPENDENCY_ECOSYSTEMS|SERVICES_BY_CLOUD)\b(?!\.)/,
+      );
+      if (c) {
+        n++;
+        console.log(`${f}:${i + 1}  \${${c[1]}}  (facts constant in copy)`);
+      }
     });
   }
   console.log(`copy-rule-check --source: ${n} hit(s) in ${files.length} file(s)`);
@@ -159,7 +196,10 @@ function freePort() {
   return new Promise((ok, fail) => {
     const srv = createServer();
     srv.once("error", fail);
-    srv.listen(0, "127.0.0.1", () => { const { port } = srv.address(); srv.close(() => ok(port)); });
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address();
+      srv.close(() => ok(port));
+    });
   });
 }
 
@@ -175,30 +215,52 @@ async function renderer(entry) {
   if (!/^node/.test(preset ?? "")) {
     const mod = await import(pathToFileURL(entry).href);
     const handler = mod.default ?? mod;
-    if (typeof handler.fetch !== "function") throw new Error(`build output (preset "${preset}") has no fetch handler`);
+    if (typeof handler.fetch !== "function")
+      throw new Error(`build output (preset "${preset}") has no fetch handler`);
     const render = (route) =>
-      handler.fetch(new Request(`https://www.onamsecurity.com${route}`), {}, { waitUntil() {}, passThroughOnException() {} });
+      handler.fetch(
+        new Request(`https://www.onamsecurity.com${route}`),
+        {},
+        { waitUntil() {}, passThroughOnException() {} },
+      );
     render.close = async () => {};
     return render;
   }
   const port = await freePort();
   const child = spawn(process.execPath, [entry], {
-    env: { ...process.env, PORT: String(port), NITRO_PORT: String(port), HOST: "127.0.0.1", NITRO_HOST: "127.0.0.1" },
+    env: {
+      ...process.env,
+      PORT: String(port),
+      NITRO_PORT: String(port),
+      HOST: "127.0.0.1",
+      NITRO_HOST: "127.0.0.1",
+    },
     stdio: ["ignore", "ignore", "pipe"],
   });
   process.on("exit", () => child.kill());
   let stderr = "";
-  child.stderr.on("data", (d) => { stderr += d; });
+  child.stderr.on("data", (d) => {
+    stderr += d;
+  });
   const base = `http://127.0.0.1:${port}`;
   const deadline = Date.now() + 30000;
   for (;;) {
-    if (child.exitCode !== null) throw new Error(`node-server exited (${child.exitCode}): ${stderr.slice(0, 500)}`);
-    try { await fetch(`${base}/`, { redirect: "manual" }); break; } catch {}
-    if (Date.now() > deadline) { child.kill(); throw new Error("node-server did not start within 30s"); }
+    if (child.exitCode !== null)
+      throw new Error(`node-server exited (${child.exitCode}): ${stderr.slice(0, 500)}`);
+    try {
+      await fetch(`${base}/`, { redirect: "manual" });
+      break;
+    } catch {}
+    if (Date.now() > deadline) {
+      child.kill();
+      throw new Error("node-server did not start within 30s");
+    }
     await new Promise((r) => setTimeout(r, 200));
   }
   const render = (route) => fetch(`${base}${route}`, { redirect: "manual" });
-  render.close = async () => { child.kill(); };
+  render.close = async () => {
+    child.kill();
+  };
   return render;
 }
 
@@ -207,37 +269,60 @@ async function main() {
   const entry = join(repo, ".output/server/index.mjs");
   const sitemap = join(repo, "public/sitemap.xml");
   if (!existsSync(entry) || !existsSync(sitemap)) {
-    console.error("copy-rule-check: no build output (.output/server/index.mjs) or sitemap; run after vite build");
+    console.error(
+      "copy-rule-check: no build output (.output/server/index.mjs) or sitemap; run after vite build",
+    );
     process.exit(2);
   }
   const facts = loadFacts();
   const render = await renderer(entry);
-  const routes = [...readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()).pathname);
+  const routes = [...readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (m) => new URL(m[1].trim()).pathname,
+  );
   const hits = [];
   const skipped = [];
   let rendered = 0;
   const failures = [];
-  const origLog = console.log, origErr = console.error;
+  const origLog = console.log,
+    origErr = console.error;
   for (const route of routes) {
     const pending = PENDING_OWNERS.find((p) => p.re.test(route));
-    if (pending && !checkAll) { skipped.push(`${route} (${pending.owner})`); continue; }
+    if (pending && !checkAll) {
+      skipped.push(`${route} (${pending.owner})`);
+      continue;
+    }
     if (/\.(html|pdf|txt|xml)$/.test(route)) continue; // static files, checked below
     console.log = console.error = () => {};
     let res;
     try {
       res = await render(route);
-    } finally { console.log = origLog; console.error = origErr; }
-    if (res.status !== 200) { failures.push(`${route} -> HTTP ${res.status}`); continue; }
+    } finally {
+      console.log = origLog;
+      console.error = origErr;
+    }
+    if (res.status !== 200) {
+      failures.push(`${route} -> HTTP ${res.status}`);
+      continue;
+    }
     rendered++;
-    hits.push(...checkFields(route, fieldsOf(await res.text()), facts).map((h) => ({ ...h, pending: pending?.owner })));
+    hits.push(
+      ...checkFields(route, fieldsOf(await res.text()), facts).map((h) => ({
+        ...h,
+        pending: pending?.owner,
+      })),
+    );
   }
   // Static HTML in public/ (calculators, whitepapers) and the AI-crawler files.
   const statics = [];
   for (const dir of ["tools", "whitepapers"]) {
     const d = join(repo, "public", dir);
-    if (existsSync(d)) for (const f of readdirSync(d)) if (f.endsWith(".html")) statics.push(`/${dir}/${f}`);
+    if (existsSync(d))
+      for (const f of readdirSync(d)) if (f.endsWith(".html")) statics.push(`/${dir}/${f}`);
   }
-  for (const route of statics) hits.push(...checkFields(route, fieldsOf(readFileSync(join(repo, "public", route), "utf8")), facts));
+  for (const route of statics)
+    hits.push(
+      ...checkFields(route, fieldsOf(readFileSync(join(repo, "public", route), "utf8")), facts),
+    );
   for (const f of ["llms.txt", "llms-full.txt"]) {
     const p = join(repo, "public", f);
     if (!existsSync(p)) continue;
@@ -252,23 +337,40 @@ async function main() {
           return !(url && PENDING_OWNERS.some((p) => p.re.test(url[1])));
         })
         .join("\n---\n");
-    hits.push(...checkFields(`/${f}`, txt.split("\n").map((l) => ["line", l]), facts));
+    hits.push(
+      ...checkFields(
+        `/${f}`,
+        txt.split("\n").map((l) => ["line", l]),
+        facts,
+      ),
+    );
   }
 
   await render.close();
   const routesHit = new Set(hits.filter((h) => !h.pending).map((h) => h.route));
-  if (reportPath) writeFileSync(reportPath, JSON.stringify({ rendered, statics: statics.length, skipped, failures, hits }, null, 1));
+  if (reportPath)
+    writeFileSync(
+      reportPath,
+      JSON.stringify({ rendered, statics: statics.length, skipped, failures, hits }, null, 1),
+    );
   const blocking = hits.filter((h) => !h.pending);
-  for (const h of blocking.slice(0, 200)) console.log(`  ${h.route}  [${h.field}]  "${h.match}"  … ${h.context}`);
+  for (const h of blocking.slice(0, 200))
+    console.log(`  ${h.route}  [${h.field}]  "${h.match}"  … ${h.context}`);
   if (blocking.length > 200) console.log(`  … and ${blocking.length - 200} more (use --report)`);
-  if (failures.length) console.log(`copy-rule-check: ${failures.length} route(s) did not render 200: ${failures.slice(0, 5).join(", ")}`);
+  if (failures.length)
+    console.log(
+      `copy-rule-check: ${failures.length} route(s) did not render 200: ${failures.slice(0, 5).join(", ")}`,
+    );
   console.log(
     `copy-rule-check: ${rendered} routes rendered, ${statics.length} static pages, llms files; ` +
       `${skipped.length} routes owned by a parallel phase skipped; ` +
-      `${blocking.length} count statement(s) on ${routesHit.size} route(s)` + (checkAll ? ` (+${hits.length - blocking.length} on pending routes)` : ""),
+      `${blocking.length} count statement(s) on ${routesHit.size} route(s)` +
+      (checkAll ? ` (+${hits.length - blocking.length} on pending routes)` : ""),
   );
   if (blocking.length) {
-    console.error("FAIL copy rule: the site must not state counts (owner rule 13 Dec 2026). Rewrite as capability or value, or mark mockup sample data with data-copy-rule=\"sample\".");
+    console.error(
+      'FAIL copy rule: the site must not state counts (owner rule 13 Dec 2026). Rewrite as capability or value, or mark mockup sample data with data-copy-rule="sample".',
+    );
     process.exit(1);
   }
   console.log("PASS copy rule check");
@@ -276,5 +378,8 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  main().catch((e) => { console.error("copy-rule-check: could not run:", e); process.exit(2); });
+  main().catch((e) => {
+    console.error("copy-rule-check: could not run:", e);
+    process.exit(2);
+  });
 }
