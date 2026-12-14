@@ -415,3 +415,82 @@
 html[data-consent-open] body { padding-bottom: var(--consent-h, 0px); }
 /* Phase 4 (CD C5): anchor jumps and keyboard focus also stop above the strip, never under it. */
 html[data-consent-open] { scroll-padding-bottom: var(--consent-h, 0px); }
+
+/* =====================================================================================================
+   Background options for owner review (EXEC-TASK-43704e7ea4, 14 Dec 2026). Inert unless html[data-bg] is
+   set by ?bg=a|b|c (script in __root.tsx); the live look is unchanged without it. Applied to five areas
+   marked data-band: hero (home), dark (home, agentic SOC spotlight), light (home, "One platform"),
+   soc-hero (/agentic-soc) and footer. Patterns are SVG masks in public/bg, painted in one brand colour at a
+   fixed low opacity: no gradient, blur, glow or motion. Contrast per option: backgrounds/OPTIONS.md.
+   A: Ledger      ruled ledger lines and a double margin rule; dark bands in teal-night instead of near-black.
+   B: Survey map  topographic contours (index contour every fifth line); home hero adds a bearing dial.
+   C: Tonal teal  flat, hard-edged planes of deep teal and teal tint replace the grey and the near-black.
+   ===================================================================================================== */
+html[data-bg] [data-band] { position: relative; isolation: isolate; }
+html[data-bg] [data-band] > .site-backdrop { display: none; }
+html[data-bg] [data-band]::before,
+html[data-bg] [data-band]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* The hero demo card is a recreation of the console: it keeps the console's own night colours. */
+html[data-bg] [data-product-surface] { --color-night: #121516; --color-night-2: #1C2022; --color-night-line: #2F3537; }
+
+/* ---- A: Ledger ---- */
+html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+  --color-night: #0F2527; --color-night-2: #173033; --color-night-line: #2A4244;
+}
+html[data-bg="a"] [data-band]::before {
+  -webkit-mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat; mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat;
+  background-color: #D9D5CC; opacity: .45;
+}
+html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"])::before { background-color: #7CC7C4; opacity: .07; }
+html[data-bg="a"] [data-band]::after {
+  -webkit-mask: url(/bg/a-margin.svg) 0 0 / 6px 8px repeat-y; mask: url(/bg/a-margin.svg) 0 0 / 6px 8px repeat-y;
+  -webkit-mask-position: max(8px, calc((100% - 1280px) / 2 - 16px)) 0; mask-position: max(8px, calc((100% - 1280px) / 2 - 16px)) 0;
+  background-color: #0B5C63; opacity: .35;
+}
+html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"])::after { background-color: #7CC7C4; opacity: .28; }
+@media (max-width: 767px) { html[data-bg="a"] [data-band]::after { display: none; } }
+html[data-bg="a"] [data-bg-follow] { isolation: isolate; }
+html[data-bg="a"] [data-bg-follow]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat; mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat;
+  background-color: #7CC7C4; opacity: .07;
+}
+
+/* ---- B: Survey map ---- */
+html[data-bg="b"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+  --color-night: #0A2B2F; --color-night-2: #103539; --color-night-line: #22474A;
+}
+html[data-bg="b"] [data-band]::before {
+  -webkit-mask: url(/bg/b-contours.svg) center / cover no-repeat; mask: url(/bg/b-contours.svg) center / cover no-repeat;
+  background-color: #0B5C63; opacity: .08;
+}
+html[data-bg="b"] :is([data-band="hero"], [data-band="dark"])::before { background-color: #7CC7C4; opacity: .1; }
+html[data-bg="b"] [data-band="soc-hero"]::before { background-color: #7CC7C4; opacity: .04; }
+html[data-bg="b"] [data-band="footer"]::before { opacity: .07; }
+html[data-bg="b"] [data-band="hero"]::after {
+  -webkit-mask: url(/bg/b-dial.svg) right -260px top -220px / 760px 760px no-repeat;
+  mask: url(/bg/b-dial.svg) right -260px top -220px / 760px 760px no-repeat;
+  background-color: #7CC7C4; opacity: .08;
+}
+@media (max-width: 767px) {
+  html[data-bg="b"] [data-band="hero"]::after {
+    -webkit-mask-position: right -200px top -150px; mask-position: right -200px top -150px;
+    -webkit-mask-size: 420px 420px; mask-size: 420px 420px;
+  }
+}
+
+/* ---- C: Tonal teal ---- */
+html[data-bg="c"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"]) {
+  --color-night: #0A3034; --color-night-2: #0F383C; --color-night-line: #1F4A4D;
+}
+html[data-bg="c"] [data-bg-follow] { --color-night: #072528; }
+html[data-bg="c"] :is([data-band="hero"], [data-band="soc-hero"])::before {
+  top: 58%; background-color: #072528; border-top: 1px solid rgb(124 199 196 / .12);
+}
+html[data-bg="c"] [data-band="dark"]::before { left: 50%; background-color: #072528; border-left: 1px solid rgb(124 199 196 / .12); }
+@media (max-width: 1023px) {
+  html[data-bg="c"] [data-band="dark"]::before { left: 0; top: 55%; border-left: 0; border-top: 1px solid rgb(124 199 196 / .12); }
+}
+html[data-bg="c"] :is([data-band="light"], [data-band="footer"]) { --color-surface: #E6EEEC; --color-paper: #E6EEEC; }
+html[data-bg="c"] [data-band="light"]::before { top: auto; height: 33%; background-color: #DEE9E6; }
+html[data-bg="c"] [data-band="footer"]::before { bottom: auto; height: 6px; background-color: #0A3034; }

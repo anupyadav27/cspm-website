@@ -772,7 +772,11 @@ export function PlatformLayers() {
 
   return (
     <section id="platform" className="relative scroll-mt-20 border-b border-line bg-white">
-      <div className="absolute inset-x-0 top-0 h-24 bg-night md:h-40" aria-hidden />
+      <div
+        data-bg-follow="hero"
+        className="absolute inset-x-0 top-0 h-24 bg-night md:h-40"
+        aria-hidden
+      />
       <div className="relative mx-auto -mt-16 max-w-7xl px-4 pb-16 sm:px-6 md:-mt-24 md:pb-20">
         <figure className="relative rounded-sm border border-line bg-white p-4 sm:p-6 lg:px-8 lg:pb-3 lg:pt-5">
           <figcaption className="sr-only">

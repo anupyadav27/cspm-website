@@ -52,7 +52,7 @@ function FooterLink({ l }: { l: NavItem }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer data-band="footer" className="border-t border-line bg-paper">
       <div className="mx-auto max-w-[75rem] px-4 py-12 md:px-8 lg:py-16 xl:px-0">
         <nav
           aria-label="Footer"

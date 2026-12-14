@@ -19,7 +19,7 @@ import { HeroDemoCard } from "@/components/site/home/HeroDemoCard";
  */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-night">
+    <section data-band="hero" className="relative overflow-hidden bg-night">
       <Backdrop tone="night" color="#084A50" pattern="grid" />
 
       {/* Release 2 phase 3: the round-2 hero, re-tokened (BRAND-IDENTITY-DIRECTION.md section 8). H1 is one

@@ -212,7 +212,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https
             to issue a 301 — redirect client-side, scoped to our hostnames only so the
@@ -221,6 +221,14 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html:
               '(function(){var h=location.hostname;if((h==="onamsecurity.com"||h==="www.onamsecurity.com")&&(location.protocol!=="https:"||h==="onamsecurity.com"))location.replace("https://www.onamsecurity.com"+location.pathname+location.search+location.hash)})();',
+          }}
+        />
+        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a|b|c sets html[data-bg] for this tab,
+            ?bg=off clears it. With no option set nothing changes: every [data-bg] rule in styles.css is inert. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";if(q==="off"){s.removeItem(k);q=null}else if(q==="a"||q==="b"||q==="c"){s.setItem(k,q)}else{q=s.getItem(k)}if(q==="a"||q==="b"||q==="c")document.documentElement.setAttribute("data-bg",q)}catch(e){}})();',
           }}
         />
         <HeadContent />

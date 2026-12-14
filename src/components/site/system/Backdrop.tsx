@@ -95,7 +95,7 @@ export function Backdrop({
   const id = `bp-${useId().replace(/[:]/g, "")}`;
   const night = tone === "night";
   return (
-    <div className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden>
+    <div className={cn("site-backdrop pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden>
       {night ? (
         <>
           <div className="absolute inset-0 bg-night" />

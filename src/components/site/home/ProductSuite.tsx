@@ -286,7 +286,10 @@ export function OnamAiSpotlight() {
   const cases = OPS_USE_CASES.filter((u) => u.status === "early").slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-night border-b border-night-line">
+    <section
+      data-band="dark"
+      className="relative overflow-hidden bg-night border-b border-night-line"
+    >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-24">
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <div className="min-w-0">
@@ -404,7 +407,7 @@ export function OneFoundation() {
     },
   ];
   return (
-    <section className="py-24 bg-surface border-b border-line">
+    <section data-band="light" className="py-24 bg-surface border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl">
           <div className="text-sm font-semibold text-brand-hover">

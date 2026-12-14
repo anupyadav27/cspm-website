@@ -509,7 +509,7 @@ function StillCard() {
 export function HeroDemoCard() {
   return (
     // data-float-avoid: the "Talk to us" launcher yields while it would cover the card, caption or footnote.
-    <figure data-float-avoid="" aria-labelledby="hero-demo-caption" aria-describedby="hero-demo-story" className="mx-auto w-full max-w-[1200px]">
+    <figure data-float-avoid="" data-product-surface="" aria-labelledby="hero-demo-caption" aria-describedby="hero-demo-story" className="mx-auto w-full max-w-[1200px]">
       {/* The caption sits above the card so it stays in the first screen at 1366 x 768 (HERO-SPEC check 8). */}
       <figcaption id="hero-demo-caption" className="mb-2 text-center text-xs text-on-night-muted">
         {C.caption}

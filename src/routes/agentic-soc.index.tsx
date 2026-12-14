@@ -151,7 +151,7 @@ const ON_NIGHT = "color-mix(in srgb, #084A50 50%, #FFFFFF)";
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-night">
+    <section data-band="soc-hero" className="relative overflow-hidden bg-night">
       <Backdrop tone="night" color="#084A50" pattern="grid" />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
