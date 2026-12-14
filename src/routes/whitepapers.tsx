@@ -8,7 +8,6 @@ import {
   FileText,
   GitBranch,
   Coins,
-  Layers,
   ClipboardCheck,
 } from "@/components/site/icons";
 import { seo } from "@/lib/seo";
@@ -75,23 +74,6 @@ const papers: Paper[] = [
   },
   {
     n: "03",
-    title: "One graph, one data model",
-    pill: "Architecture",
-    desc: "Why every engine writes the same finding contract into one store — and what that makes possible that a drawer of separate tools cannot.",
-    points: [
-      "The shared finding contract every engine conforms to",
-      "Why correlation is a property of the data model, not a feature bolted on later",
-      "What a single graph buys you across posture, identity, data and runtime",
-    ],
-    limit:
-      "One data model is an architectural choice with real trade-offs — it constrains how fast any single engine can diverge.",
-    slug: "wp3-architecture",
-    Icon: Layers,
-    color: "#084A50",
-    bg: "#E3EFEE",
-  },
-  {
-    n: "04",
     title: "Compliance, mapped once",
     pill: "Framework mapping",
     desc: "How Onam evaluates a control once and reports it against every framework you track — and reads each gap alongside the attack paths it sits on.",
@@ -135,7 +117,7 @@ function Page() {
             size="lg"
           >
             <Download className="h-4 w-4" />
-            All four as one PDF
+            The whole library as one PDF
           </BrandButton>
         </div>
       </div>

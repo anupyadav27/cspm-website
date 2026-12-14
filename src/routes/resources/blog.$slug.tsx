@@ -103,7 +103,7 @@ ${p.excerpt}
 
 The full article is not published yet. In the meantime:
 
-- Read the [platform overview](/docs/architecture/overview) for how Onam works.
+- Read the [platform overview](/platform) for how Onam works.
 - Browse the [documentation](/docs).
 - Book time with the team via [Request a demo](/request-demo).
 `;

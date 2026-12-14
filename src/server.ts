@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { retiredTarget } from "./data/retired-pages";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -102,6 +103,14 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Retired static files (copy-rule pass, 14 Dec 2026: the architecture whitepaper) no
+      // longer exist in public/, so no route serves them: 301 here, one hop, to the page
+      // that carries their content now. Page routes redirect in their own loaders.
+      const path = new URL(request.url).pathname;
+      if (/\.(html|pdf)$/.test(path)) {
+        const moved = retiredTarget(path);
+        if (moved) return withSecurityHeaders(new Response(null, { status: 301, headers: { Location: moved } }));
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
