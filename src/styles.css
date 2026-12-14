@@ -517,16 +517,16 @@ html[data-bg="d"] :is([data-band="s2"], [data-band="footer"])::before { top: aut
 html[data-bg="d"] [data-band="footer"] { background-color: #FFFFFF; }
 
 /* ---- E: Vibrant brand colour. Teal and ocean colour fields with crisp geometry; light sections tinted. ---- */
-html[data-bg="e"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
   --color-night: #0A2C42; --color-night-2: #0D3650; --color-night-line: #1C4A63;
   --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #9FDCD8; --soc-accent: #9FDCD8;
 }
-html[data-bg="e"] :is([data-band="hero"], [data-band="soc-hero"])::before { background: url(/bg/e-hero.svg) center / cover no-repeat; }
-html[data-bg="e"] [data-band="dark"]::before { background: url(/bg/e-band.svg) center / cover no-repeat; }
-html[data-bg="e"] [data-band="s1"] { background-color: #EEF5F5; }
-html[data-bg="e"] [data-band="s2"] { background-color: #EAF1F5; }
-html[data-bg="e"] :is([data-band="s2"], [data-band="footer"])::before { left: auto; width: min(560px, 45%); background: url(/bg/e-light.svg) right top / cover no-repeat; }
-html[data-bg="e"] [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
+html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="hero"], [data-band="soc-hero"])::before { background: url(/bg/e-hero.svg) center / cover no-repeat; }
+html:is([data-bg="e"], [data-bg="e2"]) [data-band="dark"]::before { background: url(/bg/e-band.svg) center / cover no-repeat; }
+html:is([data-bg="e"], [data-bg="e2"]) [data-band="s1"] { background-color: #EEF5F5; }
+html:is([data-bg="e"], [data-bg="e2"]) [data-band="s2"] { background-color: #EAF1F5; }
+html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="s2"], [data-band="footer"])::before { left: auto; width: min(560px, 45%); background: url(/bg/e-light.svg) right top / cover no-repeat; }
+html:is([data-bg="e"], [data-bg="e2"]) [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
 
 /* ---- F: Product-led light. White and soft teal tint; the product visuals carry the page. ---- */
 html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"]) {
@@ -569,4 +569,52 @@ html[data-bg="g"] [data-band="footer"]::before { left: auto; bottom: auto; width
   html[data-bg="g"] [data-band="hero"]::before { background: url(/bg/g-right.svg) right -150px top -40px / 340px 340px no-repeat; opacity: .55; }
   html[data-bg="g"] [data-band="s2"]::before { display: none; }
   html[data-bg="g"] [data-band="footer"]::before { display: none; }
+}
+
+/* ---- E2 (owner pick 14 Dec 2026: E plus scenes). E's colour fields and tints, plus hand-built scenes from the site's
+   mark set: home hero = an attack path stopped at a closed choke point (left) and the agent's fix approved by a
+   person (right); dark band = a threat route toward the crown-jewel data store, choke point closed; /agentic-soc =
+   alert queue to four agents to an approval gate and a ticket; footer = network line art. Illustrations, no UI. ---- */
+html[data-bg="e2"] [data-band="hero"]::before {
+  background: url(/bg/e2-hero-path.svg) left max(8px, calc(50% - 712px)) top 64px / 300px 284px no-repeat,
+              url(/bg/e2-hero-fix.svg) right max(8px, calc(50% - 712px)) top 64px / 300px 284px no-repeat,
+              url(/bg/e2-field.svg) center / cover no-repeat;
+}
+html[data-bg="e2"] [data-band="dark"]::before {
+  background: url(/bg/e2-band.svg) right max(24px, calc(50% - 616px)) top 650px / 560px 261px no-repeat,
+              url(/bg/e-band.svg) center / cover no-repeat;
+}
+html[data-bg="e2"] [data-band="soc-hero"] { padding-bottom: 236px; }
+/* The SOC accent sits on a chip over a teal field here: one step lighter keeps it at AA. */
+html[data-bg="e2"] [data-band="soc-hero"] { --soc-accent: #BCEAE6; }
+html[data-bg="e2"] [data-band="soc-hero"]::before {
+  background: url(/bg/e2-soc.svg) center bottom 40px / min(1170px, calc(100% - 32px)) auto no-repeat,
+              url(/bg/e2-field.svg) center / cover no-repeat;
+}
+/* Footer art sits in the open space under the short Company column (5-column layout only). */
+html[data-bg="e2"] [data-band="footer"]::before { display: none; }
+@media (min-width: 1280px) {
+  html[data-bg="e2"] [data-band="footer"]::before {
+    display: block; left: auto; right: max(0px, calc(50% - 720px)); top: 330px; bottom: auto; width: 320px; height: 150px;
+    background: url(/bg/e2-footer.svg) right top / contain no-repeat;
+  }
+}
+@media (max-width: 1279px) {
+  /* Too narrow for scenes beside the headline: they sit side by side under the demo card instead. */
+  /* The next section overlaps the hero by 64 px (96 px from 768 px): the scenes sit above that overlap. */
+  html[data-bg="e2"] [data-band="hero"] { padding-bottom: calc(min(44vw, 300px) * 360 / 380 + 96px); }
+  html[data-bg="e2"] [data-band="hero"]::before {
+    background: url(/bg/e2-hero-path.svg) left max(4vw, calc(50% - 320px)) bottom 88px / min(44vw, 300px) auto no-repeat,
+                url(/bg/e2-hero-fix.svg) right max(4vw, calc(50% - 320px)) bottom 88px / min(44vw, 300px) auto no-repeat,
+                url(/bg/e2-field.svg) center / cover no-repeat;
+  }
+  html[data-bg="e2"] [data-band="dark"] { padding-bottom: clamp(140px, 40vw, 260px); }
+  html[data-bg="e2"] [data-band="dark"]::before {
+    background: url(/bg/e2-band.svg) center bottom 24px / min(92vw, 540px) auto no-repeat,
+                url(/bg/e-band.svg) center / cover no-repeat;
+  }
+}
+@media (max-width: 767px) {
+  html[data-bg="e2"] [data-band="soc-hero"] { padding-bottom: calc((100vw - 32px) * 176 / 1170 + 56px); }
+  html[data-bg="e2"] [data-band="footer"]::before { display: none; }
 }
