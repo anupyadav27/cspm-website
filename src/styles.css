@@ -517,16 +517,16 @@ html[data-bg="d"] :is([data-band="s2"], [data-band="footer"])::before { top: aut
 html[data-bg="d"] [data-band="footer"] { background-color: #FFFFFF; }
 
 /* ---- E: Vibrant brand colour. Teal and ocean colour fields with crisp geometry; light sections tinted. ---- */
-html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+html:is([data-bg="e"], [data-bg="e2"], [data-bg="e3"]) :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
   --color-night: #0A2C42; --color-night-2: #0D3650; --color-night-line: #1C4A63;
   --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #9FDCD8; --soc-accent: #9FDCD8;
 }
 html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="hero"], [data-band="soc-hero"])::before { background: url(/bg/e-hero.svg) center / cover no-repeat; }
 html:is([data-bg="e"], [data-bg="e2"]) [data-band="dark"]::before { background: url(/bg/e-band.svg) center / cover no-repeat; }
-html:is([data-bg="e"], [data-bg="e2"]) [data-band="s1"] { background-color: #EEF5F5; }
-html:is([data-bg="e"], [data-bg="e2"]) [data-band="s2"] { background-color: #EAF1F5; }
+html:is([data-bg="e"], [data-bg="e2"], [data-bg="e3"]) [data-band="s1"] { background-color: #EEF5F5; }
+html:is([data-bg="e"], [data-bg="e2"], [data-bg="e3"]) [data-band="s2"] { background-color: #EAF1F5; }
 html:is([data-bg="e"], [data-bg="e2"]) :is([data-band="s2"], [data-band="footer"])::before { left: auto; width: min(560px, 45%); background: url(/bg/e-light.svg) right top / cover no-repeat; }
-html:is([data-bg="e"], [data-bg="e2"]) [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
+html:is([data-bg="e"], [data-bg="e2"], [data-bg="e3"]) [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
 
 /* ---- F: Product-led light. White and soft teal tint; the product visuals carry the page. ---- */
 html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"]) {
@@ -617,4 +617,54 @@ html[data-bg="e2"] [data-band="footer"]::before { display: none; }
 @media (max-width: 767px) {
   html[data-bg="e2"] [data-band="soc-hero"] { padding-bottom: calc((100vw - 32px) * 176 / 1170 + 56px); }
   html[data-bg="e2"] [data-band="footer"]::before { display: none; }
+}
+
+/* ---- E3 (owner feedback 14 Dec 2026: "images in the background, light, and better"). E's colours with large isometric
+   scenes AS background: drawn in solid colour, tinted by layer opacity (far ~7%, mid ~14%, focal ~40% away from text).
+   Hero = cloud estate, attack route cut at a choke point; dark band = crown-jewel data platform; /agentic-soc = operations
+   floor (alert streams, four agents, an approval gate with a person, tickets); #products and footer = fine-line estates.
+   Below-the-fold scenes load only once the band is near the viewport ([data-bg-in], set by the switch script). ---- */
+html[data-bg="e3"] [data-band="hero"]::before { background: #0A2C42 url(/bg/e3-field.svg) center / cover no-repeat; }
+/* The two scenes flank the headline, anchored to the viewport edges they bleed off. */
+html[data-bg="e3"] [data-band="hero"]::after {
+  background: url(/bg/e3-hero-l.svg) left min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat,
+              url(/bg/e3-hero-r.svg) right min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat;
+}
+html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) center / cover no-repeat; }
+html[data-bg="e3"] [data-band="dark"]::before { background-color: #0A2C42; }
+html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 120px; --soc-accent: #BCEAE6; }
+/* Chips and the "On this page" panel become solid night panels over the scene (90%), so their links keep AA. */
+html[data-bg="e3"] [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 44 66 / .9); }
+html[data-bg="e3"] [data-band="soc-hero"]::before { background: #0A2C42 url(/bg/e3-soc.svg) center bottom / cover no-repeat; }
+html[data-bg="e3"] [data-band="s2"]::before { display: none; }
+html[data-bg="e3"] [data-band="s2"][data-bg-in]::before {
+  display: block; left: auto; right: max(0px, calc(50% - 760px)); bottom: auto; width: min(720px, 52%); height: 504px;
+  background: url(/bg/e3-light.svg) right top / contain no-repeat;
+}
+html[data-bg="e3"] [data-band="footer"]::before { display: none; }
+html[data-bg="e3"] [data-band="footer"][data-bg-in]::before {
+  display: block; left: auto; top: auto; right: max(0px, calc(50% - 760px)); width: min(640px, 50%); height: min(345px, 100%);
+  background: url(/bg/e3-footer.svg) right bottom / contain no-repeat;
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  /* The headline is wider than the free space beside it: the scenes sit lower and quieter. */
+  html[data-bg="e3"] [data-band="hero"]::after {
+    opacity: .55;
+    background: url(/bg/e3-hero-l.svg) left -80px top 120px / 440px auto no-repeat,
+                url(/bg/e3-hero-r.svg) right -100px top 120px / 440px auto no-repeat;
+  }
+}
+@media (max-width: 767px) {
+  /* 375 px crops: one large detail per area instead of a shrunken whole. Hero: the cut route at the top, the
+     crown-jewel VPC behind the demo card lower down. */
+  html[data-bg="e3"] [data-band="hero"]::after {
+    opacity: .5;
+    background: url(/bg/e3-hero-l.svg) left -90px top 0 / 440px auto no-repeat,
+                url(/bg/e3-hero-r.svg) right -120px bottom 0 / 440px auto no-repeat;
+  }
+  html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
+  html[data-bg="e3"] [data-band="soc-hero"] { padding-bottom: 96px; }
+  html[data-bg="e3"] [data-band="soc-hero"]::before { background: #0A2C42 url(/bg/e3-soc.svg) left 46% bottom 0 / 1300px auto no-repeat; }
+  html[data-bg="e3"] [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
+  html[data-bg="e3"] [data-band="footer"][data-bg-in]::before { width: 100%; right: 0; bottom: 96px; height: 280px; opacity: .45; }
 }

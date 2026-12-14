@@ -286,7 +286,8 @@ function Lane2({ t, compact }: { t: number; compact?: boolean }) {
           <div className="flex items-center gap-2">
             <TerminalMark size={14} className="text-brand-on-dark" />
             <span className="whitespace-nowrap text-[13px] font-semibold text-on-night">{C.insetTitle}</span>
-            <span className="truncate text-xs text-on-night-muted md:max-lg:hidden">{C.insetFor}</span>
+            {/* Fits whole only from 1280 px; between 768 and 1279 px it was cut to "For the developer's ow…". */}
+            <span className="truncate text-xs text-on-night-muted md:max-xl:hidden">{C.insetFor}</span>
           </div>
           <p className="mt-1.5 line-clamp-2 font-mono text-xs leading-[18px] text-on-night md:max-lg:hidden">{C.insetPrompt}</p>
         </div>

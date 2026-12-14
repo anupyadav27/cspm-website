@@ -223,12 +223,12 @@ function RootShell({ children }: { children: ReactNode }) {
               '(function(){var h=location.hostname;if((h==="onamsecurity.com"||h==="www.onamsecurity.com")&&(location.protocol!=="https:"||h==="onamsecurity.com"))location.replace("https://www.onamsecurity.com"+location.pathname+location.search+location.hash)})();',
           }}
         />
-        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a to g, or e2, sets html[data-bg] for this tab,
+        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a to g, e2 or e3, sets html[data-bg] for this tab,
             ?bg=off clears it. With no option set nothing changes: every [data-bg] rule in styles.css is inert. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";var ok=/^([a-g]|e2)$/;if(q==="off"){s.removeItem(k);q=null}else if(ok.test(q||"")){s.setItem(k,q)}else{q=s.getItem(k)}if(ok.test(q||""))document.documentElement.setAttribute("data-bg",q)}catch(e){}})();',
+              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";var ok=/^([a-g]|e2|e3)$/;if(q==="off"){s.removeItem(k);q=null}else if(ok.test(q||"")){s.setItem(k,q)}else{q=s.getItem(k)}if(ok.test(q||""))document.documentElement.setAttribute("data-bg",q);if(q==="e3"&&"IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.setAttribute("data-bg-in","");io.unobserve(x.target)}})},{rootMargin:"600px 0px"});var seen=new WeakSet(),scan=function(){document.querySelectorAll("[data-band]").forEach(function(b){if(!seen.has(b)){seen.add(b);io.observe(b)}})};new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()}}catch(e){}})();',
           }}
         />
         <HeadContent />
