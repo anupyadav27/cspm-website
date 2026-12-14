@@ -23,8 +23,8 @@ export function OpsBand() {
             The AI SOC that fixes, with your approval.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-on-night-muted">
-            Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Four agents
-            work today: Asset, Security, Compliance and Data. Answers cite the evidence for every
+            Ask {AI_PRODUCT} about your assets, findings, attack paths and data security. Agents for assets,
+            security, compliance and data work today. Answers cite the evidence for every
             number and mask recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out the fix after a person approves that exact change,
             with every step on the record.
           </p>

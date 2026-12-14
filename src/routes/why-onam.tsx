@@ -4,7 +4,6 @@ import { MarketplaceStrip } from "@/components/site/MarketplaceStrip";
 import { ArrowRight, Check, FileSearch, Layers, Lock, Power, Unplug } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { seo } from "@/lib/seo";
-import { CLOUDS } from "@/lib/product-facts";
 import { Backdrop, Button, Card, Container, IconTile, Section, SectionHeading, StatusChip } from "@/components/site/system";
 import { OneFoundation } from "@/components/site/home/ProductSuite";
 import { Differentiator, TrustBar } from "@/components/site/security/SecurityHome";
@@ -74,7 +73,7 @@ function WhyOnam() {
             <span className="text-brand-on-dark">with an AI analyst you can audit.</span>
           </h1>
           <p className="order-3 mx-auto mt-6 max-w-2xl text-base sm:order-none sm:text-lg leading-relaxed text-on-night-muted">
-            Most teams stitch this together from separate tools across {CLOUDS} clouds. Onam does it on one
+            Most teams stitch this together from separate tools across every cloud you run. Onam does it on one
             security graph, in one console, with an AI security analyst that never changes your cloud without a
             person's approval.
           </p>

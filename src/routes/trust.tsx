@@ -5,7 +5,6 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { seo } from "@/lib/seo";
-import { FRAMEWORKS } from "@/lib/product-facts";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { Backdrop } from "@/components/site/system";
 import { ScrollRegion } from "@/components/site/ledger/ScrollRegion";
@@ -112,7 +111,7 @@ const PER_PRODUCT: { name: string; href: string; docs: string; reads: string; st
     href: "/onam-ai",
     docs: "/docs/operations/security",
     reads:
-      "Your Onam Security data. Answers are produced by Amazon Bedrock in the region agreed with you, one customer's data per request.",
+      "Your Onam Security data. Answers are produced by Amazon Bedrock in Onam's AWS account, one customer's data per request.",
     stores:
       "An append-only, hash-chained audit trail of every turn, tool call, decision and approval, and the evidence behind each claim. Sensitive values are masked in its answers.",
     never:
@@ -194,7 +193,7 @@ function TrustPage() {
       <div className="mx-auto max-w-[900px] space-y-12 px-5 pb-16">
         <Section id="where-we-are" title="Compliance mapping">
           <p>
-            Onam&rsquo;s product maps <em>your</em> findings to {FRAMEWORKS} compliance frameworks.
+            Onam&rsquo;s product maps <em>your</em> findings to the major compliance frameworks your auditors ask for.
             That is a product feature, not a statement about Onam&rsquo;s own certification.
           </p>
         </Section>
@@ -284,9 +283,8 @@ function TrustPage() {
         <Section id="data" title="What we store, and where">
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-ink">Hosting:</strong> Onam runs on AWS, in the region
-              agreed with you (US, Europe, India or other regions) so you can meet your own
-              compliance requirements.
+              <strong className="text-ink">Hosting:</strong> Onam runs on AWS. Data residency is
+              agreed with you during onboarding, so you can meet your own compliance requirements.
             </li>
             <li>
               <strong className="text-ink">What we store:</strong> configuration and metadata

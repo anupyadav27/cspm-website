@@ -4,7 +4,6 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { seo, SITE_URL } from "@/lib/seo";
 import { AUTHORS, personJsonLd } from "@/data/authors";
-import { FRAMEWORKS, RULE_CATALOG_TOTAL, SERVICES, fmt } from "@/lib/product-facts";
 import { SUITE } from "@/data/product-suite";
 import { Backdrop, Section, Container, SectionHeading, IconTile, Card, StatusChip } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
@@ -28,7 +27,7 @@ const principles = [
   },
   {
     title: "We go deep on fewer things.",
-    body: `Onam Security has ${fmt(RULE_CATALOG_TOTAL)} rules because each cloud service gets checked properly. We would rather cover a service completely than add it to a list.`,
+    body: "Each cloud service Onam Security covers gets checked properly. We would rather cover a service completely than add it to a list.",
   },
   {
     title: "A person approves every change.",
@@ -36,14 +35,13 @@ const principles = [
   },
 ];
 
+// Copy rule (owner, 13 Dec 2026): capability tiles, no counts.
 const stats = [
-  // From the cleared fact set. Until 2026-09-15 the framework count here was a retired figure
-  // and the other two were stale understatements. Constants, so it cannot recur.
-  { value: "4", label: "Products on one discovery" },
-  { value: fmt(RULE_CATALOG_TOTAL), label: "Security rules" },
-  { value: fmt(SERVICES), label: "Cloud services covered" },
-  { value: fmt(FRAMEWORKS), label: "Compliance frameworks" },
-  { value: "7", label: "Clouds supported" },
+  { value: "One", label: "Security graph for every finding" },
+  { value: "Every", label: "Major cloud supported" },
+  { value: "Per control", label: "Audit evidence" },
+  { value: "Read-only", label: "Posture scanning" },
+  { value: "Your approval", label: "Before any fix runs" },
 ];
 
 function AboutPage() {

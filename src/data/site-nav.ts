@@ -154,7 +154,7 @@ export const RESOURCES_MENU: NavGroup[] = [
       {
         title: "Connect a cloud",
         href: "/docs/onboarding/aws",
-        desc: "Onboarding guides for all seven clouds",
+        desc: "Onboarding guides for every cloud",
       },
       { title: "Release notes", href: "/docs/release-notes", desc: "What changed, and when" },
     ],

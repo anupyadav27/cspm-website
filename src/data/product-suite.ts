@@ -1,5 +1,4 @@
 import { Bot, type LucideIcon } from "@/components/site/icons";
-import { SERVICES, FRAMEWORKS } from "@/lib/product-facts";
 import { PRODUCTS, type ProductSummary } from "@/data/products";
 import { OPS_STATUS, type OpsStatus } from "@/data/operations";
 import { AI_PRODUCT } from "@/data/ai-product";
@@ -56,14 +55,14 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
   {
     heading: "Posture & Identity",
     items: [
-      { title: "CNAPP", href: "/platform/cnapp", desc: "Seven pillars, one posture score" },
+      { title: "CNAPP", href: "/platform/cnapp", desc: "One posture score across every layer" },
       { title: "CSPM", href: "/platform/cspm", desc: "Misconfigurations across all clouds" },
       { title: "CIEM", href: "/platform/ciem", desc: "Effective permissions & escalation paths" },
       { title: "IAM Security", href: "/platform/iam", desc: "MFA, keys and policy hygiene" },
       {
         title: "Asset Inventory",
         href: "/platform/inventory",
-        desc: `${SERVICES} services, seven clouds, one list`,
+        desc: "Every cloud service you run, one list",
       },
     ],
   },
@@ -93,7 +92,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
       {
         title: "Network Security",
         href: "/platform/network-security",
-        desc: "7-layer topology analysis",
+        desc: "Layered topology analysis",
       },
       {
         title: "API Security",
@@ -200,12 +199,12 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
       {
         title: "Compliance",
         href: "/platform/compliance",
-        desc: `${FRAMEWORKS} frameworks, evidence per control`,
+        desc: "Audit evidence per control",
       },
       {
         title: "Technology Engine",
         href: "/platform/technology",
-        desc: "34 technologies, runtime discovery",
+        desc: "CIS benchmarks, runtime discovery",
       },
     ],
   },

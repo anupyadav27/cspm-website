@@ -5,7 +5,7 @@ import {
   GitFork, KeyRound, Radio, ShieldCheck, ScanLine, HardDrive, Package,
 } from "@/components/site/icons";
 import { useState, type ReactNode, type ComponentType } from "react";
-import { RULE_CATALOG_TOTAL, CSPM_POSTURE_RULES, CLOUDS, SERVICES, FRAMEWORKS, ENGINES, SAAS_PLATFORMS, fmt } from "@/lib/product-facts";
+import { fmt } from "@/lib/product-facts";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { SITE_URL } from "@/lib/seo";
 import { SectionHeader } from "@/components/site/SectionHeader";
@@ -22,8 +22,8 @@ import { scrollRegion } from "@/components/site/ledger/ScrollRegion";
  * four products (moved here 2026-10-06). /platform renders it under the security hero;
  * the platform homepage reuses CloudBar and TrustBar from here.
  *
- * Every number on these sections traces to marketing/facts/product.yaml through
- * src/lib/product-facts.ts — the comments beside each one say where it came from.
+ * Copy rule (owner, 13 Dec 2026): these sections state capabilities, not counts. Sample
+ * figures inside the console recreation sit under data-copy-rule="sample".
  */
 
 /* ============================ FAQ + STRUCTURED DATA ============================ */
@@ -34,15 +34,15 @@ export const SECURITY_FAQ = [
   },
   {
     q: "What is cloud security posture management (CSPM)?",
-    a: `Cloud security posture management (CSPM) continuously checks your cloud accounts for misconfigurations such as public storage buckets, open security groups, unencrypted databases and over-permissive IAM, and tells you how to fix them. Onam's catalogue holds ${fmt(CSPM_POSTURE_RULES)} CSPM posture rule definitions across AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud, and Kubernetes, and every scan re-checks your resources, so a misconfiguration shows up at the next scan rather than at the next audit.`,
+    a: `Cloud security posture management (CSPM) continuously checks your cloud accounts for misconfigurations such as public storage buckets, open security groups, unencrypted databases and over-permissive IAM, and tells you how to fix them. Onam's continuously updated library of posture checks covers AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, and every scan re-checks your resources, so a misconfiguration shows up at the next scan rather than at the next audit.`,
   },
   {
     q: "Which cloud providers does Onam Security support?",
-    a: "Onam supports all 7 major clouds from a single console: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud and Kubernetes. The same rules, attack-path analysis and compliance mapping apply on each one.",
+    a: "Onam supports every major cloud from a single console: AWS, Microsoft Azure, Google Cloud (GCP), Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud and Kubernetes. The same rules, attack-path analysis and compliance mapping apply on each one.",
   },
   {
     q: "How is Onam different from native cloud tools or single-layer CSPM products?",
-    a: "Native cloud tools cover one cloud, and point products cover one security layer. Onam puts all 7 clouds and these security layers on one graph: posture, identity (CIEM), attack paths, threat detection, data, code and compliance. Because they share it, Onam can trace attack paths across clouds and give each finding a FAIR-style dollar loss estimate.",
+    a: "Native cloud tools cover one cloud, and point products cover one security layer. Onam puts every major cloud and these security layers on one graph: posture, identity (CIEM), attack paths, threat detection, data, code and compliance. Because they share it, Onam can trace attack paths across clouds and give each finding a FAIR-style dollar loss estimate.",
   },
   {
     q: "Is Onam agentless, and how long does deployment take?",
@@ -50,7 +50,7 @@ export const SECURITY_FAQ = [
   },
   {
     q: "Which compliance frameworks does Onam cover?",
-    a: `${FRAMEWORKS} frameworks with evidence refreshed on every scan, including CIS (AWS, Azure, GCP), NIST 800-53, ISO 27001, PCI-DSS v4, HIPAA, and SOC 2. One finding maps to every framework it affects, and audit evidence exports in one click.`,
+    a: `The compliance frameworks your auditors ask for, with evidence refreshed on every scan, including CIS (AWS, Azure, GCP), NIST 800-53, ISO 27001, PCI-DSS v4, HIPAA, and SOC 2. One finding maps to every framework it affects, and audit evidence exports in one click.`,
   },
   {
     q: "Does Onam include CIEM, threat detection, and code security as well as CSPM?",
@@ -68,12 +68,12 @@ export const SECURITY_JSONLD = [
     operatingSystem: "Cloud (SaaS)",
     url: `${SITE_URL}/platform`,
     description:
-      "Onam Security: CSPM, CIEM, DSPM, CWPP, SSPM, attack paths, threat detection, code security and compliance across seven clouds.",
+      "Onam Security: CSPM, CIEM, DSPM, CWPP, SSPM, attack paths, threat detection, code security and compliance across AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes.",
     featureList: [
-      `CSPM: ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across seven clouds, checked on every scan`,
+      "CSPM: a continuously updated library of posture checks across every major cloud, run on every scan",
       "CIEM: 30-day behavioral identity risk analysis",
       "Cross-cloud attack path analysis",
-      "Compliance: 144 frameworks (119 with automated checks) with evidence per control (CIS, NIST 800-53, ISO 27001, PCI DSS, HIPAA, SOC 2)",
+      "Compliance: the frameworks your auditors ask for, with evidence per control (CIS, NIST 800-53, ISO 27001, PCI DSS, HIPAA, SOC 2)",
       "FAIR-style dollar loss estimates per finding",
       "Code + runtime coverage: SAST, DAST, SCA, IaC scanning",
       "Onboarding with a template you run in your own account",
@@ -119,24 +119,14 @@ export function FAQSection({
 
 /* ============================ OUTCOME STRIP ============================ */
 export function OutcomeStrip() {
-  // Every figure here now traces to marketing/facts/product.yaml.
-  //
-  // Two were removed rather than restyled: "1,240 avg findings per first scan"
-  // and "< 5 min time to first critical". Neither appears in product.yaml or
-  // the claims library, and both are customer-facing performance numbers — the
-  // exact shape of claim the marketing guardrails say does not ship unsourced.
-  // If they can be derived and cleared, add them there and they belong back
-  // here; inventing a source for them here would defeat the gate.
-  //
-  // The old cloud-services figure here was also wrong in the unhelpful direction:
-  // the cleared figure is 549, so the site was understating its own coverage
-  // by more than half on the most prominent number strip it has.
+  // Copy rule (owner, 13 Dec 2026): capability tiles, no counts.
   const items = [
-    { value: fmt(RULE_CATALOG_TOTAL), label: "security rules" },
-    { value: fmt(SERVICES), label: "cloud services covered" },
-    { value: String(CLOUDS), label: "clouds covered" },
-    { value: String(FRAMEWORKS), label: "compliance frameworks" },
+    { value: "Every cloud", label: "AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud, Kubernetes" },
+    { value: "Every service", label: "the cloud services you run, discovered automatically" },
+    { value: "Every scan", label: "posture, identity and threat checks re-run" },
+    { value: "Per control", label: "audit evidence for major compliance frameworks" },
   ];
+
   return (
     <section className="bg-surface border-y border-line">
       <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-line">
@@ -188,7 +178,7 @@ export function HowItWorks() {
     { icon: Lock, title: "Connect your cloud",
       body: "Connect with a template you run in your own account. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. No agents, no code changes." },
     { icon: Search, title: "We scan the account, including resources you forgot about",
-      body: `Onam lists the resources across ${fmt(SERVICES)} cloud services and checks each one against ${fmt(RULE_CATALOG_TOTAL)} rules.` },
+      body: "Onam discovers the cloud services your teams actually run, lists every resource, and checks each one against a continuously updated library of posture, identity and threat checks." },
     { icon: FileCheck, title: "You get a ranked list of findings",
       body: "Critical findings first. Each finding says what it is, why it matters, which compliance frameworks it affects, the fix guidance for its rule, and an AI fix prompt that drafts the CLI command, Terraform change or console steps." },
   ];
@@ -312,8 +302,8 @@ export function ProductDemo() {
     },
     {
       key: "compliance", label: "Compliance", icon: ShieldCheck,
-      caption: `CIS, NIST, SOC 2, HIPAA, PCI-DSS and ISO 27001, scored on each scan. One finding maps to every framework it affects, across ${FRAMEWORKS}.`,
-      badge: { sev: "medium", text: `${FRAMEWORKS} frameworks` },
+      caption: `CIS, NIST, SOC 2, HIPAA, PCI-DSS and ISO 27001, scored on each scan. One finding maps to every framework it affects.`,
+      badge: { sev: "medium", text: "Evidence per control" },
       view: ViewCompliance,
     },
     {
@@ -407,7 +397,7 @@ export function ProductDemo() {
                   <div className="text-[12px] text-caption max-w-md truncate">{t.caption}</div>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0" data-copy-rule="sample">
                 <div className="hidden md:flex items-center gap-1.5 text-xs text-caption px-2.5 py-1 rounded-md border border-line bg-white">
                   <Search className="w-3 h-3" /> Search resources
                 </div>
@@ -427,7 +417,7 @@ export function ProductDemo() {
               className="p-6 bg-surface min-h-[520px]"
             >
               <div role="img" aria-label={`Recreation of the Onam console with sample data: ${t.label}. ${t.caption}`} className="min-w-[680px] lg:min-w-0">
-                <div aria-hidden="true">{t.view()}</div>
+                <div aria-hidden="true" data-copy-rule="sample">{t.view()}</div>
               </div>
             </ScrollRegion>
           </div>
@@ -1059,21 +1049,21 @@ export function PlatformPillars() {
     {
       heading: "Posture, identity and network",
       items: [
-        { title: "CNAPP", q: "What's our posture, in one number?", metric: "7 pillars · one score", to: "/platform/cnapp" },
-        { title: "CSPM", q: "What's misconfigured, cloud by cloud?", metric: `${fmt(CSPM_POSTURE_RULES)} posture rule definitions`, to: "/platform/cspm" },
+        { title: "CNAPP", q: "What's our posture, in one number?", metric: "One posture score", to: "/platform/cnapp" },
+        { title: "CSPM", q: "What's misconfigured, cloud by cloud?", metric: "Fix guidance per finding", to: "/platform/cspm" },
         { title: "CIEM", q: "Which identities are quietly over-privileged?", metric: "30-day behavioral baselines", to: "/platform/ciem" },
         { title: "IAM Security", q: "Who has access to what?", metric: "Policies · users · roles", to: "/platform/iam" },
-        { title: "Asset Inventory", q: "What do we run, and where?", metric: `${fmt(SERVICES)} services · 7 clouds`, to: "/platform/inventory" },
-        { title: "Network Security", q: "Where is the network open to the internet?", metric: "7-layer topology analysis", to: "/platform/network-security" },
-        { title: "API Security", q: "Which APIs are open to the world?", metric: "241 API posture rules", to: "/platform/api-security" },
+        { title: "Asset Inventory", q: "What do we run, and where?", metric: "Every cloud · one list", to: "/platform/inventory" },
+        { title: "Network Security", q: "Where is the network open to the internet?", metric: "Layered topology analysis", to: "/platform/network-security" },
+        { title: "API Security", q: "Which APIs are open to the world?", metric: "Gateways · auth · exposure", to: "/platform/api-security" },
       ],
     },
     {
       heading: "Data",
       items: [
-        { title: "DSPM (Data Security)", q: "Where is our sensitive data stored?", metric: "1,321 data protection rules", to: "/platform/data-security" },
-        { title: "Database Security", q: "Are our databases hardened?", metric: "1,364 CIS engine benchmarks", to: "/platform/database-security" },
-        { title: "Encryption & Keys", q: "Who can decrypt our data?", metric: "502 key management rules", to: "/platform/encryption" },
+        { title: "DSPM (Data Security)", q: "Where is our sensitive data stored?", metric: "Classification · exposure", to: "/platform/data-security" },
+        { title: "Database Security", q: "Are our databases hardened?", metric: "CIS benchmarks per engine", to: "/platform/database-security" },
+        { title: "Encryption & Keys", q: "Who can decrypt our data?", metric: "Keys · rotation · access", to: "/platform/encryption" },
       ],
     },
     {
@@ -1084,9 +1074,9 @@ export function PlatformPillars() {
         { title: "Container Security", q: "Are our clusters and images safe?", metric: "EKS · ECS · image scanning", to: "/platform/container-security" },
         { title: "Vulnerability Mgmt", q: "Which CVEs matter for us?", metric: "Contextual, not CVSS-only", to: "/platform/vulnerability" },
         { title: "Code Security", q: "Are we shipping vulnerable code?", metric: "SAST · DAST · SCA · IaC", to: "/platform/code-security" },
-        { title: "SaaS Security (SSPM)", q: "Are M365 and Workspace locked down?", metric: "433 CIS SaaS rules", to: "/platform/saas-security" },
+        { title: "SaaS Security (SSPM)", q: "Are M365 and Workspace locked down?", metric: "CIS SaaS benchmarks", to: "/platform/saas-security" },
         { title: "AI Security", q: "Are my AI services safe on AWS, Azure and Google Cloud?", metric: "AI/ML risk detection", to: "/platform/ai-spm" },
-        { title: "Technology Engine", q: "What software is running here?", metric: "34 technologies", to: "/platform/technology" },
+        { title: "Technology Engine", q: "What software is running here?", metric: "CIS technology benchmarks", to: "/platform/technology" },
       ],
     },
     {
@@ -1103,7 +1093,7 @@ export function PlatformPillars() {
       items: [
         { title: "AI Assistant", q: "Can I ask in plain English what's exposed?", metric: "Cited, read-only answers", to: "/platform/ai-assistant" },
         { title: "Remediation", q: "How does each finding get fixed?", metric: "Fix guidance per finding", to: "/platform/remediation" },
-        { title: "Compliance", q: "Are we ready for the next audit?", metric: "144 frameworks", to: "/platform/compliance" },
+        { title: "Compliance", q: "Are we ready for the next audit?", metric: "Evidence per control", to: "/platform/compliance" },
       ],
     },
   ];
@@ -1112,9 +1102,9 @@ export function PlatformPillars() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           eyebrow="Inside Onam Security"
-          title="The engines, grouped by what they check"
-          subtitle="CNAPP, CSPM, CIEM, DSPM, CWPP and SSPM are engines inside Onam Security, not separate tools. 29 of them run in parallel on the same data model, so their findings can be linked."
-          gradientWords="what they check"
+          title="What Onam Security checks"
+          subtitle="CNAPP, CSPM, CIEM, DSPM, CWPP and SSPM are capabilities inside Onam Security, not separate tools, so their findings are linked to each other."
+          gradientWords="checks"
         />
         <div className="mt-14 grid md:grid-cols-2 gap-x-10 gap-y-10">
           {groups.map((g) => (
@@ -1143,24 +1133,16 @@ export function PlatformPillars() {
 
 /* ============================ STATS ============================ */
 export function StatsSection() {
-  // A retired framework count was live here — product.yaml lists the two older
-  // framework figures as replaced by the cleared FRAMEWORKS value, and
-  // it was corrected sitewide in v38. It survived because the fact gate greps
-  // for a number next to its label, and in a stats array the two sit in
-  // separate fields: { v: "13", label: "compliance frameworks" }. The gate is
-  // blind to exactly the structure where marketing numbers actually live.
-  // Sourcing from product-facts closes it here; the gate still needs widening.
-  //
-  // "10,000+ security rules" and the coverage figures were understatements of
-  // the same kind fixed in the strip above.
+  // Copy rule (owner, 13 Dec 2026): no counts. The tiles name what is covered instead.
   const stats = [
-    { v: fmt(RULE_CATALOG_TOTAL), label: "security rules", sub: "Across posture, network, data, code, identity", accent: "#084A50" },
-    { v: fmt(SERVICES), label: "cloud services covered", sub: "Listed in every connected account", accent: "#B42318" },
-    { v: String(FRAMEWORKS), label: "compliance frameworks", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#17703A" },
-    { v: String(ENGINES), label: "detection & analysis engines", sub: "All on the same data model", accent: "#8A5A00" },
-    { v: String(CLOUDS), label: "cloud providers", sub: "AWS · Azure · GCP · OCI · AliCloud · IBM · Kubernetes", accent: "#084A50" },
-    { v: String(SAAS_PLATFORMS), label: "SaaS platforms", sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more", accent: "#084A50" },
+    { v: "Every cloud", label: "AWS to IBM Cloud", sub: "AWS · Azure · GCP · OCI · Alibaba Cloud · IBM Cloud · Kubernetes", accent: "#084A50" },
+    { v: "Every service", label: "Discovered automatically", sub: "The cloud services your teams actually run, listed in every connected account", accent: "#B42318" },
+    { v: "Every scan", label: "Posture, identity and threat checks", sub: "A continuously updated library across posture, network, data, code and identity", accent: "#17703A" },
+    { v: "Per control", label: "Audit evidence", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#8A5A00" },
+    { v: "One graph", label: "Findings linked", sub: "Posture, identity, data, workloads, threats, code and compliance together", accent: "#084A50" },
+    { v: "SaaS too", label: "The SaaS apps you run", sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more", accent: "#084A50" },
   ];
+
   return (
     <section className="relative py-24 border-b border-line bg-surface">
       <div className="max-w-7xl mx-auto px-6">
@@ -1169,12 +1151,12 @@ export function StatsSection() {
             supports an aggregate across a customer base. These are platform
             coverage figures, so the subtitle now says that — and says where they
             come from, which is the more useful claim to a buyer anyway. */}
-        <SectionHeader eyebrow="By the numbers" title="Depth you can measure"
-                       subtitle="Each figure below comes from our product fact sheet. None of them is an estimate." />
+        <SectionHeader eyebrow="Coverage" title="Depth across your whole estate"
+                       subtitle="What Onam Security covers, from the clouds you run to the evidence your auditors ask for." />
         <div className="mt-16 grid grid-cols-2 lg:grid-cols-3 gap-6">
           {stats.map((s) => (
             <div key={s.label} className="bg-white rounded-sm p-6 border border-line">
-              <div className="font-display font-semibold text-5xl md:text-6xl leading-none text-ink">
+              <div className="font-display font-semibold text-3xl md:text-4xl leading-none text-ink">
                 {s.v}
               </div>
               <div className="mt-1 h-1 w-10 rounded-full" style={{ backgroundColor: s.accent }} />
@@ -1198,7 +1180,7 @@ export function ComplianceSection() {
     <section className="py-24 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader eyebrow="Compliance" title="Ready for your next audit"
-                       subtitle="Evidence for 144 frameworks, 119 with automated checks, kept up to date with each scan and exported in one click."
+                       subtitle="Evidence for the frameworks your auditors ask for, kept up to date with each scan and exported in one click."
                        gradientWords="next audit" />
         <div className="mt-12 flex flex-wrap gap-3 justify-center max-w-4xl mx-auto">
           {frameworks.map((f) => (
@@ -1216,9 +1198,9 @@ export function ComplianceSection() {
 /* ============================ DIFFERENTIATOR ============================ */
 export function Differentiator() {
   const rows: { area: string; alts: [string, string, string]; onam: string }[] = [
-    { area: "Coverage", alts: ["One cloud only", "One security layer", "Point-in-time"], onam: "All 7 clouds · posture to runtime · on every scheduled scan" },
+    { area: "Coverage", alts: ["One cloud only", "One security layer", "Point-in-time"], onam: "Every major cloud · posture to runtime · on every scheduled scan" },
     { area: "Attack paths", alts: ["Not covered", "Not covered", "Manual"], onam: "Cross-cloud graph analysis" },
-    { area: "Compliance", alts: ["Per-provider", "Manual mapping", "Point-in-time"], onam: `${FRAMEWORKS} frameworks · evidence on every scan` },
+    { area: "Compliance", alts: ["Per-provider", "Manual mapping", "Point-in-time"], onam: "Major frameworks · evidence on every scan" },
     { area: "Identity", alts: ["Basic policies", "None", "Interview-based"], onam: "30-day behavioral CIEM" },
     { area: "Prioritisation", alts: ["Alert firehose", "CVSS-only", "Report handoff"], onam: "FAIR-style loss estimate per finding" },
     { area: "Code + Runtime", alts: ["Runtime only", "One or the other", "Neither"], onam: "SAST · DAST · SCA · IaC · runtime" },
@@ -1265,11 +1247,11 @@ export function TrustBar() {
   const items = [
     {
       icon: <CheckCircle2 className="w-4 h-4 text-pass" />,
-      label: `${CLOUDS} clouds supported`,
+      label: "Every major cloud supported",
     },
     {
       icon: <FileCheck className="w-4 h-4 text-pass" />,
-      label: `${FRAMEWORKS} frameworks mapped`,
+      label: "Major compliance frameworks mapped",
     },
     { icon: <Lock className="w-4 h-4 text-brand" />, label: "Read-only posture scanning" },
     {

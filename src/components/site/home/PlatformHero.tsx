@@ -1,7 +1,6 @@
 import { AppWindow, ArrowDown, ArrowRight, Bot, Cloud, FileCode2, Play, Shield, ShieldHalf } from "@/components/site/icons";
 import { BrandButton } from "@/components/site/BrandButton";
 import { Backdrop } from "@/components/site/system";
-import { CLOUDS } from "@/lib/product-facts";
 import { cn } from "@/lib/utils";
 import { AI_PRODUCT } from "@/data/ai-product";
 
@@ -113,7 +112,7 @@ export function SecuritySpotlight({ asHero = false }: { asHero?: boolean } = {})
           </Heading>
           <p className="order-3 mt-6 text-base sm:order-none sm:text-lg text-on-night-muted leading-relaxed max-w-xl">
             Onam Security links misconfigurations, identity risks and attack paths across{" "}
-            {CLOUDS} clouds, then puts an estimated cost on the route an attacker would take. It
+            every major cloud, then puts an estimated cost on the route an attacker would take. It
             covers CSPM, CIEM, DSPM, workloads, SaaS, code security, attack paths and detection, from
             one inventory of your accounts.
           </p>

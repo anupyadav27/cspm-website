@@ -22,7 +22,7 @@ import { OfferBand } from "@/components/site/ledger/OfferBand";
  * /partners — partner request form (owner, 29 Nov 2026: "partners raise a request; we discuss the
  * model offline"). The page deliberately names no margins, discounts, fees or tiers: the model and
  * terms are agreed with each partner on a call. Claims are only cleared facts (marketing/facts/
- * product.yaml): the clouds below, customer-chosen hosting region, the free plan up to 25 units,
+ * product.yaml): the clouds below, data residency agreed per client, the free plan up to 25 units,
  * published unit prices, and the Microsoft Marketplace private offer already stated on /pricing.
  * The lead goes through the same capture as every form: stored in S3 first, then emailed to sales@
  * with a copy to Anup, kind "partner", route "partner".
@@ -75,7 +75,7 @@ const OFFER = [
   "A risk check of a client's cloud through read-only cloud roles, with the risks ranked and the fix for each",
   "Posture, identity, data and attack paths in one platform, plus compliance mapping for the frameworks your client names",
   "AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud and IBM Cloud, plus Kubernetes",
-  "Hosting in the region your client needs, including India, the US and Europe",
+  "Data residency agreed per client",
   "Published unit prices, and a free plan up to 25 units for smaller clients to start on",
   "Clients can also buy through a Microsoft Marketplace private offer",
 ];
@@ -98,7 +98,7 @@ const FAQS = [
   },
   {
     q: "Do you work with partners outside India?",
-    a: "Yes. We talk to partners in any country. The hosting region is agreed per client, including India, the US and Europe.",
+    a: "Yes. We talk to partners in any country. Data residency is agreed per client.",
   },
   {
     q: "Who replies to a partner request?",

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowDown, CheckCircle2, Circle, Globe, KeyRound, Lock, Mail, ShieldCheck, UserRound } from "@/components/site/icons";
+import { ArrowDown, CheckCircle2, Circle, KeyRound, Lock, Mail, ShieldCheck, UserRound } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Backdrop } from "@/components/site/system";
 import { cn } from "@/lib/utils";
@@ -350,7 +350,6 @@ function SignUpForm() {
 function TrustBox() {
   const items = [
     { Icon: KeyRound, t: "Read-only roles", d: "Posture scanning connects through read-only cloud roles. Read every permission before you deploy it." },
-    { Icon: Globe, t: "Your region", d: "Your data is hosted in the region you choose, such as the US, Europe or India." },
     { Icon: Lock, t: "30 days, then gone", d: "If you leave, your data is kept for 30 days after deactivation." },
   ];
   return (
