@@ -90,10 +90,10 @@ The agents are specialised: one understands assets and ownership, another exposu
 | --- | --- | --- | --- |
 | Who does the investigation | Analysts, by hand | Analysts; playbooks gather data | AI agents, with the evidence shown |
 | How work is defined | Runbooks and experience | Fixed playbooks written in advance | Goals and policies; agents plan the steps |
-| Handles the unexpected | Well, but slowly | Poorly: a case outside the playbook stops | Reasonably: agents adapt the plan, and escalate when unsure |
-| Who approves a change | The analyst or change board | Often built into the playbook | A named person, per change, unless a policy allows auto-run |
+| Handles the unexpected | Well, but slowly | Poorly: a case outside the playbook goes back to an analyst | Reasonably: agents adapt the plan, and escalate when unsure |
+| Who approves a change | The analyst or change board | Approval steps written into the playbook | A named person, per change, unless a policy allows auto-run |
 | Scales with volume | Only by hiring | For repeatable cases | For investigation, routing and drafting fixes |
-| Main risk | Fatigue and backlog | Brittle playbooks | An agent acting on a wrong conclusion, which approval and evidence guard against |
+| Main risk | Fatigue and backlog | Brittle playbooks | An agent acting on a wrong conclusion, which approval and evidence reduce |
 
 SOAR and an agentic SOC are not rivals so much as layers. SOAR executes steps someone has written down. An agentic SOC decides which steps a given finding needs, then hands the consequential ones to a person.
 
@@ -132,7 +132,7 @@ No. It removes the research and the paperwork, so analysts spend their time on d
       },
       {
         q: "What is the difference between an AI SOC and SOAR?",
-        a: "SOAR runs playbooks that someone wrote in advance, so it handles repeatable cases well and stops on anything unexpected. An AI SOC uses agents that decide which steps a finding needs, gather the evidence, and hand consequential changes to a person for approval.",
+        a: "SOAR runs playbooks that someone wrote in advance, so it handles repeatable cases well and sends anything outside the playbook back to an analyst. An AI SOC uses agents that decide which steps a finding needs, gather the evidence, and hand consequential changes to a person for approval.",
       },
       {
         q: "Will an agentic SOC replace SOC analysts?",

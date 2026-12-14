@@ -293,7 +293,7 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Drafts the exact change and how to undo it, for a person to approve.",
     question: "How exactly should this be changed, and how do we undo it?",
     purpose:
-      "Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run, writing nothing outside the proposal.",
+      "Turns an accepted recommendation into a precise change proposal for a person to approve, writing nothing outside the proposal.",
     does: [
       "Builds the exact change artifact and its rollback artifact",
       "Assesses blast radius from recorded dependencies and recent activity",
@@ -331,11 +331,10 @@ export const OPS_AGENTS: OpsAgent[] = [
     statusNote: "Live. Carries out a fix only after a person approves that exact change; auto-run of safe fixes is off by default.",
     question: "Apply exactly what was approved, check it worked, undo it if not.",
     purpose:
-      "Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.",
+      "Carries out only the change a person approved, and can undo a fix it has applied.",
     does: [
       "Re-reads the target and aborts if it changed since approval",
       "Applies the approved change, nothing wider",
-      "Every change carries its undo plan, shown before you approve",
       "Stores the before state, the commands and the after state as evidence",
     ],
     skills: ["execute_change", "validate_change", "rollback_change", "produce_execution_evidence"],
@@ -350,7 +349,7 @@ export const OPS_AGENTS: OpsAgent[] = [
       "Continue past a failed validation",
     ],
     limits:
-      "Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
+      "Runs only the change you approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.",
   },
 ];
 
@@ -398,7 +397,7 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Approval centre",
     status: "early",
     detail:
-      "One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision.",
+      "One queue for every proposed change, with the exact change shown before the decision.",
   },
   {
     name: "Activity and audit trail",
@@ -421,12 +420,12 @@ export const OPS_FEATURES: OpsFeature[] = [
     name: "Fix carried out after your approval",
     status: "early",
     detail:
-      "The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default.",
+      "The Automation step runs only the exact change a person approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default.",
   },
   {
-    name: "Undo plan for every change",
+    name: "Undo of an applied fix",
     status: "early",
-    detail: "Every change carries its undo plan, shown before you approve.",
+    detail: "It can undo a fix it has applied.",
   },
   {
     name: "Routing to the owner",
@@ -509,7 +508,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     title: "Review a newly connected cloud account",
     ask: "We just connected this account. What should I worry about first?",
     agents: "Asset → Security",
-    outcome: "An inventory summary, the crown jewels and the highest-risk findings for the new account, ready to export as a report.",
+    outcome: "An inventory summary, the crown jewels and the highest-risk findings for the new account.",
     approval: "None: read only",
     status: "early",
   },
@@ -525,7 +524,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     title: "Find sensitive data exposed publicly",
     ask: "Which public buckets hold regulated data?",
     agents: "Data → Security",
-    outcome: "Data stores by classification and exposure, without ever reading the data itself.",
+    outcome: "Data stores by classification and exposure.",
     approval: "None: read only",
     status: "early",
   },
@@ -534,7 +533,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Plan the fix for SSH open to the internet on these instances.",
     agents: "Security → Automation planner",
     outcome:
-      "An exact change, its rollback, its blast radius and a dry run, waiting in the approval queue.",
+      "The exact change, waiting in the approval queue for a person to decide.",
     approval: "A human decides",
     status: "early",
   },
@@ -543,7 +542,7 @@ export const OPS_USE_CASES: OpsUseCase[] = [
     ask: "Apply the approved change to the production security group.",
     agents: "Automation actor",
     outcome:
-      "Only the approved change runs. Every change carries its undo plan, shown before you approve.",
+      "Only the approved change runs, and every step is recorded.",
     approval: "Required: a person approves that exact change",
     status: "early",
   },

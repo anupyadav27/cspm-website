@@ -1,7 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
-import { ArrowRight } from "@/components/site/icons";
+import {
+  AgentMark,
+  ApprovalMark,
+  ArrowRight,
+  ClockMark,
+  FixMark,
+  type FieldMark,
+} from "@/components/site/icons";
 import { StatementCapture } from "@/components/site/ledger/StatementCapture";
 import { Band } from "@/components/site/ledger/Band";
 import { RuledFaq } from "@/components/site/ledger/RuledFaq";
@@ -62,7 +69,7 @@ const LIVE: Row[] = [
   {
     name: "A record of every step",
     detail:
-      "Every turn, decision and approval is recorded append-only, with a check that nothing was edited.",
+      "Every turn, decision and approval is recorded append-only, with a hash-chain check that nothing was edited.",
     status: "early",
   },
 ];
@@ -123,6 +130,53 @@ export const Route = createFileRoute("/agentic-soc/availability")({
   component: AvailabilityPage,
 });
 
+/** Hero capture: the status at a glance, as a ruled ledger with field marks (CD review C5). No counts. */
+const SUMMARY: { mark: FieldMark; label: string; items: string }[] = [
+  {
+    mark: AgentMark,
+    label: "Live",
+    items: "Investigation with evidence, routing to the owner, Jira and ServiceNow tickets",
+  },
+  {
+    mark: FixMark,
+    label: "Live, with your approval",
+    items: "Fixes carried out after a person approves that exact change; undo of an applied fix",
+  },
+  { mark: ApprovalMark, label: "Off by default", items: "Auto-run of safe fixes" },
+  {
+    mark: ClockMark,
+    label: "Planned",
+    items: "Emergency containment and runtime response through EDR",
+  },
+];
+
+function StatusLedger() {
+  return (
+    <div className="border-t-2 border-ink bg-white">
+      <p className="border-b border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.04em] text-caption">
+        {AI_PRODUCT} · status at a glance
+      </p>
+      <dl>
+        {SUMMARY.map(({ mark: Mark, label, items }) => (
+          <div
+            key={label}
+            className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 border-b border-line px-5 py-4"
+          >
+            <Mark className="mt-0.5 h-5 w-5 text-brand" aria-hidden />
+            <div>
+              <dt className="text-sm font-semibold text-ink">{label}</dt>
+              <dd className="mt-0.5 text-sm text-body">{items}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+      <p className="px-5 py-3 text-xs text-caption">
+        AWS first, over the findings Onam Security already holds.
+      </p>
+    </div>
+  );
+}
+
 function RowList({ rows }: { rows: Row[] }) {
   return (
     <ul className="border-t border-line">
@@ -163,6 +217,7 @@ function AvailabilityPage() {
             offered yet, so you never have to guess.
           </p>
         }
+        capture={<StatusLedger />}
         actions={
           <>
             <BrandButton to="/request-demo" search={{ product: "agentic-soc" }} size="lg">

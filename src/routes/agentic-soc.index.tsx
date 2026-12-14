@@ -5,9 +5,7 @@ import {
   Check,
   Eye,
   FileSearch,
-  ListChecks,
   Lock,
-  ShieldCheck,
   Users,
 } from "@/components/site/icons";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -175,8 +173,7 @@ function Hero() {
               {AI_PRODUCT} (formerly Onam AI) is your AI security analyst. It works through your
               Onam Security findings, sends each one to the person or team that owns it with a Jira
               or ServiceNow ticket, and carries out the fix once a person approves that exact
-              change. If a fix needs reversing, it can undo it. Your team decides; the work gets
-              done.
+              change. It can undo a fix it has applied. Your team decides; the work gets done.
             </p>
             <div className="order-2 mt-6 flex flex-wrap gap-3 sm:order-none sm:mt-8">
               <BrandButton to="/request-demo" search={{ product: "agentic-soc" }} size="lg">
@@ -243,27 +240,24 @@ function Hero() {
   );
 }
 
-const VALUE: { icon: typeof Check; title: string; body: string }[] = [
-  {
-    icon: ListChecks,
-    title: "From finding to fixed, without the hand-offs",
-    body: "The investigation, the owner, the ticket and the exact change arrive together. Your engineers review and approve instead of researching and chasing.",
-  },
-  {
-    icon: Users,
-    title: "The right owner, first time",
-    body: "Each finding goes to the person or team that owns the resource, with a Jira or ServiceNow ticket that carries the finding and the fix.",
-  },
-  {
-    icon: Lock,
-    title: "Change you control",
-    body: "Nothing changes in your cloud until a person approves that exact change. Auto-run of safe fixes is off by default, and an applied fix can be undone.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Evidence your auditors can follow",
-    body: "Every answer cites its evidence, and every turn, decision and approval is kept in an append-only record that shows nothing was edited.",
-  },
+/** Outcomes, as a ruled definition list (no icon cards: CD review C8, C11). */
+const VALUE: [title: string, body: string][] = [
+  [
+    "From finding to fixed, without the hand-offs",
+    "The investigation, the owner, the ticket and the exact change arrive together. Your engineers review and approve instead of researching and chasing.",
+  ],
+  [
+    "The right owner, first time",
+    "Each finding goes to the person or team that owns the resource, with a Jira or ServiceNow ticket that carries the finding and the fix.",
+  ],
+  [
+    "Change you control",
+    "Nothing changes in your cloud until a person approves that exact change. Auto-run of safe fixes is off by default, and it can undo a fix it has applied.",
+  ],
+  [
+    "Evidence your auditors can follow",
+    "Every answer cites its evidence, and every turn, decision and approval is kept in an append-only record, with a hash-chain check that nothing was edited.",
+  ],
 ];
 
 function ValueSection() {
@@ -281,18 +275,19 @@ function ValueSection() {
       }
       tint
     >
-      <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2 [&>*]:min-w-0">
-        {VALUE.map((v) => {
-          const I = v.icon;
-          return (
-            <div key={v.title} className="bg-white p-6">
-              <I className="h-5 w-5 text-brand" />
-              <h3 className="mt-3 font-display text-xl font-semibold text-ink">{v.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-body">{v.body}</p>
-            </div>
-          );
-        })}
-      </div>
+      <dl className="border-t border-ink">
+        {VALUE.map(([t, b]) => (
+          <div
+            key={t}
+            className="grid gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10"
+          >
+            <dt className="font-display text-2xl font-medium leading-snug tracking-tight text-ink">
+              {t}
+            </dt>
+            <dd className="text-base leading-relaxed text-body md:pt-1">{b}</dd>
+          </div>
+        ))}
+      </dl>
     </OpsSection>
   );
 }
@@ -313,7 +308,7 @@ const STEPS: [title: string, body: string][] = [
   ["You approve", "A named person approves that exact change. Nothing runs without that approval."],
   [
     "Carry out and record",
-    "It carries out only the approved change, records every step, and can undo the fix if you need it reversed.",
+    "It carries out only the approved change, and records every step. It can undo a fix it has applied.",
   ],
 ];
 
@@ -322,7 +317,7 @@ function HowSection() {
     <OpsSection
       id="how"
       eyebrow="From finding to fix"
-      title="Five steps, one approval, a full record"
+      title="How it works: one approval, a full record"
       intro={
         <p>
           The same path every time, so your team always knows where a finding stands and who
@@ -388,30 +383,27 @@ function AgentsSection() {
       title="Agents for assets, security, compliance and data"
       intro={
         <p>
-          Each agent has one job and works over the findings Onam Security already holds, on AWS
-          first. They investigate and recommend; a fix runs only after a person approves it.
+          The Asset, Security, Compliance and Data agents each have one job and work over the
+          findings Onam Security already holds, on AWS first. They investigate and recommend; a fix
+          runs only after a person approves it.
         </p>
       }
     >
-      <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2 [&>*]:min-w-0">
-        {agents.map((a) => (
-          <article key={a.id} className="bg-white p-6">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold text-ink">{a.name}</h3>
-              <StatusBadge status={a.status} />
+      <ol className="border-t border-ink">
+        {agents.map((a, i) => (
+          <li
+            key={a.id}
+            className="grid gap-x-8 gap-y-2 border-b border-line py-6 md:grid-cols-[48px_minmax(0,4fr)_minmax(0,6fr)]"
+          >
+            <span className="font-mono text-sm text-caption">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 className="font-display text-xl font-semibold text-ink">{a.name}</h3>
+              <p className="mt-1 text-base italic text-body">“{a.question}”</p>
             </div>
-            <p className="mt-2 text-base italic text-ink">“{a.question}”</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-body">
-              {a.does.slice(0, 3).map((d) => (
-                <li key={d} className="flex gap-2">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pass" />
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </article>
+            <p className="text-base leading-relaxed text-body">{a.does[0]}.</p>
+          </li>
         ))}
-      </div>
+      </ol>
       <p className="mt-6 text-sm text-body">
         The full definitions are in the{" "}
         <Link
@@ -433,22 +425,40 @@ function UseCasesSection() {
       id="use-cases"
       eyebrow="What you can do with it"
       title="Questions your team asks every week"
-      intro={<p>Each one shows what you get back and whether a person must approve anything.</p>}
+      intro={<p>What you ask, what you get back, and whether a person must approve anything.</p>}
       tint
     >
-      <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2 [&>*]:min-w-0">
-        {OPS_USE_CASES.map((u) => (
-          <div key={u.title} className="bg-white p-6">
-            <h3 className="font-display text-lg font-semibold text-ink">{u.title}</h3>
-            <p className="mt-2 text-sm italic text-ink">“{u.ask}”</p>
-            <dl className="mt-3 grid grid-cols-[88px_1fr] gap-x-3 gap-y-1.5 text-sm [&>*]:min-w-0">
-              <dt className="text-caption">You get</dt>
-              <dd className="text-body">{u.outcome}</dd>
-              <dt className="text-caption">Approval</dt>
-              <dd className="text-body">{u.approval}</dd>
-            </dl>
-          </div>
-        ))}
+      <div className="border-t border-ink">
+        <div className="hidden grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)] gap-8 border-b border-line py-3 font-mono text-xs uppercase tracking-[0.04em] text-caption md:grid">
+          <span>You ask</span>
+          <span>You get</span>
+          <span>Approval</span>
+        </div>
+        <ul>
+          {OPS_USE_CASES.map((u) => (
+            <li
+              key={u.title}
+              className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)]"
+            >
+              <div>
+                <h3 className="text-base font-semibold text-ink">{u.title}</h3>
+                <p className="mt-1 text-sm italic text-body">“{u.ask}”</p>
+              </div>
+              <p className="text-sm leading-relaxed text-body">
+                <span className="mr-2 font-mono text-xs uppercase text-caption md:hidden">
+                  You get
+                </span>
+                {u.outcome}
+              </p>
+              <p className="text-sm text-ink">
+                <span className="mr-2 font-mono text-xs uppercase text-caption md:hidden">
+                  Approval
+                </span>
+                {u.approval}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </OpsSection>
   );

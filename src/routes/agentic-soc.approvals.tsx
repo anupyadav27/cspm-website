@@ -33,7 +33,7 @@ const FAQS = [
     a: "No fix runs without a person approving that exact change. Auto-run of safe fixes is off by default. Investigating, answering, routing a finding to its owner and raising a ticket do not change your cloud.",
   },
   {
-    q: "What if an approved fix needs reversing?",
+    q: "Can an applied fix be undone?",
     a: "Onam Agentic SOC can undo a fix it has applied, and the undo is recorded like every other step.",
   },
   {
@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "What record is kept?",
-    a: "Every turn, tool call, decision and approval is recorded append-only, with a check that nothing was edited, so an auditor can follow who approved what and when.",
+    a: "Every turn, tool call, decision and approval is recorded append-only, with a hash-chain check that nothing was edited, so an auditor can follow who approved what and when.",
   },
 ];
 
@@ -73,7 +73,7 @@ const WHY: [title: string, body: string][] = [
   ],
   [
     "Audit-ready by default",
-    "Every answer cites its evidence, and every turn, decision and approval is kept in an append-only record that shows nothing was edited.",
+    "Every answer cites its evidence, and every turn, decision and approval is kept in an append-only record, with a hash-chain check that nothing was edited.",
   ],
 ];
 
@@ -96,7 +96,7 @@ function ApprovalsPage() {
         lead={
           <p>
             {AI_PRODUCT} investigates, routes and drafts the fix. Your team approves it. Only then
-            does it carry out that change, and it can undo it if you need it reversed.
+            does it carry out that change, and it can undo a fix it has applied.
           </p>
         }
         actions={

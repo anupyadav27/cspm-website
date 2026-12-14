@@ -7061,12 +7061,12 @@ What in Onam Agentic SOC is live today and what is still planned, stated plainly
 | Agents for assets, security, compliance and data | Live | Assets, crown jewels, findings, exposure, attack paths, controls and sensitive data, answered over the Onam Security inventory and findings, on AWS first. |
 | Sensitive values masked | Live | Answers name the resource and the finding; it masks recognised sensitive values (personal data, card numbers, ID numbers, keys and passwords) before an answer is shown. |
 | Every answer cites its evidence | Live | Each number cites the skill, tool, query, rows and scan time that produced it. |
-| Approval centre | Live | One queue for every proposed change, diff first, with the undo plan and blast radius shown before the decision. |
+| Approval centre | Live | One queue for every proposed change, with the exact change shown before the decision. |
 | Activity and audit trail | Live | Every turn, tool call, decision and approval recorded append-only, with a hash-chain check that nothing was edited. |
 | Reports | Live | A conversation or task exported with its evidence preserved. |
 | Automatic fixes off by default | Live | Every fix waits for a person, and auto-run of safe fixes is off by default. |
-| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. |
-| Undo plan for every change | Live | Every change carries its undo plan, shown before you approve. |
+| Fix carried out after your approval | Live | The Automation step runs only the exact change a person approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. |
+| Undo of an applied fix | Live | It can undo a fix it has applied. |
 | Routing to the owner | Live | Each finding goes to the person or team that owns the resource. |
 | Jira and ServiceNow tickets | Live | Raises a Jira or ServiceNow ticket that carries the finding, its evidence and the fix. |
 | Pre-built workflows | In development | Multi-step procedures such as audit preparation and exposure remediation, with approval steps built in. |
@@ -7494,7 +7494,7 @@ Every agent in Onam Agentic SOC is a versioned definition (purpose, level, skill
 | Authority | Propose |
 | Answers | How exactly should this be changed, and how do we undo it? |
 
-Turns an accepted recommendation into a precise, reversible change proposal: the exact change, its rollback, its blast radius and a dry run, writing nothing outside the proposal.
+Turns an accepted recommendation into a precise change proposal for a person to approve, writing nothing outside the proposal.
 
 ### What it does
 
@@ -7532,13 +7532,12 @@ Blast radius comes from recorded dependencies and recent activity and may miss t
 | Authority | Execute an approved change |
 | Answers | Apply exactly what was approved, check it worked, undo it if not. |
 
-Carries out only the change a person approved. Every change carries its undo plan, shown before you approve.
+Carries out only the change a person approved, and can undo a fix it has applied.
 
 ### What it does
 
 - Re-reads the target and aborts if it changed since approval
 - Applies the approved change, nothing wider
-- Every change carries its undo plan, shown before you approve
 - Stores the before state, the commands and the after state as evidence
 
 ### Skills it may invoke
@@ -7557,7 +7556,7 @@ Carries out only the change a person approved. Every change carries its undo pla
 
 ### Known limits
 
-Runs only the change you approved. Every change carries its undo plan, shown before you approve. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
+Runs only the change you approved. It can undo a fix it has applied. Auto-run of safe fixes is off by default. Emergency containment and runtime response through EDR are planned.
 
 > Status labels mean exactly what [Availability](/docs/operations/availability) says. Nothing marked “Planned” is offered today.
 

@@ -59,7 +59,7 @@ export function OpsBand() {
               [
                 Lock,
                 "Fixes after a person approves the exact change",
-                "Diff first, undo plan shown, bound to the exact change.",
+                "The exact change is shown first; only that change runs.",
               ],
             ] as const
           ).map(([Icon, t, b]) => (

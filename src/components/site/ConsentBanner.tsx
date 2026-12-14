@@ -122,6 +122,9 @@ export function ConsentBanner() {
       aria-label="Cookie choice"
       data-consent-banner=""
       className="fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-paper print:hidden"
+      // Pinned to the viewport bottom; the safe-area inset keeps it clear of the home indicator, and its measured
+      // height (inset included) pads the page via --consent-h so no content is ever left underneath it.
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* Below 768 px (plan B1: at most 100 px at 375): the SME's short line (two lines at 375), then Details, Privacy policy, Decline and
           Accept on one row. Details opens the SME's full sentence in one tap. From 768 px the full sentence shows. */}

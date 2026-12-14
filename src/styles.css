@@ -413,3 +413,5 @@
 
 /* Phase 2 (B1, SPEC 5.2): while the consent strip shows, the page can scroll its last content clear of it. */
 html[data-consent-open] body { padding-bottom: var(--consent-h, 0px); }
+/* Phase 4 (CD C5): anchor jumps and keyboard focus also stop above the strip, never under it. */
+html[data-consent-open] { scroll-padding-bottom: var(--consent-h, 0px); }
