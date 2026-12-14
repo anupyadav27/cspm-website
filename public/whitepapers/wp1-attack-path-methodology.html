@@ -81,6 +81,11 @@ color:var(--navy2);font-weight:700;margin-right:3mm}
 justify-content:space-between;font-size:7.6pt;color:var(--muted);
 border-top:1px solid var(--line);padding-top:3mm}
 strong{color:var(--navy2)}
+@media screen{
+html{background:var(--line)}
+body{padding:8mm 0 1px;zoom:var(--fit,1)}
+.page{margin:0 auto 8mm;box-shadow:0 1px 3px rgba(11,37,69,.12),0 8px 24px rgba(11,37,69,.08)}
+}
 </style></head><body>
 <div class="page cover"><div class="mark">ONAM SECURITY</div>
 <div class="kicker">TECHNICAL WHITEPAPER &middot; 01</div>
@@ -258,6 +263,18 @@ strong{color:var(--navy2)}
     if (run && here) { run.innerHTML = RUN + ' &nbsp;\u2014&nbsp; ' +
                        '<span class="where">' + here + '</span>'; }
   });
+}());
+</script>
+<script>/* Screen only: the sheets keep their A4 size so pagination and the PDF are unchanged;
+   on a viewport narrower than a sheet the whole document is scaled to fit, centred. */
+(function () {
+  var r = document.documentElement;
+  function fit() {
+    var s = Math.min(1, (r.clientWidth - 16) / 794);
+    r.style.setProperty('--fit', s > 0 ? s : 1);
+  }
+  fit();
+  addEventListener('resize', fit);
 }());
 </script>
 </body></html>

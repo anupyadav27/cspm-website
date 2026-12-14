@@ -23,7 +23,7 @@ import { OfferBand } from "@/components/site/ledger/OfferBand";
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Onam Security: CNAPP, CSPM and SSPM with an agentic SOC",
+      title: "Onam Security: cloud security, CNAPP, CSPM and agentic SOC",
       description:
         `Onam Security finds and ranks risk across cloud, SaaS and code: CSPM, CIEM, DSPM and SSPM. ${AI_PRODUCT} is the AI SOC that fixes, with your approval.`,
       path: "/",

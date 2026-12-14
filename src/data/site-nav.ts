@@ -26,6 +26,8 @@ export const AGENTIC_SOC_URLS = {
   agents: "/docs/operations/agents",
   safety: "/docs/operations/security",
   docs: "/docs/operations/overview",
+  governanceDocs: "/docs/operations/governance",
+  availabilityDocs: "/docs/operations/availability",
 } as const;
 
 export const LOGIN_URL = "https://app.onamsecurity.com/ui/dashboard";
@@ -228,6 +230,8 @@ export const FOOTER_COLUMNS: FooterCol[] = [
           { title: "Approvals & governance", href: AGENTIC_SOC_URLS.approvals },
           { title: "Security & AI safety", href: AGENTIC_SOC_URLS.safety },
           { title: "What's available today", href: AGENTIC_SOC_URLS.availability },
+          { title: "Governance docs", href: AGENTIC_SOC_URLS.governanceDocs },
+          { title: "Availability docs", href: AGENTIC_SOC_URLS.availabilityDocs },
               { title: "Book a demo", href: "/request-demo", search: { product: "agentic-soc" } },
         ],
       },

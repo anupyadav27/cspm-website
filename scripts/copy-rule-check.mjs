@@ -24,6 +24,8 @@
 import { readFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
 import { findCounts, factNumbers } from "./copy-rule-patterns.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -152,6 +154,54 @@ function sourceMode(files) {
   process.exit(n ? 1 : 0);
 }
 
+/** A free TCP port on the loopback interface. */
+function freePort() {
+  return new Promise((ok, fail) => {
+    const srv = createServer();
+    srv.once("error", fail);
+    srv.listen(0, "127.0.0.1", () => { const { port } = srv.address(); srv.close(() => ok(port)); });
+  });
+}
+
+/**
+ * Returns render(route) -> Response for whichever output the build produced.
+ * The default build (cloudflare-module) exports a fetch handler that is called in-process.
+ * The deployable build (NITRO_PRESET=node-server) is a server that listens on import, so it is
+ * started as a child process on a free loopback port and each route is fetched over HTTP.
+ */
+async function renderer(entry) {
+  const nitroJson = join(repo, ".output/nitro.json");
+  const preset = existsSync(nitroJson) ? JSON.parse(readFileSync(nitroJson, "utf8")).preset : "";
+  if (!/^node/.test(preset ?? "")) {
+    const mod = await import(pathToFileURL(entry).href);
+    const handler = mod.default ?? mod;
+    if (typeof handler.fetch !== "function") throw new Error(`build output (preset "${preset}") has no fetch handler`);
+    const render = (route) =>
+      handler.fetch(new Request(`https://www.onamsecurity.com${route}`), {}, { waitUntil() {}, passThroughOnException() {} });
+    render.close = async () => {};
+    return render;
+  }
+  const port = await freePort();
+  const child = spawn(process.execPath, [entry], {
+    env: { ...process.env, PORT: String(port), NITRO_PORT: String(port), HOST: "127.0.0.1", NITRO_HOST: "127.0.0.1" },
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+  process.on("exit", () => child.kill());
+  let stderr = "";
+  child.stderr.on("data", (d) => { stderr += d; });
+  const base = `http://127.0.0.1:${port}`;
+  const deadline = Date.now() + 30000;
+  for (;;) {
+    if (child.exitCode !== null) throw new Error(`node-server exited (${child.exitCode}): ${stderr.slice(0, 500)}`);
+    try { await fetch(`${base}/`, { redirect: "manual" }); break; } catch {}
+    if (Date.now() > deadline) { child.kill(); throw new Error("node-server did not start within 30s"); }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  const render = (route) => fetch(`${base}${route}`, { redirect: "manual" });
+  render.close = async () => { child.kill(); };
+  return render;
+}
+
 async function main() {
   if (args[0] === "--source") return sourceMode(args.slice(1));
   const entry = join(repo, ".output/server/index.mjs");
@@ -161,8 +211,7 @@ async function main() {
     process.exit(2);
   }
   const facts = loadFacts();
-  const mod = await import(pathToFileURL(entry).href);
-  const handler = mod.default ?? mod;
+  const render = await renderer(entry);
   const routes = [...readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()).pathname);
   const hits = [];
   const skipped = [];
@@ -176,7 +225,7 @@ async function main() {
     console.log = console.error = () => {};
     let res;
     try {
-      res = await handler.fetch(new Request(`https://www.onamsecurity.com${route}`), {}, { waitUntil() {}, passThroughOnException() {} });
+      res = await render(route);
     } finally { console.log = origLog; console.error = origErr; }
     if (res.status !== 200) { failures.push(`${route} -> HTTP ${res.status}`); continue; }
     rendered++;
@@ -206,6 +255,7 @@ async function main() {
     hits.push(...checkFields(`/${f}`, txt.split("\n").map((l) => ["line", l]), facts));
   }
 
+  await render.close();
   const routesHit = new Set(hits.filter((h) => !h.pending).map((h) => h.route));
   if (reportPath) writeFileSync(reportPath, JSON.stringify({ rendered, statics: statics.length, skipped, failures, hits }, null, 1));
   const blocking = hits.filter((h) => !h.pending);

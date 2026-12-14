@@ -54,10 +54,10 @@ const PROBLEMS = [
 ];
 
 const COMPARE = [
-  { name: "Wiz", href: "/compare/onam-vs-wiz.html" },
-  { name: "Orca", href: "/compare/onam-vs-orca.html" },
+  { name: "Wiz", href: "/compare/onam-vs-wiz" },
+  { name: "Orca", href: "/compare/onam-vs-orca" },
   { name: "Cortex Cloud", href: "/compare/onam-vs-prisma-cloud" },
-  { name: "Microsoft Defender for Cloud", href: "/compare/onam-vs-defender-for-cloud.html" },
+  { name: "Microsoft Defender for Cloud", href: "/compare/onam-vs-defender" },
 ];
 
 function WhyOnam() {
