@@ -69,3 +69,16 @@ export function retiredTarget(path: string): string | undefined {
   for (const [prefix, target] of RETIRED_PREFIXES) if (p.startsWith(prefix)) return target;
   return undefined;
 }
+
+/**
+ * The 301 Location for a request to a retired address, or undefined (phase 4, 14 Dec 2026).
+ * Runs in src/server.ts before the router, so "/onam-ai/" goes straight to "/agentic-soc" in one hop
+ * instead of the router's trailing-slash 307 first. The query string is kept.
+ */
+export function retiredRedirectLocation(pathname: string, search = ""): string | undefined {
+  const target = retiredTarget(pathname);
+  if (!target) return undefined;
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (target === clean && pathname === clean) return undefined;
+  return target + search;
+}

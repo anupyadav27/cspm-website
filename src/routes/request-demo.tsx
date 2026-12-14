@@ -11,6 +11,7 @@ import { errorSummary, fieldA11y, focusFirstInvalid } from "@/lib/form-a11y";
 import { SUITE, type SuiteKey } from "@/data/product-suite";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
+import { toDemoKey, type DemoKey } from "@/lib/demo-product";
 
 const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
 
@@ -18,18 +19,16 @@ const PRODUCT_KEYS: SuiteKey[] = ["security", "aiops"];
  * The ?product= key a link carries. "agentic-soc" since phase 4 (14 Dec 2026); the old "aiops" is accepted as an
  * alias. Inside the form the suite key ("aiops") picks the card; the lead is stored with the public key.
  */
-type DemoKey = "security" | "agentic-soc";
-const DEMO_KEYS: Record<string, DemoKey> = { security: "security", "agentic-soc": "agentic-soc", aiops: "agentic-soc" };
 const toSuiteKey = (k: DemoKey): SuiteKey => (k === "agentic-soc" ? "aiops" : k);
-const toDemoKey = (k: SuiteKey): string => (k === "aiops" ? "agentic-soc" : k);
+const suiteToDemoKey = (k: SuiteKey): DemoKey => (k === "aiops" ? "agentic-soc" : k);
 
 /** `from`: the page whose CTA sent the visitor; read by submitLead as the lead's source. */
 type DemoSearch = { product?: DemoKey; from?: string };
 
 export const Route = createFileRoute("/request-demo")({
   validateSearch: (search: Record<string, unknown>): DemoSearch => {
-    const raw = typeof search.product === "string" ? search.product.toLowerCase() : "";
-    const out: DemoSearch = DEMO_KEYS[raw] ? { product: DEMO_KEYS[raw] } : {};
+    const key = toDemoKey(search.product);
+    const out: DemoSearch = key ? { product: key } : {};
     if (typeof search.from === "string" && search.from) out.from = search.from.slice(0, 200);
     return out;
   },
@@ -138,7 +137,7 @@ function RequestDemo() {
           kind: "demo",
           ...form,
           // No product picked means the visitor wants the whole platform.
-          products: (selectedProducts.length ? selectedProducts : PRODUCT_KEYS).map(toDemoKey),
+          products: (selectedProducts.length ? selectedProducts : PRODUCT_KEYS).map(suiteToDemoKey),
           clouds: selectedClouds,
           website,
         },

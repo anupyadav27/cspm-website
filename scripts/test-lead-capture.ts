@@ -1,6 +1,8 @@
 // Scenario tests for inbound lead handling. Run: npx tsx scripts/test-lead-capture.ts
 import { AckThrottle, ackEmail, replyByDate, routeTag, wantsAck } from "../src/lib/lead-inbound";
 import { externalHost, nextVisit, sourceFor, utmFrom } from "../src/lib/lead-source";
+import { normalizeDemoProducts, toDemoKey } from "../src/lib/demo-product";
+import { retiredRedirectLocation } from "../src/data/retired-pages";
 
 let pass = 0, fail = 0;
 const eq = (name: string, got: unknown, want: unknown) => {
@@ -102,6 +104,29 @@ src = sourceFor({ path: "/audit-scan", search: "" }, null, "https://news.ycombin
 eq("no visit state: external referrer", src.page, "https://news.ycombinator.com/item?id=1");
 eq("no visit state: no landing", src.landing, "");
 eq("stale visit state ignored", sourceFor({ path: "/company/contact", search: "" }, v, "", HOST).page, "");
+
+// Demo product key (phase 4): "agentic-soc" is the key; the old "aiops" is an alias.
+eq("demo key: aiops alias", toDemoKey("aiops"), "agentic-soc");
+eq("demo key: alias any case", toDemoKey("AIOPS"), "agentic-soc");
+eq("demo key: agentic-soc", toDemoKey("agentic-soc"), "agentic-soc");
+eq("demo key: security", toDemoKey("security"), "security");
+eq("demo key: unknown dropped", toDemoKey("finops"), undefined);
+eq("demo products: alias stored as agentic-soc, deduped", normalizeDemoProducts(["aiops", "agentic-soc", "security", "drm"]).join(","), "agentic-soc,security");
+eq("demo products: not an array", normalizeDemoProducts("aiops").length, 0);
+
+// Moved URLs (phase 4): one 301 hop with or without a trailing slash, query kept.
+for (const [from, to] of [
+  ["/onam-ai", "/agentic-soc"],
+  ["/onam-ai/", "/agentic-soc"],
+  ["/onam-ai/architecture", "/agentic-soc"],
+  ["/onam-ai/architecture/", "/agentic-soc"],
+  ["/platform/ai-operations/", "/agentic-soc"],
+  ["/platform/ai-operations/architecture/", "/agentic-soc"],
+  ["/docs/operations/architecture/", "/agentic-soc"],
+  ["/learn/agentic-aiops/", "/learn/agentic-soc"],
+] as const) eq(`one hop: ${from}`, retiredRedirectLocation(from), to);
+eq("one hop keeps the query", retiredRedirectLocation("/onam-ai/", "?utm_source=x"), "/agentic-soc?utm_source=x");
+eq("live page not redirected", retiredRedirectLocation("/agentic-soc"), undefined);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

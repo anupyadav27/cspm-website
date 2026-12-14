@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { AckThrottle, ackEmail, replyByDate, routeTag, wantsAck, type LeadKind } from "./lead-inbound";
 import { trackLead } from "./analytics";
 import { leadSourceFromWindow } from "./lead-source";
+import { normalizeDemoProducts } from "./demo-product";
 
 /**
  * Lead capture for /request-demo, /audit-scan, /company/contact and the resource signup.
@@ -87,9 +88,6 @@ export type LeadInput = {
   website?: string;
 };
 
-const PRODUCT_KEYS = ["security", "agentic-soc"];
-/** Old product keys still accepted from forms and links (phase 4, 14 Dec 2026). */
-const PRODUCT_ALIASES: Record<string, string> = { aiops: "agentic-soc" };
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -141,13 +139,7 @@ function validate(raw: unknown): LeadInput {
     reason: clean(d.reason, 200),
     message: clean(d.message, 5000),
     clouds: Array.isArray(d.clouds) ? d.clouds.slice(0, 20).map((c) => clean(c, 40)) : [],
-    products: Array.isArray(d.products)
-      ? d.products
-          .map((x) => clean(x, 20))
-          .map((x) => PRODUCT_ALIASES[x] ?? x)
-          .filter((x, i, all) => PRODUCT_KEYS.includes(x) && all.indexOf(x) === i)
-          .slice(0, 5)
-      : [],
+    products: normalizeDemoProducts(Array.isArray(d.products) ? d.products.map((x) => clean(x, 20)) : []),
     page: clean(d.page, 500),
     utm: clean(d.utm, 300),
     landing: clean(d.landing, 500),
