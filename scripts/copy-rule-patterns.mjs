@@ -23,7 +23,7 @@ export const COUNT_NOUNS = [
   "modules?", "capabilit(?:y|ies)", "features?", "endpoints?", "technolog(?:y|ies)",
   "pillars?", "layers?", "integrations?", "connectors?", "resource types?", "policies",
   "polic(?:y)", "categories", "domains?", "standards?", "mappings?", "regulations?",
-  "detections?", "signatures?", "playbooks?", "scanners?", "analy[sz]ers?",
+  "detections?", "signatures?", "payloads?", "test payloads?", "templates?", "playbooks?", "scanners?", "analy[sz]ers?",
 ];
 
 const NUMBER_WORDS = [
@@ -58,6 +58,11 @@ export const ALLOWED_PHRASES = [
   /\bPhase\s+\d\b/i,
   /\b(?:Step|Stage|Part|Chapter|Section|Article|Annex|Requirement|Req\.?)\s+\d+/i,
   /\bHIPAA\s+164\b/i,
+  /\bRev\.?\s+\d/i,
+  /\b(?:Core|Version|line)\s+\d/i,
+  /\bMore than\s+\d/i,
+  // Checklist item numbers in a how-to ("[ ] 11 Custom password policy").
+  /\[[ x]\]\s*\d+/i,
   /\bWeb\s*3\b/i,
   /\bOffice\s+365\b|\bMicrosoft\s+365\b|\bM365\b|\bDynamics\s+365\b/i,
   /\bS3\b|\bEC2\b|\bRoute\s*53\b|\bLayer\s+[2-7]\b|\bL[3-7]\b/i,
@@ -118,7 +123,22 @@ export function findCounts(text, opts = {}) {
     // unless the noun right after it is one of the core coverage nouns.
     // Durations, scores, money and sizes are not coverage counts ("9 min", "0 to 100 score").
     if (/\b(?:min|mins|minutes?|hours?|days?|weeks?|months?|years?|seconds?|million|billion|percent|score|hops?)\b/i.test(m[0])) continue;
-    if (/^\d{1,2}\s+[A-Z]/.test(m[0]) && !/\b(?:clouds|frameworks|engines|languages|rules|agents|saas)\b/i.test(m[0])) continue;
+    // Zero-padded numbers (01, 02) are always markers; a one- or two-digit number followed by
+    // a capitalised word that is not itself the count noun ("2 Run posture rules",
+    // "11 Password policy") is a step or checklist number.
+    if (/^0\d\b/.test(m[0])) continue;
+    // A capitalised singular noun after it ("2 Check every resource", "8 Platform validates")
+    // is a step label too; a capitalised core plural ("7 Clouds", "6 Frameworks") is a count.
+    const marker = /^(\d{1,2})\s+([A-Z][\w-]*)/.exec(m[0]);
+    if (marker) {
+      const word = marker[2].split("-")[0];
+      const isNoun = new RegExp(`^(?:${COUNT_NOUNS.join("|")})$`, "i").test(word);
+      const corePlural = /^(?:clouds|frameworks|engines|languages|agents|pillars|layers|rules|platforms|services|benchmarks|technologies|integrations|connectors)$/i.test(word);
+      const acronym = /^[A-Z]{2,}$/.test(word) && !/^saas$/i.test(word);
+      const twoDigit = marker[1].length === 2;
+      if (!isNoun && !(twoDigit && acronym)) continue; // "2 Run posture rules", "11 Password policy"
+      if (isNoun && !corePlural && !/^saas$/i.test(word)) continue; // "2 Check every resource"
+    }
     hits.push({ match: m[0].trim(), index: m.index, kind: "count", context: ctx(m.index, m[0].length) });
   }
   const fr = factRegex(opts.facts ?? []);

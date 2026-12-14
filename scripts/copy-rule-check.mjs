@@ -38,7 +38,9 @@ const PENDING_OWNERS = [
   { re: /^\/onam-ai(\/|$)/, owner: "phase 4 (Agentic SOC)" },
   { re: /^\/agentic-soc(\/|$)/, owner: "phase 4 (Agentic SOC)" },
   { re: /^\/learn\/agentic-soc$/, owner: "phase 4 (Agentic SOC)" },
-  { re: /^\/docs\/operations\/(overview|availability|security|architecture)$/, owner: "phase 4 (Agentic SOC)" },
+  { re: /^\/docs\/operations\/architecture$/, owner: "phase 4 (Agentic SOC)" },
+  // Renders the "Four agents" row from src/data/operations.ts, which phase 4 owns.
+  { re: /^\/docs\/operations\/availability$/, owner: "phase 4 (src/data/operations.ts)" },
 ];
 
 /** Route-level exceptions: a field on a route that is legal text, not marketing copy. */
@@ -46,6 +48,8 @@ const ROUTE_ALLOW = [
   // Sub-processor list: a legal disclosure, owner decision 4 (14 Dec 2026). It names
   // providers and regions, not product coverage; nothing in it is a count today.
   { route: /^\/trust$/, text: /sub-?processor/i },
+  // Privacy notice and terms are legal text ("We collect three categories of data").
+  { route: /^\/company\/(privacy|terms)$/, text: /./ },
 ];
 
 const decode = (s) =>
@@ -144,9 +148,9 @@ function sourceMode(files) {
   for (const f of files) {
     const lines = readFileSync(f, "utf8").split("\n");
     lines.forEach((line, i) => {
-      if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+      if (/^\s*(\/\/|\/\*|\* |\*\/|\*$)/.test(line) && !/^\s*\*\*/.test(line)) return;
       for (const h of findCounts(line, { facts })) { n++; console.log(`${f}:${i + 1}  "${h.match}"  … ${h.context}`); }
-      const c = line.match(/\$\{(ENGINES|SERVICES|CLOUDS|FRAMEWORKS|SAAS_PLATFORMS|CSPM_POSTURE_RULES\w*|RULE_CATALOG\w*|CIEM_RULES|SAST_\w+|DEPENDENCY_ECOSYSTEMS|SERVICES_BY_CLOUD)\b/);
+      const c = line.match(/\$?\{(?:\w+\()?(ENGINES|SERVICES|CLOUDS|FRAMEWORKS|SAAS_PLATFORMS|CSPM_POSTURE_RULES\w*|RULE_CATALOG\w*|CIEM_RULES|SAST_\w+|DEPENDENCY_ECOSYSTEMS|SERVICES_BY_CLOUD)\b(?!\.)/);
       if (c) { n++; console.log(`${f}:${i + 1}  \${${c[1]}}  (facts constant in copy)`); }
     });
   }
@@ -196,7 +200,15 @@ async function main() {
     if (!existsSync(p)) continue;
     // llms-full.txt carries every docs and blog page; skip the sections a pending phase owns.
     let txt = readFileSync(p, "utf8");
-    if (!checkAll) txt = txt.split(/\n(?=#{1,2} )/).filter((s) => !/\/(onam-ai|agentic-soc)\b|\/docs\/operations\/(overview|availability|security|architecture)\b|\/learn\/agentic-soc\b/.test(s.split("\n").slice(0, 3).join(" "))).join("\n");
+    // Pages in llms-full.txt are separated by "---" lines and carry a "URL:" line.
+    if (!checkAll)
+      txt = txt
+        .split(/\n---\n/)
+        .filter((chunk) => {
+          const url = /URL:\s*https?:\/\/[^/\s]+(\/\S*)/.exec(chunk);
+          return !(url && PENDING_OWNERS.some((p) => p.re.test(url[1])));
+        })
+        .join("\n---\n");
     hits.push(...checkFields(`/${f}`, txt.split("\n").map((l) => ["line", l]), facts));
   }
 
