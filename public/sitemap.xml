@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.onamsecurity.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/agentic-soc</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/privacy</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/company/terms</loc>
@@ -263,10 +263,6 @@
   <url>
     <loc>https://www.onamsecurity.com/start-free</loc>
     <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://www.onamsecurity.com/start-free/thanks</loc>
-    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/tools</loc>
@@ -777,7 +773,7 @@
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/fedramp-continuous-monitoring-2026</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://www.onamsecurity.com/resources/blog/cyera-vs-prisma-cloud-dspm</loc>
