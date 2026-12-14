@@ -187,7 +187,7 @@ function LearnPage() {
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
-              <Link to="/learn" className="-my-2.5 inline-flex min-h-11 items-center hover:text-brand">Learn</Link>
+              <Link to="/learn" className="-my-2.5 -ml-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2 hover:text-brand">Learn</Link>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden />
               <span className="text-ink">{article.term}</span>
             </nav>
