@@ -257,7 +257,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
           </div>
         </div>
 
-        <div className="relative min-h-[260px] border-t lg:border-t-0 lg:border-l border-line bg-white">
+        <div className="relative flex min-h-[260px] flex-col border-t lg:border-t-0 lg:border-l border-line bg-white">
           <img
             src={p.image}
             srcSet={hidpiSrcSet(p.image)}
@@ -265,9 +265,10 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
             width={640}
             height={420}
             loading="lazy"
-            className={cn("w-full h-full", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
+            className={cn("min-h-0 w-full flex-1", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
           />
-          <p className="absolute bottom-3 left-4 right-4 rounded bg-white/90 px-1.5 py-0.5 text-xs leading-snug text-caption sm:left-auto sm:max-w-[340px]">
+          {/* Provenance on its own solid strip below the image, so it covers nothing (CD round 4). */}
+          <p className="shrink-0 border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
             {p.imageLabel}
           </p>
         </div>
