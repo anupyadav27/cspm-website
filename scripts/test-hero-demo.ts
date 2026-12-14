@@ -63,6 +63,8 @@ check("no hosting region", !region, region ?? "");
 check("no em-dash", !all.includes("—"));
 check("no false-positive claim (soc_false_positive_flagging not cleared)", !/false positive|true positive/i.test(all));
 check('no "writes no code" (security_fix_branch_pull_request scheduled, Release 3)', !/writes no code/i.test(all));
+check("no re-scan claim (aud-claims round 2)", !/re-?scan/i.test(all));
+check('undo worded as "can undo" (limits.yaml soc_undo_applied_fix)', !/undo (ready|available|is ready)/i.test(all) && /can undo/.test(all));
 check("no fake console claim", !/real console|screenshot|captured/i.test(all));
 check('no old name "Onam AI"', !/\bOnam AI\b/.test(all));
 
@@ -80,6 +82,9 @@ check("pause control is a real button with aria-pressed", /<button[\s\S]{0,200}a
 check("phone hit area for Pause/Replay is 44 px (h-11 min-w-11)", /h-11 min-w-11/.test(card));
 check("scene is aria-hidden", card.includes('aria-hidden="true"'));
 check("reduced motion and no-JS show the still frame", card.includes("motion-reduce:hidden") && card.includes("motion-reduce:block") && card.includes("<noscript>"));
+check("lane headers are not dimmed with opacity (text contrast in every state)", !/opacity-60/.test(card));
+check("caption is the figure's first child, above the card (in view at 1366 x 768)", /<figure[^>]*>[\s\S]{0,200}<figcaption id="hero-demo-caption"/.test(card));
+check("phone card height is 520 px (HERO-SPEC section 6)", /flex h-\[520px\] flex-col/.test(card));
 check("crown-jewel red border only while the path is open", /crown = i === 2 && t >= 3\.4 && !closed/.test(card));
 
 console.log(`\n${pass} passed, ${fail} failed`);

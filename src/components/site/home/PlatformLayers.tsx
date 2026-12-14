@@ -777,8 +777,8 @@ export function PlatformLayers() {
         <figure className="relative rounded-sm border border-line bg-white p-4 sm:p-6 lg:px-8 lg:pb-3 lg:pt-5">
           <figcaption className="sr-only">
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
-            SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
-            shared inventory and security graph. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
+            SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, in one
+            platform. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
             risk, identifies the owner of each finding, cuts the queue to what needs you, and raises a
             Jira or ServiceNow ticket with an AI fix prompt. Your coding assistant in VS Code picks up the ticket and drafts
             the fix in your own code, and a person reviews every change.
@@ -938,7 +938,7 @@ export function PlatformLayers() {
             <div className="relative flex items-center gap-2.5 rounded-lg bg-ink px-3.5 py-2.5 text-sm text-white lg:col-start-2 lg:row-start-6 lg:self-end">
               <Layers className="h-4 w-4 shrink-0 text-brand-on-dark" />
               <span>
-                <b className="font-semibold">Foundation:</b> one inventory, one security graph
+                <b className="font-semibold">One platform:</b> findings from code, cloud and SaaS join up
               </span>
             </div>
 

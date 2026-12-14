@@ -46,9 +46,9 @@ export const HERO_SCRIPT: readonly HeroFrame[] = [
   { id: "F11", at: 12.0, lane: 3, note: "Proposed change, waiting for approval" },
   { id: "F12", at: 13.4, lane: 3, note: "Approve and Reject shown" },
   { id: "F13", at: 15.0, lane: 3, note: "Approved and recorded" },
-  { id: "F14", at: 15.6, lane: 3, note: "Change carried out" },
-  { id: "F15", at: 17.4, lane: 3, note: "Re-scan running" },
-  { id: "F16", at: 19.4, lane: 3, note: "Attack path closed; lane 1 updated" },
+  { id: "F14", at: 15.6, lane: 3, note: "Carrying out the change" },
+  { id: "F15", at: 17.4, lane: 3, note: "Change carried out" },
+  { id: "F16", at: 19.4, lane: 3, note: "Fix applied; lane 1 updated" },
   { id: "F17", at: 21.0, lane: 3, note: "End frame, held" },
 ] as const;
 
@@ -68,7 +68,7 @@ export const HERO_COPY = {
   pause: "Pause demo",
   play: "Play demo",
   replay: "Replay demo",
-  laneTitles: ["Find and rank", "Investigate and route", "Fix with approval, then prove it"] as const,
+  laneTitles: ["Find and rank", "Investigate and route", "Fix with your approval"] as const,
   tabs: ["Find", "Hand over", "Approve"] as const,
   products: ["Onam Security", AI_PRODUCT, AI_PRODUCT] as const,
   agent: "Security agent",
@@ -77,7 +77,7 @@ export const HERO_COPY = {
   scanned: "Scanned. One attack path reaches customer data.",
   finding: "Attack path to customer data",
   critical: "Critical",
-  closed: "Closed",
+  closed: "Fixed",
   fixed: "Fixed",
   hops: [
     { label: "Internet-facing VM", id: "payments-web-vm", kind: "workload" },
@@ -105,17 +105,17 @@ export const HERO_COPY = {
     ["-", "restrict_public_buckets = false"],
     ["+", "restrict_public_buckets = true"],
   ] as const,
-  meta: ["Undo ready", "Blast radius: 1 resource"] as const,
+  meta: ["Blast radius: 1 resource", "Approver: you"] as const,
   approve: "Approve",
   reject: "Reject",
   record: "Approved by you. Recorded.",
   applying: "Carrying out the change",
-  applied: "Change carried out, undo available",
-  rescanning: "Re-scanning prod-payments-bucket",
-  focalLabel: "Re-scan",
-  focalTitle: "Attack path closed",
-  evidence: "Evidence recorded",
-  phoneClosed: "Lane 1 updated: path closed",
+  applied: "Change carried out",
+  focalLabel: "Approved fix",
+  focalTitle: "Change carried out",
+  /** limits.yaml soc_undo_applied_fix: "can undo a fix it has applied". */
+  undo: "It can undo this fix if you need to.",
+  phoneClosed: "Lane 1 updated: fix applied",
   /** Under the card. "Illustration, sample data" is the owner's mockup rule (copy rule, 13 Dec 2026). */
   caption: "Illustration, sample data from a demo workspace, not a customer result.",
   footnote: `${AI_PRODUCT} changes nothing until a person approves that exact change. Blocking stays with your own tools.`,
@@ -125,6 +125,6 @@ export const HERO_COPY = {
 export const HERO_STORY: readonly string[] = [
   "Onam Security scans an AWS account, a Microsoft 365 tenant and a GitHub repository, and finds one attack path: an internet-facing virtual machine, then a role that can read storage, then a bucket holding customer records. It ranks the path first and marks it critical.",
   `${AI_PRODUCT} investigates. Its Security agent confirms the path is reachable and attaches the evidence. It finds the owning team and raises a Jira ticket with the fix steps and a fix prompt for the developer's own AI assistant.`,
-  `Or ${AI_PRODUCT} carries out the fix: it shows the exact change, its blast radius and that undo is ready, and waits. A person approves. The change is carried out, a re-scan confirms the attack path is closed, and the finding is marked closed.`,
+  `Or ${AI_PRODUCT} carries out the fix: it shows the exact change and its blast radius, and waits. A person approves. The change is carried out and recorded, the finding is marked fixed, and it can undo the fix if needed.`,
   "Nothing changes until a person approves that exact change. Blocking stays with your own tools.",
 ];

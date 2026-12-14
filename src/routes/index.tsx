@@ -58,15 +58,15 @@ function HomePage() {
 const PLATFORM_FAQ = [
   {
     q: "What is Onam?",
-    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, ${AI_PRODUCT}, the AI SOC that fixes with your approval, works through the findings with you and carries out the fix once you approve it.`,
+    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) in one platform, so findings from code, cloud and SaaS join up. On top of it, ${AI_PRODUCT}, the AI SOC that fixes with your approval, works through the findings with you and carries out the fix once you approve it.`,
   },
   {
     q: `What does ${AI_PRODUCT} do with all those alerts?`,
-    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), identifies the owner of each finding, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone. Today its agents work on AWS first, over the findings Onam Security already holds.",
+    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), identifies the owner of each finding, and cuts the list to what needs a person. For what needs a person it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone. Today its agents work on AWS first, over the findings Onam Security already holds.",
   },
   {
     q: `How do my developers fix what ${AI_PRODUCT} hands over?`,
-    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding assistant in VS Code can pick up the ticket and draft the fix in your code. Your team reviews and merges as usual, and the next scan re-checks the resource and confirms the fix.",
+    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding assistant in VS Code can pick up the ticket and draft the fix in your code. Your team reviews and merges as usual.",
   },
   {
     q: "What does AI-SPM cover?",
@@ -96,7 +96,7 @@ const HOME_JSONLD = [
     operatingSystem: "Cloud (SaaS)",
     url: SITE_URL,
     description:
-      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with ${AI_PRODUCT}, the AI security analyst and agentic SOC that fixes with your approval.`,
+      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security in one platform, with ${AI_PRODUCT}, the AI security analyst and agentic SOC that fixes with your approval.`,
     featureList: [
       "Cloud security: CSPM, CIEM, DSPM, CWPP, vulnerability management, AI security, attack paths, threat detection and compliance",
       "SaaS security (SSPM): Microsoft 365, Google Workspace, GitHub, Snowflake and more",

@@ -24,22 +24,22 @@ export function Hero() {
       <Backdrop tone="night" color="#084A50" pattern="grid" />
 
       {/* Release 2 phase 3: the round-2 hero, re-tokened (BRAND-IDENTITY-DIRECTION.md section 8). H1 is one
-          sentence (the single-sentence draft in section 8, for mkt-editor and aud-claims). Below 640 the buttons
+          sentence (aud-claims wording, round 2). Below 640 the buttons
           come straight after the H1 so the CTA block ends above the consent strip (phase 2 SPEC 5.2). The demo card
           and caption end at least 24 px above the fold at 1440 x 900 (round-2 fix list item 3). */}
       <div className="relative mx-auto flex max-w-[1248px] flex-col items-center px-4 pt-6 sm:px-6 pb-24 text-center sm:pt-8 md:pb-32">
         <p className="text-sm font-medium text-on-night-muted">{HERO_EYEBROW}</p>
         <h1 className="mt-3 max-w-[60rem] font-display font-semibold text-on-night text-h1-sm leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
-          Security agents work each finding to a verified fix,{" "}
+          Security agents take a finding to a fix,{" "}
           <span className="text-brand-on-dark">with your approval.</span>
         </h1>
 
-        <p className="order-3 mt-4 max-w-[52rem] text-base leading-relaxed text-on-night-muted text-pretty sm:order-none sm:text-lg">
+        <p className="order-3 mt-3 max-w-[52rem] text-base leading-relaxed text-on-night-muted text-pretty sm:order-none sm:text-lg">
           Onam Security finds and ranks risk across your cloud, SaaS and code. {AI_PRODUCT} routes each finding to its
           owner, raises the ticket and carries out the fix once you approve it.
         </p>
 
-        <div className="order-2 mt-6 flex flex-wrap items-center justify-center gap-3 sm:order-none">
+        <div className="order-2 mt-5 flex flex-wrap items-center justify-center gap-3 sm:order-none">
           <BrandButton to="/start-free" search={{ from: "/" }} size="lg">
             Start free <ArrowRight className="w-4 h-4" />
           </BrandButton>
@@ -47,14 +47,14 @@ export function Hero() {
             Book a demo
           </BrandButton>
         </div>
-        <p className="order-4 mt-3 text-sm text-on-night-muted sm:order-none">
+        <p className="order-4 mt-2 text-sm text-on-night-muted sm:order-none">
           Free for up to {FREE_UNITS} units, with read-only scanning. No card.{" "}
           <a href="/pricing" className="font-semibold text-on-night underline underline-offset-4 hover:decoration-2">
             See pricing
           </a>
         </p>
 
-        <div className="order-5 mt-8 w-full sm:order-none">
+        <div className="order-5 mt-5 w-full sm:order-none">
           <HeroDemoCard />
         </div>
       </div>

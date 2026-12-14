@@ -14,7 +14,6 @@ import {
   PlayGlyph,
   ReplayGlyph,
   RepositoryMark,
-  RescanMark,
   RoleMark,
   SaasTenantMark,
   TerminalMark,
@@ -141,11 +140,12 @@ const pop = "motion-safe:animate-[cf-pop_.3s_ease-out_both]";
 
 function LaneHeader({ n, active, done, extra }: { n: 0 | 1 | 2; active: boolean; done: boolean; extra?: ReactNode }) {
   return (
-    <div className={cn("flex h-[46px] shrink-0 items-center gap-2.5 border-b border-night-line px-4 transition-opacity duration-500", active ? "opacity-100" : "opacity-60")}>
+    <div className="flex h-[46px] shrink-0 items-center gap-2.5 border-b border-night-line px-4">
       <span
         className={cn(
           "grid h-5 w-5 shrink-0 place-items-center rounded-xs border text-xs font-semibold",
-          done ? "border-pass-on-dark/60 text-pass-on-dark" : "border-night-line text-on-night-muted",
+          // Waiting lanes are marked by a dashed number box (a non-text cue); text keeps full contrast in every state.
+          done ? "border-pass-on-dark/60 text-pass-on-dark" : active ? "border-on-night-muted text-on-night" : "border-dashed border-on-night-muted text-on-night-muted",
         )}
       >
         {done ? <CheckGlyph size={12} /> : n + 1}
@@ -170,7 +170,7 @@ function Lane1({ t }: { t: number }) {
   const closed = t >= 19.4;
   if (t < 2.2) {
     return (
-      <div className="flex flex-col gap-2 p-4 max-lg:p-3">
+      <div className="flex flex-col gap-2 p-4 md:max-lg:p-3">
         {C.chips.map((c, i) => {
           const Icon = CHIP_ICON[i];
           const lit = t >= 0.6 + i * 0.4;
@@ -178,7 +178,7 @@ function Lane1({ t }: { t: number }) {
             <div
               key={c}
               className={cn(
-                "flex h-11 items-center gap-2.5 rounded-xs border px-3 text-sm transition-colors duration-300 max-lg:h-9",
+                "flex h-11 items-center gap-2.5 rounded-xs border px-3 text-sm transition-colors duration-300 md:max-lg:h-9",
                 lit ? "border-brand-on-dark/50 text-on-night" : "border-night-line text-on-night-muted",
               )}
             >
@@ -193,8 +193,8 @@ function Lane1({ t }: { t: number }) {
     );
   }
   return (
-    <div className="p-4 max-lg:p-3">
-      <div className="rounded-xs border border-night-line bg-night p-3 max-lg:p-2.5">
+    <div className="p-4 md:max-lg:p-3">
+      <div className="rounded-xs border border-night-line bg-night p-3 md:max-lg:p-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-sm font-semibold text-on-night">{C.finding}</span>
           {t >= 4 &&
@@ -215,7 +215,7 @@ function Lane1({ t }: { t: number }) {
               <li
                 key={h.id}
                 className={cn(
-                  "relative flex h-11 items-center gap-2.5 rounded-xs border px-2.5 transition-opacity duration-300 max-lg:h-8",
+                  "relative flex h-11 items-center gap-2.5 rounded-xs border px-2.5 transition-opacity duration-300 md:max-lg:h-8",
                   crown ? "border-critical-on-dark/70" : "border-night-line",
                   shown ? "opacity-100" : "opacity-0",
                   // The break in the path after the fix: dashed edge between hop 1 and hop 2.
@@ -225,7 +225,7 @@ function Lane1({ t }: { t: number }) {
                 <Icon size={16} className={fixed ? "text-on-night-muted" : crown ? "text-critical-on-dark" : "text-brand-on-dark"} />
                 <div className="min-w-0 flex-1 leading-tight">
                   <div className={cn("truncate text-[13px] font-semibold", fixed ? "text-on-night-muted line-through decoration-1" : "text-on-night")}>{h.label}</div>
-                  <div className="truncate font-mono text-xs text-on-night-muted max-lg:hidden">{h.id}</div>
+                  <div className="truncate font-mono text-xs text-on-night-muted md:max-lg:hidden">{h.id}</div>
                 </div>
                 {fixed && <Tag tone="pass" icon={CheckGlyph}>{C.fixed}</Tag>}
               </li>
@@ -233,7 +233,7 @@ function Lane1({ t }: { t: number }) {
           })}
         </ol>
         {t >= 4 && (
-          <p className={cn("mt-2.5 truncate text-[13px] text-on-night-muted max-lg:hidden", pop)}>
+          <p className={cn("mt-2.5 truncate text-[13px] text-on-night-muted md:max-lg:hidden", pop)}>
             {t >= 5 && t < 6 ? (
               <span className="inline-flex items-center gap-1 text-brand-on-dark">
                 {C.handoff} <ArrowRightGlyph size={12} />
@@ -254,7 +254,7 @@ const STEP_ICON: FieldMark[] = [EvidenceMark, IdentityMark, TicketMark];
 function Lane2({ t, compact }: { t: number; compact?: boolean }) {
   if (t < 6) {
     return (
-      <div className="flex flex-col gap-2 p-4 max-lg:p-3">
+      <div className="flex flex-col gap-2 p-4 md:max-lg:p-3">
         <Slot />
         <Slot />
         <Slot />
@@ -262,20 +262,20 @@ function Lane2({ t, compact }: { t: number; compact?: boolean }) {
     );
   }
   return (
-    <div className="flex flex-col gap-1.5 p-4 max-lg:p-3">
+    <div className="flex flex-col gap-1.5 p-4 md:max-lg:p-3">
       {C.steps.map((s, i) => {
         if (t < STEP_AT[i]) return <Slot key={s.title} />;
         const done = t >= STEP_AT[i] + 1;
         const Icon = STEP_ICON[i];
         return (
-          <div key={s.title} className={cn("flex min-h-11 items-center gap-2.5 rounded-xs border border-night-line px-2.5 py-1 max-lg:min-h-9", pop)}>
+          <div key={s.title} className={cn("flex min-h-11 items-center gap-2.5 rounded-xs border border-night-line px-2.5 py-1 md:max-lg:min-h-9", pop)}>
             <Icon size={16} className="shrink-0 text-brand-on-dark" />
             <div className="min-w-0 flex-1 leading-tight">
               <div className="flex items-center gap-2">
                 <span className="truncate text-[13px] font-semibold text-on-night">{s.title}</span>
-                {done && s.extra && !compact && <span className="max-lg:hidden"><Tag tone="muted">{s.extra}</Tag></span>}
+                {done && s.extra && !compact && <span className="md:max-lg:hidden"><Tag tone="muted">{s.extra}</Tag></span>}
               </div>
-              {done && <div className="truncate text-[13px] text-on-night-muted max-lg:hidden">{s.line}</div>}
+              {done && <div className="truncate text-[13px] text-on-night-muted md:max-lg:hidden">{s.line}</div>}
             </div>
             <Status done={done} />
           </div>
@@ -286,9 +286,9 @@ function Lane2({ t, compact }: { t: number; compact?: boolean }) {
           <div className="flex items-center gap-2">
             <TerminalMark size={14} className="text-brand-on-dark" />
             <span className="whitespace-nowrap text-[13px] font-semibold text-on-night">{C.insetTitle}</span>
-            <span className="truncate text-xs text-on-night-muted max-lg:hidden">{C.insetFor}</span>
+            <span className="truncate text-xs text-on-night-muted md:max-lg:hidden">{C.insetFor}</span>
           </div>
-          <p className="mt-1.5 line-clamp-2 font-mono text-xs leading-[18px] text-on-night max-lg:hidden">{C.insetPrompt}</p>
+          <p className="mt-1.5 line-clamp-2 font-mono text-xs leading-[18px] text-on-night md:max-lg:hidden">{C.insetPrompt}</p>
         </div>
       )}
     </div>
@@ -298,7 +298,7 @@ function Lane2({ t, compact }: { t: number; compact?: boolean }) {
 function Lane3({ t }: { t: number }) {
   if (t < 12) {
     return (
-      <div className="flex flex-col gap-2 p-4 max-lg:p-3">
+      <div className="flex flex-col gap-2 p-4 md:max-lg:p-3">
         <p className="text-[13px] text-on-night-muted">{C.leadIn}</p>
         <Slot />
         <Slot />
@@ -308,9 +308,9 @@ function Lane3({ t }: { t: number }) {
   const approved = t >= 15;
   const collapsed = t >= 15.6;
   return (
-    <div className="flex flex-col gap-1.5 p-4 max-lg:p-3 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-3">
-      <div className={cn("rounded-xs border p-2.5 transition-colors duration-500", approved && !collapsed ? "border-pass-on-dark/70" : "border-night-line", collapsed && "max-md:border-0 max-md:p-0", pop)}>
-        <div className={cn("flex items-center justify-between gap-2", collapsed && "max-md:hidden")}>
+    <div className="flex flex-col gap-1.5 p-4 md:max-lg:p-3 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-3">
+      <div className={cn("rounded-xs border p-2.5 transition-colors duration-500", approved && !collapsed ? "border-pass-on-dark/70" : "border-night-line", pop)}>
+        <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-on-night-muted">
             <FixMark size={12} /> {C.proposed}
           </span>
@@ -320,17 +320,17 @@ function Lane3({ t }: { t: number }) {
             <Tag tone="wait" icon={ClockMark}>{C.waitingApproval}</Tag>
           )}
         </div>
-        <div className={cn("mt-1 text-sm font-semibold text-on-night", collapsed && "max-md:hidden")}>{C.change}</div>
+        <div className="mt-1 text-sm font-semibold text-on-night">{C.change}</div>
         {!collapsed && (
           <>
-            <div className="mt-1.5 rounded-xs bg-night px-2 py-1 font-mono text-xs leading-[18px] max-md:hidden">
+            <div className="mt-1.5 rounded-xs bg-night px-2 py-1 font-mono text-xs leading-[18px]">
               {C.diff.map(([s, l]) => (
                 <div key={l} className={s === "+" ? "text-pass-on-dark" : "text-critical-on-dark"}>
                   {s} {l}
                 </div>
               ))}
             </div>
-            <div className="mt-1.5 flex items-center gap-3 text-xs text-on-night-muted max-lg:hidden">
+            <div className="mt-1.5 flex items-center gap-3 text-xs text-on-night-muted md:max-lg:hidden">
               {C.meta.map((m) => (
                 <span key={m}>{m}</span>
               ))}
@@ -348,24 +348,17 @@ function Lane3({ t }: { t: number }) {
           </div>
         )}
         {approved && (
-          <div className={cn("mt-2 flex items-center gap-1.5 rounded-xs border border-pass-on-dark/40 px-2 py-1 text-[13px] text-on-night", collapsed && "max-md:mt-0", pop)}>
+          <div className={cn("mt-2 flex items-center gap-1.5 rounded-xs border border-pass-on-dark/40 px-2 py-1 text-[13px] text-on-night", pop)}>
             <CheckGlyph size={12} className="text-pass-on-dark" /> {C.record}
           </div>
         )}
       </div>
       <div className="flex flex-col gap-1.5 empty:hidden">
-      {t >= 15.6 && (
-        <div className={cn("flex h-10 items-center gap-2.5 rounded-xs border border-night-line px-2.5", t >= 19.4 && "max-md:hidden", pop)}>
+      {t >= 15.6 && t < 19.4 && (
+        <div className={cn("flex h-10 items-center gap-2.5 rounded-xs border border-night-line px-2.5", pop)}>
           <FixMark size={14} className="text-brand-on-dark" />
           <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-on-night">{t >= 17.4 ? C.applied : C.applying}</span>
           <Status done={t >= 17.4} />
-        </div>
-      )}
-      {t >= 17.4 && t < 19.4 && (
-        <div className={cn("flex h-10 items-center gap-2.5 rounded-xs border border-night-line px-2.5", pop)}>
-          <RescanMark size={14} className="text-brand-on-dark" />
-          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-on-night">{C.rescanning}</span>
-          <Status done={false} />
         </div>
       )}
       {t >= 19.4 && (
@@ -376,7 +369,7 @@ function Lane3({ t }: { t: number }) {
           <div className="min-w-0">
             <div className="text-xs font-semibold uppercase tracking-wider text-pass-on-dark">{C.focalLabel}</div>
             <div className="text-lg font-semibold leading-tight text-on-night">{C.focalTitle}</div>
-            <div className="text-xs text-on-night-muted">{C.evidence}</div>
+            <div className="text-xs text-on-night-muted">{C.undo}</div>
           </div>
         </div>
       )}
@@ -404,7 +397,7 @@ function Scene({
   const done = [t >= 5, t >= 10.6, t >= 19.4];
   const active = [true, t >= 5, t >= 12];
   return (
-    <div className="flex h-[300px] flex-col overflow-hidden rounded-xs border border-night-line bg-night-2 text-left md:h-[520px] lg:h-[376px]">
+    <div className="flex h-[520px] flex-col overflow-hidden rounded-xs border border-night-line bg-night-2 text-left md:h-[520px] lg:h-[376px]">
       {/* Window bar */}
       <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-night-line pl-4 pr-1 lg:h-10">
         <Tag tone="muted">{C.tag}</Tag>
@@ -512,7 +505,12 @@ function StillCard() {
 
 export function HeroDemoCard() {
   return (
-    <figure aria-labelledby="hero-demo-caption" aria-describedby="hero-demo-story" className="mx-auto w-full max-w-[1200px]">
+    // data-float-avoid: the "Talk to us" launcher yields while it would cover the card, caption or footnote.
+    <figure data-float-avoid="" aria-labelledby="hero-demo-caption" aria-describedby="hero-demo-story" className="mx-auto w-full max-w-[1200px]">
+      {/* The caption sits above the card so it stays in the first screen at 1366 x 768 (HERO-SPEC check 8). */}
+      <figcaption id="hero-demo-caption" className="mb-2 text-center text-xs text-on-night-muted">
+        {C.caption}
+      </figcaption>
       {/* No JS: show the end frame, as under reduced motion (HERO-SPEC section 5). */}
       <noscript>
         <style>{".hd-anim{display:none!important}.hd-still{display:block!important}"}</style>
@@ -523,9 +521,7 @@ export function HeroDemoCard() {
       <div className="hd-still hidden motion-reduce:block">
         <StillCard />
       </div>
-      <figcaption id="hero-demo-caption" className="mt-3 text-center text-xs text-on-night-muted">
-        {C.caption} {C.footnote}
-      </figcaption>
+      <p className="mt-3 text-center text-xs text-on-night-muted">{C.footnote}</p>
       <ol id="hero-demo-story" className="sr-only">
         {HERO_STORY.map((s) => (
           <li key={s}>{s}</li>
