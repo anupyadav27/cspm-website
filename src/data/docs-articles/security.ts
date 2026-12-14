@@ -1,6 +1,5 @@
 import type { DocArticle } from "./types";
 import { AI_PRODUCT } from "@/data/ai-product";
-import { RULE_CATALOG_TOTAL, CSPM_POSTURE_RULES, SERVICES, SAAS_PLATFORMS, RULE_CATALOG_BY_CLOUD as ALL, CSPM_POSTURE_RULES_BY_CLOUD as CSPM, SERVICES_BY_CLOUD as SVC, fmt } from "@/lib/product-facts";
 
 /**
  * Onam Security — the product overview. This was the body of
@@ -13,7 +12,7 @@ export const articles: DocArticle[] = [
     title: "Onam Security",
     breadcrumb: "Onam Security / Overview",
     body: `
-**Onam Security** is cloud, SaaS and code security on one platform: a **cloud-native application protection platform (CNAPP)**. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Onam builds an inventory of every resource, evaluates it against **${fmt(CSPM_POSTURE_RULES)} posture rule definitions**, and correlates posture, identity, data, network, workload, and runtime signals on **one security graph**. The result is a single prioritized queue of findings, with attack paths and FAIR-style dollar loss estimates, instead of eight disconnected consoles.
+**Onam Security** is cloud, SaaS and code security on one platform: a **cloud-native application protection platform (CNAPP)**. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Onam builds an inventory of every resource, evaluates it against a continuously updated library of posture checks, and correlates posture, identity, data, network, workload, and runtime signals on **one security graph**. The result is a single prioritized queue of findings, with attack paths and FAIR-style dollar loss estimates, instead of eight disconnected consoles.
 
 This page explains what Onam Security does, which environments it covers, who it is built for, and where its documentation lives. For Onam as a whole, Onam Security and ${AI_PRODUCT}, the AI SOC that fixes with your approval, start with the [Introduction](/docs/getting-started/introduction).
 
@@ -30,7 +29,7 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 
 ## What Onam Security does
 
-Connecting one cloud account activates every capability — there are no per-module agents, sidecars, or separate deployments. Each capability is a set of engines reading from the same inventory and writing findings to the same data model.
+Connecting one cloud account activates every capability, there are no per-module agents, sidecars, or separate deployments. Every capability reads the same inventory and reports findings in the same way.
 
 | Capability | Question it answers | Docs |
 | --- | --- | --- |
@@ -40,41 +39,29 @@ Connecting one cloud account activates every capability — there are no per-mod
 | Attack Path | Which combinations of issues let an attacker reach my crown jewels? | [Attack Path](/docs/features/attack-path) |
 | Data Security (DSPM) | Where is my sensitive data, and what is it exposed to? | [Data Security](/docs/features/data-security) |
 | Vulnerability Management | Which CVEs matter, ranked by real exploitability? | [Vulnerability Management](/docs/features/vulnerability-management) |
-| Compliance | How do I score against CIS, NIST, PCI-DSS and the rest of the 144 frameworks? | [Compliance](/docs/features/compliance) |
+| Compliance | How do I score against CIS, NIST, PCI-DSS and the other frameworks my auditors ask for? | [Compliance](/docs/features/compliance) |
 | Risk Quantification | What is my exposure in dollars, using the FAIR model? | [Risk Quantification](/docs/features/risk-quantification) |
 
-Supporting these are container security, network security, encryption, database security, AI security, API security, IaC scanning, and application security (SAST, DAST, SCA) — the full engine list is in the [Architecture Overview](/docs/architecture/overview).
+Supporting these are container security, network security, encryption, database security, AI security, API security, IaC scanning, and application security (SAST, DAST, SCA). The full capability list is on the [platform overview](/platform).
 
 ## One platform, one graph
 
-Most security stacks bolt together a posture scanner, an identity tool, a data classifier, and a log-analytics product — then leave you to correlate their alerts by hand. Onam runs **30 engines** against one shared data model instead:
+Most security stacks bolt together a posture scanner, an identity tool, a data classifier and a log-analytics product, then leave you to correlate their alerts by hand. Onam covers posture, identity, data, workloads, threats, code and compliance on one platform instead:
 
-1. Discovery and Inventory (DI) enumerates every resource and writes \`asset_inventory\` and \`asset_relationships\`.
-2. Every engine — posture, identity, data, network, runtime — evaluates the same inventory and attaches findings to the same resource identifiers.
-3. Attack Path v2 loads assets, relationships, and findings into a Neo4j property graph and traverses it from internet-facing entry points to crown-jewel assets.
-4. Risk Quantification runs last, giving Critical and High findings a FAIR-style loss estimate in dollars — low, likely and high — raised for findings on attack paths.
-
-![The Onam platform — 7 clouds in, one security graph, prioritized findings out](/diagrams/platform-overview.svg)
+1. Onam discovers every resource in your connected clouds and how the resources connect.
+2. Posture, identity, data, network and runtime checks all attach their findings to the same resources.
+3. Attack paths trace how an attacker could get from an internet-facing entry point to your crown-jewel assets.
+4. Critical and High findings get a FAIR-style loss estimate in dollars (low, likely and high), raised for findings on attack paths.
 
 Because everything lands on one graph, a public S3 bucket, an over-privileged role that can read it, and the PII inside it surface as **one attack path** — not three unrelated alerts in three tools.
 
-## Coverage: 7 clouds and 34 technologies
+## Coverage: every major cloud and the technology you run
 
-Onam scans seven cloud targets with provider-specific rule sets:
+Onam scans AWS, Azure, Google Cloud, Oracle Cloud (OCI), Alibaba Cloud, IBM Cloud and Kubernetes, each with provider-specific checks across the cloud services your teams actually run, discovered automatically.
 
-| Cloud | Posture rules | Coverage |
-| --- | --- | --- |
-| AWS | 2,278 | 157 services |
-| Azure | 3,319 | 112 services |
-| Google Cloud | 2,676 | 47 services |
-| Oracle Cloud (OCI) | 1,451 | 42 services |
-| Alibaba Cloud | 1,541 | Core services |
-| IBM Cloud | 613 | Core services |
-| Kubernetes | 718 | 51 resource kinds |
+Beyond the clouds, the **Technology Engine** scans the self-hosted technology you run (databases, Linux and OS, network devices, web servers, virtualization, containers, DevOps tooling, SaaS platforms and data platforms), so the PostgreSQL server in your datacenter is held to the same standard as the RDS instance next to it.
 
-Beyond the clouds, the **Technology Engine** scans **34 self-hosted technologies in 9 categories** — databases, Linux and OS, network devices, web servers, virtualization, containers, DevOps tooling, SaaS platforms, and data platforms — so the PostgreSQL server in your datacenter is held to the same standard as the RDS instance next to it.
-
-Findings map to **144 compliance frameworks** (119 with automated checks, 25 attestation-only), including CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP Moderate and High, RBI and Canada PBMM. See [Framework Coverage](/docs/compliance/frameworks) for the full list.
+Findings map to the compliance frameworks your auditors ask for, with evidence per control, including CIS Benchmarks, NIST 800-53, NIST 800-171, PCI DSS, HIPAA, ISO 27001:2022, SOC 2, GDPR, FedRAMP Moderate and High, RBI and Canada PBMM. See [Framework Coverage](/docs/compliance/frameworks) for the full list.
 
 ## Agentless by design
 
@@ -85,7 +72,7 @@ Posture scanning connects through a **read-only IAM role (AWS), service principa
 ## Who Onam Security is for
 
 - **Security engineers** — one queue of deduplicated, graph-prioritized findings with concrete remediation, instead of alert triage across per-cloud native tools.
-- **Compliance and GRC teams** — continuous scoring against 144 frameworks (119 with automated checks) with per-control evidence, replacing quarterly spreadsheet audits.
+- **Compliance and GRC teams**: continuous scoring against the frameworks you report on, with per-control evidence, replacing quarterly spreadsheet audits.
 - **CISOs and leadership** — a posture score, top risks, and FAIR-based dollar exposure that translate directly into board reporting.
 - **DevOps and platform teams** — findings tied to the exact resource, region, and account, with CLI, Terraform, or console remediation steps.
 
@@ -98,23 +85,24 @@ Posture scanning connects through a **read-only IAM role (AWS), service principa
 | Code security | SAST, secrets, IaC, dependencies, DAST and AI Code Fix | [Code security overview](/docs/code-security/overview) |
 | Identity (CIEM) | Effective permissions, finding types and right-sizing | [CIEM overview](/docs/ciem/overview) |
 | Compliance | Framework catalog and how control scoring works | [Framework Coverage](/docs/compliance/frameworks) |
-| Security architecture | How the engines, scan pipeline, and data model fit together | [Architecture Overview](/docs/architecture/overview) |
 | Reference | REST API, finding schema, integrations, RBAC and SSO | [API Reference](/docs/reference/api) |
 
 ## Next steps
 
 - [Quickstart](/docs/getting-started/quickstart) — go from zero to your first findings.
 - [Core Concepts](/docs/getting-started/core-concepts) — assets, findings, engines, attack paths, and the glossary.
-- [Architecture Overview](/docs/architecture/overview) — how a scan actually flows through the platform.
+- [Agentless scanning](/platform/agentless): how Onam connects to your cloud without agents.
 - [Book a demo](/request-demo) — see the platform on your own cloud with an engineer.
 `,
   },
   {
     slug: "security/capability-matrix",
     title: "Onam Security capability matrix",
+    description:
+      "The capabilities of Onam Security in one table: what each does, how far it reaches, and the limit we state openly.",
     breadcrumb: "Onam Security / Capability matrix",
     body: `
-The 26 capabilities of Onam Security in one table: what each does, how far it reaches, and the limit we state openly.
+The capabilities of Onam Security in one table: what each does, how far it reaches, and the limit we state openly.
 
 Each row links to its product page. **Available with limits** means the capability ships today and has a boundary a buyer should know before relying on it. For the features inside each capability, see [Features by capability](/docs/security/features-by-capability).
 
@@ -122,18 +110,18 @@ Each row links to its product page. **Available with limits** means the capabili
 
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
-| [CNAPP](/platform/cnapp) | Combines seven pillar scores (misconfiguration, detection and identity, workloads, data, network, threat, application security) into one 0–100 posture score. | Available | One score per tenant | Cloud cost is not part of the score. |
-| [CSPM](/platform/cspm) | Finds misconfigurations in what is deployed. | Available | ${fmt(CSPM_POSTURE_RULES)} posture rule definitions across 7 clouds | Checks deployed resources, not Terraform templates (Code Security covers templates). On AWS, no secret is stored: Onam assumes a read-only role. |
+| [CNAPP](/platform/cnapp) | Combines the pillar scores (misconfiguration, detection and identity, workloads, data, network, threat, application security) into one 0–100 posture score. | Available | One score per tenant | Cloud cost is not part of the score. |
+| [CSPM](/platform/cspm) | Finds misconfigurations in what is deployed. | Available | AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes | Checks deployed resources, not Terraform templates (Code Security covers templates). On AWS, no secret is stored: Onam assumes a read-only role. |
 | [CIEM](/platform/ciem) | Works out effective permissions and escalation paths. | Available with limits | Shadow admins: AWS, Azure, Google Cloud and Kubernetes. Escalation chains: AWS and Google Cloud. Access reviews: AWS, Azure and Google Cloud. Unused access: AWS and Google Cloud | Access reviews on Azure and Google Cloud open from high or critical escalation findings and use granted access only. Unused-access analysis runs on AWS and Google Cloud and needs cloud audit logs flowing into Onam; other clouds show granted access only. |
-| [IAM Security](/platform/iam) | Checks MFA, access keys and policy hygiene. | Available | 1,459 identity rules in the catalogue, 7 clouds | — |
-| [Asset Inventory](/platform/inventory) | Lists every discovered resource in one place. | Available | ${fmt(SERVICES)} services across 7 clouds | None |
+| [IAM Security](/platform/iam) | Checks MFA, access keys and policy hygiene. | Available | Identity checks on every major cloud |, |
+| [Asset Inventory](/platform/inventory) | Lists every discovered resource in one place. | Available | The cloud services you run, on every major cloud | None |
 
 ## Threat & Attack
 
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
 | [Attack Path](/platform/attack-path) | Shows routes to the most valuable assets and the choke points that cut them. | Available | — | Dollar figures are loss estimates per finding, for ranking. They are not a price for a whole route and not predictions. |
-| [CDR (Detection)](/platform/cdr) | Behavioural threat detection at three levels. | Available | Audit logs from all 7 clouds | — |
+| [CDR (Detection)](/platform/cdr) | Behavioural threat detection from cloud audit logs. | Available | Audit logs from every connected cloud |, |
 | [Threat Detection](/platform/threat-detection) | Attack chains mapped to MITRE ATT&CK. | Available | — | — |
 | [Risk Quantification](/platform/risk) | A FAIR-style loss estimate on each finding. | Available | — | Estimates for ranking, not predictions. |
 
@@ -141,10 +129,10 @@ Each row links to its product page. **Available with limits** means the capabili
 
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
-| [DSPM (Data Security)](/platform/data-security) | Labels sensitive data stores, shows who can reach them and where data flows. | Available with limits | 7 clouds, cloud data stores | Labels come from metadata (store names, tags, column names) and, where you deploy Onam's DSPM scanner or on-prem collector, from sampled file and row contents. Copies made by scripts are not visible. |
-| [Database Security](/platform/database-security) | Managed database posture plus CIS database benchmarks. | Available | 1,321 data-protection rules in the catalogue | — |
-| [Encryption & Keys](/platform/encryption) | Key inventory, rotation and who a key policy lets in. | Available | 502 secrets and key rules in the catalogue | — |
-| [Network Security](/platform/network-security) | Seven-layer network topology analysis. | Available | 1,166 network rules in the catalogue | — |
+| [DSPM (Data Security)](/platform/data-security) | Labels sensitive data stores, shows who can reach them and where data flows. | Available with limits | Cloud data stores on every major cloud | Labels come from metadata (store names, tags, column names) and, where you deploy Onam's DSPM scanner or on-prem collector, from sampled file and row contents. Copies made by scripts are not visible. |
+| [Database Security](/platform/database-security) | Managed database posture plus CIS database benchmarks. | Available | Managed and self-hosted databases |, |
+| [Encryption & Keys](/platform/encryption) | Key inventory, rotation and who a key policy lets in. | Available | Cloud key and secret services |, |
+| [Network Security](/platform/network-security) | Layered network topology analysis, from VPC isolation to the firewall. | Available | Cloud networks on every major cloud |, |
 | [API Security](/platform/api-security) | Shadow APIs, authentication gaps and firewall coverage. | Available | Gateway APIs on AWS, Azure, Google Cloud, OCI, Alibaba Cloud and Kubernetes | — |
 
 ## Workloads & Code
@@ -153,7 +141,7 @@ Each row links to its product page. **Available with limits** means the capabili
 | --- | --- | --- | --- | --- |
 | [CWPP (Workloads)](/platform/cwpp) | Protection view for virtual machines, containers, serverless and hosts. | Available | — | — |
 | [Agentless Scanning](/platform/agentless) | Scans disk snapshots inside the customer’s own account. | Available | — | — |
-| [Container Security](/platform/container-security) | Cluster, container service and image scanning. | Available | 1,508 container and Kubernetes rules in the catalogue | — |
+| [Container Security](/platform/container-security) | Cluster, container service and image scanning. | Available | Clusters, container services and images |, |
 | [Vulnerability Management](/platform/vulnerability) | Known vulnerabilities ranked with context, not only by severity score. | Available | — | — |
 | [Code Security](/platform/code-security) | Static analysis, live-app testing, library checks and infrastructure-template checks. | Available with limits | Code repositories | Pull-request checks and comments on GitHub, GitLab and Bitbucket; a merge gate on new findings only; a VS Code extension. |
 | [AI Code Fix](/platform/ai-code-fix) | Writes a fix and pushes it to a branch. | Available with limits | Static-analysis findings | Library and live-app findings are not rewritten. The affected file is sent to a language model (Amazon Bedrock in Onam's AWS account, or a model you chose), only if a customer admin has switched AI on; it is off by default. |
@@ -162,53 +150,23 @@ Each row links to its product page. **Available with limits** means the capabili
 
 | Capability | What it does | Status | Reach | Stated limit |
 | --- | --- | --- | --- | --- |
-| [SaaS Security (SSPM)](/platform/saas-security) | Posture checks for business SaaS platforms. | Available with limits | ${SAAS_PLATFORMS} platforms, included in the plan; 433 CIS rules across 6 of them | GitHub, Bitbucket and Okta have posture checks but no CIS rule pack yet. |
+| [SaaS Security (SSPM)](/platform/saas-security) | Posture checks for business SaaS platforms. | Available with limits | The SaaS apps your business runs on, included in the plan; CIS rule packs for Microsoft 365, GitLab, Google Workspace, Snowflake, SharePoint and Dynamics 365 | GitHub, Bitbucket and Okta have posture checks but no CIS rule pack yet. |
 | [AI Security](/platform/ai-spm) | Inventory and risk checks for AI and machine-learning services such as SageMaker, Azure OpenAI and Vertex AI, and for self-hosted AI on Kubernetes. | Available with limits | Cloud AI services on AWS, Azure and Google Cloud; self-hosted AI on Kubernetes (inventory, exposure and configuration rules) | AWS: SageMaker, and Bedrock knowledge bases (inventory only). Azure: Azure AI services accounts (including Azure OpenAI) and Azure Machine Learning workspaces. Google Cloud: Vertex AI endpoints, datasets and Workbench instances. Shadow AI detection is not available yet. Configuration rules for self-hosted model servers, notebooks and vector databases are switched on. AI services do not appear on attack paths yet. AI services on OCI, Alibaba Cloud and IBM Cloud are not checked. |
 | [AI Assistant](/platform/ai-assistant) | Answers posture questions asked in plain language. | Available | — | — |
 | [Remediation](/platform/remediation) | Fix guidance and a ready-made AI fix prompt for each finding. | Available | — | Guidance only. Onam does not change the customer’s cloud. |
-| [Compliance](/platform/compliance) | Maps findings to frameworks with evidence per control. | Available with limits | 144 frameworks: 119 with automated checks, 25 attestation-only | Controls with no automated check are marked for manual review. |
-| [Technology Engine](/platform/technology) | Discovers running technology and checks it against CIS benchmarks. | Available | 34 CIS technology benchmarks in 9 categories | — |
-
-## Coverage by cloud
-
-"All rules" is the full rule catalogue. "Posture rules" is the subset the CSPM scanner is built to run. Both count rule definitions: a definition that is switched off or has no check yet is still counted, so not every one is a working check today.
-
-| Cloud | All rules | Posture rules | Services |
-| --- | --- | --- | --- |
-| AWS | ${fmt(ALL.aws)} | ${fmt(CSPM.aws)} | ${SVC.aws} |
-| Azure | ${fmt(ALL.azure)} | ${fmt(CSPM.azure)} | ${SVC.azure} |
-| Oracle Cloud (OCI) | ${fmt(ALL.oci)} | ${fmt(CSPM.oci)} | ${SVC.oci} |
-| Google Cloud | ${fmt(ALL.gcp)} | ${fmt(CSPM.gcp)} | ${SVC.gcp} |
-| Alibaba Cloud | ${fmt(ALL.alicloud)} | ${fmt(CSPM.alicloud)} | ${SVC.alicloud} |
-| Kubernetes | ${fmt(ALL.k8s)} | ${fmt(CSPM.k8s)} | ${SVC.k8s} |
-| IBM Cloud | ${fmt(ALL.ibm)} | ${fmt(CSPM.ibm)} | ${SVC.ibm} |
-| **Total** | **${fmt(RULE_CATALOG_TOTAL)}** | **${fmt(CSPM_POSTURE_RULES)}** | **${fmt(SERVICES)}** |
-
-## Rules by security area
-
-| Area | Rules |
-| --- | --- |
-| Configuration | 2,689 |
-| Containers and Kubernetes | 1,508 |
-| Identity and access | 1,459 |
-| Data protection | 1,321 |
-| Logging | 1,295 |
-| Network | 1,166 |
-| Secrets and keys | 502 |
-| Storage and databases | 310 |
-| Applications and APIs | 241 |
-| Compute and workloads | 219 |
+| [Compliance](/platform/compliance) | Maps findings to frameworks with evidence per control. | Available with limits | The compliance frameworks your auditors ask for, automated or attestation-only | Controls with no automated check are marked for manual review. |
+| [Technology Engine](/platform/technology) | Discovers running technology and checks it against CIS benchmarks. | Available | CIS technology benchmarks for databases, operating systems, web servers, network devices and more |, |
 
 ## SaaS platforms
 
-| Platform | CIS rules |
+| Platform | CIS rule pack |
 | --- | --- |
-| Microsoft 365 | 130 |
-| GitLab | 122 |
-| Google Workspace | 89 |
-| Snowflake | 39 |
-| SharePoint | 37 |
-| Dynamics 365 | 16 |
+| Microsoft 365 | Yes |
+| GitLab | Yes |
+| Google Workspace | Yes |
+| Snowflake | Yes |
+| SharePoint | Yes |
+| Dynamics 365 | Yes |
 | GitHub | Posture checks, no CIS rule pack yet |
 | Bitbucket Cloud | Posture checks, no CIS rule pack yet |
 | Okta | Posture checks, no CIS rule pack yet |
@@ -232,9 +190,10 @@ Dollar figures in Attack Path and Risk Quantification are loss estimates for ran
   {
     slug: "security/features-by-capability",
     title: "Features by capability",
+    description: "Every feature inside each Onam Security capability, grouped the way the product is.",
     breadcrumb: "Onam Security / Features by capability",
     body: `
-Every feature inside each Onam Security capability: 211 features across 26 capabilities, grouped the way the product is.
+Every feature inside each Onam Security capability, grouped the way the product is.
 
 Where a feature names one cloud, it works on that cloud only. For status, reach and stated limits per capability, see the [Capability matrix](/docs/security/capability-matrix).
 
@@ -242,12 +201,12 @@ Where a feature names one cloud, it works on that cloud only. For status, reach 
 
 ### CNAPP
 
-Combines seven pillar scores (misconfiguration, detection and identity, workloads, data, network, threat, application security) into one 0–100 posture score. Available. [Product page](/platform/cnapp).
+Combines the pillar scores (misconfiguration, detection and identity, workloads, data, network, threat, application security) into one 0–100 posture score. Available. [Product page](/platform/cnapp).
 
 | Feature | Detail |
 | --- | --- |
 | One posture score | with a risk band, trended over time |
-| Seven pillar scores | posture, threat detection and IAM, workloads, data, network, threat, code |
+| Pillar scores | posture, threat detection and IAM, workloads, data, network, threat, code |
 | Fixed pillar weights | rebalanced when a pillar has no data |
 | Drill-down | from a pillar to the findings behind it |
 | Context-raised severity | and a fix-by date per finding |
@@ -260,7 +219,7 @@ Finds misconfigurations in what is deployed. Available. [Product page](/platform
 | --- | --- |
 | Severity ranking | every misconfiguration ranked Critical, High, Medium or Low |
 | Remediation guidance | per rule, plus an AI fix prompt for CLI, Terraform or console steps |
-| Compliance mapping | which of the 144 frameworks each finding affects |
+| Compliance mapping | which frameworks each finding affects |
 | MITRE ATT&CK | tactics and techniques on every rule |
 | Resource-level drilldown | every finding linked to the resource, account and region |
 | Context-raised severity | and a fix-by date per finding |
@@ -298,7 +257,7 @@ Checks MFA, access keys and policy hygiene. Available. [Product page](/platform/
 | Policy hygiene | wildcard actions and resources, admin policies, inline policies |
 | Password policy | minimum length and expiry against CIS and NIST guidance |
 | Trust settings | wildcard trust principals and cross-account roles without ExternalId |
-| Six IAM modules | each with its own summary and pass rate |
+| IAM modules | each with its own summary and pass rate |
 | Effective Access lookup | search any principal and see what it can do after explicit denies and SCP denies |
 
 ### Asset Inventory
@@ -307,7 +266,7 @@ Lists every discovered resource in one place. Available. [Product page](/platfor
 
 | Feature | Detail |
 | --- | --- |
-| Unified inventory | seven clouds and ${fmt(SERVICES)} services |
+| Unified inventory | every major cloud and the cloud services you run |
 | Normalised resource model | comparable objects across providers |
 | Relationship graph | the dependency map attack paths are computed on |
 | Refresh on every scan | new resources picked up at the next scan |
@@ -335,7 +294,7 @@ Shows routes to the most valuable assets and the choke points that cut them. Ava
 
 ### CDR (Detection)
 
-Behavioural threat detection at three levels. Available. [Product page](/platform/cdr).
+Behavioural threat detection from cloud audit logs. Available. [Product page](/platform/cdr).
 
 | Feature | Detail |
 | --- | --- |
@@ -431,7 +390,7 @@ Key inventory, rotation and who a key policy lets in. Available. [Product page](
 
 ### Network Security
 
-Seven-layer network topology analysis. Available. [Product page](/platform/network-security).
+Layered network topology analysis, from VPC isolation to the firewall. Available. [Product page](/platform/network-security).
 
 | Feature | Detail |
 | --- | --- |
@@ -469,7 +428,7 @@ Protection view for virtual machines, containers, serverless and hosts. Availabl
 | --- | --- |
 | Unified workload inventory | VMs, containers, serverless and hosts in one list |
 | Per-workload posture score | with severity-ranked findings |
-| OS hardening | results against CIS benchmarks for five Linux distributions |
+| OS hardening | results against CIS benchmarks for major Linux distributions |
 | Package and vulnerability inventory | collected without agents |
 | Privileged workloads | privileged and root-running workload detection |
 | Runtime exposure | which workloads are internet-reachable |
@@ -622,7 +581,7 @@ Maps findings to frameworks with evidence per control. Available with limits. [P
 
 | Feature | Detail |
 | --- | --- |
-| 144 frameworks mapped | 119 with automated checks, 25 attestation-only |
+| Frameworks mapped | automated checks or attestation-only |
 | Continuous score | 0–100% per framework, with a trend |
 | Evidence per control | with timestamps |
 | Drill-down | from framework to control to resource |
@@ -639,8 +598,7 @@ Discovers running technology and checks it against CIS benchmarks. Available. [P
 | Version currency analysis | — |
 | End-of-life detection | — |
 | Default configuration checks | databases, web servers, frameworks |
-| 34 CIS technology benchmarks | named products, not vague categories |
-| 8,991 technology control rows | across those benchmarks |
+| CIS technology benchmarks | named products, not vague categories |
 | Shadow IT surface area | — |
 | Technology risk scoring | — |
 `,

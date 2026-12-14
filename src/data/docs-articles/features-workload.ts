@@ -3,14 +3,14 @@ import type { DocArticle } from "./types";
 export const articles: DocArticle[] = [
   {
     slug: "features/network-security",
-    title: "Network Security: 7-Layer Exposure Analysis",
+    title: "Network Security: Layered Exposure Analysis",
     breadcrumb: "Features / Network Security",
     body: `
-Onam analyzes your cloud network topology across **seven layers** — from VPC isolation at the top to flow-log monitoring at the bottom — to identify exposure paths, misconfigured firewall rules, and unprotected internet-facing resources. The output is a prioritized list of **effectively exposed** resources, not a static dump of open security-group ports: a port that is open in a security group but unreachable through the other layers is a low-priority finding, while a port reachable through every layer is a critical one.
+Onam analyzes your cloud network topology layer by layer, from VPC isolation at the top to flow-log monitoring at the bottom, to identify exposure paths, misconfigured firewall rules, and unprotected internet-facing resources. The output is a prioritized list of **effectively exposed** resources, not a static dump of open security-group ports: a port that is open in a security group but unreachable through the other layers is a low-priority finding, while a port reachable through every layer is a critical one.
 
-This page explains the 7-layer model, how effective-exposure analysis works gate by gate, what each layer checks across all supported clouds, and which findings to fix first.
+This page explains the layered model, how effective-exposure analysis works gate by gate, what each layer checks across all supported clouds, and which findings to fix first.
 
-![7-layer network security analysis](/diagrams/network-security.svg)
+![Layered network security analysis](/diagrams/network-security.svg)
 
 :::screen /screens/cloud-posture/network-security.webp
 url: app.onamsecurity.com/ui/network-security
@@ -23,9 +23,9 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 3 @ 76,21: Trusted ranges, plus CSV and PDF export.
 :::
 
-## The 7-Layer Analysis Model
+## The Layered Analysis Model
 
-Every modern cloud has 5–10 overlapping network controls — VPC peering, transit gateways, route tables, NACLs, security groups, load balancers, WAFs, flow logs. A single layer in isolation tells you almost nothing about real risk, so the Network Security engine evaluates all seven layers top-to-bottom on every scan. Each layer asks a different question; together they answer the only question that matters: **can the internet actually reach this resource, and if so, with what protection?**
+Every modern cloud has many overlapping network controls: VPC peering, transit gateways, route tables, NACLs, security groups, load balancers, WAFs, flow logs. A single layer in isolation tells you almost nothing about real risk, so the Network Security engine evaluates every layer top-to-bottom on every scan. Each layer asks a different question; together they answer the only question that matters: **can the internet actually reach this resource, and if so, with what protection?**
 
 | Layer | Name | Question it answers |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Every modern cloud has 5–10 overlapping network controls — VPC peering, tran
 | L6 | WAF Protection | Is application-layer filtering attached to internet-facing resources? |
 | L7 | Network Monitoring | Is there log visibility into the traffic that did pass through? |
 
-Why seven and not three? Older CSPM tools only check L4 (security groups). That misses the most common misconfiguration patterns — over-broad transit gateways (L1), orphaned route tables (L2), default NACLs (L3), TLS 1.0 still accepted on a public ALB (L5), missing WAF on a CloudFront distribution (L6), and disabled VPC Flow Logs (L7). The network checks are part of Onam's 10,000+ rule registry and are framework-mapped to CIS, NIST, PCI-DSS, and SOC 2.
+Why every layer and not only security groups? Older CSPM tools only check L4 (security groups). That misses the most common misconfiguration patterns: over-broad transit gateways (L1), orphaned route tables (L2), default NACLs (L3), TLS 1.0 still accepted on a public ALB (L5), missing WAF on a CloudFront distribution (L6), and disabled VPC Flow Logs (L7). The network checks are part of Onam's posture checks and are framework-mapped to CIS, NIST, PCI-DSS, and SOC 2.
 
 ## Effective Exposure
 
@@ -63,7 +63,7 @@ Each effectively-exposed finding shows the full path with the specific permit at
 
 ## Layer-by-Layer Coverage
 
-Every scan evaluates all seven layers for every cloud account in scope.
+Every scan evaluates every layer for every cloud account in scope.
 
 ### Layer 1 — Network Isolation
 
@@ -159,7 +159,7 @@ Without flow logs you can't investigate a breach after the fact.
 
 ## Supported Cloud Providers
 
-The 7-layer model applies across every supported cloud, with CSP-specific service mappings (Azure NSGs play the role of AWS security groups; GCP firewall rules play both the NACL and SG roles). Kubernetes cluster networking (NetworkPolicies, exposed Services) is covered by [Container Security](/docs/features/container-security).
+The layered model applies across every supported cloud, with CSP-specific service mappings (Azure NSGs play the role of AWS security groups; GCP firewall rules play both the NACL and SG roles). Kubernetes cluster networking (NetworkPolicies, exposed Services) is covered by [Container Security](/docs/features/container-security).
 
 | Provider | L1 | L2 | L3 | L4 | L5 | L6 | L7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -295,7 +295,7 @@ Agentless-by-default matters: there is no fleet of scanners to upgrade, no agent
 
 ## Vulnerability Intelligence Sources
 
-Four curated sources feed detection and prioritization:
+Curated sources feed detection and prioritization:
 
 | Source | What it provides | Refresh cadence |
 | --- | --- | --- |
@@ -360,7 +360,7 @@ Onam generates Software Bills of Materials for every scanned workload in **Cyclo
 
 ![SBOM generation — workload analysis to CycloneDX / SPDX export](/diagrams/feat-vuln-sbom.svg)
 
-Two SBOM engines run in the platform: the **infrastructure SBOM engine** described here (workloads, images, snapshots) and the **SecOps SCA engine** that builds SBOMs from repository dependency manifests at PR time — see [IaC Scanning & SecOps](/docs/features/iac-scanning). Both export the same formats, so evidence pipelines consume one schema.
+SBOMs come from two places: the **infrastructure SBOM engine** described here (workloads, images, snapshots) and the **SecOps SCA engine** that builds SBOMs from repository dependency manifests at PR time (see [IaC Scanning & SecOps](/docs/features/iac-scanning)). Both export the same formats, so evidence pipelines consume one schema.
 
 | Ecosystem | Tools / manifests parsed |
 | --- | --- |
@@ -501,7 +501,7 @@ The Kubernetes attack surface is uniquely large: every cluster has a control pla
 
 ## Supported Platforms
 
-The Kubernetes rule set — 718 rules across 51 resource kinds in Onam's master registry — applies across every supported distribution. ECS is covered via task-definition analysis.
+The Kubernetes rule set applies across every supported distribution. ECS is covered via task-definition analysis.
 
 | Platform | Provider | Coverage |
 | --- | --- | --- |
@@ -521,7 +521,7 @@ Every scan runs three stages: discover cluster state, evaluate against rule cata
 ![Container security pipeline — Discovery, Evaluation, Findings](/diagrams/feat-container-pipeline.svg)
 
 1. **Discovery.** Onam reads cluster state through the Kubernetes API server with your read-only credential: Pods, Deployments, Services, Roles, RoleBindings, NetworkPolicies, Namespaces, ConfigMaps (Secret references only — never values), Nodes, and the images running on each. In parallel, container registries are scanned for image inventory.
-2. **Evaluation.** Three rule catalogs apply: the **CIS Kubernetes Benchmark v1.8** (112 controls), **NSA/CISA Kubernetes Hardening Guidance** (2024 edition), and **custom rules** — YAML rules you define for org-specific policies via the Rule Builder.
+2. **Evaluation.** These rule catalogs apply: the **CIS Kubernetes Benchmark v1.8**, **NSA/CISA Kubernetes Hardening Guidance** (2024 edition), and **custom rules**, YAML rules you define for org-specific policies via the Rule Builder.
 3. **Findings.** Output is categorized into RBAC findings (over-privileged service accounts, cluster-admin bindings), workload findings (privileged pods, missing limits), network findings (no policies, exposed services), and image findings (CVEs). Each is severity-graded, and CIS-mapped where a CIS control applies.
 
 ![Container security platform view — cluster posture, RBAC findings, and workload risk](/diagrams/p-container.svg)
@@ -591,14 +591,14 @@ Supported registries: ECR (AWS), ACR (Azure), GCR / Artifact Registry (GCP), OCI
 
 Findings are linked to CIS Kubernetes Benchmark controls where a working rule exists. Onam reads the cluster through the Kubernetes API, so the Kubernetes policies section (RBAC, network policies, pod security) is where most automated checks sit. Control-plane, etcd and worker-node controls depend on settings that are mostly not readable through the API: they are checked only in part, and the rest are marked for manual review.
 
-| Section | Controls | Examples |
-| --- | --- | --- |
-| Control plane components | 30 | API server flags, etcd config, scheduler settings |
-| etcd | 7 | Data encryption, peer authentication, client cert auth |
-| Control plane configuration | 4 | Audit log policy, profiling disabled |
-| Worker nodes | 28 | Kubelet config, node authorization, file permissions |
-| Kubernetes policies | 28 | RBAC, network policies, pod security |
-| Managed K8s (EKS / AKS / GKE) | 15 | Provider-specific hardening |
+| Section | Examples |
+| --- | --- |
+| Control plane components | API server flags, etcd config, scheduler settings |
+| etcd | Data encryption, peer authentication, client cert auth |
+| Control plane configuration | Audit log policy, profiling disabled |
+| Worker nodes | Kubelet config, node authorization, file permissions |
+| Kubernetes policies | RBAC, network policies, pod security |
+| Managed K8s (EKS / AKS / GKE) | Provider-specific hardening |
 
 CIS coverage is a strict subset of the broader rule catalog — a finding usually carries CIS, NSA, and custom-rule mappings simultaneously.
 
@@ -661,8 +661,10 @@ Yes — namespaces, workloads, services, the RBAC graph, and network policies ex
     slug: "features/compliance",
     title: "Compliance",
     breadcrumb: "Features / Compliance",
+    description:
+      "Onam's Compliance engine turns security findings into compliance posture: each finding maps to the controls it affects, with evidence per control.",
     body: `
-Onam's Compliance engine turns security findings into compliance posture: findings are mapped to the controls they affect across **144 frameworks** (119 with automated checks), each control is assessed, and each framework gets a 0–100% score you can track, drill into and export.
+Onam's Compliance engine turns security findings into compliance posture: findings are mapped to the controls they affect across the compliance frameworks your auditors ask for, each control is assessed, and each framework gets a 0–100% score you can track, drill into and export.
 
 This page explains where the findings come from, how controls are assessed and scored, and how to export reports. For the framework list, see [Framework Coverage](/docs/compliance/frameworks).
 
@@ -711,7 +713,7 @@ The framework score (0–100%) rolls up the control results. Scores are recomput
 
 ## Framework Catalog
 
-The catalog covers **144 frameworks**, 119 with automated checks and 25 attestation-only: CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes (including managed Kubernetes services), CIS benchmarks for operating systems, databases, web servers, network devices and SaaS platforms, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS, HIPAA, GDPR, SOC 2, FedRAMP Moderate and High, RBI frameworks for banks and NBFCs, and Canada PBMM, plus AI frameworks (OWASP Top 10 for LLM Applications 2025, NIST AI RMF, ISO/IEC 42001, EU AI Act).
+The catalog covers frameworks with automated checks and attestation-only frameworks: CIS benchmarks for AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes (including managed Kubernetes services), CIS benchmarks for operating systems, databases, web servers, network devices and SaaS platforms, NIST 800-53, NIST 800-171, ISO 27001:2022, PCI DSS, HIPAA, GDPR, SOC 2, FedRAMP Moderate and High, RBI frameworks for banks and NBFCs, and Canada PBMM, plus AI frameworks (OWASP Top 10 for LLM Applications 2025, NIST AI RMF, ISO/IEC 42001, EU AI Act).
 
 The full list is on [Framework Coverage](/docs/compliance/frameworks). Custom rules built in the Rule Builder can carry their own framework mappings.
 
@@ -775,7 +777,7 @@ Every automatically assessed control passed in the latest results. Controls mark
 
 ## Next steps
 
-- [Framework Coverage](/docs/compliance/frameworks) — the 144 frameworks
+- [Framework Coverage](/docs/compliance/frameworks): the full framework list
 - [CSPM](/docs/features/cspm) — the posture rules that generate most of the underlying findings
 - [Data Security](/docs/features/data-security) — data findings and sensitive stores
 - [Book a demo](/request-demo) — see your framework scores on a live connected account

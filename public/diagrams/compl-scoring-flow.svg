@@ -10,15 +10,15 @@
   <line x1="20.0" y1="84.0" x2="245.3" y2="84.0" stroke="#CBD5E1" stroke-width="1"/>
   <rect x="20.0" y="94.0" width="225.3" height="71.1" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="132.7" y="116.0" font-size="13" fill="#1E3A8A" text-anchor="middle" font-weight="700">Applicable rules</text>
-  <text x="132.7" y="136.9" font-size="12" fill="#475569" text-anchor="middle">The rule definitions (of 11,968) that</text>
+  <text x="132.7" y="136.9" font-size="12" fill="#475569" text-anchor="middle">The rule definitions that</text>
   <text x="132.7" y="153.0" font-size="12" fill="#475569" text-anchor="middle">apply to this framework</text>
   <rect x="20.0" y="173.1" width="225.3" height="55.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="132.7" y="195.1" font-size="13" fill="#1E3A8A" text-anchor="middle" font-weight="700">Evaluate each rule</text>
   <text x="132.7" y="216.0" font-size="12" fill="#475569" text-anchor="middle">against each resource in scope</text>
   <rect x="20.0" y="236.1" width="225.3" height="71.1" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="132.7" y="258.1" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">EXAMPLE: PCI DSS v4.0</text>
-  <text x="132.7" y="279.0" font-size="12" fill="#475569" text-anchor="middle">145 rules apply × 3,400 resources =</text>
-  <text x="132.7" y="295.1" font-size="12" fill="#475569" text-anchor="middle">493,000 evaluations</text>
+  <text x="132.7" y="279.0" font-size="12" fill="#475569" text-anchor="middle">Each applicable rule × each</text>
+  <text x="132.7" y="295.1" font-size="12" fill="#475569" text-anchor="middle">resource in scope</text>
   <rect x="275.3" y="52.0" width="241.3" height="369.8" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="396.0" y="74.0" font-size="12" fill="#1D4ED8" text-anchor="middle" font-weight="700">OUTCOME PER RESOURCE × RULE</text>
   <line x1="283.3" y1="84.0" x2="508.7" y2="84.0" stroke="#CBD5E1" stroke-width="1"/>
@@ -58,5 +58,5 @@
   <text x="659.3" y="370.9" font-size="12" fill="#475569" text-anchor="middle">is kept over time.</text>
   <line x1="256.3" y1="236.9" x2="272.3" y2="236.9" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
   <line x1="519.7" y1="236.9" x2="535.7" y2="236.9" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
-  <text x="396.0" y="445.8" font-size="12" fill="#475569" text-anchor="middle">144 compliance frameworks: 119 with automated checks, 25 attestation-only.</text>
+  <text x="396.0" y="445.8" font-size="12" fill="#475569" text-anchor="middle">Frameworks with automated checks, plus attestation-only frameworks.</text>
 </svg>

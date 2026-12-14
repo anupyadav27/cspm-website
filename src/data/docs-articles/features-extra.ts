@@ -11,9 +11,9 @@ export const articles: DocArticle[] = [
     title: "CNAPP: the unified posture score",
     breadcrumb: "Features / CNAPP",
     body: `
-**CNAPP** is the unified view across what Onam Security runs: seven pillars, each scored by its own engine, rolled into one posture score.
+**CNAPP** is the unified view across what Onam Security runs: posture, threat detection, workloads, data, network, threat and code, each scored on its own and rolled into one posture score.
 
-## The seven pillars
+## The pillars
 
 | Pillar | What it scores |
 | --- | --- |
@@ -48,9 +48,9 @@ Because the estate changed. Each scan discovers resources again, and a newly dep
     body: `
 Cloud posture rules judge the cloud's configuration — is the bucket public, is the database encrypted. The **Technology Engine** goes one layer deeper: given that a PostgreSQL 12 instance is running on that host, is the version supported, are its defaults hardened, and does it reach end of life next quarter?
 
-## Coverage: 34 CIS technology benchmarks
+## Coverage: CIS technology benchmarks
 
-Thirty-four benchmarks across nine families. These are **named products**, not vague categories:
+CIS benchmarks for the technology you run, grouped by family. These are **named products**, not vague categories:
 
 | Family | Technologies |
 | --- | --- |
@@ -60,8 +60,6 @@ Thirty-four benchmarks across nine families. These are **named products**, not v
 | Containers & virtualisation | Docker, VMware ESXi |
 | Network appliances | Cisco ASA, Cisco IOS XE, Cisco IOS XR, Cisco NX-OS, Palo Alto, FortiGate, Check Point |
 | SaaS & DevOps | Microsoft 365, SharePoint, Google Workspace, Dynamics 365, Snowflake, GitLab |
-
-Together these carry **8,991 technology control rows**.
 
 ## How detection works
 
@@ -183,7 +181,7 @@ Every control records whether it is collected via **API** or requires an **agent
 
 ## Coverage across frameworks
 
-Onam maps **144 frameworks**: 119 with automated checks and 25 attestation-only, where you record the evidence. Coverage varies between them — a cloud-native benchmark maps almost entirely to automated checks, while a broad control framework like NIST 800-53 has substantial process content that no scanner can assess. The coverage view makes that difference visible per framework instead of averaging it away.
+Onam maps the compliance frameworks your auditors ask for. Most have automated checks; some are attestation-only, where you record the evidence. Coverage varies between them: a cloud-native benchmark maps almost entirely to automated checks, while a broad control framework like NIST 800-53 has substantial process content that no scanner can assess. The coverage view makes that difference visible per framework instead of averaging it away.
 
 > Related: [Compliance](/docs/features/compliance) for the framework list and evidence export.
 `,

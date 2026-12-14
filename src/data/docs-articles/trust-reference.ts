@@ -1,5 +1,4 @@
 import type { DocArticle } from "./types";
-import { CSPM_POSTURE_RULES, fmt } from "@/lib/product-facts";
 
 export const articles: DocArticle[] = [
   {
@@ -11,7 +10,7 @@ Onam Security reads your cloud configuration so it can show you which risks an a
 
 ## Compliance mapping
 
-Onam maps **your** findings to 144 compliance frameworks (119 with automated checks). That is a product feature — see [Framework Coverage](/docs/compliance/frameworks) — not a statement about Onam's own certification.
+Onam maps **your** findings to the compliance frameworks you report on. That is a product feature (see [Framework Coverage](/docs/compliance/frameworks)), not a statement about Onam's own certification.
 
 ## How Onam connects to your clouds
 
@@ -32,7 +31,7 @@ You grant access with a template we provide, run in your own account, so you can
 
 ## What we store, and where
 
-- **Hosting:** Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
+- **Hosting:** Onam runs on AWS. Data residency is agreed with you during onboarding.
 - **What we store:** configuration and metadata from your clouds, findings, the asset and attack-path graph, and your users' account details, in PostgreSQL and a graph database (Neo4j).
 - **Your cloud credentials:** where a cloud needs a stored credential (for example an OCI API key or an Alibaba Cloud access key), it is kept in AWS Secrets Manager, which encrypts it with AWS KMS. For AWS we store no secret: Onam assumes your role.
 - **Your source code (AI Code Fix only):** when you run a fix, the repository is cloned for that run and the clone is deleted when it finishes. The Git token is used for that request only and is never stored or logged.
@@ -87,7 +86,7 @@ Security questionnaire, DPA request, or a question this page does not answer? Wr
 - [Trust Center](/trust) — the full, current version of this page
 - [Data Retention](/docs/trust/data-retention) — what is kept, and how deletion works
 - [Service Levels](/docs/trust/sla-and-slo) — where service levels are agreed
-- [Framework Coverage](/docs/compliance/frameworks) — the 144 compliance frameworks the platform tracks for you, 119 with automated checks
+- [Framework Coverage](/docs/compliance/frameworks): the compliance frameworks the platform tracks for you
 `,
   },
   {
@@ -122,11 +121,11 @@ Customer data is kept for **30 days** after a customer deactivates, then deleted
 
 ## Backups
 
-Databases are backed up with AWS Backup, in the region agreed with you.
+Databases are backed up with AWS Backup.
 
 ## Where your data is stored
 
-Onam runs on AWS, in the region agreed with you (US, Europe, India or other regions) so you can meet your own compliance requirements.
+Onam runs on AWS. Data residency is agreed with you during onboarding.
 
 ## Questions
 
@@ -159,8 +158,9 @@ To discuss service levels for your organisation, write to \`sales@onamsecurity.c
     slug: "reference/api",
     title: "API Reference",
     breadcrumb: "Reference / API",
+    description: "The platform exposes a unified REST API across every security domain, served from a single base path.",
     body: `
-The platform exposes a unified REST API across every security domain: about 166 endpoints across roughly 60 routers, served from a single base path (\`/api/v1\`) behind a FastAPI BFF gateway. Every call is tenant-scoped, permission-checked at the engine layer, and idempotent on \`scan_run_id\` — you can integrate the platform into any CI/CD pipeline, GRC tool, or custom dashboard with a single set of credentials.
+The platform exposes a unified REST API across every security domain, served from a single base path (\`/api/v1\`). Every call is tenant-scoped, permission-checked at the engine layer, and idempotent on \`scan_run_id\`, you can integrate the platform into any CI/CD pipeline, GRC tool, or custom dashboard with a single set of credentials.
 
 This reference covers authentication, base URLs, pagination, error handling, and the endpoint map. For the exact shape of finding objects, see the [Finding Schema](/docs/reference/finding-schema).
 
@@ -210,7 +210,7 @@ All requests route through the BFF gateway under the \`/api/v1\` prefix. Direct 
 | Production | \`https://app.onamsecurity.com/gateway/api/v1\` |
 | Local dev | \`http://localhost:8000/api/v1\` |
 
-The gateway also exposes three operational endpoints outside the versioned prefix:
+The gateway also exposes operational endpoints outside the versioned prefix:
 
 | Endpoint | Returns |
 | --- | --- |
@@ -402,8 +402,10 @@ Official clients are in development. Until they ship, generate a client from the
     slug: "reference/finding-schema",
     title: "Finding Schema",
     breadcrumb: "Reference / Finding Schema",
+    description:
+      "Every engine on the platform, from CSPM and CIEM to vulnerability, data security and CDR, emits findings normalized to one schema.",
     body: `
-Every engine on the platform — CSPM checks, CIEM, vulnerability, data security, CDR, and the rest of the 30 engines — emits findings normalized to one shared data model. This reference documents that model: the base finding item, the detail response with its compliance and remediation blocks, the list envelopes, the status lifecycle, and the severity scale. If you consume findings through the [REST API](/docs/reference/api) or a [webhook integration](/docs/reference/integration-catalog), this is the contract.
+Every engine on the platform, from CSPM checks and CIEM to vulnerability, data security and CDR, emits findings normalized to one shared data model. This reference documents that model: the base finding item, the detail response with its compliance and remediation blocks, the list envelopes, the status lifecycle, and the severity scale. If you consume findings through the [REST API](/docs/reference/api) or a [webhook integration](/docs/reference/integration-catalog), this is the contract.
 
 :::screen /screens/cloud-posture/posture-findings.webp
 url: app.onamsecurity.com/ui/misconfig
@@ -420,9 +422,7 @@ caption: Real console, Onam's internal test workspace, captured 26 Nov 2026. Acc
 
 Engines write findings into tenant-scoped engine databases during each scan run. The BFF gateway serves them through two shapes: compact list rows for tables (\`GET /api/v1/<engine>/findings\`) and a full detail document for the finding page (\`GET /api/v1/views/finding/{engine}/{id}\`).
 
-![How data flows from cloud scans through engines to the API](/diagrams/arch-data-flow.svg)
-
-Field naming is cloud-neutral by design, so one integration works across all 7 providers:
+Field naming is cloud-neutral by design, so one integration works across every supported cloud:
 
 | Canonical field | Instead of |
 | --- | --- |
@@ -554,7 +554,7 @@ The header carries identity, rule metadata, taxonomy, and framework mappings. De
 
 ### ComplianceBlock
 
-Maps the finding's rule to compliance controls across the 144 frameworks it tracks.
+Maps the finding's rule to compliance controls across every framework it tracks.
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -616,7 +616,7 @@ Three container shapes wrap findings in list and aggregate responses.
 ## Next steps
 
 - [API Reference](/docs/reference/api) — authentication, pagination, and the endpoint map these schemas travel through
-- [CSPM](/docs/features/cspm): how the Check engine evaluates its ${fmt(CSPM_POSTURE_RULES)} posture rule definitions to produce configuration findings
+- [CSPM](/docs/features/cspm): how the Check engine evaluates its posture rules to produce configuration findings
 - [Integration Catalog](/docs/reference/integration-catalog) — push these finding payloads to Jira, Slack, Splunk, or any webhook
 - [Data Retention](/docs/trust/data-retention) — how long findings are stored and when they are deleted
 `,
@@ -634,7 +634,7 @@ Why integrations matter: the platform is best when its findings show up where yo
 
 ## Integration ecosystem
 
-The catalog is grouped into six categories. Teams typically connect 3–5 on first onboarding (Slack, Jira, and Splunk are the most common starter set) and add more over time.
+The catalog is grouped into categories. Teams typically connect a few on first onboarding (Slack, Jira, and Splunk are the most common starter set) and add more over time.
 
 | Category | Why connect | Typical integrations |
 | --- | --- | --- |
@@ -858,7 +858,7 @@ Integration status changes are announced in the [release notes](/docs/release-no
     title: "RBAC & SSO",
     breadcrumb: "Reference / RBAC & SSO",
     body: `
-This guide covers user roles, permissions, team management, and single sign-on (SSO) configuration. The model is built around 5 seeded roles with 27 permissions in \`feature:action\` format, three-layer tenant isolation, and SAML 2.0 / Google OAuth SSO with optional group-to-role mapping. Everything below applies tenant by tenant — your roles, your permissions, your audit log.
+This guide covers user roles, permissions, team management, and single sign-on (SSO) configuration. The model is built around seeded roles with permissions in \`feature:action\` format, layered tenant isolation, and SAML 2.0 / Google OAuth SSO with optional group-to-role mapping. Everything below applies tenant by tenant, your roles, your permissions, your audit log.
 
 ![RBAC role permission matrix for 5 roles and the SSO SAML 2.0 configuration flow](/diagrams/rbac-sso.svg)
 
@@ -882,14 +882,14 @@ The hierarchy is additive on reads and intersection-based on writes: a \`tenant_
 
 ## Permission matrix
 
-All permissions follow the \`feature:action\` format: 27 permissions across 18 features and 4 action verbs (\`read\`, \`write\`, \`create\`, \`delete\`).
+All permissions follow the \`feature:action\` format, with the action verbs \`read\`, \`write\`, \`create\` and \`delete\`.
 
-![RBAC permissions — 27 permissions grouped by domain in feature:action format with role mapping](/diagrams/ref-rbac-permissions.svg)
+![RBAC permissions grouped by domain in feature:action format with role mapping](/diagrams/ref-rbac-permissions.svg)
 
 The permissions fall into four groups:
 
 1. **Base read (every role, including viewer)** — 9 read permissions on non-sensitive engines: \`discoveries\`, \`inventory\`, \`check\`, \`threat\`, \`compliance\`, \`iam\`, \`network\`, \`risk\`, plus \`scans:read\` and \`reports:read\`.
-2. **Sensitive read (analyst and above)** — 8 read permissions on engines whose findings carry sensitive detail: \`vulnerability\`, \`datasec\`, \`container\`, \`dbsec\`, \`ai_security\`, \`encryption\`, \`secops\`, \`ciem\`.
+2. **Sensitive read (analyst and above)**: read permissions on engines whose findings carry sensitive detail: \`vulnerability\`, \`datasec\`, \`container\`, \`dbsec\`, \`ai_security\`, \`encryption\`, \`secops\`, \`ciem\`.
 3. **Write (tenant_admin and above)** — \`scans:create\`, \`reports:write\`, \`tenants:read\`/\`write\`, \`users:read\`/\`write\`, \`accounts:read\`; \`accounts:write\` and \`billing:read\` are reserved for \`org_admin\`.
 4. **Format and granting rules** — the \`feature:action\` convention, role inheritance, and SAML group mapping.
 

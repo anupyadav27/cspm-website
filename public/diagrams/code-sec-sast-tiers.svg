@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">How Onam SAST separates confirmed issues from hotspots</title>
-  <desc id="d">Onam's own engine runs three kinds of Onam rule over the cloned source: data-flow rules, code-structure rules and reviewed pattern rules. Pattern rules marked as code quality are dropped. Data-flow and code-structure matches become security issues with their own severity; pattern matches become hotspots to review with severity capped at medium. Duplicate hotspots on the same line are collapsed.</desc>
+  <desc id="d">Onam's own engine runs its own rules over the cloned source: data-flow rules, code-structure rules and reviewed pattern rules. Pattern rules marked as code quality are dropped. Data-flow and code-structure matches become security issues with their own severity; pattern matches become hotspots to review with severity capped at medium. Duplicate hotspots on the same line are collapsed.</desc>
   <rect width="920" height="400" fill="#F8FAFC" rx="10"/>
-  <text x="460" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#1E40AF" letter-spacing="1.2">STATIC ANALYSIS — THREE KINDS OF RULE, TWO KINDS OF RESULT</text>
+  <text x="460" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#1E40AF" letter-spacing="1.2">STATIC ANALYSIS: KINDS OF RULE, KINDS OF RESULT</text>
   <line x1="16" y1="34" x2="904" y2="34" stroke="#CBD5E1" stroke-width="1"/>
 
   <!-- sources -->
@@ -20,7 +20,7 @@
   <rect x="30" y="188" width="242" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="8"/>
   <text x="151" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">Code-structure rules</text>
   <text x="151" y="228" text-anchor="middle" font-size="9" fill="#64748B">Match the shape of the code</text>
-  <text x="151" y="242" text-anchor="middle" font-size="9" fill="#64748B">All thirteen languages</text>
+  <text x="151" y="242" text-anchor="middle" font-size="9" fill="#64748B">Every supported language</text>
   <text x="151" y="256" text-anchor="middle" font-size="9" fill="#64748B">Comments and strings do not trigger them</text>
 
   <rect x="30" y="274" width="242" height="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="8"/>
