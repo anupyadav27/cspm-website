@@ -76,7 +76,7 @@ function AgentMark() {
  *
  * Facts: false-positive flagging has no cleared fact (limits.yaml soc_false_positive_flagging), so it is
  * not shown; routing and Jira/ServiceNow tickets are live (soc_routing_to_owner, soc_jira_servicenow_tickets).
- * Earlier note (threat-engine): AI review only labels likely false positives (secops_fix routers/triage.py);
+ * Earlier note (threat-engine): AI review triage lives in secops_fix routers/triage.py (not claimed here);
  * Jira / ServiceNow tickets carry fix steps, commands and the AI fix prompt (bff/_ticket_content.py);
  * the VS Code step uses the customer's own coding agent and the ticketing system's MCP server.
  * Example rows only: no counts, no customer data. Estate, FinOps and DRM are retired.
@@ -479,7 +479,7 @@ function Stepper({ step, still }: { step: number; still: boolean }) {
         />
         <span className="truncate">
           <b className="font-semibold text-ink">{AI_PRODUCT}:</b>{" "}
-          {still ? "Done. The real threats are handed to you." : `${STEPS[step].doing}…`}
+          {still ? "Done. What needs a person is handed over." : `${STEPS[step].doing}…`}
         </span>
       </p>
     </div>
@@ -566,8 +566,8 @@ function AiWindow({ step, still }: { step: number; still: boolean }) {
         </section>
         <section>
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <p className="text-sm font-semibold text-ink">Hands you the real threats</p>
-            <span className="text-xs text-caption">True positives only</span>
+            <p className="text-sm font-semibold text-ink">Hands you what needs a person</p>
+            <span className="text-xs text-caption">Ranked by real risk</span>
           </div>
           <Handover step={step} still={still} />
         </section>
@@ -777,8 +777,8 @@ export function PlatformLayers() {
         <figure className="relative rounded-sm border border-line bg-white p-4 sm:p-6 lg:px-8 lg:pb-3 lg:pt-5">
           <figcaption className="sr-only">
             How Onam Security fits together. 1, connect your code repositories, your clouds and your
-            SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, on one
-            shared inventory and security graph. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
+            SaaS apps. 2, Onam Security checks them with code, cloud and SaaS security, in one
+            platform. 3, {AI_PRODUCT} works the queue: it ranks alerts by real
             risk, identifies the owner of each finding, cuts the queue to what needs you, and raises a
             Jira or ServiceNow ticket with an AI fix prompt. Your coding assistant in VS Code picks up the ticket and drafts
             the fix in your own code, and a person reviews every change.
@@ -938,7 +938,7 @@ export function PlatformLayers() {
             <div className="relative flex items-center gap-2.5 rounded-lg bg-ink px-3.5 py-2.5 text-sm text-white lg:col-start-2 lg:row-start-6 lg:self-end">
               <Layers className="h-4 w-4 shrink-0 text-brand-on-dark" />
               <span>
-                <b className="font-semibold">Foundation:</b> one inventory, one security graph
+                <b className="font-semibold">One platform:</b> findings from code, cloud and SaaS join up
               </span>
             </div>
 
@@ -953,7 +953,7 @@ export function PlatformLayers() {
                 type="button"
                 onClick={() => setStopped((v) => !v)}
                 aria-pressed={stopped}
-                className="inline-flex min-h-6 shrink-0 items-center rounded-md px-2 text-xs font-medium text-body hover:bg-surface hover:text-ink"
+                className="-my-2.5 inline-flex min-h-11 shrink-0 items-center rounded-md px-2 text-xs font-medium text-body hover:bg-surface hover:text-ink"
               >
                 {stopped ? "Play animation" : "Pause animation"}
               </button>

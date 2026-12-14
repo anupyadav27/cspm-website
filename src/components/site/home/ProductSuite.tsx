@@ -19,6 +19,9 @@ import { AI_PRODUCT } from "@/data/ai-product";
  * shows one name on every page that uses it. (The suite data no longer carries the older name in
  * visible text, so the earlier text-rename helper was removed on 12 Dec 2026.)
  */
+/** Tab labels at phone width, where the full names truncate. */
+const TAB_SHORT: Record<string, string> = { security: "Security", aiops: "Agentic SOC" };
+
 const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   ...p,
   name: p.key === "aiops" ? AI_PRODUCT : p.name,
@@ -27,7 +30,9 @@ const SUITE_VIEW: SuiteProduct[] = SUITE.map((p) => ({
   blurb:
     p.key === "aiops"
       ? "The AI SOC that fixes, with your approval. Ask about findings, attack paths and data security; every answer cites its evidence and masks recognised sensitive values. It identifies the owner of each finding and raises a Jira or ServiceNow ticket for it, and carries out a fix only after a person approves that exact change."
-      : p.blurb,
+      : p.key === "security"
+        ? "Cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance, with findings that join up across them."
+        : p.blurb,
   agent: p.agent ? { ...p.agent, name: AI_PRODUCT } : p.agent,
 }));
 const suite = (k: SuiteKey) => SUITE_VIEW.find((x) => x.key === k)!;
@@ -86,7 +91,7 @@ export function ProductSuite() {
             Onam Security finds the risk. {AI_PRODUCT} helps you work through it.
           </h2>
           <p className="mt-4 text-lg text-body leading-relaxed">
-            Cloud, SaaS and code security on one security graph, and an AI security analyst that
+            Cloud, SaaS and code security in one platform, and an AI security analyst that
             answers from your own findings.
           </p>
         </div>
@@ -105,7 +110,8 @@ export function ProductSuite() {
                 id={`tab-${p.key}`}
                 aria-selected={on}
                 aria-controls={`panel-${p.key}`}
-                tabIndex={on ? 0 : -1}
+                // Both tabs are in the Tab order (qa-ui round 4: every control reachable by Tab); arrows still move.
+                tabIndex={0}
                 onClick={() => setActive(p.key)}
                 onKeyDown={(e) => {
                   // WAI-ARIA tabs: arrows move between tabs, Home/End jump to the ends.
@@ -137,7 +143,9 @@ export function ProductSuite() {
                       on ? "text-ink" : "text-ink",
                     )}
                   >
-                    {p.name}
+                    {/* Phone: a short label so the tab does not truncate (round 3). */}
+                    <span className="sm:hidden">{TAB_SHORT[p.key] ?? p.name}</span>
+                    <span className="hidden sm:inline">{p.name}</span>
                   </span>
                 </span>
               </button>
@@ -194,13 +202,14 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
                 </div>
                 <ul
                   className={cn(
-                    "grid gap-2",
+                    // 44 px targets (WCAG 2.5.5 bar, qa-ui round 4): items grow to 44 px, the gap shrinks to keep the rhythm.
+                    "grid gap-0.5",
                     groups.length <= 2 && g.items.length > 3 && "sm:grid-cols-2",
                   )}
                 >
                   {g.items.map((m) => (
                     <li key={m.title + m.href}>
-                      <Link to={m.href} className="group flex items-start gap-2">
+                      <Link to={m.href} className="group flex min-h-11 items-start gap-2">
                         <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: p.color }} />
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink group-hover:text-brand transition">
@@ -248,7 +257,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
           </div>
         </div>
 
-        <div className="relative min-h-[260px] border-t lg:border-t-0 lg:border-l border-line bg-white">
+        <div className="relative flex min-h-[260px] flex-col border-t lg:border-t-0 lg:border-l border-line bg-white">
           <img
             src={p.image}
             srcSet={hidpiSrcSet(p.image)}
@@ -256,9 +265,10 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
             width={640}
             height={420}
             loading="lazy"
-            className={cn("w-full h-full", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
+            className={cn("min-h-0 w-full flex-1", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
           />
-          <p className="absolute bottom-3 left-4 right-4 rounded bg-white/90 px-1.5 py-0.5 text-xs leading-snug text-caption sm:left-auto sm:max-w-[340px]">
+          {/* Provenance on its own solid strip below the image, so it covers nothing (CD round 4). */}
+          <p className="shrink-0 border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
             {p.imageLabel}
           </p>
         </div>
@@ -345,6 +355,8 @@ export function OnamAiSpotlight() {
                 className="w-full"
               />
             </div>
+            {/* A drawing, not a console capture (copy rule, 13 Dec 2026). */}
+            <p className="mt-3 text-xs text-on-night-muted">Illustration, sample data</p>
           </div>
         </div>
 
@@ -375,8 +387,8 @@ export function OnamAiSpotlight() {
 export function OneFoundation() {
   const items = [
     {
-      t: "One security graph",
-      b: "Cloud accounts, SaaS platforms and code are connected once. Every engine writes to the same graph, so an attack path can cross clouds and a finding links to everything it touches.",
+      t: "Findings that join up",
+      b: "Cloud accounts, SaaS platforms and code are connected once, so an attack path can cross clouds and a finding links to everything it touches.",
     },
     {
       t: "One console, one login",

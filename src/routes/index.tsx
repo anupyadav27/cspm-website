@@ -2,13 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MarketplaceStrip } from "@/components/site/MarketplaceStrip";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { seo, SITE_URL } from "@/lib/seo";
-import { CLOUDS } from "@/lib/product-facts";
 import { CLOUD_PLANS, FREE_UNITS, usd } from "@/data/pricing";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { Hero } from "@/components/site/home/PlatformHero";
 import { PlatformLayers } from "@/components/site/home/PlatformLayers";
 import { OnamAiSpotlight, OneFoundation, ProductSuite } from "@/components/site/home/ProductSuite";
-import { TrustBar } from "@/components/site/security/SecurityHome";
+import { ApprovalMark, BoundaryMark, CostMark, ScanMark, WorkloadMark } from "@/components/site/icons";
 import { RuledFaq } from "@/components/site/ledger/RuledFaq";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
 
@@ -24,9 +23,9 @@ import { OfferBand } from "@/components/site/ledger/OfferBand";
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Onam Security: cloud, SaaS and code security with an AI security analyst",
+      title: "Onam Security: CNAPP, CSPM and SSPM with an agentic SOC",
       description:
-        `Onam Security: CSPM, CIEM, DSPM, workload, SaaS and code security on one security graph, with ${AI_PRODUCT}, the AI SOC that fixes with your approval.`,
+        `Onam Security finds and ranks risk across cloud, SaaS and code: CSPM, CIEM, DSPM and SSPM. ${AI_PRODUCT} is the AI SOC that fixes, with your approval.`,
       path: "/",
       image: "/og/home.png",
     }),
@@ -42,7 +41,7 @@ function HomePage() {
       <OnamAiSpotlight />
       <OneFoundation />
       <MarketplaceStrip />
-      <TrustBar />
+      <HomeTrustRow />
       <RuledFaq faqs={PLATFORM_FAQ} />
       <PlatformCTA />
       <script
@@ -59,15 +58,15 @@ function HomePage() {
 const PLATFORM_FAQ = [
   {
     q: "What is Onam?",
-    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) on one inventory and one security graph, so findings from different engines join up. On top of it, ${AI_PRODUCT}, the AI SOC that fixes with your approval, works through the findings with you and carries out the fix once you approve it.`,
+    a: `Onam is Onam Security: code security, cloud security, SaaS security and AI security (AI-SPM) in one platform, so findings from code, cloud and SaaS join up. On top of it, ${AI_PRODUCT}, the AI SOC that fixes with your approval, works through the findings with you and carries out the fix once you approve it.`,
   },
   {
     q: `What does ${AI_PRODUCT} do with all those alerts?`,
-    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), identifies the owner of each finding, and cuts the list to what needs a person. For the real threats it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone.",
+    a: "It works the queue: it ranks alerts by real risk (exposure, attack paths, sensitive data), identifies the owner of each finding, and cuts the list to what needs a person. For what needs a person it raises a Jira or ServiceNow ticket that carries the fix steps and an AI fix prompt. It carries out a fix itself only after a person approves that exact change, and an applied fix can be undone. Today its agents work on AWS first, over the findings Onam Security already holds.",
   },
   {
     q: `How do my developers fix what ${AI_PRODUCT} hands over?`,
-    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding assistant in VS Code can pick up the ticket and draft the fix in your code. Your team reviews and merges as usual, and the next scan re-checks the resource and confirms the fix.",
+    a: "Each ticket carries the fix steps, ready-to-run commands where the rule has them, and an AI fix prompt. A developer's own coding assistant in VS Code can pick up the ticket and draft the fix in your code. Your team reviews and merges as usual.",
   },
   {
     q: "What does AI-SPM cover?",
@@ -75,7 +74,7 @@ const PLATFORM_FAQ = [
   },
   {
     q: "Which clouds, code hosts and SaaS apps does Onam connect to?",
-    a: `Posture scanning covers ${CLOUDS} clouds: AWS, Microsoft Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes. Code comes from GitHub, GitLab and Bitbucket, and SaaS security covers platforms such as Microsoft 365, Google Workspace, GitHub and Snowflake. Some features are narrower today, and the documentation says where.`,
+    a: `Posture scanning covers AWS, Microsoft Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes. Code comes from GitHub, GitLab and Bitbucket, and SaaS security covers platforms such as Microsoft 365, Google Workspace, GitHub and Snowflake. Some features are narrower today, and the documentation says where.`,
   },
   {
     q: "How is Onam priced?",
@@ -97,7 +96,7 @@ const HOME_JSONLD = [
     operatingSystem: "Cloud (SaaS)",
     url: SITE_URL,
     description:
-      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security on one security graph, with ${AI_PRODUCT}, the AI security analyst and agentic SOC that fixes with your approval.`,
+      `Onam Security: cloud security (CSPM, CIEM, DSPM, AI security, vulnerability and workload protection), SaaS security and code security in one platform, with ${AI_PRODUCT}, the AI security analyst and agentic SOC that fixes with your approval.`,
     featureList: [
       "Cloud security: CSPM, CIEM, DSPM, CWPP, vulnerability management, AI security, attack paths, threat detection and compliance",
       "SaaS security (SSPM): Microsoft 365, Google Workspace, GitHub, Snowflake and more",
@@ -107,6 +106,34 @@ const HOME_JSONLD = [
     publisher: { "@type": "Organization", name: "Onam", url: SITE_URL },
   },
 ];
+
+/**
+ * Home-only trust row. Replaces the shared TrustBar on this page because the copy rule (owner, 13 Dec 2026) takes
+ * counts off the site; the shared TrustBar (also on /platform and /why-onam) still carries cloud and framework
+ * counts and is changed in its own phase.
+ */
+const TRUST_ITEMS = [
+  { Icon: ScanMark, label: "Read-only posture scanning" },
+  { Icon: WorkloadMark, label: "Agentless workload scanning in your account" },
+  { Icon: ApprovalMark, label: "No change without your approval" },
+  { Icon: BoundaryMark, label: "Delete access anytime" },
+  { Icon: CostMark, label: "Published prices" },
+];
+
+function HomeTrustRow() {
+  return (
+    <section className="border-b border-line bg-surface py-14">
+      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-6 md:gap-8">
+        {TRUST_ITEMS.map(({ Icon, label }) => (
+          <li key={label} className="flex items-center gap-2 text-sm font-medium text-ink">
+            <Icon className="h-4 w-4 text-brand" />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /**
  * Closing offer band (phase 2 SPEC 9). Owner decision 1: two offers only. The free-scan intent goes to Start free

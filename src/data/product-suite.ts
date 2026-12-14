@@ -217,9 +217,10 @@ export const SUITE: SuiteProduct[] = [
     ...pick("security"),
     short: "Security",
     stage: "Cloud · SaaS · Code",
-    image: "/screens/cnapp/cnapp-areas.webp",
+    // Round 3 (copy rule): the CNAPP capture showed finding and area counts; this capture shows scores only.
+    image: "/screens/compliance/compliance-heatmap-grid.webp",
     imageAlt:
-      "The CNAPP page in the Onam console: one CNAPP score out of 100 and a card for each security area, such as cloud posture, threat detection, workloads, data, network, attack paths, code and AI, each with its findings and critical and high counts.",
+      "The compliance heatmap in the Onam console: a score per framework and per connected account from the latest scan, with cloud, code and Kubernetes accounts side by side.",
     imageLabel:
       "Real console, Onam's internal test workspace, captured 26 Nov 2026. Account and tenant IDs redacted.",
     docs: "/docs/security/overview",
@@ -247,7 +248,7 @@ export const SUITE: SuiteProduct[] = [
     image: "/images/products/onam-ai.svg",
     imageAlt:
       `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
-    imageLabel: "Drawing, sample data",
+    imageLabel: "Illustration, sample data",
     docs: "/docs/operations/overview",
     groups: [
       {
