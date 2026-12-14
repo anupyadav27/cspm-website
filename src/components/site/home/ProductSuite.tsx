@@ -258,15 +258,18 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
         </div>
 
         <div className="relative flex min-h-[260px] flex-col border-t lg:border-t-0 lg:border-l border-line bg-white">
-          <img
-            src={p.image}
-            srcSet={hidpiSrcSet(p.image)}
-            alt={p.imageAlt}
-            width={640}
-            height={420}
-            loading="lazy"
-            className={cn("min-h-0 w-full flex-1", p.image.endsWith(".svg") ? "object-contain bg-surface" : "object-cover object-[0%_8%]")}
-          />
+          {/* Show the whole capture at its own shape (no crop or zoom); the panel's spare height is surface. */}
+          <div className="flex min-h-0 flex-1 items-center justify-center bg-surface p-3 sm:p-4">
+            <img
+              src={p.image}
+              srcSet={hidpiSrcSet(p.image)}
+              alt={p.imageAlt}
+              width={p.image.endsWith(".svg") ? 640 : 1440}
+              height={p.image.endsWith(".svg") ? 420 : 714}
+              loading="lazy"
+              className={cn("h-auto max-h-full w-full object-contain", !p.image.endsWith(".svg") && "border border-line")}
+            />
+          </div>
           {/* Provenance on its own solid strip below the image, so it covers nothing (CD round 4). */}
           <p className="shrink-0 border-t border-line bg-white px-4 py-2 text-xs leading-snug text-caption">
             {p.imageLabel}
