@@ -147,7 +147,8 @@ function AgenticSocPage() {
 }
 
 /** AI product teal, lightened to read as text on the night band. */
-const ON_NIGHT = "color-mix(in srgb, #084A50 50%, #FFFFFF)";
+// --soc-accent is only set by a background option under review (styles.css, html[data-bg]); unset, this is today's colour.
+const ON_NIGHT = "var(--soc-accent, color-mix(in srgb, #084A50 50%, #FFFFFF))";
 
 function Hero() {
   return (

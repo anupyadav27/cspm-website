@@ -431,24 +431,27 @@ html[data-bg] [data-band] > .site-backdrop { display: none; }
 html[data-bg] [data-band]::before,
 html[data-bg] [data-band]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 /* The hero demo card is a recreation of the console: it keeps the console's own night colours. */
-html[data-bg] [data-product-surface] { --color-night: #121516; --color-night-2: #1C2022; --color-night-line: #2F3537; }
+html[data-bg] [data-product-surface] > div {
+  --color-night: #121516; --color-night-2: #1C2022; --color-night-line: #2F3537;
+  --color-on-night: #EDEBE6; --color-on-night-muted: #A7ADAE; --color-brand-on-dark: #7CC7C4;
+}
 
 /* ---- A: Ledger ---- */
 html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
   --color-night: #0F2527; --color-night-2: #173033; --color-night-line: #2A4244;
 }
-html[data-bg="a"] [data-band]::before {
+html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-band="light"], [data-band="footer"])::before {
   -webkit-mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat; mask: url(/bg/a-rule.svg) 0 0 / 160px 32px repeat;
   background-color: #D9D5CC; opacity: .45;
 }
 html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"])::before { background-color: #7CC7C4; opacity: .07; }
-html[data-bg="a"] [data-band]::after {
+html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-band="light"], [data-band="footer"])::after {
   -webkit-mask: url(/bg/a-margin.svg) 0 0 / 6px 8px repeat-y; mask: url(/bg/a-margin.svg) 0 0 / 6px 8px repeat-y;
   -webkit-mask-position: max(8px, calc((100% - 1280px) / 2 - 16px)) 0; mask-position: max(8px, calc((100% - 1280px) / 2 - 16px)) 0;
   background-color: #0B5C63; opacity: .35;
 }
 html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"])::after { background-color: #7CC7C4; opacity: .28; }
-@media (max-width: 767px) { html[data-bg="a"] [data-band]::after { display: none; } }
+@media (max-width: 767px) { html[data-bg="a"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-band="light"], [data-band="footer"])::after { display: none; } }
 html[data-bg="a"] [data-bg-follow] { isolation: isolate; }
 html[data-bg="a"] [data-bg-follow]::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -460,7 +463,7 @@ html[data-bg="a"] [data-bg-follow]::before {
 html[data-bg="b"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
   --color-night: #0A2B2F; --color-night-2: #103539; --color-night-line: #22474A;
 }
-html[data-bg="b"] [data-band]::before {
+html[data-bg="b"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-band="light"], [data-band="footer"])::before {
   -webkit-mask: url(/bg/b-contours.svg) center / cover no-repeat; mask: url(/bg/b-contours.svg) center / cover no-repeat;
   background-color: #0B5C63; opacity: .08;
 }
@@ -494,3 +497,76 @@ html[data-bg="c"] [data-band="dark"]::before { left: 50%; background-color: #072
 html[data-bg="c"] :is([data-band="light"], [data-band="footer"]) { --color-surface: #E6EEEC; --color-paper: #E6EEEC; }
 html[data-bg="c"] [data-band="light"]::before { top: auto; height: 33%; background-color: #DEE9E6; }
 html[data-bg="c"] [data-band="footer"]::before { bottom: auto; height: 6px; background-color: #0A3034; }
+
+/* ---- Round 2 (owner, 14 Dec 2026: "bolder"). Also on the first two home sections: s1 (#platform), s2 (#products).
+   Flat fills only: light, beams and glow are stacked translucent shapes in the SVGs (public/bg), never gradients. ---- */
+html[data-bg] [data-band]::before { background-repeat: no-repeat; }
+html[data-bg] [data-bg-follow] { isolation: isolate; }
+
+/* ---- D: Bold dark + light. Near-black teal, a lit perspective floor, light beams, an attack-path route. ---- */
+html[data-bg="d"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+  --color-night: #071113; --color-night-2: #0D1A1C; --color-night-line: #1E2C2E;
+}
+html[data-bg="d"] :is([data-band="hero"], [data-band="soc-hero"])::before { background: url(/bg/d-hero.svg) center bottom / cover no-repeat; }
+html[data-bg="d"] [data-band="dark"]::before { background: url(/bg/d-band.svg) center / cover no-repeat; }
+html[data-bg="d"] [data-band="hero"] [data-product-surface] > div,
+html[data-bg="d"] [data-band="s1"] figure { box-shadow: 0 40px 90px -20px rgb(0 0 0 / .65), 0 0 0 1px rgb(124 199 196 / .18); }
+html[data-bg="d"] [data-bg-follow] { height: 70%; }
+html[data-bg="d"] [data-band="s1"] { background-color: #FFFFFF; }
+html[data-bg="d"] :is([data-band="s2"], [data-band="footer"])::before { top: auto; height: 260px; background: url(/bg/d-floor-light.svg) center bottom / cover no-repeat; }
+html[data-bg="d"] [data-band="footer"] { background-color: #FFFFFF; }
+
+/* ---- E: Vibrant brand colour. Teal and ocean colour fields with crisp geometry; light sections tinted. ---- */
+html[data-bg="e"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+  --color-night: #0A2C42; --color-night-2: #0D3650; --color-night-line: #1C4A63;
+  --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #9FDCD8; --soc-accent: #9FDCD8;
+}
+html[data-bg="e"] :is([data-band="hero"], [data-band="soc-hero"])::before { background: url(/bg/e-hero.svg) center / cover no-repeat; }
+html[data-bg="e"] [data-band="dark"]::before { background: url(/bg/e-band.svg) center / cover no-repeat; }
+html[data-bg="e"] [data-band="s1"] { background-color: #EEF5F5; }
+html[data-bg="e"] [data-band="s2"] { background-color: #EAF1F5; }
+html[data-bg="e"] :is([data-band="s2"], [data-band="footer"])::before { left: auto; width: min(560px, 45%); background: url(/bg/e-light.svg) right top / cover no-repeat; }
+html[data-bg="e"] [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
+
+/* ---- F: Product-led light. White and soft teal tint; the product visuals carry the page. ---- */
+html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"]) {
+  --color-night: #F3F7F7; --color-on-night: #16191A; --color-on-night-muted: #45494C; --color-brand-on-dark: #0B5C63;
+  --soc-accent: #0B5C63;
+}
+html[data-bg="f"] [data-bg-follow] { --color-night: #E4EEEE; }
+html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"])::before { top: 52%; background-color: #E4EEEE; }
+html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"])::after {
+  left: auto; bottom: auto; width: min(420px, 40%); height: 260px; opacity: .22;
+  background: url(/bg/f-dots.svg) 0 0 / 16px 16px repeat;
+}
+html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"]) [class*="border-white/25"] { color: #16191A; border-color: #8C887F; }
+html[data-bg="f"] [data-band="soc-hero"] :is(.text-white, [class*="text-white/"]):not([class*="bg-brand"]) { color: #16191A; }
+html[data-bg="f"] [data-band="soc-hero"] :is([class*="border-white/10"], [class*="border-white/15"]) { border-color: #CBDADA; background-color: #FFFFFF; }
+html[data-bg="f"] [data-band="soc-hero"] [class*="hover:text-white"]:hover { color: #084A50; }
+html[data-bg="f"] :is([data-band="hero"], [data-band="soc-hero"]) [data-product-surface] > div,
+html[data-bg="f"] [data-band="soc-hero"] img { box-shadow: 0 24px 60px -24px rgb(11 46 50 / .35); }
+html[data-bg="f"] [data-band="dark"] { --color-night: #10292C; --color-night-2: #163235; --color-night-line: #26403F; }
+html[data-bg="f"] [data-band="s2"] { background-color: #F7FAFA; }
+html[data-bg="f"] [data-band="footer"] { --color-paper: #FFFFFF; }
+html[data-bg="f"] [data-band="footer"]::before { bottom: auto; height: 4px; background-color: #CFE3E1; }
+
+/* ---- G: Abstract network art. Hand-built isometric accounts, racks and a data store joined by routes. ---- */
+html[data-bg="g"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
+  --color-night: #08201F; --color-night-2: #0D2A2A; --color-night-line: #1D3B3B;
+}
+html[data-bg="g"] [data-band="hero"]::before {
+  background: url(/bg/g-left.svg) left max(-60px, calc(50% - 820px)) top 40px / 520px 520px no-repeat,
+              url(/bg/g-right.svg) right max(-80px, calc(50% - 840px)) top 10px / 560px 560px no-repeat;
+}
+html[data-bg="g"] :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow])::after {
+  background: url(/bg/g-floor.svg) 0 0 / 60px 34.64px repeat; opacity: .6;
+}
+html[data-bg="g"] [data-band="soc-hero"]::before { background: url(/bg/g-left.svg) left -140px bottom -60px / 480px 480px no-repeat; opacity: .8; }
+html[data-bg="g"] [data-band="dark"]::before { background: url(/bg/g-right.svg) right -140px top -150px / 520px 520px no-repeat, url(/bg/g-left.svg) left -200px bottom -150px / 460px 460px no-repeat; opacity: .75; }
+html[data-bg="g"] [data-band="s2"]::before { background: url(/bg/g-light.svg) right max(0px, calc(50% - 640px)) top 40px / 380px 340px no-repeat; }
+html[data-bg="g"] [data-band="footer"]::before { left: auto; bottom: auto; width: 300px; height: 270px; background: url(/bg/g-light.svg) right top / contain no-repeat; opacity: .7; }
+@media (max-width: 767px) {
+  html[data-bg="g"] [data-band="hero"]::before { background: url(/bg/g-right.svg) right -150px top -40px / 340px 340px no-repeat; opacity: .55; }
+  html[data-bg="g"] [data-band="s2"]::before { display: none; }
+  html[data-bg="g"] [data-band="footer"]::before { display: none; }
+}

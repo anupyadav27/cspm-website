@@ -771,7 +771,7 @@ export function PlatformLayers() {
   const { w, h, links } = useWires(box);
 
   return (
-    <section id="platform" className="relative scroll-mt-20 border-b border-line bg-white">
+    <section id="platform" data-band="s1" className="relative scroll-mt-20 border-b border-line bg-white">
       <div
         data-bg-follow="hero"
         className="absolute inset-x-0 top-0 h-24 bg-night md:h-40"

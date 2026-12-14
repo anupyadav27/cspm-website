@@ -81,7 +81,7 @@ export function ProductSuite() {
   const [active, setActive] = useState<SuiteKey>("security");
 
   return (
-    <section id="products" className="py-24 bg-white border-b border-line scroll-mt-20">
+    <section id="products" data-band="s2" className="py-24 bg-white border-b border-line scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl">
           <div className="text-sm font-semibold text-brand-hover">

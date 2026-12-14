@@ -223,12 +223,12 @@ function RootShell({ children }: { children: ReactNode }) {
               '(function(){var h=location.hostname;if((h==="onamsecurity.com"||h==="www.onamsecurity.com")&&(location.protocol!=="https:"||h==="onamsecurity.com"))location.replace("https://www.onamsecurity.com"+location.pathname+location.search+location.hash)})();',
           }}
         />
-        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a|b|c sets html[data-bg] for this tab,
+        {/* Background options (EXEC-TASK-43704e7ea4, design review only): ?bg=a to g sets html[data-bg] for this tab,
             ?bg=off clears it. With no option set nothing changes: every [data-bg] rule in styles.css is inert. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";if(q==="off"){s.removeItem(k);q=null}else if(q==="a"||q==="b"||q==="c"){s.setItem(k,q)}else{q=s.getItem(k)}if(q==="a"||q==="b"||q==="c")document.documentElement.setAttribute("data-bg",q)}catch(e){}})();',
+              '(function(){try{var q=new URLSearchParams(location.search).get("bg"),s=sessionStorage,k="onam-bg";var ok=/^[a-g]$/;if(q==="off"){s.removeItem(k);q=null}else if(ok.test(q||"")){s.setItem(k,q)}else{q=s.getItem(k)}if(ok.test(q||""))document.documentElement.setAttribute("data-bg",q)}catch(e){}})();',
           }}
         />
         <HeadContent />
