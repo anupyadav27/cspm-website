@@ -35,7 +35,9 @@ const SOCIALS: { label: string; href: string; icon?: LucideIcon; text?: string }
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
-const linkCls = `inline-flex min-h-8 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:min-h-6 ${FOCUS}`;
+// Hit area at least 44 px tall (WCAG 2.5.5) with no visual change: the link grows to 44 px and an
+// equal negative margin gives the space back, so rows sit where they did at 32 px (24 px on lg).
+const linkCls = `inline-flex min-h-11 -my-1.5 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:-my-2.5 ${FOCUS}`;
 const headCls = "font-mono text-xs uppercase tracking-[0.04em] text-ink";
 
 function FooterLink({ l }: { l: NavItem }) {

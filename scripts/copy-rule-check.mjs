@@ -112,7 +112,9 @@ export function fieldsOf(rawHtml) {
   for (const m of body.matchAll(/\baria-label="([^"]*)"/gi)) fields.push(["aria-label", decode(m[1])]);
   const visible = body
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<template\b[\s\S]*?<\/template>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+    .replace(/<template\b[\s\S]*?<\/template>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ")
+    // Form option lists ("More than 200") are answers a visitor picks, not claims.
+    .replace(/<select\b[\s\S]*?<\/select>/gi, " ");
   fields.push(["body", textOf(visible)]);
   return fields;
 }

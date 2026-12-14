@@ -44,6 +44,24 @@ function mustPass(t: string) {
   "6 Frameworks",
   "the 144 Onam maps to", // a cleared fact on its own, no noun beside it
   "11,968",
+  // An allowlisted phrase nearby must not clear a real count (QA round 2).
+  "More than 10,000 rules",
+  "SOC 2 reports plus 144 frameworks",
+  "Phase 2 adds 30 engines",
+  "Version 3 covers 17 languages",
+  "25 units cover seven clouds",
+  "ISO 27001 and twelve frameworks",
+  // Spelled-out numbers before counted nouns (coordinator, round 2).
+  "Posture checks across seven clouds",
+  "four agents work today",
+  "nine SaaS platforms",
+  "ten languages",
+  "thirty engines on one graph",
+  "two rule engines and five services",
+  "six layers of network analysis",
+  "eleven pillars",
+  "Supports five cloud platforms",
+  "a score from three checks of equal weight",
 ].forEach(mustFlag);
 
 // Allowed: prices, plan units, dates, durations, versions, standard names, steps, legal.
@@ -63,6 +81,11 @@ function mustPass(t: string) {
   "a 0 to 100 score from findings",
   "Seldon Core 2 service",
   "HTTP 403 on a specific service",
+  "Version 3 of the console",
+  "Everything in one place, on one graph",
+  "One finding maps to every framework it affects",
+  "$14 per unit, 25 units minimum, billed monthly",
+  "Published 1 December 2026, updated 2026-12-14",
   "Every major cloud: AWS, Azure, Google Cloud, Oracle Cloud, Alibaba Cloud, IBM Cloud and Kubernetes",
 ].forEach(mustPass);
 
@@ -83,6 +106,14 @@ const fields = new Set((checkFields("/x", fieldsOf(leaky), facts) as { field: st
 for (const f of ["title", "meta", "json-ld", "h1", "img"]) {
   if (!fields.has(f)) { failed++; console.error(`FAIL field not checked: ${f}`); }
 }
+
+// Form option lists are not claims: "More than 200" in a <select> is a visitor's answer.
+const form = `<html><head><title>Partners</title></head><body><select><option>51-200</option><option>More than 200</option></select><label>Which clouds do your clients use?</label></body></html>`;
+if (checkFields("/partners", fieldsOf(form), facts).length) { failed++; console.error("FAIL select options flagged"); }
+
+// The /trust sub-processor table passes (legal disclosure, owner decision 4).
+const trust = `<html><head><title>Trust</title></head><body><h2>Sub-processors</h2><table><tr><td>Amazon Web Services</td><td>The region agreed with each customer</td></tr></table></body></html>`;
+if (checkFields("/trust", fieldsOf(trust), facts).length) { failed++; console.error("FAIL trust sub-processor table flagged"); }
 
 // Legal text on /company/privacy is allowlisted at route level; the same text elsewhere is not.
 const legal = `<html><head><title>Privacy</title></head><body><p>We collect three categories of data.</p></body></html>`;

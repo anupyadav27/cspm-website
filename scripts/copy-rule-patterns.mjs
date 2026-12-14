@@ -60,7 +60,6 @@ export const ALLOWED_PHRASES = [
   /\bHIPAA\s+164\b/i,
   /\bRev\.?\s+\d/i,
   /\b(?:Core|Version|line)\s+\d/i,
-  /\bMore than\s+\d/i,
   // Checklist item numbers in a how-to ("[ ] 11 Custom password policy").
   /\[[ x]\]\s*\d+/i,
   /\bWeb\s*3\b/i,
@@ -113,20 +112,31 @@ export function findCounts(text, opts = {}) {
   const hits = [];
   const allow = [...ALLOWED_PHRASES, ...(opts.allow ?? [])];
   const ctx = (i, len) => text.slice(Math.max(0, i - 40), i + len + 40).replace(/\s+/g, " ").trim();
+  // An allowlist phrase only clears a hit when it covers the hit's own number: "SOC 2 controls"
+  // passes, but "SOC 2 plus 144 frameworks" still fails on the 144.
   const allowed = (i, len) => {
-    const near = text.slice(Math.max(0, i - 25), i + len + 5);
-    return allow.some((re) => re.test(near));
+    const from = Math.max(0, i - 40);
+    const near = text.slice(from, i + len + 10);
+    const at = i - from;
+    return allow.some((re) => {
+      for (const m of near.matchAll(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g"))) {
+        if (m.index <= at && at < m.index + m[0].length) return true;
+      }
+      return false;
+    });
   };
-  for (const m of text.matchAll(COUNT_RE)) {
-    if (allowed(m.index, m[0].length)) continue;
+  // When a candidate is cleared, scanning resumes right after its number, so a real count
+  // inside the same window ("25 units cover seven clouds") is still found.
+  const skip = (m) => {
+    if (allowed(m.index, m[0].length)) return true;
     // A list or step marker ("2 Check conditions", "03 Map controls") is not a count,
     // unless the noun right after it is one of the core coverage nouns.
     // Durations, scores, money and sizes are not coverage counts ("9 min", "0 to 100 score").
-    if (/\b(?:min|mins|minutes?|hours?|days?|weeks?|months?|years?|seconds?|million|billion|percent|score|hops?)\b/i.test(m[0])) continue;
+    if (/\b(?:min|mins|minutes?|hours?|days?|weeks?|months?|years?|seconds?|million|billion|percent|score|hops?)\b/i.test(m[0])) return true;
     // Zero-padded numbers (01, 02) are always markers; a one- or two-digit number followed by
     // a capitalised word that is not itself the count noun ("2 Run posture rules",
     // "11 Password policy") is a step or checklist number.
-    if (/^0\d\b/.test(m[0])) continue;
+    if (/^0\d\b/.test(m[0])) return true;
     // A capitalised singular noun after it ("2 Check every resource", "8 Platform validates")
     // is a step label too; a capitalised core plural ("7 Clouds", "6 Frameworks") is a count.
     const marker = /^(\d{1,2})\s+([A-Z][\w-]*)/.exec(m[0]);
@@ -136,9 +146,14 @@ export function findCounts(text, opts = {}) {
       const corePlural = /^(?:clouds|frameworks|engines|languages|agents|pillars|layers|rules|platforms|services|benchmarks|technologies|integrations|connectors)$/i.test(word);
       const acronym = /^[A-Z]{2,}$/.test(word) && !/^saas$/i.test(word);
       const twoDigit = marker[1].length === 2;
-      if (!isNoun && !(twoDigit && acronym)) continue; // "2 Run posture rules", "11 Password policy"
-      if (isNoun && !corePlural && !/^saas$/i.test(word)) continue; // "2 Check every resource"
+      if (!isNoun && !(twoDigit && acronym)) return true; // "2 Run posture rules", "11 Password policy"
+      if (isNoun && !corePlural && !/^saas$/i.test(word)) return true; // "2 Check every resource"
     }
+    return false;
+  };
+  const re = new RegExp(COUNT_RE.source, COUNT_RE.flags);
+  for (let m; (m = re.exec(text)); ) {
+    if (skip(m)) { re.lastIndex = m.index + (/^\S+/.exec(m[0])?.[0].length || 1); continue; }
     hits.push({ match: m[0].trim(), index: m.index, kind: "count", context: ctx(m.index, m[0].length) });
   }
   const fr = factRegex(opts.facts ?? []);
