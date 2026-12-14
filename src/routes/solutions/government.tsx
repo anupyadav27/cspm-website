@@ -105,7 +105,7 @@ const TOOL_TYPES: ToolTypeRow[] = [
   {
     type: "Asset inventory",
     feeds: "The inventory of components inside the authorization boundary",
-    onam: "Yes, for cloud resources: each connected account is discovered on every scan.",
+    onam: "Partly: cloud resources in each connected account are discovered on every scan; your team maps them into the Integrated Inventory Workbook.",
   },
   {
     type: "Cloud posture (CSPM)",
@@ -147,7 +147,7 @@ const EXTRA_FAQS: IndustryFaq[] = [
   },
   {
     q: "What is the difference between FedRAMP ConMon software and ConMon services?",
-    a: "ConMon software produces the data: scanners, an asset inventory, cloud posture checks, a POA&M tracker and a GRC workspace. ConMon services are people: advisers and managed providers who prepare the deliverables, and the independent 3PAO that performs the annual assessment. Onam is software for the cloud-configuration part; it is not a services firm.",
+    a: "ConMon software produces the data: scanners, an asset inventory, cloud posture checks, a POA&M tracker and a GRC workspace. ConMon services are people: advisers and managed providers who prepare the deliverables, and the independent 3PAO that performs the annual assessment. Onam is software for the cloud-configuration part; it does not prepare or submit ConMon deliverables.",
   },
   {
     q: "Does Onam replace our 3PAO or submit our ConMon deliverables?",
