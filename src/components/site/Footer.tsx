@@ -37,8 +37,9 @@ const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 // Hit area at least 44 px tall (WCAG 2.5.5) with no visual change: padding grows the box to 44 px and
 // an equal negative margin gives the space back. min-h counts the padding (border-box), so the
-// content minimum stays 32 px (24 px on lg) and a link that wraps keeps its height.
-const linkCls = `inline-flex min-h-11 py-1.5 -my-1.5 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:py-2.5 lg:-my-2.5 ${FOCUS}`;
+// content minimum stays 32 px (24 px on lg) and a link that wraps keeps its height. Width: pr-4 -mr-4
+// adds 16 px on the right and gives it back, so a short link ("AWS", "Blog") is at least 44 px wide.
+const linkCls = `inline-flex min-h-11 min-w-11 py-1.5 -my-1.5 pr-4 -mr-4 items-center text-sm text-body hover:text-brand hover:underline hover:decoration-1 hover:underline-offset-[3px] lg:py-2.5 lg:-my-2.5 ${FOCUS}`;
 const headCls = "font-mono text-xs uppercase tracking-[0.04em] text-ink";
 
 function FooterLink({ l }: { l: NavItem }) {
