@@ -628,7 +628,7 @@ html[data-bg="e3"] [data-band="hero"]::before { background: #0A2C42 url(/bg/e3-f
 /* The two scenes flank the headline, anchored to the viewport edges they bleed off. */
 html[data-bg="e3"] [data-band="hero"]::after {
   background: url(/bg/e3-hero-l.svg) left min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat,
-              url(/bg/e3-hero-r.svg) right min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat;
+              url(/bg/e3-hero-r.svg) right min(-20px, calc(50vw - 830px)) top 2px / 560px auto no-repeat;
 }
 html[data-bg="e3"] [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) center / cover no-repeat; }
 html[data-bg="e3"] [data-band="dark"]::before { background-color: #0A2C42; }
