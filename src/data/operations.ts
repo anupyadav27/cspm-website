@@ -569,13 +569,13 @@ export const OPS_RISK_CLASSES: {
   },
   {
     cls: "High",
-    approval: "One approver plus a dry run",
+    approval: "One approver, who sees the exact change first",
     examples: "Narrowing a production security group; changing a production IAM policy",
     color: "#B93815",
   },
   {
     cls: "Critical",
-    approval: "Two distinct approvers, one an organisation admin; dry run; change window",
+    approval: "Two distinct approvers, one an organisation admin",
     examples: "Deleting a production database; changing an organisation-level policy",
     color: "#B42318",
   },

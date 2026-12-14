@@ -7589,8 +7589,8 @@ Risk is assigned by policy from the kind of change, resource class, environment,
 |---|---|---|
 | Low | None for reads and analysis; a change such as adding a tag still waits for approval while auto-run is off (the default) | Any read or analysis; adding a tag; enabling a log |
 | Medium | One approver | Resizing a non-production instance; encrypting a new bucket |
-| High | One approver plus a dry run | Narrowing a production security group; changing a production IAM policy |
-| Critical | Two distinct approvers, one an organisation admin; dry run; change window | Deleting a production database; changing an organisation-level policy |
+| High | One approver, who sees the exact change first | Narrowing a production security group; changing a production IAM policy |
+| Critical | Two distinct approvers, one an organisation admin | Deleting a production database; changing an organisation-level policy |
 
 A change is raised one class automatically when the target is production, is on an attack path to a crown jewel, holds regulated data, has no rollback, affects more than ten resources, or falls in a change freeze. **Nothing lowers a class.** Your organisation may set a higher floor, never a lower one.
 

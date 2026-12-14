@@ -1,14 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
-import {
-  AgentMark,
-  ApprovalMark,
-  ArrowRight,
-  ClockMark,
-  FixMark,
-  type FieldMark,
-} from "@/components/site/icons";
+import { ArrowRight } from "@/components/site/icons";
 import { StatementCapture } from "@/components/site/ledger/StatementCapture";
 import { Band } from "@/components/site/ledger/Band";
 import { RuledFaq } from "@/components/site/ledger/RuledFaq";
@@ -130,21 +123,18 @@ export const Route = createFileRoute("/agentic-soc/availability")({
   component: AvailabilityPage,
 });
 
-/** Hero capture: the status at a glance, as a ruled ledger with field marks (CD review C5). No counts. */
-const SUMMARY: { mark: FieldMark; label: string; items: string }[] = [
+/** Hero capture: the status at a glance, as a ruled ledger (CD review C5; glyphs removed in round 3). No counts. */
+const SUMMARY: { label: string; items: string }[] = [
   {
-    mark: AgentMark,
     label: "Live",
     items: "Investigation with evidence, routing to the owner, Jira and ServiceNow tickets",
   },
   {
-    mark: FixMark,
     label: "Live, with your approval",
     items: "Fixes carried out after a person approves that exact change; undo of an applied fix",
   },
-  { mark: ApprovalMark, label: "Off by default", items: "Auto-run of safe fixes" },
+  { label: "Off by default", items: "Auto-run of safe fixes" },
   {
-    mark: ClockMark,
     label: "Planned",
     items: "Emergency containment and runtime response through EDR",
   },
@@ -157,12 +147,8 @@ function StatusLedger() {
         {AI_PRODUCT} · status at a glance
       </p>
       <dl>
-        {SUMMARY.map(({ mark: Mark, label, items }) => (
-          <div
-            key={label}
-            className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 border-b border-line px-5 py-4"
-          >
-            <Mark className="mt-0.5 h-5 w-5 text-brand" aria-hidden />
+        {SUMMARY.map(({ label, items }) => (
+          <div key={label} className="border-b border-line px-5 py-4">
             <div>
               <dt className="text-sm font-semibold text-ink">{label}</dt>
               <dd className="mt-0.5 text-sm text-body">{items}</dd>

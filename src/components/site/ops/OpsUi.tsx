@@ -9,6 +9,7 @@
 import type { ReactNode } from "react";
 import { OPS_STATUS, type OpsStatus } from "@/data/operations";
 import { AI_PRODUCT } from "@/data/ai-product";
+import { AgentMark } from "@/components/site/icons";
 
 export function StatusBadge({ status, className = "" }: { status: OpsStatus; className?: string }) {
   const s = OPS_STATUS[status];
@@ -60,14 +61,16 @@ export function IllustrativeFrame({
   );
 }
 
+/** An AI reply's avatar: the agent field mark (never the Onam logo, owner rule 12 Dec 2026). `label` names the agent. */
 function AgentDot({ color, label }: { color: string; label: string }) {
   return (
     <span
-      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[10px] font-semibold text-white"
+      className="grid h-6 w-6 shrink-0 place-items-center rounded-sm text-white"
       style={{ backgroundColor: color }}
+      title={label}
       aria-hidden
     >
-      {label}
+      <AgentMark className="h-4 w-4" strokeWidth={1.75} />
     </span>
   );
 }
