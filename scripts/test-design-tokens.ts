@@ -31,7 +31,7 @@ const want: Record<string, string> = {
   action: "#B5470F", "action-hover": "#9A3C0D",
   ink: "#12191A", body: "#3E4A4C", caption: "#5A6769", subtle: "#748385",
   line: "#D3DFE0", "line-strong": "#6F7E80",
-  paper: "#EFF5F5", "paper-2": "#E4EEEF", night: "#0A2B30", "night-2": "#12383E",
+  paper: "#FFFFFF", "paper-2": "#EFF5F5", night: "#0A2B30", "night-2": "#12383E",
   "on-night": "#EEF3F3", "on-night-muted": "#A9C0C2",
   critical: "#B42318", high: "#B93815", medium: "#8A5A00", low: "#4A5A6A", pass: "#17703A",
 };
@@ -40,7 +40,8 @@ for (const s of ["critical", "high", "medium", "low", "pass"]) {
   check(`status ${s} has a tint`, !!token(`${s}-tint`));
   check(`status ${s} has a dark-band variant`, !!token(`${s}-on-dark`));
 }
-check("radius is 2 px", /--radius:\s*2px\s*;/.test(css));
+check("radius follows the control role", /--radius:\s*var\(--r-ctl\)\s*;/.test(css));
+for (const r of ["r-ctl", "r-input", "r-card", "r-frame", "r-pill"]) check(`radius role --${r} declared for both presets`, (css.match(new RegExp(`--${r}:\\s*[0-9]+px`, "g")) ?? []).length >= 2);
 check("one overlay shadow token", /--shadow-overlay:\s*0 8px 24px rgba\(22,\s*25,\s*26,\s*\.12\)\s*;/.test(css));
 const scale = [12, 14, 16, 18, 22, 28, 40, 56];
 const sizes = [...css.matchAll(/--text-[a-z0-9]+:\s*([0-9.]+)px\s*;/g)].map((m) => Number(m[1]));

@@ -103,9 +103,9 @@
   --color-subtle: #748385;         /* icons and non-text marks only, 3.58:1 on tint */
   --color-line: #D3DFE0;           /* hairline rules and borders (decorative) */
   --color-line-strong: #6F7E80;    /* input and control borders, 3:1+ on tint (WCAG 1.4.11) */
-  --color-paper: #EFF5F5;          /* light section ground; ?light=a switches it to white */
-  --color-surface: #EFF5F5;        /* legacy name for paper, kept for existing markup */
-  --color-paper-2: #E4EEEF;        /* chips, zebra rows, an inset band on paper */
+  --color-paper: #FFFFFF;          /* light section ground: white (owner choice, light A, 22 Dec 2026) */
+  --color-surface: #FFFFFF;        /* legacy name for paper, kept for existing markup */
+  --color-paper-2: #EFF5F5;        /* cool tint: chips, zebra rows, an inset band on paper */
 
   /* Night bands (hero, dark sections): deep petrol. */
   --color-night: #0A2B30;
@@ -158,15 +158,16 @@
   /* H1 at 375 only (phase 2 SPEC 8.3): 34/37. */
   --text-h1-sm: 34px; --text-h1-sm--line-height: 37px;
 
-  /* One radius. Status tags are square-cornered too. */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
-  --radius-4xl: 2px;
+  /* Rounded corners by role (owner preference, 22 Dec 2026). The values come from the review switch below;
+     buttons, inputs, badges and images are set by role at the end of this file. */
+  --radius-xs: var(--r-card);
+  --radius-sm: var(--r-card);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-card);
+  --radius-xl: var(--r-card);
+  --radius-2xl: var(--r-frame);
+  --radius-3xl: var(--r-frame);
+  --radius-4xl: var(--r-frame);
 
   /* Rules, not shadows. One overlay shadow for menus and dialogs; card shadows render nothing. */
   --shadow-overlay: 0 8px 24px rgba(22, 25, 26, .12);
@@ -212,16 +213,18 @@
   --color-ring: var(--ring);
 }
 
-/* Owner review switch (?light=a | ?light=b, default b; set on <html data-light> by __root.tsx).
-   a: white light sections with the cool tint as the inset colour; b: cool tint sections. */
-html[data-light="a"] {
-  --color-paper: #FFFFFF;
-  --color-surface: #FFFFFF;
-  --color-paper-2: #EFF5F5;
+/* Owner review switch for corner radius (?radius=1 "Soft" | ?radius=2 "Round", default 1; set on <html data-radius>
+   by __root.tsx). Roles: --r-ctl buttons, --r-input inputs and selects, --r-card cards and panels,
+   --r-frame large frames and images, --r-pill badges and chips. */
+:root, html[data-radius="1"] {
+  --r-ctl: 10px; --r-input: 10px; --r-card: 14px; --r-frame: 18px; --r-pill: 9999px;
+}
+html[data-radius="2"] {
+  --r-ctl: 9999px; --r-input: 12px; --r-card: 20px; --r-frame: 24px; --r-pill: 9999px;
 }
 
 :root {
-  --radius: 2px;
+  --radius: var(--r-ctl);
   --background: var(--color-paper);
   --foreground: var(--color-ink);
   --card: var(--color-white);
@@ -454,9 +457,8 @@ html :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-b
   --color-night: #0A2B30; --color-night-2: #12383E; --color-night-line: #234B51;
   --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #7CC7C4; --soc-accent: #9FDCD8;
 }
-/* The tinted sections alternate against the page ground: white on preset b, the cool tint on preset a. */
-html [data-band="s1"], html [data-band="s2"] { background-color: #FFFFFF; }
-html[data-light="a"] [data-band="s1"], html[data-light="a"] [data-band="s2"] { background-color: #EFF5F5; }
+/* The s1 and s2 sections alternate the cool tint against the white page ground. */
+html [data-band="s1"], html [data-band="s2"] { background-color: #EFF5F5; }
 html [data-band="footer"] { --color-paper: #E4EEEF; border-top: 6px solid #0B5C63; }
 
 /* Scenes. */
@@ -510,3 +512,19 @@ html [data-band="footer"][data-bg-in]::before {
   html [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
   html [data-band="footer"][data-bg-in]::before { width: 100%; right: 0; bottom: 96px; height: 280px; opacity: .45; }
 }
+
+/* =====================================================================================================
+   Corner radius by role (owner preference, 22 Dec 2026). Unlayered, so it wins over the utility that
+   happens to be on the element; side-only and fully round corners are left as written.
+   ===================================================================================================== */
+.rounded { border-radius: var(--r-card); }
+:is(a, button, [role="button"], [role="tab"])[class*="rounded"]:is([class*="inline-flex"], [class*="justify-center"]):not([class*="rounded-full"], [class*="rounded-t"], [class*="rounded-b"], [class*="rounded-l"], [class*="rounded-r"], [class*="rounded-none"]) {
+  border-radius: var(--r-ctl);
+}
+:is(input:not([type="checkbox"], [type="radio"]), select, textarea, [role="combobox"])[class*="rounded"]:not([class*="rounded-full"], [class*="rounded-none"]) {
+  border-radius: var(--r-input);
+}
+span[class*="rounded"][class*="px-"]:is([class*="text-xs"], [class*="text-[9"], [class*="text-[10"], [class*="text-[11"], [class*="text-[12"], [class*="type-label"]):not([class*="rounded-t"], [class*="rounded-b"], [class*="rounded-l"], [class*="rounded-r"], [class*="rounded-none"]) {
+  border-radius: var(--r-pill);
+}
+img[class*="rounded"]:not([class*="rounded-full"]), video[class*="rounded"], iframe[class*="rounded"] { border-radius: var(--r-frame); }

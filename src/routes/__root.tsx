@@ -214,12 +214,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Colour set 6 review switch: ?light=a (white light sections) or ?light=b (cool tint, default),
-            kept for the browser session. Sets <html data-light>; styles.css maps it. */}
+        {/* Corner-radius review switch: ?radius=1 ("Soft", default) or ?radius=2 ("Round"), kept for the browser
+            session. Sets <html data-radius>; styles.css maps it. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var q=new URLSearchParams(location.search).get("light");if(q==="a"||q==="b")sessionStorage.setItem("onam-light",q);var v=sessionStorage.getItem("onam-light")||"b";document.documentElement.setAttribute("data-light",v)}catch(e){document.documentElement.setAttribute("data-light","b")}})();',
+              '(function(){var v="1";try{var q=new URLSearchParams(location.search).get("radius");if(q==="1"||q==="2")sessionStorage.setItem("onam-radius",q);v=sessionStorage.getItem("onam-radius")||"1"}catch(e){}document.documentElement.setAttribute("data-radius",v)})();',
           }}
         />
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https
