@@ -95,7 +95,7 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
           type="button"
           onClick={() => setActive((a) => Math.min(n - 1, a + 1))}
           disabled={active === n - 1}
-          className="rounded-lg bg-brand px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg bg-action px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
           Next →
         </button>

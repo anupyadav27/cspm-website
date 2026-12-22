@@ -92,7 +92,7 @@ export function ResourceSignup() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex justify-center items-center rounded-sm px-4 py-2.5 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+          className="inline-flex justify-center items-center rounded-sm px-4 py-2.5 text-sm font-semibold bg-action text-white hover:bg-action-hover transition disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
         >
           {state === "sending" ? "Adding…" : "Keep me posted"}
         </button>

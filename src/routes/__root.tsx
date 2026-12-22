@@ -86,7 +86,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+            className="inline-flex items-center justify-center rounded-sm bg-action px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-action-hover"
           >
             Go home
           </Link>
@@ -117,7 +117,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-sm bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+            className="inline-flex items-center justify-center rounded-sm bg-action px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-action-hover"
           >
             Try again
           </button>
@@ -212,8 +212,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Colour set 6 review switch: ?light=a (white light sections) or ?light=b (cool tint, default),
+            kept for the browser session. Sets <html data-light>; styles.css maps it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var q=new URLSearchParams(location.search).get("light");if(q==="a"||q==="b")sessionStorage.setItem("onam-light",q);var v=sessionStorage.getItem("onam-light")||"b";document.documentElement.setAttribute("data-light",v)}catch(e){document.documentElement.setAttribute("data-light","b")}})();',
+          }}
+        />
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https
             to issue a 301 — redirect client-side, scoped to our hostnames only so the
             platform app on the raw ELB hostname is unaffected. */}

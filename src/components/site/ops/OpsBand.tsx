@@ -31,7 +31,7 @@ export function OpsBand() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/agentic-soc"
-              className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition hover:bg-action-hover"
             >
               Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
             </Link>

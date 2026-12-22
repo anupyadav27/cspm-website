@@ -60,9 +60,9 @@ export const OPS_STATUS: Record<
   roadmap: {
     label: "Planned",
     meaning: "Designed, not offered yet. No date is promised.",
-    fg: "#45494C",
-    bg: "#EEEBE4",
-    border: "#D9D5CC",
+    fg: "#3E4A4C",
+    bg: "#E4EEEF",
+    border: "#D3DFE0",
   },
 };
 

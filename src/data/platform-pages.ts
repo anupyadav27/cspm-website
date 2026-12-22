@@ -17,8 +17,8 @@ const csmAmber = "#8A5A00";
 const csmGreen = "#17703A";
 const violet400 = "#7CC7C4";
 const blue400 = "#7CC7C4";
-const slate300 = "#D9D5CC";
-const slate400 = "#63676A";
+const slate300 = "#D3DFE0";
+const slate400 = "#5A6769";
 const pink400 = "#7CC7C4";
 const emerald400 = "#7FD09B";
 

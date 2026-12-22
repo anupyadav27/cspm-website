@@ -24,7 +24,7 @@ export function NextQuestions({ title, cards, renderInline }: { title?: string; 
             <a
               href={c.href}
               className={`group flex h-full min-h-11 items-start justify-between gap-4 rounded-xl p-4 ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                c.cta ? "bg-brand ring-brand hover:bg-brand-hover" : "bg-night-2 ring-white/10 hover:ring-brand"
+                c.cta ? "bg-action ring-action hover:bg-action-hover" : "bg-night-2 ring-white/10 hover:ring-brand"
               }`}
             >
               <span>

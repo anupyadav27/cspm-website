@@ -408,7 +408,7 @@ function ConsoleSidebar({ active }: { active: string }) {
         <span className="font-display font-semibold text-[15px] tracking-tight leading-none" style={{ color: "#084A50" }}>
           Onam
         </span>
-        <span className="font-display font-semibold uppercase text-[7px] leading-none mt-[3px]" style={{ color: "#16191A", letterSpacing: "0.22em" }}>
+        <span className="font-display font-semibold uppercase text-[7px] leading-none mt-[3px]" style={{ color: "#12191A", letterSpacing: "0.22em" }}>
           Security
         </span>
       </div>
@@ -556,8 +556,8 @@ const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
 const KPIS = [
   { label: "Risk Score", value: 68, suffix: "", color: "#8A5A00", sub: "▲ +4 this week", subColor: "#8A5A00" },
   { label: "Critical Findings", value: 12, suffix: "", color: "#B42318", sub: "▲ 3 new today", subColor: "#B42318" },
-  { label: "Cloud Assets", value: 12481, suffix: "", color: "#16191A", sub: "▲ 231 discovered", subColor: "#17703A" },
-  { label: "Compliance Score", value: 74, suffix: "%", color: "#17703A", sub: "CIS · NIST · SOC 2", subColor: "#63676A" },
+  { label: "Cloud Assets", value: 12481, suffix: "", color: "#12191A", sub: "▲ 231 discovered", subColor: "#17703A" },
+  { label: "Compliance Score", value: 74, suffix: "%", color: "#17703A", sub: "CIS · NIST · SOC 2", subColor: "#5A6769" },
 ];
 
 const ENGINES = ["IAM", "Network", "Compliance", "Threats", "Risk", "Encryption", "Container", "Data Sec", "Vuln"];
@@ -567,7 +567,7 @@ const SEVERITY_BARS = [
   { label: "High", n: "89", color: "#8A5A00", w: 12 },
   { label: "Medium", n: "234", color: "#8A5A00", w: 24 },
   { label: "Low", n: "512", color: "#084A50", w: 52 },
-  { label: "Info", n: "1,204", color: "#63676A", w: 100 },
+  { label: "Info", n: "1,204", color: "#5A6769", w: 100 },
 ];
 
 const TOP_FINDINGS = [
@@ -957,7 +957,7 @@ function AttackPathAnimation({ duration }: { duration: number }) {
         <svg className="absolute inset-0 w-full h-full opacity-[.35]" aria-hidden>
           <defs>
             <pattern id="dpg2" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="1" fill="#D9D5CC" />
+              <circle cx="1" cy="1" r="1" fill="#D3DFE0" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#dpg2)" />
@@ -1013,10 +1013,10 @@ function AttackPathAnimation({ duration }: { duration: number }) {
               <text x={n.x + NODE_W / 2} y={CY - 9} textAnchor="middle" fontSize="7.5" fontWeight="700" fill={n.color} fontFamily="Inter, sans-serif" letterSpacing="0.06em">
                 {n.label}
               </text>
-              <text x={n.x + NODE_W / 2} y={CY + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#16191A" fontFamily="Inter, sans-serif">
+              <text x={n.x + NODE_W / 2} y={CY + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#12191A" fontFamily="Inter, sans-serif">
                 {n.name}
               </text>
-              <text x={n.x + NODE_W / 2} y={CY + 17} textAnchor="middle" fontSize="7.5" fill={n.crown ? "#B42318" : "#63676A"} fontWeight={n.crown ? 700 : 400} fontFamily="Inter, sans-serif">
+              <text x={n.x + NODE_W / 2} y={CY + 17} textAnchor="middle" fontSize="7.5" fill={n.crown ? "#B42318" : "#5A6769"} fontWeight={n.crown ? 700 : 400} fontFamily="Inter, sans-serif">
                 {n.sub}
               </text>
               {/* severity underline */}
@@ -1252,7 +1252,7 @@ function KpiScreen({ config, duration }: { config: KpiScreenConfig; duration: nu
 const ASSETS_CONFIG: KpiScreenConfig = {
   kpis: [
     { value: "12,481", label: "Total Assets", color: "#084A50" },
-    { value: "3", label: "Clouds Connected", color: "#16191A" },
+    { value: "3", label: "Clouds Connected", color: "#12191A" },
     { value: "231", label: "New (7 days)", color: "#17703A" },
     { value: "3", label: "Crown Jewels", color: "#B42318" },
   ],
@@ -1298,7 +1298,7 @@ const CIEM_CONFIG: KpiScreenConfig = {
 const CWPP_CONFIG: KpiScreenConfig = {
   kpis: [
     { value: "3", label: "EKS Clusters", color: "#084A50" },
-    { value: "24", label: "Nodes", color: "#16191A" },
+    { value: "24", label: "Nodes", color: "#12191A" },
     { value: "3", label: "Critical CVEs", color: "#B42318" },
     { value: "12", label: "RBAC Violations", color: "#8A5A00" },
   ],
@@ -1321,7 +1321,7 @@ const CDR_CONFIG: KpiScreenConfig = {
   kpis: [
     { value: "2.3M", label: "Events / Hour", color: "#084A50" },
     { value: "4", label: "Active Alerts", color: "#B42318" },
-    { value: "847", label: "CloudTrail Events", color: "#16191A" },
+    { value: "847", label: "CloudTrail Events", color: "#12191A" },
     { value: "12", label: "Blocked IPs", color: "#8A5A00" },
   ],
   columns: ["Time", "Alert", "MITRE Technique", "Resource", "Severity", "Status"],
@@ -1342,7 +1342,7 @@ const CDR_CONFIG: KpiScreenConfig = {
 const NETWORK_CONFIG: KpiScreenConfig = {
   kpis: [
     { value: "5", label: "VPCs", color: "#084A50" },
-    { value: "47", label: "Security Groups", color: "#16191A" },
+    { value: "47", label: "Security Groups", color: "#12191A" },
     { value: "7", label: "Internet-Exposed", color: "#B42318" },
     { value: "23", label: "Open Ports", color: "#8A5A00" },
   ],

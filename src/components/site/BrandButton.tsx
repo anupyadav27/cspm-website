@@ -20,7 +20,7 @@ export function BrandButton({ to, href, search, children, variant = "primary", s
   const sizes = { md: "px-4 py-2.5 text-sm", lg: "px-5 py-3 text-base" };
   const variants = {
     primary:
-      "bg-brand text-white  hover:bg-brand-hover",
+      "bg-action text-white  hover:bg-action-hover",
     secondary:
       "bg-white text-ink border border-line hover:bg-paper-2 hover:border-line-strong",
     ghost: "text-body hover:text-brand",

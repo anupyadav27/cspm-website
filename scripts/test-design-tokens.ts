@@ -26,11 +26,13 @@ const token = (name: string) => {
   return m ? m[1].toUpperCase() : undefined;
 };
 const want: Record<string, string> = {
+  // Colour set 6, "Deep Petrol + Burnt Orange" (owner review preview, 22 Dec 2026).
   brand: "#0B5C63", "brand-hover": "#084A50", "brand-on-dark": "#7CC7C4", "brand-tint": "#E3EFEE",
-  ink: "#16191A", body: "#45494C", caption: "#63676A", subtle: "#85898A",
-  line: "#D9D5CC", "line-strong": "#8C887F",
-  paper: "#F6F4EF", "paper-2": "#EEEBE4", night: "#121516", "night-2": "#1C2022",
-  "on-night": "#EDEBE6", "on-night-muted": "#A7ADAE",
+  action: "#B5470F", "action-hover": "#9A3C0D",
+  ink: "#12191A", body: "#3E4A4C", caption: "#5A6769", subtle: "#748385",
+  line: "#D3DFE0", "line-strong": "#6F7E80",
+  paper: "#EFF5F5", "paper-2": "#E4EEEF", night: "#0A2B30", "night-2": "#12383E",
+  "on-night": "#EEF3F3", "on-night-muted": "#A9C0C2",
   critical: "#B42318", high: "#B93815", medium: "#8A5A00", low: "#4A5A6A", pass: "#17703A",
 };
 for (const [k, v] of Object.entries(want)) check(`token --color-${k}`, token(k) === v, `got ${token(k)}, want ${v}`);
@@ -69,7 +71,7 @@ for (const s of ["critical", "high", "medium", "low", "pass"]) {
   const r = ratio(t(s), t(`${s}-tint`)); check(`contrast ${s} on ${s}-tint`, r >= 4.5, r.toFixed(2));
 }
 for (const x of ["ink", "body", "brand", "caption"]) { const r = ratio(t(x), t("brand-tint")); check(`contrast ${x} on brand-tint`, r >= 4.5, r.toFixed(2)); }
-for (const g of ["brand", "brand-hover", "critical"]) { const r = ratio("#FFFFFF", t(g)); check(`contrast white on ${g}`, r >= 4.5, r.toFixed(2)); }
+for (const g of ["brand", "brand-hover", "action", "action-hover", "critical"]) { const r = ratio("#FFFFFF", t(g)); check(`contrast white on ${g}`, r >= 4.5, r.toFixed(2)); }
 const darkText = ["on-night", "on-night-muted", "brand-on-dark", "critical-on-dark", "high-on-dark", "medium-on-dark", "low-on-dark", "pass-on-dark"];
 for (const g of ["night", "night-2"]) for (const x of darkText) {
   const r = ratio(t(x), t(g)); check(`contrast ${x} on ${g}`, r >= 4.5, r.toFixed(2));

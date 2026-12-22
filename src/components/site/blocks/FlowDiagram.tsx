@@ -105,9 +105,9 @@ function pairs(a: Box[], b: Box[]): [Box, Box][] {
 }
 
 function tone(stage: number, last: number) {
-  if (stage === last) return { fill: "#16191A", stroke: "#16191A", label: "#FFFFFF", sub: "#D9D5CC", badge: "#084A50", badgeText: "#FFFFFF" };
-  if (stage === 0) return { fill: "#FFFFFF", stroke: "#D9D5CC", label: "#084A50", sub: "#63676A", badge: "#D9D5CC", badgeText: "#16191A" };
-  return { fill: "#E3EFEE", stroke: "#7CC7C4", label: "#084A50", sub: "#45494C", badge: "#084A50", badgeText: "#FFFFFF" };
+  if (stage === last) return { fill: "#12191A", stroke: "#12191A", label: "#FFFFFF", sub: "#D3DFE0", badge: "#084A50", badgeText: "#FFFFFF" };
+  if (stage === 0) return { fill: "#FFFFFF", stroke: "#D3DFE0", label: "#084A50", sub: "#5A6769", badge: "#D3DFE0", badgeText: "#12191A" };
+  return { fill: "#E3EFEE", stroke: "#7CC7C4", label: "#084A50", sub: "#3E4A4C", badge: "#084A50", badgeText: "#FFFFFF" };
 }
 
 function Svg({ spec, layout, uid, className }: { spec: FlowSpec; layout: ReturnType<typeof layoutHorizontal>; uid: string; className: string }) {
@@ -118,13 +118,13 @@ function Svg({ spec, layout, uid, className }: { spec: FlowSpec; layout: ReturnT
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={spec.title} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#63676A" />
+          <path d="M0,0 L10,5 L0,10 z" fill="#5A6769" />
         </marker>
       </defs>
-      <rect width={W} height={H} rx="12" fill="#EEEBE4" />
+      <rect width={W} height={H} rx="12" fill="#E4EEEF" />
       {links.map((d, i) => (
         <g key={i}>
-          <path d={d} fill="none" stroke="#D9D5CC" strokeWidth="2" markerEnd={`url(#${arrow})`} />
+          <path d={d} fill="none" stroke="#D3DFE0" strokeWidth="2" markerEnd={`url(#${arrow})`} />
           <path d={d} fill="none" stroke="#084A50" strokeWidth="2.25" strokeLinecap="round" className="onam-flow-dash" style={{ animationDelay: `${(i % 5) * -0.35}s` }} />
         </g>
       ))}

@@ -83,7 +83,7 @@ const RETURN_AFTER_MS = 150;
 const WHATSAPP = "919871585677";
 const SALES = "sales@onamsecurity.com";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const NAVY = "#16191A";
+const NAVY = "#12191A";
 
 type Topic = { key: string; title: string; detail: string; icon: typeof Receipt };
 const TOPICS: Topic[] = [
@@ -323,7 +323,7 @@ export function TalkToUs() {
                   to="/start-free"
                   search={{ from: pathname } as never}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center gap-3 rounded-lg bg-brand px-4 py-3.5 text-white hover:bg-brand-hover"
+                  className="group flex items-center gap-3 rounded-lg bg-action px-4 py-3.5 text-white hover:bg-action-hover"
                 >
                   <Rocket className="h-5 w-5 shrink-0" />
                   <span className="flex-1">

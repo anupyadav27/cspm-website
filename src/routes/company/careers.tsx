@@ -67,7 +67,7 @@ function CareersPage() {
                 </div>
                 <a
                   href={`mailto:hello@onamsecurity.com?subject=Application%3A%20${encodeURIComponent(r.title)}`}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-semibold bg-action text-white hover:bg-action-hover transition"
                 >
                   Apply <ArrowRight className="w-4 h-4" />
                 </a>
@@ -90,7 +90,7 @@ function CareersPage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="/careers/Onam-Engineering-Briefing.pdf"
-                 className="inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition">
+                 className="inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold bg-action text-white hover:bg-action-hover transition">
                 Engineering briefing (PDF)
               </a>
               <a href="/careers/Onam-Engineering-Briefing.html"

@@ -225,7 +225,7 @@ function PanelActions({ p, className }: { p: SuiteProduct; className?: string })
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
       <Link
         to={p.href}
-        className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
+        className="inline-flex items-center gap-2 rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition hover:bg-action-hover"
       >
         Explore {p.name} <ArrowRight className="h-4 w-4" />
       </Link>
@@ -375,7 +375,7 @@ export function OnamAiSpotlight() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/agentic-soc"
-                className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 text-base font-semibold text-white transition hover:bg-brand-hover"
+                className="inline-flex items-center gap-2 rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition hover:bg-action-hover"
               >
                 Meet {AI_PRODUCT} <ArrowRight className="h-4 w-4" />
               </Link>

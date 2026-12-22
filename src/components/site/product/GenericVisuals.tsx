@@ -54,7 +54,7 @@ export type VisualSpec =
   | { kind: "diff"; file: string; lines: { op: "-" | "+" | " "; text: string }[]; badge: string }
   | { kind: "chat"; question: string; answer: string };
 
-const INK = "#16191A";
+const INK = "#12191A";
 const TONE = {
   normal: { stroke: INK, fill: "#FFFFFF", dot: "#084A50", text: INK },
   warn: { stroke: "#8A5A00", fill: "#F7EEDB", dot: "#8A5A00", text: "#8A5A00" },
@@ -80,7 +80,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#63676A"
+              stroke="#5A6769"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -103,7 +103,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               textAnchor="middle"
               fontSize="13"
               fontWeight="600"
-              fill="#45494C"
+              fill="#3E4A4C"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -255,7 +255,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
               y1="110"
               x2={SAT[k].x}
               y2={SAT[k].y}
-              stroke="#63676A"
+              stroke="#5A6769"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"

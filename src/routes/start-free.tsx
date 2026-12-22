@@ -87,7 +87,7 @@ function StartFreePage() {
             </p>
             <a
               href="#signup"
-              className="order-2 mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-sm font-semibold text-white sm:order-none lg:hidden"
+              className="order-2 mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-action px-5 text-sm font-semibold text-white hover:bg-action-hover sm:order-none lg:hidden"
             >
               Start free <ArrowDown className="h-4 w-4" aria-hidden />
             </a>
@@ -321,7 +321,7 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={sending}
-            className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-action text-white hover:bg-action-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {sending ? "Sending…" : "Start free"}
           </button>

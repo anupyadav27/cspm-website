@@ -617,15 +617,15 @@ function useFixClock(still: boolean) {
 function Developer({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 112" className={`dev-bob ${className}`} aria-hidden>
-      <path d="M2 112 C4 84 24 70 60 70 C96 70 116 84 118 112 Z" fill="#16191A" />
-      <path d="M44 72 C50 80 70 80 76 72" fill="none" stroke="#16191A" strokeWidth="3" />
+      <path d="M2 112 C4 84 24 70 60 70 C96 70 116 84 118 112 Z" fill="#12191A" />
+      <path d="M44 72 C50 80 70 80 76 72" fill="none" stroke="#12191A" strokeWidth="3" />
       <rect x="52" y="56" width="16" height="14" rx="3" fill="#8A5A00" />
       <ellipse cx="36.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
       <ellipse cx="83.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
-      <circle cx="60" cy="36" r="24" fill="#16191A" />
-      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#63676A" strokeWidth="4" />
-      <rect x="29" y="34" width="8" height="14" rx="3" fill="#45494C" />
-      <rect x="83" y="34" width="8" height="14" rx="3" fill="#45494C" />
+      <circle cx="60" cy="36" r="24" fill="#12191A" />
+      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#5A6769" strokeWidth="4" />
+      <rect x="29" y="34" width="8" height="14" rx="3" fill="#3E4A4C" />
+      <rect x="83" y="34" width="8" height="14" rx="3" fill="#3E4A4C" />
     </svg>
   );
 }

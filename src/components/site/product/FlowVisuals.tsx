@@ -7,7 +7,7 @@ import { useReducedMotion } from "./DataFlow";
  * the idea, not data: no counts, no real resource names. Animations: cf-* in src/styles.css.
  */
 
-const INK = "#16191A";
+const INK = "#12191A";
 
 type Node = {
   x: number;
@@ -72,7 +72,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#63676A"
+              stroke="#5A6769"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -97,7 +97,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               textAnchor={e.anchor ?? "middle"}
               fontSize="13"
               fontWeight="600"
-              fill="#45494C"
+              fill="#3E4A4C"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -257,7 +257,7 @@ export function DataStoreRisk() {
               y1="110"
               x2={s.x}
               y2={s.y}
-              stroke="#63676A"
+              stroke="#5A6769"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"

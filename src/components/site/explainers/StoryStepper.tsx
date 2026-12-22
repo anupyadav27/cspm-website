@@ -16,8 +16,8 @@ import { ArrowLeft, ArrowRight } from "@/components/site/icons";
 
 export type Beat = { title: string; frame: string; caption: ReactNode; alt: string };
 
-const INK = "#16191A";
-const LINE = "#D9D5CC";
+const INK = "#12191A";
+const LINE = "#D3DFE0";
 const RED = "#B42318";
 const GREEN = "#17703A";
 const BLUE = "#084A50";
@@ -70,7 +70,7 @@ const FRAMES: Record<string, ReactNode> = {
         <text x="60" y="22" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8A5A00">testing,</text>
         <text x="60" y="40" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8A5A00">back Monday</text>
       </g>
-      <text x="240" y="276" textAnchor="middle" fontSize="13" fill="#45494C">A spare GPU node in the ml namespace</text>
+      <text x="240" y="276" textAnchor="middle" fontSize="13" fill="#3E4A4C">A spare GPU node in the ml namespace</text>
     </>
   ),
   loophole: (
@@ -86,16 +86,16 @@ const FRAMES: Record<string, ReactNode> = {
   stamp: (
     <>
       <rect x="40" y="40" width="400" height="190" rx="14" fill="#fff" stroke={LINE} strokeWidth="2" />
-      <text x="62" y="70" fontSize="13" fontWeight="700" fill="#63676A">AI INVENTORY</text>
+      <text x="62" y="70" fontSize="13" fontWeight="700" fill="#5A6769">AI INVENTORY</text>
       {[
         ["support-assistant", "Bedrock agent"],
         ["chat-prod", "Azure OpenAI"],
         ["llm-gpu", "Ollama · Kubernetes"],
       ].map(([n, t], i) => (
         <g key={n} transform={`translate(62 ${88 + i * 42})`}>
-          <rect width="356" height="34" rx="8" fill={i === 2 ? "#FBECE9" : "#EEEBE4"} stroke={i === 2 ? RED : "none"} strokeWidth="2" />
+          <rect width="356" height="34" rx="8" fill={i === 2 ? "#FBECE9" : "#E4EEEF"} stroke={i === 2 ? RED : "none"} strokeWidth="2" />
           <text x="12" y="22" fontSize="13" fontWeight="600" fill={INK} fontFamily="JetBrains Mono, monospace">{n}</text>
-          <text x="190" y="22" fontSize="13" fill="#45494C">{t}</text>
+          <text x="190" y="22" fontSize="13" fill="#3E4A4C">{t}</text>
         </g>
       ))}
       <g transform="translate(270 196) rotate(-6)">
@@ -114,8 +114,8 @@ const FRAMES: Record<string, ReactNode> = {
       <g transform="translate(350 60) rotate(18)">
         <Loophole x={0} y={0} s={0.8} />
       </g>
-      <text x="395" y="150" textAnchor="middle" fontSize="13" fontWeight="700" fill="#63676A">bounced</text>
-      <text x="240" y="262" textAnchor="middle" fontSize="13" fill="#45494C">Still in the inventory. No longer open.</text>
+      <text x="395" y="150" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5A6769">bounced</text>
+      <text x="240" y="262" textAnchor="middle" fontSize="13" fill="#3E4A4C">Still in the inventory. No longer open.</text>
     </>
   ),
 };
@@ -126,7 +126,7 @@ function Frame({ frame, alt }: { frame: string; alt: string }) {
   }
   return (
     <svg viewBox="0 0 480 300" role="img" aria-label={alt} className="h-full w-full">
-      <rect width="480" height="300" rx="16" fill="#EEEBE4" />
+      <rect width="480" height="300" rx="16" fill="#E4EEEF" />
       {FRAMES[frame] ?? null}
     </svg>
   );
@@ -194,7 +194,7 @@ export function StoryStepper({ title, beats, end }: { title?: string; beats: Bea
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back
           </button>
           {last && end ? (
-            <a href={end.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover">
+            <a href={end.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover">
               {end.label} <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
           ) : (
@@ -202,7 +202,7 @@ export function StoryStepper({ title, beats, end }: { title?: string; beats: Bea
               type="button"
               onClick={() => setI((v) => Math.min(n - 1, v + 1))}
               disabled={last}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-40"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover disabled:opacity-40"
             >
               Next <ArrowRight className="h-4 w-4" aria-hidden />
             </button>

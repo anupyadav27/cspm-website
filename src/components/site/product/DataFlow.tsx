@@ -231,7 +231,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "#EEEBE4",
+            "#E4EEEF",
         }}
       />
       <figcaption className="sr-only">{spec.caption}</figcaption>

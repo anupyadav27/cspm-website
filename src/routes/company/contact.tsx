@@ -204,7 +204,7 @@ function ContactPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full inline-flex justify-center items-center rounded-sm px-4 py-3 text-sm font-semibold bg-action text-white hover:bg-action-hover transition disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {sending ? "Sending…" : "Send message"}
                 </button>

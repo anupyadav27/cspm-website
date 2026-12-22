@@ -86,29 +86,33 @@
   --color-white: #FFFFFF;
   --color-black: #000000;
 
-  /* Brand: Onam teal. The only brand colour. Action, links, the one highlighted phrase. */
-  --color-brand: #0B5C63;          /* 7.01:1 on paper, 7.71:1 on white, white on it 7.71:1 */
+  /* Colour set 6, "Deep Petrol + Burnt Orange" (owner review preview, 22 Dec 2026).
+     Brand: Onam teal for links, brand marks and small accents. Burnt orange is the action colour:
+     primary buttons only, white label. */
+  --color-brand: #0B5C63;          /* 6.99:1 on tint, 7.71:1 on white, white on it 7.71:1 */
   --color-brand-hover: #084A50;    /* hover and pressed */
-  --color-brand-on-dark: #7CC7C4;  /* brand on night, 9.46:1 */
+  --color-brand-on-dark: #7CC7C4;  /* brand on night, 7.72:1 */
   --color-brand-tint: #E3EFEE;     /* selected row, focus wash; never a card fill */
+  --color-action: #B5470F;         /* primary buttons only; white on it 5.42:1 */
+  --color-action-hover: #9A3C0D;   /* hover and pressed; white on it 6.94:1 */
 
-  /* Neutrals (warm). */
-  --color-ink: #16191A;            /* headings, primary text, 16.08:1 on paper */
-  --color-body: #45494C;           /* body text, 8.27:1 on paper */
-  --color-caption: #63676A;        /* captions and meta, 5.19:1 on paper */
-  --color-subtle: #85898A;         /* icons and non-text marks only, 3.21:1 on paper */
-  --color-line: #D9D5CC;           /* hairline rules and borders (decorative) */
-  --color-line-strong: #8C887F;    /* input and control borders, 3.21:1 on paper (WCAG 1.4.11) */
-  --color-paper: #F6F4EF;          /* default page ground */
-  --color-surface: #F6F4EF;        /* legacy name for paper, kept for existing markup */
-  --color-paper-2: #EEEBE4;        /* chips, zebra rows, an inset band on paper */
+  /* Neutrals (cool). No warm paper anywhere. */
+  --color-ink: #12191A;            /* headings, primary text, 16.15:1 on tint */
+  --color-body: #3E4A4C;           /* body text, 8.32:1 on tint */
+  --color-caption: #5A6769;        /* captions and meta, 5.3:1 on tint */
+  --color-subtle: #748385;         /* icons and non-text marks only, 3.58:1 on tint */
+  --color-line: #D3DFE0;           /* hairline rules and borders (decorative) */
+  --color-line-strong: #6F7E80;    /* input and control borders, 3:1+ on tint (WCAG 1.4.11) */
+  --color-paper: #EFF5F5;          /* light section ground; ?light=a switches it to white */
+  --color-surface: #EFF5F5;        /* legacy name for paper, kept for existing markup */
+  --color-paper-2: #E4EEEF;        /* chips, zebra rows, an inset band on paper */
 
-  /* Night bands (hero, dark sections). */
-  --color-night: #121516;
-  --color-night-2: #1C2022;        /* raised surface on night */
-  --color-night-line: #2F3537;     /* rules on night (decorative) */
-  --color-on-night: #EDEBE6;       /* text on night, 15.40:1 */
-  --color-on-night-muted: #A7ADAE; /* secondary text on night, 8.07:1 */
+  /* Night bands (hero, dark sections): deep petrol. */
+  --color-night: #0A2B30;
+  --color-night-2: #12383E;        /* raised surface on night */
+  --color-night-line: #234B51;     /* rules on night (decorative) */
+  --color-on-night: #EEF3F3;       /* text on night, 13.38:1 */
+  --color-on-night-muted: #A9C0C2; /* secondary text on night, 7.85:1 */
 
   /* Status set. Colour is never the only signal: every status carries a word and a glyph
      (StatusMark.tsx): critical = filled diamond, high = filled triangle, medium = half circle,
@@ -206,6 +210,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+/* Owner review switch (?light=a | ?light=b, default b; set on <html data-light> by __root.tsx).
+   a: white light sections with the cool tint as the inset colour; b: cool tint sections. */
+html[data-light="a"] {
+  --color-paper: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-paper-2: #EFF5F5;
 }
 
 :root {
@@ -341,7 +353,7 @@
 @keyframes wyg-sort { 0% { opacity: 0; transform: translateY(var(--from)) translateX(-12px); } 35% { opacity: 1; transform: translateY(var(--from)); } 100% { opacity: 1; transform: none; } }
 .wyg-pop { animation-name: wyg-pop, wyg-lit; animation-timing-function: cubic-bezier(.3,1.4,.5,1), ease; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
 @keyframes wyg-pop { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes wyg-lit { 0%, 14% { background: #0B5C63; color: #FFFFFF; } 24%, 100% { background: #FFFFFF; color: #16191A; } }
+@keyframes wyg-lit { 0%, 14% { background: #0B5C63; color: #FFFFFF; } 24%, 100% { background: #FFFFFF; color: #12191A; } }
 .wyg-ping { animation: wyg-ping 2.4s ease-out infinite; }
 @keyframes wyg-ping { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
 .wyg-ring { animation: wyg-ring 2.4s ease-out infinite; }
@@ -439,28 +451,29 @@ html [data-product-surface] > div {
 
 /* Colour fields: teal and ocean on the dark bands, tints on the light sections. */
 html :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
-  --color-night: #0A2C42; --color-night-2: #0D3650; --color-night-line: #1C4A63;
-  --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #9FDCD8; --soc-accent: #9FDCD8;
+  --color-night: #0A2B30; --color-night-2: #12383E; --color-night-line: #234B51;
+  --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #7CC7C4; --soc-accent: #9FDCD8;
 }
-html [data-band="s1"] { background-color: #EEF5F5; }
-html [data-band="s2"] { background-color: #EAF1F5; }
-html [data-band="footer"] { --color-paper: #E8F1F3; border-top: 6px solid #0B5C63; }
+/* The tinted sections alternate against the page ground: white on preset b, the cool tint on preset a. */
+html [data-band="s1"], html [data-band="s2"] { background-color: #FFFFFF; }
+html[data-light="a"] [data-band="s1"], html[data-light="a"] [data-band="s2"] { background-color: #EFF5F5; }
+html [data-band="footer"] { --color-paper: #E4EEEF; border-top: 6px solid #0B5C63; }
 
 /* Scenes. */
-html [data-band="hero"]::before { background: #0A2C42 url(/bg/e3-field.svg) center / cover no-repeat; }
+html [data-band="hero"]::before { background: #0A2B30 url(/bg/e3-field.svg) center / cover no-repeat; }
 /* The two scenes flank the headline, anchored to the viewport edges they bleed off. */
 html [data-band="hero"]::after {
   background: url(/bg/e3-hero-l.svg) left min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat,
               url(/bg/e3-hero-r.svg) right min(-20px, calc(50vw - 830px)) top 2px / 560px auto no-repeat;
 }
-html [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) center / cover no-repeat; }
-html [data-band="dark"]::before { background-color: #0A2C42; }
+html [data-band="dark"][data-bg-in]::before { background: #0A2B30 url(/bg/e3-band.svg) center / cover no-repeat; }
+html [data-band="dark"]::before { background-color: #0A2B30; }
 html [data-band="soc-hero"] { padding-bottom: 280px; --soc-accent: #BCEAE6; }
 /* Chips and the "On this page" panel become solid night panels over the scene (90%), so their links keep AA. */
-html [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 44 66 / .9); }
+html [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 43 48 / .9); }
 html [data-band="soc-hero"]::before {
   background: url(/bg/e3-soc.svg) center bottom -40px / max(100%, 1600px) auto no-repeat,
-              #0A2C42 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+              #0A2B30 url(/bg/e3-soc-field.svg) center / cover no-repeat;
 }
 html [data-band="s2"]::before { display: none; }
 html [data-band="s2"][data-bg-in]::before {
@@ -487,12 +500,12 @@ html [data-band="footer"][data-bg-in]::before {
     opacity: .6;
     background: url(/bg/e3-hero-m.svg) right -150px top 0 / 340px auto no-repeat;
   }
-  html [data-band="dark"][data-bg-in]::before { background: #0A2C42 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
+  html [data-band="dark"][data-bg-in]::before { background: #0A2B30 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
   html [data-band="soc-hero"] { padding-bottom: 260px; }
   /* The agents, the approval gate and the person land in the open space under the panel. */
   html [data-band="soc-hero"]::before {
     background: url(/bg/e3-soc.svg) left -600px bottom -60px / 1150px auto no-repeat,
-                #0A2C42 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+                #0A2B30 url(/bg/e3-soc-field.svg) center / cover no-repeat;
   }
   html [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
   html [data-band="footer"][data-bg-in]::before { width: 100%; right: 0; bottom: 96px; height: 280px; opacity: .45; }

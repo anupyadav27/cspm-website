@@ -96,7 +96,7 @@ export function QuestionHero({
               {cta && (
                 <a
                   href={cta.href}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-brand px-5 text-base font-semibold text-white transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-action px-5 text-base font-semibold text-white transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   {cta.label} <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>

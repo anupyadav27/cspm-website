@@ -225,7 +225,7 @@ const sevStyle: Record<Sev, { color: string; text: string; tint: string; label: 
   critical: { color: "#B42318", text: "#B42318", tint: "#FBECE9", label: "CRITICAL" },  // 6.41:1
   high:     { color: "#8A5A00", text: "#8A5A00", tint: "#F7EEDB", label: "HIGH" },      // 5.50:1
   medium:   { color: "#084A50", text: "#084A50", tint: "#E3EFEE", label: "MEDIUM" },    // 6.08:1
-  info:     { color: "#16191A", text: "#16191A", tint: "#F7EEDB", label: "INFO" },      // 9.45:1
+  info:     { color: "#12191A", text: "#12191A", tint: "#F7EEDB", label: "INFO" },      // 9.45:1
   success:  { color: "#17703A", text: "#17703A", tint: "#E7F2EA", label: "OK" },        // 5.87:1
 };
 

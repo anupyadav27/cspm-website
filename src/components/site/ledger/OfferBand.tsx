@@ -19,7 +19,7 @@ export type OfferLink = { label: string; to: string; params?: Record<string, str
 export type DemoProduct = "security" | "agentic-soc";
 
 export const BTN_PRIMARY =
-  "inline-flex min-h-11 items-center justify-center rounded-sm bg-brand px-5 text-base font-semibold text-white transition-colors hover:bg-brand-hover active:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex min-h-11 items-center justify-center rounded-sm bg-action px-5 text-base font-semibold text-white transition-colors hover:bg-action-hover active:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 export const BTN_SECONDARY =
   "inline-flex min-h-11 items-center justify-center rounded-sm border border-line-strong bg-white px-5 text-base font-semibold text-ink transition-colors hover:bg-paper-2 active:bg-brand-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 

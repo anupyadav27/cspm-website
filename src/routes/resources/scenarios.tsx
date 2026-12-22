@@ -36,7 +36,7 @@ function AttackPath({ s }: { s: Scenario }) {
                   style={
                     n.chokePoint
                       ? { background: "#F7EEDB", borderColor: "#8A5A00", color: "#B42318" }
-                      : { background: "#FFFFFF", borderColor: "#D9D5CC", color: "#16191A" }
+                      : { background: "#FFFFFF", borderColor: "#D3DFE0", color: "#12191A" }
                   }
                 >
                   {n.label}
@@ -139,7 +139,7 @@ function ScenariosPage() {
                 </div>
                 <span
                   className="px-2.5 py-1 rounded-sm text-xs font-semibold uppercase tracking-wider border shrink-0"
-                  style={{ color: `color-mix(in srgb, ${s.accent}, #16191A 35%)`, borderColor: `${s.accent}44`, background: `${s.accent}0F` }}
+                  style={{ color: `color-mix(in srgb, ${s.accent}, #12191A 35%)`, borderColor: `${s.accent}44`, background: `${s.accent}0F` }}
                 >
                   Illustrative
                 </span>

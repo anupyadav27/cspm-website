@@ -126,7 +126,7 @@ function TermsPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#63676A" pattern="dots" icon={FileText} className="opacity-70" />
+        <Backdrop tone="light" color="#5A6769" pattern="dots" icon={FileText} className="opacity-70" />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-24 md:pb-16">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Legal</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
