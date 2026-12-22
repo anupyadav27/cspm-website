@@ -129,13 +129,21 @@ export function OutcomeStrip() {
 
   return (
     <section className="bg-surface border-y border-line">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-line">
-        {items.map((i, idx) => (
-          <div key={i.label} className={cn("px-6", idx === 0 && "pl-0", idx === items.length - 1 && "pr-0")}>
-            <div className="font-display font-semibold text-3xl md:text-4xl text-ink">{i.value}</div>
-            <div className="text-xs md:text-sm text-caption mt-1">{i.label}</div>
-          </div>
-        ))}
+      {/* Varied scale (Creative Director C11, 22 Dec 2026): the lead tile is wider and filled petrol; the rest stay ruled. */}
+      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 gap-y-6 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:items-center">
+        {items.map((i, idx) =>
+          idx === 0 ? (
+            <div key={i.label} className="col-span-2 rounded-sm bg-night p-6 lg:col-span-1 lg:mr-6">
+              <div className="font-display font-semibold text-3xl md:text-4xl text-white">{i.value}</div>
+              <div className="text-xs md:text-sm text-on-night-muted mt-1">{i.label}</div>
+            </div>
+          ) : (
+            <div key={i.label} className={cn("px-6 border-line", idx === 1 ? "pl-0 lg:pl-6" : "border-l", idx === items.length - 1 && "pr-0", "lg:border-l")}>
+              <div className="font-display font-semibold text-3xl md:text-4xl text-ink">{i.value}</div>
+              <div className="text-xs md:text-sm text-caption mt-1">{i.label}</div>
+            </div>
+          ),
+        )}
       </div>
     </section>
   );
@@ -1153,17 +1161,32 @@ export function StatsSection() {
             come from, which is the more useful claim to a buyer anyway. */}
         <SectionHeader eyebrow="Coverage" title="Depth across your whole estate"
                        subtitle="What Onam Security covers, from the clouds you run to the evidence your auditors ask for." />
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-3 gap-6">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-white rounded-sm p-6 border border-line">
-              <div className="font-display font-semibold text-3xl md:text-4xl leading-none text-ink">
-                {s.v}
+        {/* Varied scale and fill (Creative Director C11, 22 Dec 2026): a wide petrol lead tile, a tinted middle
+            tile, and a full-width closing tile; filled tiles carry no hairline. */}
+        <div className="mt-16 grid grid-cols-2 lg:grid-cols-6 gap-6">
+          {stats.map((s, n) => {
+            const look = [
+              "col-span-2 lg:col-span-4 bg-night p-8",
+              "col-span-2 sm:col-span-1 lg:col-span-2 bg-white border border-line p-6",
+              "sm:col-span-1 col-span-2 lg:col-span-2 bg-white border border-line p-6",
+              "col-span-2 sm:col-span-1 lg:col-span-2 bg-paper-2 p-6",
+              "col-span-2 sm:col-span-1 lg:col-span-2 bg-white border border-line p-6",
+              "col-span-2 lg:col-span-6 bg-paper-2 p-6 lg:flex lg:items-end lg:gap-10",
+            ][n];
+            const dark = n === 0;
+            return (
+              <div key={s.label} className={cn("rounded-sm", look)}>
+                <div className={cn("font-display font-semibold text-3xl md:text-4xl leading-none", dark ? "text-white" : "text-ink")}>
+                  {s.v}
+                  <div className="mt-1 h-1 w-10 rounded-full" style={{ backgroundColor: dark ? "#7CC7C4" : s.accent }} />
+                </div>
+                <div>
+                  <div className={cn("mt-4 text-sm font-semibold", dark ? "text-white" : "text-ink")}>{s.label}</div>
+                  <div className={cn("mt-1", dark ? "text-sm text-on-night-muted" : "text-xs text-caption")}>{s.sub}</div>
+                </div>
               </div>
-              <div className="mt-1 h-1 w-10 rounded-full" style={{ backgroundColor: s.accent }} />
-              <div className="mt-4 text-sm font-semibold text-ink">{s.label}</div>
-              <div className="mt-1 text-xs text-caption">{s.sub}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

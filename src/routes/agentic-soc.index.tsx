@@ -191,8 +191,8 @@ function Hero() {
             <HeroIllustration
               image={{
                 src: "/images/products/onam-ai.svg",
-                width: 640,
-                height: 330,
+                width: 600,
+                height: 290,
                 alt: `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
                 caption:
                   "Drawing with sample data, not the product console. No change reaches your cloud without approval.",

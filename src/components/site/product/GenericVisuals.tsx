@@ -411,7 +411,7 @@ function Chat({ v }: { v: Extract<VisualSpec, { kind: "chat" }> }) {
       </div>
       <div className="flex items-start gap-2">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night text-brand-on-dark">
-          <Icons.Sparkles className="h-4 w-4" />
+          <Icons.AgentMark className="h-4 w-4" strokeWidth={1.75} />
         </span>
         <div className="min-h-[64px] max-w-[85%] rounded-sm rounded-tl-md bg-surface px-3 py-2 text-sm leading-relaxed text-ink ring-1 ring-line">
           {t < 2 ? <span className="text-caption">…</span> : words.slice(0, t - 1).join(" ")}

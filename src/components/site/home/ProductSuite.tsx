@@ -395,8 +395,8 @@ export function OnamAiSpotlight() {
               <img
                 src={ai.image}
                 alt={ai.imageAlt}
-                width={640}
-                height={330}
+                width={600}
+                height={290}
                 loading="lazy"
                 className="w-full"
               />
