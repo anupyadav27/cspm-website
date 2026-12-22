@@ -110,6 +110,14 @@ for (const g of ["brand", "brand-hover", "action", "action-hover", "critical"]) 
   const r = ratio("#FFFFFF", t(g));
   check(`contrast white on ${g}`, r >= 4.5, r.toFixed(2));
 }
+for (const x of ["ink", "body", "brand", "caption"]) {
+  const r = ratio(t(x), t("brand-tint"));
+  check(`contrast ${x} on brand-tint`, r >= 4.5, r.toFixed(2));
+}
+const darkText = ["on-night", "on-night-muted", "brand-on-dark", "critical-on-dark", "high-on-dark", "medium-on-dark", "low-on-dark", "pass-on-dark"];
+for (const g of ["night", "night-2"]) for (const x of darkText) {
+  const r = ratio(t(x), t(g)); check(`contrast ${x} on ${g}`, r >= 4.5, r.toFixed(2));
+}
 for (const g of ["paper", "white"]) for (const x of ["subtle", "line-strong"]) {
   const r = ratio(t(x), t(g)); check(`non-text ${x} on ${g} (3:1)`, r >= 3, r.toFixed(2));
 }
