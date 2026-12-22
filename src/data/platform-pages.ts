@@ -6,20 +6,20 @@ import {
 import type { ProductPageData } from "@/components/site/ProductPageTemplate";
 import { AI_PRODUCT } from "@/data/ai-product";
 
-const brand400 = "#7CC7C4";
-const cyan = "#7CC7C4";
+const brand400 = "#8CC4EA";
+const cyan = "#8CC4EA";
 const yellow = "#E2B85C";
 const red400 = "#F4978E";
 const orange400 = "#F2A37F";
 const csmRed = "#B42318";
-const csmPurple = "#084A50";
+const csmPurple = "#155A86";
 const csmAmber = "#8A5A00";
 const csmGreen = "#17703A";
-const violet400 = "#7CC7C4";
-const blue400 = "#7CC7C4";
-const slate300 = "#D3DFE0";
-const slate400 = "#5A6769";
-const pink400 = "#7CC7C4";
+const violet400 = "#8CC4EA";
+const blue400 = "#8CC4EA";
+const slate300 = "#D5DEE8";
+const slate400 = "#566473";
+const pink400 = "#8CC4EA";
 const emerald400 = "#7FD09B";
 
 export const platformPages: Record<string, ProductPageData> = {

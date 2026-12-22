@@ -17,7 +17,7 @@ export const financialData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileCheck2,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "PCI-DSS scope reduction & evidence",
       body: "Continuously identify every cloud resource in the cardholder data environment, validate segmentation, and export scope evidence for your auditors.",
     },
@@ -86,7 +86,7 @@ export const healthcareData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileSearch,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "PHI discovery across every data store",
       body: "Onam labels data stores (S3 buckets, Azure Storage accounts, RDS databases, BigQuery datasets and more) as likely PHI from their metadata: names, descriptions, tags and schema. Each labelled store is checked for encryption, access and public exposure on every scan.",
     },
@@ -169,7 +169,7 @@ export const governmentData: IndustrySolutionData = {
   useCases: [
     {
       icon: FileSearch,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Monthly scanning: the cloud-configuration side",
       body: "Every connected cloud account is re-scanned against posture rules mapped to 800-53 Rev 5 controls, and vulnerability findings carry EPSS and KEV context. Onam does not replace the authenticated operating-system, database and web-application scans your authorization specifies, or the raw scanner files an agency may ask for.",
     },
@@ -193,13 +193,13 @@ export const governmentData: IndustrySolutionData = {
     },
     {
       icon: GitPullRequest,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Significant change: control status either side",
       body: "After a change lands, the next scan re-checks the affected accounts against the same mapped controls, and the score and trend per framework show control status before and after. The significant change request and its security impact analysis stay with your team.",
     },
     {
       icon: CalendarCheck,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Annual assessment: evidence for your 3PAO",
       body: "Onam is not a 3PAO and does not perform the annual assessment or penetration test. It gives the assessor per-control evidence (resources evaluated, results, timestamps) for automated cloud-configuration controls. Process controls such as training, personnel security and physical protection are marked for manual review, not scored.",
     },

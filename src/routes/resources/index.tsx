@@ -35,8 +35,8 @@ const categories: Category[] = [
   {
     title: "Product documentation",
     desc: "Start here: what each part answers, how it works, and what it does not do.",
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
     Icon: BookOpen,
     links: [
       { label: "Onam Security", to: "/docs/security/overview" },
@@ -47,8 +47,8 @@ const categories: Category[] = [
   {
     title: "Connect Your Cloud",
     desc: "Step-by-step onboarding guides for every supported cloud provider.",
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
     Icon: Cloud,
     links: [
       { label: "AWS", to: "/docs/onboarding/aws" },
@@ -63,8 +63,8 @@ const categories: Category[] = [
   {
     title: "Onam Security engines",
     desc: "Deep-dives on each security engine: what it checks, how it works, and how to read results.",
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
     Icon: ShieldCheck,
     links: [
       { label: "CSPM", to: "/docs/features/cspm" },
@@ -147,7 +147,7 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="flow" icon={Library} />
+        <Backdrop tone="light" color="#155A86" pattern="flow" icon={Library} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
           <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-3">Resources</div>
           <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">Resources</h1>

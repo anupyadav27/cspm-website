@@ -20,7 +20,7 @@ import { HeroDemoCard } from "@/components/site/home/HeroDemoCard";
 export function Hero() {
   return (
     <section data-band="hero" className="relative overflow-hidden bg-night">
-      <Backdrop tone="night" color="#084A50" pattern="grid" />
+      <Backdrop tone="night" color="#155A86" pattern="grid" />
 
       {/* Release 2 phase 3: the round-2 hero, re-tokened (BRAND-IDENTITY-DIRECTION.md section 8). H1 is one
           sentence (aud-claims wording, round 2). Below 640 the buttons
@@ -75,7 +75,7 @@ export function SecuritySpotlight({ asHero = false }: { asHero?: boolean } = {})
   const Heading = asHero ? "h1" : "h2";
   return (
     <section className="relative overflow-hidden bg-night">
-      <Backdrop tone="night" color="#084A50" pattern="graph" />
+      <Backdrop tone="night" color="#155A86" pattern="graph" />
       <div className={`relative max-w-7xl mx-auto px-6 ${asHero ? "pb-20 pt-8 sm:pt-20" : "py-20"} grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-12 items-center`}>
         {/* As the /platform hero (phase 2 SPEC 5.2): below 640 the buttons come right after the H1 so they end
             above the consent strip. Layout only. */}
@@ -145,7 +145,7 @@ function HeroMock() {
       id: "i-0abc1234def",
       note: "IMDSv1 enabled, so credentials are readable from the instance",
       tag: "T1552.005",
-      dot: "#7CC7C4",
+      dot: "#8CC4EA",
       role: "Entry point",
     },
     {

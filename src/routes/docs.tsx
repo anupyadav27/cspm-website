@@ -25,7 +25,7 @@ export const Route = createFileRoute("/docs")({
 function docProductColor(p: DocProduct): string {
   const suite = SUITE.find((s) => s.key === p);
   if (suite) return suite.color;
-  return p === "platform" ? "#12191A" : "#5A6769";
+  return p === "platform" ? "#12191A" : "#566473";
 }
 
 function DocsLayout() {

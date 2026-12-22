@@ -183,7 +183,7 @@ function LearnPage() {
           {(() => {
             const lp = learnProduct(article);
             const suite = getSuite(lp === "agentic-soc" ? "aiops" : lp);
-            return <Backdrop tone="light" color={suite?.color ?? "#084A50"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
+            return <Backdrop tone="light" color={suite?.color ?? "#155A86"} pattern="dots" icon={suite?.icon ?? BookOpenText} />;
           })()}
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">

@@ -11,16 +11,16 @@ type CardDef = { name: string; href: string; blurb: string; color: string; abbr:
 
 const clouds: CardDef[] = [
   { name: "Amazon Web Services", href: "/solutions/aws", blurb: "Posture, identity and attack paths across every AWS account and region — plus the per-account architecture view.", color: "#8A5A00", abbr: "AWS" },
-  { name: "Microsoft Azure", href: "/solutions/azure", blurb: "Every subscription, tenant, and Entra ID policy — mapped.", color: "#084A50", abbr: "AZ" },
+  { name: "Microsoft Azure", href: "/solutions/azure", blurb: "Every subscription, tenant, and Entra ID policy — mapped.", color: "#155A86", abbr: "AZ" },
   { name: "Google Cloud", href: "/solutions/gcp", blurb: "Org-wide traversal from IAM to BigQuery to GKE.", color: "#17703A", abbr: "GCP" },
   { name: "Oracle Cloud (OCI)", href: "/solutions/oci", blurb: "Compartment-tree depth for regulated enterprise workloads.", color: "#B42318", abbr: "OCI" },
   { name: "Alibaba Cloud", href: "/solutions/alicloud", blurb: "RAM, OSS, RDS, and VPC coverage across China and international.", color: "#8A5A00", abbr: "ALI" },
-  { name: "IBM Cloud", href: "/solutions/ibm", blurb: "Enterprise workloads on IBM Cloud FS Framework and NIST 800-53.", color: "#084A50", abbr: "IBM" },
+  { name: "IBM Cloud", href: "/solutions/ibm", blurb: "Enterprise workloads on IBM Cloud FS Framework and NIST 800-53.", color: "#155A86", abbr: "IBM" },
   { name: "Kubernetes", href: "/solutions/kubernetes", blurb: "EKS, AKS, GKE, and self-managed clusters — agentless.", color: "#17703A", abbr: "K8s" },
 ];
 
 const industries: CardDef[] = [
-  { name: "Financial services", href: "/solutions/financial", blurb: "PCI-DSS, SOX, SOC 2, ISO 27001 evidence, plus recovery plans you can check.", color: "#084A50", abbr: "FSI" },
+  { name: "Financial services", href: "/solutions/financial", blurb: "PCI-DSS, SOX, SOC 2, ISO 27001 evidence, plus recovery plans you can check.", color: "#155A86", abbr: "FSI" },
   { name: "Healthcare", href: "/solutions/healthcare", blurb: "HIPAA controls mapped, with evidence per control, and one inventory of what you run.", color: "#B42318", abbr: "HC" },
   { name: "Government", href: "/solutions/government", blurb: "FedRAMP, NIST 800-53 and 800-171 evidence, with cost and recovery on the same platform.", color: "#17703A", abbr: "GOV" },
 ];
@@ -78,7 +78,7 @@ function SolutionsIndex() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={Globe} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={Globe} />
         <div className="relative max-w-5xl mx-auto px-6 pt-12 pb-12 md:pt-24 md:pb-20 text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Solutions</div>
           <h1 className="mt-5 font-display font-medium text-ink text-h1-sm md:text-4xl xl:text-6xl tracking-tight leading-[1.08]">

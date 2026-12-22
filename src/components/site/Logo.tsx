@@ -223,7 +223,7 @@ export function Logo({
   const wordSize = size === "lg" ? "text-2xl" : size === "sm" ? "text-base" : "text-xl";
   const mark = size === "lg" ? 28 : size === "sm" ? 20 : 24;
 
-  // Wordmark is "Onam" (owner decision 2026-10-07), set in the display face (Field Ledger: Newsreader 600).
+  // Wordmark is "Onam" (owner decision 2026-10-07), set in the display face (Instrument Sans 600 since 22 Dec 2026).
   // Since 17 Nov 2026 Onam sells Onam Security, with Onam AI; the company stays Onam Security, Inc.
   return (
     <Link to="/" aria-label="Onam home" className={cn("inline-flex items-center group", className)}>

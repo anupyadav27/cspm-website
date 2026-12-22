@@ -36,8 +36,8 @@ const scenarios: Scenario[] = [
     question: "Audit season means assembling evidence from many tools, and the board asks the one question the stack cannot answer: how exposed are we, in dollars?",
     slug: "financial-services",
     Icon: Landmark,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     title: "Scenario: multi-cloud e-commerce at peak season",
@@ -46,8 +46,8 @@ const scenarios: Scenario[] = [
     question: "Peak season doubles the footprint in a week. Which of the new findings actually reach checkout data?",
     slug: "ecommerce",
     Icon: ShoppingCart,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     title: "Scenario: live services on Kubernetes",
@@ -56,8 +56,8 @@ const scenarios: Scenario[] = [
     question: "Hundreds of namespaces and constant deploys. Which RBAC grant is the one that matters this week?",
     slug: "gaming",
     Icon: Gamepad2,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     title: "Scenario: a SaaS-heavy consumer brand",
@@ -66,8 +66,8 @@ const scenarios: Scenario[] = [
     question: "Most of the estate is SaaS the security team never provisioned. Where does consumer data actually sit?",
     slug: "beauty-cpg",
     Icon: Sparkles,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     title: "Scenario: a multi-tenant SAP service provider",
@@ -85,7 +85,7 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="graph" icon={Briefcase} />
+        <Backdrop tone="light" color="#155A86" pattern="graph" icon={Briefcase} />
         <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-10 md:pt-24 md:pb-14">
         <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-medium-tint px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-medium">
           <Info className="h-3.5 w-3.5" />

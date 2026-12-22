@@ -43,8 +43,8 @@ const tools: Tool[] = [
       "Illustrative estimate, not a prediction or a benchmark. It is only as good as the data classification behind it.",
     href: "/tools/fair-exposure-calculator.html",
     Icon: Calculator,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     title: "Consolidation ROI Estimator",
@@ -59,8 +59,8 @@ const tools: Tool[] = [
       "Your result depends entirely on which tools you would genuinely retire. The default inputs are illustrative.",
     href: "/tools/roi-consolidation-calculator.html",
     Icon: TrendingDown,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
 ];
 
@@ -68,7 +68,7 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="dots" icon={Calculator} />
+        <Backdrop tone="light" color="#155A86" pattern="dots" icon={Calculator} />
         <div className="relative mx-auto max-w-[1100px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
         <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <LockOpen className="h-3.5 w-3.5" />

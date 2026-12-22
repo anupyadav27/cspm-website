@@ -20,8 +20,8 @@ export type CodeSecuritySubPage = {
   docsHref: string;
 };
 
-const violet400 = "#7CC7C4";
-const blue400 = "#7CC7C4";
+const violet400 = "#8CC4EA";
+const blue400 = "#8CC4EA";
 const orange400 = "#F2A37F";
 
 const sharedStats = [

@@ -57,7 +57,7 @@ function LearnIndex() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
 
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="dots" icon={GraduationCap} />
+        <Backdrop tone="light" color="#155A86" pattern="dots" icon={GraduationCap} />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-hover">
             Learn

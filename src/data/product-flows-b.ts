@@ -46,14 +46,14 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Boxes",
         label: "Runtime inventory",
         hint: "What is running today",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "version",
         icon: "History",
         label: "Version currency",
         hint: "Is the version supported",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "eol",
@@ -74,7 +74,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Eye",
         label: "Shadow IT",
         hint: "Products in no inventory",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "risk",
@@ -133,7 +133,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Users",
         label: "SaaS tenant inventory",
         hint: "Users, admins, guests, services",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "mfa",
@@ -154,7 +154,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "ScrollText",
         label: "Audit-log checks",
         hint: "Logging and retention settings",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "stale",
@@ -224,14 +224,14 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Boxes",
         label: "Workload inventory",
         hint: "Every form factor, one list",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "score",
         icon: "Gauge",
         label: "Workload posture score",
         hint: "Severity-ranked findings",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "os",
@@ -259,7 +259,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Cpu",
         label: "Serverless posture",
         hint: "Runtimes, roles, environment secrets",
-        color: "#084A50",
+        color: "#155A86",
       },
     ],
     footnote:
@@ -313,7 +313,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Package",
         label: "Package and OS inventory",
         hint: "From every scanned volume",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "vulns",
@@ -327,7 +327,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Server",
         label: "Host configuration",
         hint: "Users, keys, services, hardening",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "secrets",
@@ -348,7 +348,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Gauge",
         label: "Capacity controls",
         hint: "Respects your quotas",
-        color: "#084A50",
+        color: "#155A86",
       },
     ],
     footnote:
@@ -400,7 +400,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Webhook",
         label: "API inventory",
         hint: "Every gateway-managed API",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "auth",
@@ -421,14 +421,14 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Shield",
         label: "WAF gaps",
         hint: "AWS and Azure gateways",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "tls",
         icon: "Lock",
         label: "TLS gaps",
         hint: "HTTPS-only and mutual TLS",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "keys",
@@ -494,14 +494,14 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Boxes",
         label: "Database inventory",
         hint: "Managed and self-hosted",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "enc",
         icon: "Lock",
         label: "Encryption coverage",
         hint: "At rest and in transit",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "public",
@@ -582,7 +582,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "ShieldCheck",
         label: "Coverage report",
         hint: "Unencrypted, provider, customer keys",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "reach",
@@ -603,7 +603,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "GitCompareArrows",
         label: "Encryption drift",
         hint: "Changed since last scan",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "rotation",
@@ -665,21 +665,21 @@ export const flowsB: Record<string, FlowData> = {
         icon: "MessageSquare",
         label: "Plain-language answers",
         hint: "Across every engine",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "cited",
         icon: "Quote",
         label: "Cited claims",
         hint: "Linked to the finding",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "cross",
         icon: "Workflow",
         label: "Cross-domain answers",
         hint: "Several areas, one answer",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "paths",
@@ -759,14 +759,14 @@ export const flowsB: Record<string, FlowData> = {
         icon: "BookOpenText",
         label: "Fix guidance",
         hint: "CLI, Terraform, console steps",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "prompt",
         icon: "Sparkles",
         label: "AI fix prompt",
         hint: "Names the resource",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "code",
@@ -794,7 +794,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "BadgeCheck",
         label: "Verified fixes",
         hint: "Closed on evidence",
-        color: "#084A50",
+        color: "#155A86",
       },
     ],
     footnote:
@@ -846,21 +846,21 @@ export const flowsB: Record<string, FlowData> = {
       ],
       chips: ["Example"],
     },
-    visualNote: { text: "One resource and what it touches", color: "#084A50" },
+    visualNote: { text: "One resource and what it touches", color: "#155A86" },
     outputs: [
       {
         id: "unified",
         icon: "Boxes",
         label: "Unified inventory",
         hint: "Every cloud, one list",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "graph",
         icon: "Share2",
         label: "Relationship graph",
         hint: "What attack paths walk",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "orphans",
@@ -888,7 +888,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Plug",
         label: "REST API",
         hint: "Feed a CMDB or warehouse",
-        color: "#084A50",
+        color: "#155A86",
       },
     ],
     footnote:
@@ -934,21 +934,21 @@ export const flowsB: Record<string, FlowData> = {
         { label: "Code", value: 35, tone: "hot" },
       ],
     },
-    visualNote: { text: "Pillars roll up into one score", color: "#084A50" },
+    visualNote: { text: "Pillars roll up into one score", color: "#155A86" },
     outputs: [
       {
         id: "score",
         icon: "Gauge",
         label: "One posture score",
         hint: "With a risk band",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "pillars",
         icon: "BarChart3",
         label: "Pillar scores",
         hint: "Seven, each 0–100",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "trend",
@@ -962,7 +962,7 @@ export const flowsB: Record<string, FlowData> = {
         icon: "Search",
         label: "Drill-down",
         hint: "Pillar to its findings",
-        color: "#084A50",
+        color: "#155A86",
       },
       {
         id: "severity",

@@ -38,7 +38,7 @@ export const AUTHORS: Author[] = [
     name: "Anup Yadav",
     role: "Founder & CEO",
     initials: "AY",
-    color: "#084A50",
+    color: "#155A86",
     metaDescription:
       "Anup Yadav: 20 years in cloud security at HCL, Ericsson, Indiabulls, Netmagic and NTT; former fintech security architect; founder and CEO of Onam Security.",
     bio: "20 years in cloud security and infrastructure at HCL, Ericsson, Indiabulls, Netmagic and NTT. Former fintech security architect. Led incident response across AWS and Azure multi-cloud.",

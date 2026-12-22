@@ -149,12 +149,12 @@ function AgenticSocPage() {
 
 /** AI product teal, lightened to read as text on the night band. */
 // --soc-accent comes from the site background (styles.css, [data-band="soc-hero"]); the fallback is the plain night band's colour.
-const ON_NIGHT = "var(--soc-accent, color-mix(in srgb, #084A50 50%, #FFFFFF))";
+const ON_NIGHT = "var(--soc-accent, color-mix(in srgb, #155A86 50%, #FFFFFF))";
 
 function Hero() {
   return (
     <section data-band="soc-hero" className="relative overflow-hidden bg-night">
-      <Backdrop tone="night" color="#084A50" pattern="grid" />
+      <Backdrop tone="night" color="#155A86" pattern="grid" />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           {/* Below 640 px the buttons follow the H1 so Book a demo is in the first screen. CSS order only. */}

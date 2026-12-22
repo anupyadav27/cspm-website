@@ -65,7 +65,7 @@ function WhyOnam() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-night">
-        <Backdrop tone="night" color="#0B5C63" pattern="graph" />
+        <Backdrop tone="night" color="#1B6FA3" pattern="graph" />
         <Container className="relative flex flex-col items-center pb-20 pt-10 md:py-28 text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.12em] text-on-night-muted">Why Onam</div>
           <h1 className="mx-auto mt-5 max-w-4xl font-display text-h1-sm font-semibold leading-[1.08] tracking-tight text-white text-balance md:text-6xl">
@@ -98,7 +98,7 @@ function WhyOnam() {
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {PROBLEMS.map((p) => (
               <Card key={p.pain} className="flex flex-col p-6">
-                <IconTile icon={p.icon} color="#0B5C63" />
+                <IconTile icon={p.icon} color="#1B6FA3" />
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">{p.pain}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-body">{p.detail}</p>
                 <div className="mt-5 flex gap-2 border-t border-line pt-4 text-sm font-medium text-ink">

@@ -51,7 +51,7 @@ function Page() {
   return (
     <SiteLayout>
       <section data-band={1} aria-labelledby="compare-h1" className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#0B5C63" pattern="grid" icon={Scale} />
+        <Backdrop tone="light" color="#1B6FA3" pattern="grid" icon={Scale} />
         <div className="relative mx-auto max-w-[75rem] px-4 pt-8 pb-12 md:px-8 md:pt-16 md:pb-16">
           <div className="max-w-3xl">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-caption">

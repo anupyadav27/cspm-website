@@ -49,7 +49,7 @@ export const SCENARIOS: Scenario[] = [
       "A defensible dollar figure for the cardholder-data path plus the single fix that cuts it most — and audit evidence from one source.",
     differentiator:
       "The path is priced in dollars, so the CISO walks into the board meeting with a number rather than a spreadsheet of criticals.",
-    accent: "#084A50",
+    accent: "#155A86",
   },
   {
     slug: "ecommerce",
@@ -84,7 +84,7 @@ export const SCENARIOS: Scenario[] = [
       "Rotate or scope one CI token and the riskiest deploy paths close — exposure tracked release over release.",
     differentiator:
       "Player-data and downtime exposure are priced on one graph, giving a live-ops board a single number instead of two disconnected risk stories.",
-    accent: "#084A50",
+    accent: "#155A86",
   },
   {
     slug: "sap-msp",
@@ -123,6 +123,6 @@ export const SCENARIOS: Scenario[] = [
       "Tighten one federated identity and the SaaS-to-cloud brand-risk paths drop — visible only because SaaS and cloud share one graph.",
     differentiator:
       "SaaS (SSPM) and cloud sit on one priced graph, so brand-risk exposure is expressed in dollars rather than split across two tools.",
-    accent: "#084A50",
+    accent: "#155A86",
   },
 ];

@@ -85,8 +85,8 @@ const NOT_COVERED = [
 ];
 
 const RECEIVE = [
-  { icon: FileSearch, color: "#084A50", title: "A findings report", body: "Every risk ranked, with the exact setting and its fix, and a fix order for this week, 30 days and 90 days. You keep the report." },
-  { icon: ScanSearch, color: "#084A50", title: "Attack paths", body: "How two or more findings combine into a route, and which single fix breaks it. Routes are worked out from configuration, not tested." },
+  { icon: FileSearch, color: "#155A86", title: "A findings report", body: "Every risk ranked, with the exact setting and its fix, and a fix order for this week, 30 days and 90 days. You keep the report." },
+  { icon: ScanSearch, color: "#155A86", title: "Attack paths", body: "How two or more findings combine into a route, and which single fix breaks it. Routes are worked out from configuration, not tested." },
   { icon: KeyRound, color: "#17703A", title: "Identity and data views", body: "Who can reach what, and where sensitive data appears to sit, from metadata." },
   { icon: ClipboardCheck, color: "#8A5A00", title: "Framework mapping", body: "For the frameworks you name. Controls with no automated check are marked for manual review." },
 ];
@@ -118,7 +118,7 @@ function AuditScanPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={ScanSearch} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={ScanSearch} />
         {/* Three blocks so that on a phone the form follows the heading (audit F5); at lg the intro
             and the scope lists share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-6 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
@@ -268,7 +268,7 @@ function AuditScanPage() {
       <section className="bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
           <div className="border border-line rounded-sm p-6 sm:p-8 flex gap-5 items-start">
-            <IconTile icon={Handshake} color="#084A50" />
+            <IconTile icon={Handshake} color="#155A86" />
             <div>
               <h2 className="font-display font-semibold text-ink text-xl">After the readout</h2>
               <p className="mt-2 text-sm text-body leading-relaxed">

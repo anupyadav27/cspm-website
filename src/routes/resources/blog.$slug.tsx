@@ -141,7 +141,7 @@ function Article() {
           at the fold under the consent strip (QA-UI finding 2). */}
       <article className="flex flex-col">
         <section className="relative overflow-hidden border-b border-line bg-white">
-          <Backdrop tone="light" color="#084A50" pattern="dots" icon={Newspaper} className="opacity-80" />
+          <Backdrop tone="light" color="#155A86" pattern="dots" icon={Newspaper} className="opacity-80" />
           <div className="relative max-w-3xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-14">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-caption mb-6">
               <Link to="/resources" className="inline-flex min-h-6 items-center hover:text-brand">Resources</Link>

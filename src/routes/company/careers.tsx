@@ -29,7 +29,7 @@ function CareersPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={Rocket} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={Rocket} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Careers</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">

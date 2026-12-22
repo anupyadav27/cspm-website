@@ -249,7 +249,7 @@ function PrivacyPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop
           tone="light"
-          color="#5A6769"
+          color="#566473"
           pattern="dots"
           icon={FileText}
           className="opacity-70"

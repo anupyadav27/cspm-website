@@ -52,8 +52,8 @@ const papers: Paper[] = [
       "A methodology paper, not a benchmark. The examples come from a demo tenant and are illustrations, not customer results.",
     slug: "wp1-attack-path-methodology",
     Icon: GitBranch,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     n: "02",
@@ -69,8 +69,8 @@ const papers: Paper[] = [
       "An estimate is only as good as the inputs and data classification behind it. It orders findings; it does not predict a breach.",
     slug: "wp2-risk-quantification",
     Icon: Coins,
-    color: "#084A50",
-    bg: "#E3EFEE",
+    color: "#155A86",
+    bg: "#E6F0F8",
   },
   {
     n: "03",
@@ -95,7 +95,7 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="flow" icon={FileText} />
+        <Backdrop tone="light" color="#155A86" pattern="flow" icon={FileText} />
         <div className="relative mx-auto flex max-w-[1100px] flex-col items-start px-5 pt-8 pb-12 md:pt-24 md:pb-16">
         <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <FileText className="h-3.5 w-3.5" />

@@ -108,7 +108,7 @@ const LINES: Line[] = [
     name: "Code security",
     href: "/platform/code-security",
     icon: FileCode2,
-    color: "#084A50",
+    color: "#155A86",
     points: [
       { label: "SAST", icon: ScanSearch },
       { label: "Secrets", icon: SecretMark },
@@ -122,7 +122,7 @@ const LINES: Line[] = [
     name: "Cloud security",
     href: "/platform/cnapp",
     icon: Cloud,
-    color: "#084A50",
+    color: "#155A86",
     points: [
       { label: "CSPM", icon: ShieldCheck },
       { label: "CIEM", icon: Users },
@@ -138,7 +138,7 @@ const LINES: Line[] = [
     name: "SaaS security",
     href: "/platform/saas-security",
     icon: AppWindow,
-    color: "#084A50",
+    color: "#155A86",
     points: [
       { label: "Posture", icon: ShieldHalf },
       { label: "Admin roles", icon: UserRound },
@@ -150,7 +150,7 @@ const LINES: Line[] = [
     name: "AI security (AI-SPM)",
     href: "/platform/ai-spm",
     icon: Cpu,
-    color: "#084A50",
+    color: "#155A86",
     points: [
       { label: "AI inventory", icon: Boxes },
       { label: "AI-BOM", icon: Package },
@@ -217,15 +217,15 @@ type Wire = {
 type Drawn = { d: string; color: string; delay: number; label?: string; lx?: number; ly?: number };
 
 const WIRES: Wire[] = [
-  { from: "src-code", to: "line-code", color: "#084A50", delay: 0 },
-  { from: "src-cloud", to: "line-cloud", color: "#084A50", delay: 0.5 },
-  { from: "src-saas", to: "line-saas", color: "#084A50", delay: 1 },
-  { from: "src-cloud", to: "line-ai", color: "#084A50", delay: 1.4 },
-  { from: "line-code", to: "ai", color: "#084A50", delay: 0.3, ty: 0.2 },
-  { from: "line-cloud", to: "ai", color: "#084A50", delay: 0.8, ty: 0.4 },
-  { from: "line-saas", to: "ai", color: "#084A50", delay: 1.3, ty: 0.6 },
-  { from: "line-ai", to: "ai", color: "#084A50", delay: 1.7, ty: 0.8 },
-  { from: "ai", to: "ide", color: "#084A50", delay: 0.2, kind: "down" },
+  { from: "src-code", to: "line-code", color: "#155A86", delay: 0 },
+  { from: "src-cloud", to: "line-cloud", color: "#155A86", delay: 0.5 },
+  { from: "src-saas", to: "line-saas", color: "#155A86", delay: 1 },
+  { from: "src-cloud", to: "line-ai", color: "#155A86", delay: 1.4 },
+  { from: "line-code", to: "ai", color: "#155A86", delay: 0.3, ty: 0.2 },
+  { from: "line-cloud", to: "ai", color: "#155A86", delay: 0.8, ty: 0.4 },
+  { from: "line-saas", to: "ai", color: "#155A86", delay: 1.3, ty: 0.6 },
+  { from: "line-ai", to: "ai", color: "#155A86", delay: 1.7, ty: 0.8 },
+  { from: "ai", to: "ide", color: "#155A86", delay: 0.2, kind: "down" },
   {
     from: "ide",
     to: "done",
@@ -623,9 +623,9 @@ function Developer({ className = "" }: { className?: string }) {
       <ellipse cx="36.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
       <ellipse cx="83.5" cy="40" rx="5" ry="7" fill="#8A5A00" />
       <circle cx="60" cy="36" r="24" fill="#12191A" />
-      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#5A6769" strokeWidth="4" />
-      <rect x="29" y="34" width="8" height="14" rx="3" fill="#3E4A4C" />
-      <rect x="83" y="34" width="8" height="14" rx="3" fill="#3E4A4C" />
+      <path d="M33 38 C33 14 87 14 87 38" fill="none" stroke="#566473" strokeWidth="4" />
+      <rect x="29" y="34" width="8" height="14" rx="3" fill="#3B4754" />
+      <rect x="83" y="34" width="8" height="14" rx="3" fill="#3B4754" />
     </svg>
   );
 }
@@ -877,7 +877,7 @@ export function PlatformLayers() {
                 icon={GitBranch}
                 name="Code"
                 hint="repositories"
-                color="#084A50"
+                color="#155A86"
               >
                 <ul className="grid grid-cols-3 gap-1.5">
                   {CODE_HOSTS.map((c) => (
@@ -892,7 +892,7 @@ export function PlatformLayers() {
                 icon={Cloud}
                 name="Cloud"
                 hint="accounts and clusters"
-                color="#084A50"
+                color="#155A86"
               >
                 <ul className="grid grid-cols-3 gap-1.5">
                   {CLOUDS.map((c) => (
@@ -913,7 +913,7 @@ export function PlatformLayers() {
                 icon={AppWindow}
                 name="SaaS"
                 hint="apps your teams use"
-                color="#084A50"
+                color="#155A86"
               >
                 <SaasMarquee still={still} />
               </SourceSection>

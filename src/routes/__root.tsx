@@ -181,23 +181,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      // Field Ledger fonts are self-hosted (public/fonts, @font-face in styles.css). The text face and the
-      // display face (every H1, usually the LCP element) are preloaded, so the H1 does not reflow when the
-      // display face swaps in (phase 2 round 2: home CLS 0.19 at 1440 without it). The mono face loads on use.
+      // Fonts are self-hosted (public/fonts, @font-face in styles.css). The text face (Instrument Sans, used for every
+      // heading and paragraph, so the H1 and LCP element) is preloaded. The mono face loads on use.
       {
         rel: "preload",
-        href: "/fonts/schibsted-grotesk-latin.woff2",
+        href: "/fonts/instrument-sans-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
         fetchPriority: "high",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/newsreader-display-latin.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
       },
     ],
     // Consent-free providers only (Plausible). GA4 is cookie-setting, so it is
@@ -212,16 +204,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        {/* Owner review switches, kept for the browser session and set on <html> (styles.css maps them):
-            ?radius=1|2 (corners, default 1), ?type=1|2|3 (fonts, default 1), ?hue=1|2|3 (dark and accent hue, default 1). */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){var d=document.documentElement,o={radius:["1","2"],type:["1","2","3"],hue:["1","2","3"]};for(var k in o){var v="1";try{var q=new URLSearchParams(location.search).get(k);if(o[k].indexOf(q)>-1)sessionStorage.setItem("onam-"+k,q);v=sessionStorage.getItem("onam-"+k)||"1"}catch(e){}d.setAttribute("data-"+k,v)}})();',
-          }}
-        />
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https
             to issue a 301 — redirect client-side, scoped to our hostnames only so the
             platform app on the raw ELB hostname is unaffected. */}

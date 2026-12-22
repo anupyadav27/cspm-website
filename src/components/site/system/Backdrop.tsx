@@ -78,7 +78,7 @@ function Pattern({ kind, id, stroke, opacity }: { kind: BackdropPattern; id: str
 
 export function Backdrop({
   tone = "light",
-  color = "#084A50",
+  color = "#155A86",
   pattern = "graph",
   // The oversized faint icon watermark was removed with the colour blobs; the prop stays so callers compile.
   icon: _icon,

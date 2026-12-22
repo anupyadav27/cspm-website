@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="290" viewBox="20 20 600 290" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="20" y="20" width="600" height="290" fill="#EFF5F5"/>
-<rect x="28" y="28" width="584" height="274" rx="10" fill="#FFFFFF" stroke="#D3DFE0"/>
+<rect x="20" y="20" width="600" height="290" fill="#EEF3F8"/>
+<rect x="28" y="28" width="584" height="274" rx="10" fill="#FFFFFF" stroke="#D5DEE8"/>
 <rect x="28" y="28" width="584" height="44" rx="14" fill="#FFFFFF"/>
-<line x1="28" y1="72" x2="612" y2="72" stroke="#D3DFE0"/>
+<line x1="28" y1="72" x2="612" y2="72" stroke="#D5DEE8"/>
 <text x="48" y="56" font-size="15" font-weight="700" fill="#12191A">Suggested fixes</text>
-<rect x="183.0" y="41" width="68.9" height="20" rx="10" fill="#E3EFEE"/>
-<text x="191.0" y="55" font-size="11" font-weight="600" fill="#0B5C63">3 waiting</text>
-<rect x="29" y="90" width="582" height="28" fill="#EFF5F5"/>
-<text x="48" y="108" font-size="10" font-weight="600" fill="#5A6769" letter-spacing=".6">SUGGESTED FIX</text>
-<text x="290" y="108" font-size="10" font-weight="600" fill="#5A6769" letter-spacing=".6">AREA</text>
-<text x="410" y="108" font-size="10" font-weight="600" fill="#5A6769" letter-spacing=".6">EVIDENCE</text>
-<text x="510" y="108" font-size="10" font-weight="600" fill="#5A6769" letter-spacing=".6">STATUS</text>
-<line x1="29" y1="118" x2="611" y2="118" stroke="#E4EEEF"/>
+<rect x="183.0" y="41" width="68.9" height="20" rx="10" fill="#E6F0F8"/>
+<text x="191.0" y="55" font-size="11" font-weight="600" fill="#1B6FA3">3 waiting</text>
+<rect x="29" y="90" width="582" height="28" fill="#EEF3F8"/>
+<text x="48" y="108" font-size="10" font-weight="600" fill="#566473" letter-spacing=".6">SUGGESTED FIX</text>
+<text x="290" y="108" font-size="10" font-weight="600" fill="#566473" letter-spacing=".6">AREA</text>
+<text x="410" y="108" font-size="10" font-weight="600" fill="#566473" letter-spacing=".6">EVIDENCE</text>
+<text x="510" y="108" font-size="10" font-weight="600" fill="#566473" letter-spacing=".6">STATUS</text>
+<line x1="29" y1="118" x2="611" y2="118" stroke="#E3EBF3"/>
 <text x="48" y="140" font-size="12" fill="#12191A">Block public access on customer-exports</text>
 <text x="290" y="140" font-size="12" fill="#12191A">Security</text>
 <text x="410" y="140" font-size="12" fill="#12191A">4 findings</text>
 <rect x="510" y="127" width="57.4" height="18" rx="9" fill="#F7EEDB"/><text x="517" y="140" font-size="10.5" font-weight="600" fill="#8A5A00">Waiting</text>
-<line x1="29" y1="154" x2="611" y2="154" stroke="#E4EEEF"/>
+<line x1="29" y1="154" x2="611" y2="154" stroke="#E3EBF3"/>
 <text x="48" y="176" font-size="12" fill="#12191A">Remove unused admin role ops-legacy</text>
 <text x="290" y="176" font-size="12" fill="#12191A">Security</text>
 <text x="410" y="176" font-size="12" fill="#12191A">90 days idle</text>
 <rect x="510" y="163" width="57.4" height="18" rx="9" fill="#F7EEDB"/><text x="517" y="176" font-size="10.5" font-weight="600" fill="#8A5A00">Waiting</text>
-<line x1="29" y1="190" x2="611" y2="190" stroke="#E4EEEF"/>
+<line x1="29" y1="190" x2="611" y2="190" stroke="#E3EBF3"/>
 <text x="48" y="212" font-size="12" fill="#12191A">Restrict bucket policy on audit-logs</text>
 <text x="290" y="212" font-size="12" fill="#12191A">Data</text>
 <text x="410" y="212" font-size="12" fill="#12191A">1 finding</text>
 <rect x="510" y="199" width="57.4" height="18" rx="9" fill="#F7EEDB"/><text x="517" y="212" font-size="10.5" font-weight="600" fill="#8A5A00">Waiting</text>
-<line x1="29" y1="226" x2="611" y2="226" stroke="#E4EEEF"/>
+<line x1="29" y1="226" x2="611" y2="226" stroke="#E3EBF3"/>
 <text x="48" y="248" font-size="12" fill="#12191A">Rotate key ci-deploy-key</text>
 <text x="290" y="248" font-size="12" fill="#12191A">Security</text>
 <text x="410" y="248" font-size="12" fill="#12191A">key age 420 d</text>
 <rect x="510" y="235" width="63.6" height="18" rx="9" fill="#E7F2EA"/><text x="517" y="248" font-size="10.5" font-weight="600" fill="#17703A">Approved</text>
-<line x1="29" y1="262" x2="611" y2="262" stroke="#E4EEEF"/>
+<line x1="29" y1="262" x2="611" y2="262" stroke="#E3EBF3"/>
 <text x="48" y="284" font-size="12" fill="#12191A">Close port 22 on bastion-old</text>
 <text x="290" y="284" font-size="12" fill="#12191A">Security</text>
 <text x="410" y="284" font-size="12" fill="#12191A">2 findings</text>

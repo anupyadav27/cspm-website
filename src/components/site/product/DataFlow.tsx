@@ -92,12 +92,12 @@ function useLinks(row: React.RefObject<HTMLDivElement | null>, spec: FlowSpec) {
         if (a)
           links.push({
             d: curve(a, engine),
-            color: inp.accent ? "#084A50" : "#084A50",
+            color: inp.accent ? "#155A86" : "#155A86",
             delay: k * 0.33,
           });
       });
-      links.push({ d: curve(engine, visual), color: "#084A50", delay: 0.2 });
-      links.push({ d: curve(engine, visual), color: "#084A50", delay: 1.1 });
+      links.push({ d: curve(engine, visual), color: "#155A86", delay: 0.2 });
+      links.push({ d: curve(engine, visual), color: "#155A86", delay: 1.1 });
       spec.outputs.forEach((o, k) => {
         const b = at(`out-${o.id}`);
         if (b) links.push({ d: curve(visual, b), color: o.color, delay: 0.4 + k * 0.3 });
@@ -231,7 +231,7 @@ export function DataFlowDiagram({ spec }: { spec: FlowSpec }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "#E4EEEF",
+            "#E3EBF3",
         }}
       />
       <figcaption className="sr-only">{spec.caption}</figcaption>

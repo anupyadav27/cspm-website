@@ -23,7 +23,7 @@ function Page() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={Scale} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={Scale} />
         <div className="relative mx-auto max-w-[1000px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
         <div className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[2px] text-brand">
           <Scale className="h-3.5 w-3.5" />

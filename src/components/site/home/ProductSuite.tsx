@@ -420,7 +420,11 @@ export function OnamAiSpotlight() {
                 )}
               >
                 <div className="flex items-start gap-2 text-base font-semibold text-white">
-                  <AgentMark className="mt-0.5 h-4 w-4 shrink-0 text-brand-on-dark" strokeWidth={1.75} aria-hidden />
+                  <AgentMark
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-on-dark"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                   {u.title}
                 </div>
                 <p className="mt-2 text-sm text-on-night-muted italic">“{u.ask}”</p>
@@ -473,18 +477,37 @@ export function OneFoundation() {
             then an even pair, one tinted; fill separates, so filled cards carry no hairline. */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {items.map((i, n) => {
-            const look = [
-              "bg-night text-on-night lg:col-span-4 p-8",
-              "bg-white border border-line lg:col-span-2 p-6",
-              "bg-paper-2 lg:col-span-3 p-6",
-              "bg-white border border-line lg:col-span-3 p-6",
-            ][n] ?? "bg-white border border-line lg:col-span-3 p-6";
+            const look =
+              [
+                "bg-night text-on-night lg:col-span-4 p-8",
+                "bg-white border border-line lg:col-span-2 p-6",
+                "bg-paper-2 lg:col-span-3 p-6",
+                "bg-white border border-line lg:col-span-3 p-6",
+              ][n] ?? "bg-white border border-line lg:col-span-3 p-6";
             const dark = n === 0;
             return (
               <div key={i.t} className={cn("rounded-sm", look)}>
-                <div className={cn("font-mono text-xs", dark ? "text-brand-on-dark" : "text-brand")}>0{n + 1}</div>
-                <div className={cn("mt-3 font-display font-semibold", dark ? "text-2xl text-white" : "text-lg text-ink")}>{i.t}</div>
-                <p className={cn("mt-2 leading-relaxed", dark ? "max-w-xl text-base text-on-night-muted" : "text-sm text-body")}>{i.b}</p>
+                <div
+                  className={cn("font-mono text-xs", dark ? "text-brand-on-dark" : "text-brand")}
+                >
+                  0{n + 1}
+                </div>
+                <div
+                  className={cn(
+                    "mt-3 font-display font-semibold",
+                    dark ? "text-2xl text-white" : "text-lg text-ink",
+                  )}
+                >
+                  {i.t}
+                </div>
+                <p
+                  className={cn(
+                    "mt-2 leading-relaxed",
+                    dark ? "max-w-xl text-base text-on-night-muted" : "text-sm text-body",
+                  )}
+                >
+                  {i.b}
+                </p>
               </div>
             );
           })}
@@ -542,7 +565,9 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
                     loading="lazy"
                     className={cn(
                       "w-full aspect-[16/10] border-b border-line",
-                      p.image.endsWith("onam-ai.svg") ? "object-contain bg-paper-2" : "object-cover",
+                      p.image.endsWith("onam-ai.svg")
+                        ? "object-contain bg-paper-2"
+                        : "object-cover",
                     )}
                   />
                   <div className="p-5">

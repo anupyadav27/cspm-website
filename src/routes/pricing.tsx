@@ -813,7 +813,10 @@ function PricingPage() {
             {included.map((c, n) => (
               <div
                 key={c.title}
-                className={cn("rounded-lg p-6 flex flex-col", n === 0 ? "bg-paper-2" : "border border-line")}
+                className={cn(
+                  "rounded-lg p-6 flex flex-col",
+                  n === 0 ? "bg-paper-2" : "border border-line",
+                )}
               >
                 <div className="flex items-center gap-2.5 text-ink">
                   <c.icon className="w-5 h-5 text-brand" />

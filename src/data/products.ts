@@ -35,7 +35,7 @@ export const PRODUCTS: ProductSummary[] = [
     name: "Onam Security",
     href: "/platform",
     icon: ShieldHalf,
-    color: "#084A50",
+    color: "#155A86",
     question: "Is my cloud secure, and what do I fix first?",
     blurb:
       "Cloud, SaaS and code security: posture, identity, data, workloads, attack paths and compliance. Every engine works from the same security graph.",

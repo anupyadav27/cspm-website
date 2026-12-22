@@ -136,7 +136,7 @@ function PipelinePanel({
                     style={{
                       left: "calc(50% + 32px)",
                       right: "calc(-50% + 32px)",
-                      background: i <= active ? "#7CC7C4" : "rgba(133,137,138,.25)",
+                      background: i <= active ? "#8CC4EA" : "rgba(133,137,138,.25)",
                     }}
                   />
                 )}

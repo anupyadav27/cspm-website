@@ -56,7 +56,7 @@ export type VisualSpec =
 
 const INK = "#12191A";
 const TONE = {
-  normal: { stroke: INK, fill: "#FFFFFF", dot: "#084A50", text: INK },
+  normal: { stroke: INK, fill: "#FFFFFF", dot: "#155A86", text: INK },
   warn: { stroke: "#8A5A00", fill: "#F7EEDB", dot: "#8A5A00", text: "#8A5A00" },
   hot: { stroke: "#B42318", fill: "#FBECE9", dot: "#B42318", text: "#B42318" },
 };
@@ -80,7 +80,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#5A6769"
+              stroke="#566473"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -103,7 +103,7 @@ function Chain({ v }: { v: Extract<VisualSpec, { kind: "chain" }> }) {
               textAnchor="middle"
               fontSize="13"
               fontWeight="600"
-              fill="#3E4A4C"
+              fill="#3B4754"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -255,7 +255,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
               y1="110"
               x2={SAT[k].x}
               y2={SAT[k].y}
-              stroke="#5A6769"
+              stroke="#566473"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -279,7 +279,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
         {v.around.some((s) => s.flag) && (
           <circle cx="160" cy="110" r="30" fill="#B42318" className="cf-alarm" />
         )}
-        <circle cx="160" cy="110" r="26" fill="#E3EFEE" stroke={INK} strokeWidth="2.2" />
+        <circle cx="160" cy="110" r="26" fill="#E6F0F8" stroke={INK} strokeWidth="2.2" />
       </svg>
       <div className="absolute inset-0">
         <span
@@ -332,7 +332,7 @@ function Hub({ v }: { v: Extract<VisualSpec, { kind: "hub" }> }) {
   );
 }
 
-const BAR = { normal: "#084A50", warn: "#8A5A00", hot: "#B42318" };
+const BAR = { normal: "#155A86", warn: "#8A5A00", hot: "#B42318" };
 
 function Bars({ v }: { v: Extract<VisualSpec, { kind: "bars" }> }) {
   const t = useTicker(1, 1400, 3);

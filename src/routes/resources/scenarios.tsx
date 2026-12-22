@@ -36,7 +36,7 @@ function AttackPath({ s }: { s: Scenario }) {
                   style={
                     n.chokePoint
                       ? { background: "#F7EEDB", borderColor: "#8A5A00", color: "#B42318" }
-                      : { background: "#FFFFFF", borderColor: "#D3DFE0", color: "#12191A" }
+                      : { background: "#FFFFFF", borderColor: "#D5DEE8", color: "#12191A" }
                   }
                 >
                   {n.label}
@@ -94,7 +94,7 @@ function ScenariosPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="graph" icon={Workflow} />
+        <Backdrop tone="light" color="#155A86" pattern="graph" icon={Workflow} />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
           <nav
             aria-label="Breadcrumb"
@@ -151,7 +151,7 @@ function ScenariosPage() {
 
               <div className="mt-5 grid md:grid-cols-2 gap-4">
                 <Quadrant icon={AlertTriangle} label="The challenge" color="#B42318" body={s.challenge} />
-                <Quadrant icon={GitBranch} label="What Onam brings" color="#084A50" body={s.brings} />
+                <Quadrant icon={GitBranch} label="What Onam brings" color="#155A86" body={s.brings} />
                 <Quadrant icon={TrendingUp} label="The advantage" color="#17703A" body={s.advantage} />
                 <Quadrant icon={Star} label="The differentiator" color="#8A5A00" body={s.differentiator} highlight />
               </div>

@@ -138,10 +138,10 @@ export function WorkspaceMock() {
         <PlanMock compact />
         <div
           className="rounded-xl border border-line border-l-[3px] bg-white p-3"
-          style={{ borderLeftColor: "#084A50" }}
+          style={{ borderLeftColor: "#155A86" }}
         >
           <div className="mb-1 flex items-center gap-2">
-            <AgentDot color="#084A50" label="As" />
+            <AgentDot color="#155A86" label="As" />
             <span className="font-semibold text-ink">Asset Agent</span>
             <span className="text-[10.5px] text-caption">discover_assets · 214 rows</span>
           </div>
@@ -151,10 +151,10 @@ export function WorkspaceMock() {
         </div>
         <div
           className="rounded-xl border border-line border-l-[3px] bg-white p-3"
-          style={{ borderLeftColor: "#084A50" }}
+          style={{ borderLeftColor: "#155A86" }}
         >
           <div className="mb-1 flex items-center gap-2">
-            <AgentDot color="#084A50" label="Se" />
+            <AgentDot color="#155A86" label="Se" />
             <span className="font-semibold text-ink">Security Agent</span>
             <span className="text-[10.5px] text-caption">query_findings · 12 rows</span>
           </div>
@@ -229,7 +229,7 @@ const PLAN_STEPS = [
   {
     n: 1,
     agent: "Asset",
-    color: "#084A50",
+    color: "#155A86",
     skill: "discover_assets",
     result: "214",
     state: "done",
@@ -237,7 +237,7 @@ const PLAN_STEPS = [
   {
     n: 2,
     agent: "Security",
-    color: "#084A50",
+    color: "#155A86",
     skill: "query_findings",
     result: "12",
     state: "done",
@@ -245,7 +245,7 @@ const PLAN_STEPS = [
   {
     n: 3,
     agent: "Security",
-    color: "#084A50",
+    color: "#155A86",
     skill: "recommend_remediation",
     result: "1",
     state: "done",
@@ -253,7 +253,7 @@ const PLAN_STEPS = [
   {
     n: 4,
     agent: "Automation",
-    color: "#084A50",
+    color: "#155A86",
     skill: "build_change_artifact",
     result: "None",
     state: "waiting",

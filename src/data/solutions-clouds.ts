@@ -109,7 +109,7 @@ export const awsData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "IAM effective-permission graph",
       body: "Onam resolves Service Control Policies, permission boundaries, identity policies, and resource policies into a single effective-access graph. See what a principal can do, as well as what each policy says.",
     },
@@ -211,7 +211,7 @@ export const azureData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Entra ID conditional access analysis",
       body: "Onam parses every conditional access policy, named location, and identity-protection rule. It surfaces gaps such as MFA-exempted accounts, legacy-auth allowances, and privileged roles without CA coverage.",
     },
@@ -317,7 +317,7 @@ export const gcpData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "IAM binding + BigQuery permission graph",
       body: "Standard and conditional IAM bindings are correlated with BigQuery dataset ACLs and column-level policy tags. See which principals are granted read access to your regulated data.",
     },
@@ -418,7 +418,7 @@ export const ociData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Autonomous Database posture",
       body: "Data Safe risk levels, private-endpoint enforcement, wallet rotation, and access-control list drift, audited continuously alongside your Autonomous DB workloads.",
     },
@@ -522,7 +522,7 @@ export const alicloudData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "RAM identity findings",
       body: "RAM users, roles, groups, policies and access keys are inventoried, with findings for wildcard or admin policies, RAM roles with wildcard trust or assumable without MFA, broad OSS and KMS grants, access-key rotation and console MFA.",
     },
@@ -631,7 +631,7 @@ export const ibmData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "Access-group & policy graph",
       body: "IAM policies, access-group memberships, and trusted-profile claim rules are combined into one effective-access graph, so federated principals are audited end to end.",
     },
@@ -741,7 +741,7 @@ export const kubernetesData: CloudSolutionData = {
     },
     {
       icon: KeyRound,
-      iconColor: "#084A50",
+      iconColor: "#155A86",
       title: "RBAC effective-permission graph",
       body: "Every RoleBinding, ClusterRoleBinding, and ServiceAccount is resolved into what a pod can do, including wildcard grants, secret reads, pods/exec, and the right to create pods, roles or bindings.",
     },

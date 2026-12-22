@@ -63,12 +63,12 @@ const COUNTRIES = [
 ];
 
 const WHO = [
-  { icon: Cloud, color: "#084A50", title: "Cloud and IT service providers", body: "You build and run cloud for clients. Show them what is still exposed, with the fix for each item, at handover and every month after." },
-  { icon: ShieldCheck, color: "#084A50", title: "Security service providers", body: "You run a SOC or MDR service. Add the cloud settings a SOC never gets an alert for: open storage, unused admin roles, risky paths to data." },
+  { icon: Cloud, color: "#155A86", title: "Cloud and IT service providers", body: "You build and run cloud for clients. Show them what is still exposed, with the fix for each item, at handover and every month after." },
+  { icon: ShieldCheck, color: "#155A86", title: "Security service providers", body: "You run a SOC or MDR service. Add the cloud settings a SOC never gets an alert for: open storage, unused admin roles, risky paths to data." },
   { icon: Building2, color: "#17703A", title: "System integrators and consultancies", body: "You deliver audits, migrations and compliance projects. Use Onam's findings and framework mapping as evidence in your work." },
   { icon: Network, color: "#8A5A00", title: "Resellers and distributors", body: "You sell security to a client base. Published unit prices keep quotes simple." },
-  { icon: Plug, color: "#084A50", title: "Technology partners", body: "Your product sits next to cloud security: ticketing, SIEM, identity, hosting. Talk to us about an integration." },
-  { icon: Users, color: "#084A50", title: "Referral partners", body: "You advise companies that run in the cloud. Introduce them, and we take it from there with you." },
+  { icon: Plug, color: "#155A86", title: "Technology partners", body: "Your product sits next to cloud security: ticketing, SIEM, identity, hosting. Talk to us about an integration." },
+  { icon: Users, color: "#155A86", title: "Referral partners", body: "You advise companies that run in the cloud. Introduce them, and we take it from there with you." },
 ];
 
 const OFFER = [
@@ -113,7 +113,7 @@ function PartnersPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={Handshake} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={Handshake} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
             <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Partners</div>

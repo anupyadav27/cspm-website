@@ -26,7 +26,7 @@ function Nodes({ nodes }: { nodes: Record<string, Node> }) {
         const amber = n.tone === "warn";
         const stroke = red ? "#B42318" : amber ? "#8A5A00" : INK;
         const fill = red ? "#FBECE9" : amber ? "#F7EEDB" : "#FFFFFF";
-        const dot = red ? "#B42318" : amber ? "#8A5A00" : "#084A50";
+        const dot = red ? "#B42318" : amber ? "#8A5A00" : "#155A86";
         return (
           <g key={k}>
             {(red || amber) && <circle cx={n.x} cy={n.y} r="22" fill={dot} className="cf-alarm" />}
@@ -72,7 +72,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               y1={a.y}
               x2={b.x}
               y2={b.y}
-              stroke="#5A6769"
+              stroke="#566473"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -97,7 +97,7 @@ function Edges<K extends string>({ nodes, edges }: { nodes: Record<K, Node>; edg
               textAnchor={e.anchor ?? "middle"}
               fontSize="13"
               fontWeight="600"
-              fill="#3E4A4C"
+              fill="#3B4754"
               paintOrder="stroke"
               stroke="#FFFFFF"
               strokeWidth="4"
@@ -257,7 +257,7 @@ export function DataStoreRisk() {
               y1="110"
               x2={s.x}
               y2={s.y}
-              stroke="#5A6769"
+              stroke="#566473"
               strokeWidth="2"
               pathLength={1}
               className="cf-edge"
@@ -279,7 +279,7 @@ export function DataStoreRisk() {
           </g>
         ))}
         <circle cx="160" cy="110" r="30" fill="#B42318" className="cf-alarm" />
-        <circle cx="160" cy="110" r="26" fill="#E3EFEE" stroke={INK} strokeWidth="2.2" />
+        <circle cx="160" cy="110" r="26" fill="#E6F0F8" stroke={INK} strokeWidth="2.2" />
       </svg>
       {/* HTML on top for crisp icons and the label chips */}
       <div className="absolute inset-0">

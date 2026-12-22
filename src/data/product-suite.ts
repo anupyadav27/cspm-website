@@ -210,7 +210,7 @@ export const SECURITY_GROUPS: SuiteGroup[] = [
   },
 ];
 
-export const AIOPS_COLOR = "#084A50";
+export const AIOPS_COLOR = "#155A86";
 
 export const SUITE: SuiteProduct[] = [
   {

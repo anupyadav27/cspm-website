@@ -22,7 +22,7 @@ export function parseCardRows(body: string): { label: string; text: string }[] {
   return rows;
 }
 
-const ACCENTS = ["#084A50", "#084A50", "#17703A", "#084A50"];
+const ACCENTS = ["#155A86", "#155A86", "#17703A", "#155A86"];
 
 export function SummaryCard({ title, rows }: { title: string; rows: { label: string; content: ReactNode }[] }) {
   return (

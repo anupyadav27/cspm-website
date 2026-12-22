@@ -7,42 +7,18 @@
 /* ─────────────────────────────────────────────────────────────────────────────────────────────
    Field Ledger design tokens (website rebuild phase 0, 12 Dec 2026; EXEC-TASK-25c7248585).
    Source: marketing/onam-assets/website-redesign-2026-12/BRAND-IDENTITY-DIRECTION.md, option A.
-   One brand colour (teal), warm neutrals, one status set (always with a word and a glyph),
-   an 8-step type scale, 2 px corners, rules instead of shadows, one overlay shadow.
+   Updated 22 Dec 2026 (owner choice): colour set 6 with the deep ocean hue, white light sections, burnt orange
+   primary buttons, Instrument Sans for all text, Soft rounded corners. Rules instead of shadows, one overlay shadow.
    Test: scripts/test-design-tokens.ts (contrast of every text/background pair, font budget,
    no Tailwind default hex, no gradients, glows, blur or legacy glass classes).
    ───────────────────────────────────────────────────────────────────────────────────────────── */
 
 /* Fonts: self-hosted WOFF2, Latin only, at most 3 files and 120 KB on first view (plan C-8).
    Sources and licences (SIL OFL 1.1): public/fonts/SOURCES.md. */
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-display-latin.woff2") format("woff2");
-  font-weight: 500 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Review faces for the ?type= switch (owner review, 22 Dec 2026). Each loads only when a preset uses it. */
+/* Text face: Instrument Sans for all text (owner choice, 22 Dec 2026). */
 @font-face {
   font-family: "Instrument Sans";
   src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -61,48 +37,14 @@
    Computed 12 Dec 2026 with fontTools from the shipped files against the macOS system fonts:
    size-adjust = frequency-weighted average lowercase advance (web font / fallback);
    ascent/descent overrides = hhea metrics divided by size-adjust. */
-@font-face {
-  font-family: "Newsreader Fallback";
-  src: local("Georgia");
-  font-weight: 400 700;
-  size-adjust: 97.16%;
-  ascent-override: 75.65%;
-  descent-override: 27.27%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Schibsted Grotesk Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
-  font-weight: 400 500;
-  size-adjust: 105.23%;
-  ascent-override: 92.80%;
-  descent-override: 24.50%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Schibsted Grotesk Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
-  font-weight: 600 900;
-  size-adjust: 105.23%;
-  ascent-override: 92.80%;
-  descent-override: 24.50%;
-  line-gap-override: 0%;
-}
-/* Fallbacks for the review faces, computed 22 Dec 2026 with fontTools against Arial (same method as above). */
+/* Instrument Sans fallback, computed 22 Dec 2026 with fontTools against Arial (same method). */
 @font-face {
   font-family: "Instrument Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 400 900;
   size-adjust: 103.25%;
   ascent-override: 93.95%;
   descent-override: 24.21%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Geist Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
-  size-adjust: 105.85%;
-  ascent-override: 94.94%;
-  descent-override: 27.87%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -120,33 +62,33 @@
   --color-white: #FFFFFF;
   --color-black: #000000;
 
-  /* Colour set 6, "Deep Petrol + Burnt Orange" (owner review preview, 22 Dec 2026).
-     Brand: Onam teal for links, brand marks and small accents. Burnt orange is the action colour:
+  /* Colour set 6 with the deep ocean hue (owner choice, 22 Dec 2026). Ocean blue for links and small accents;
+     teal stays in the compass logo only. Burnt orange is the action colour:
      primary buttons only, white label. */
-  --color-brand: #0B5C63;          /* 6.99:1 on tint, 7.71:1 on white, white on it 7.71:1 */
-  --color-brand-hover: #084A50;    /* hover and pressed */
-  --color-brand-on-dark: #7CC7C4;  /* brand on night, 7.72:1 */
-  --color-brand-tint: #E3EFEE;     /* selected row, focus wash; never a card fill */
+  --color-brand: #1B6FA3;          /* ocean blue accent: 5.46:1 on white, white on it 5.46:1 */
+  --color-brand-hover: #155A86;    /* hover and pressed */
+  --color-brand-on-dark: #8CC4EA;  /* accent on night, 7.71:1 */
+  --color-brand-tint: #E6F0F8;     /* selected row, focus wash; never a card fill */
   --color-action: #B5470F;         /* primary buttons only; white on it 5.42:1 */
   --color-action-hover: #9A3C0D;   /* hover and pressed; white on it 6.94:1 */
 
   /* Neutrals (cool). No warm paper anywhere. */
-  --color-ink: #12191A;            /* headings, primary text, 16.15:1 on tint */
-  --color-body: #3E4A4C;           /* body text, 8.32:1 on tint */
-  --color-caption: #5A6769;        /* captions and meta, 5.3:1 on tint */
-  --color-subtle: #748385;         /* icons and non-text marks only, 3.58:1 on tint */
-  --color-line: #D3DFE0;           /* hairline rules and borders (decorative) */
-  --color-line-strong: #6F7E80;    /* input and control borders, 3:1+ on tint (WCAG 1.4.11) */
+  --color-ink: #12191A;            /* headings, primary text */
+  --color-body: #3B4754;           /* body text */
+  --color-caption: #566473;        /* captions and meta */
+  --color-subtle: #718193;         /* icons and non-text marks only (3:1) */
+  --color-line: #D5DEE8;           /* hairline rules and borders (decorative) */
+  --color-line-strong: #6C7B8C;    /* input and control borders, 3:1+ on tint (WCAG 1.4.11) */
   --color-paper: #FFFFFF;          /* light section ground: white (owner choice, light A, 22 Dec 2026) */
   --color-surface: #FFFFFF;        /* legacy name for paper, kept for existing markup */
-  --color-paper-2: #EFF5F5;        /* cool tint: chips, zebra rows, an inset band on paper */
+  --color-paper-2: #EEF3F8;        /* cool tint: chips, zebra rows, an inset band on paper */
 
-  /* Night bands (hero, dark sections): deep petrol. */
-  --color-night: #0A2B30;
-  --color-night-2: #12383E;        /* raised surface on night */
-  --color-night-line: #234B51;     /* rules on night (decorative) */
-  --color-on-night: #EEF3F3;       /* text on night, 13.38:1 */
-  --color-on-night-muted: #A9C0C2; /* secondary text on night, 7.85:1 */
+  /* Night bands (hero, dark sections): deep ocean blue. */
+  --color-night: #0F2B45;
+  --color-night-2: #173A58;        /* raised surface on night */
+  --color-night-line: #284B6A;     /* rules on night (decorative) */
+  --color-on-night: #EEF3F8;       /* text on night, 12.96:1 */
+  --color-on-night-muted: #A9BCD0; /* secondary text on night, 7.43:1 */
 
   /* Status set. Colour is never the only signal: every status carries a word and a glyph
      (StatusMark.tsx): critical = filled diamond, high = filled triangle, medium = half circle,
@@ -167,14 +109,14 @@
   --color-pass-tint: #E7F2EA;
   --color-pass-on-dark: #7FD09B;
 
-  /* Type: Newsreader for H1, H2 and pull quotes; Schibsted Grotesk for text and UI;
+  /* Type: Instrument Sans for headings, text and UI (owner choice, 22 Dec 2026);
      IBM Plex Mono for data, labels and section numbers. */
-  --font-display: "Newsreader", "Newsreader Fallback", Georgia, serif;
-  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
-  --font-sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
 
-  /* 8-step scale on a 1.25 ratio from 16 px: 12, 14, 16, 18, 22, 28, 40, 56.
+  /* Sans scale (22 Dec 2026): 12, 14, 16, 18, 22, 28, 38, 44, 60; body 17 px from 1024 px up (see :root).
      Tailwind's named sizes are folded onto it so existing markup lands on the scale. */
   --text-xs: 12px;   --text-xs--line-height: 16px;
   --text-sm: 14px;   --text-sm--line-height: 20px;
@@ -183,14 +125,14 @@
   --text-xl: 22px;   --text-xl--line-height: 30px;
   --text-2xl: 28px;  --text-2xl--line-height: 34px;
   --text-3xl: 28px;  --text-3xl--line-height: 34px;
-  --text-4xl: 40px;  --text-4xl--line-height: 46px;
-  --text-5xl: 40px;  --text-5xl--line-height: 46px;
-  --text-6xl: 56px;  --text-6xl--line-height: 60px;
-  --text-7xl: 56px;  --text-7xl--line-height: 60px;
-  --text-8xl: 56px;  --text-8xl--line-height: 60px;
-  --text-9xl: 56px;  --text-9xl--line-height: 60px;
-  /* H1 at 375 only (phase 2 SPEC 8.3): 34/37. */
-  --text-h1-sm: 34px; --text-h1-sm--line-height: 37px;
+  --text-4xl: 38px;  --text-4xl--line-height: 44px;
+  --text-5xl: 44px;  --text-5xl--line-height: 50px;
+  --text-6xl: 60px;  --text-6xl--line-height: 64px;
+  --text-7xl: 60px;  --text-7xl--line-height: 64px;
+  --text-8xl: 60px;  --text-8xl--line-height: 64px;
+  --text-9xl: 60px;  --text-9xl--line-height: 64px;
+  /* H1 at 375 only: 38/42. */
+  --text-h1-sm: 38px; --text-h1-sm--line-height: 42px;
 
   /* Rounded corners by role (owner preference, 22 Dec 2026). The values come from the review switch below;
      buttons, inputs, badges and images are set by role at the end of this file. */
@@ -247,71 +189,18 @@
   --color-ring: var(--ring);
 }
 
-/* Owner review switch for corner radius (?radius=1 "Soft" | ?radius=2 "Round", default 1; set on <html data-radius>
-   by __root.tsx). Roles: --r-ctl buttons, --r-input inputs and selects, --r-card cards and panels,
-   --r-frame large frames and images, --r-pill badges and chips. */
-:root, html[data-radius="1"] {
-  --r-ctl: 10px; --r-input: 10px; --r-card: 14px; --r-frame: 18px; --r-pill: 9999px;
-}
-html[data-radius="2"] {
-  --r-ctl: 9999px; --r-input: 12px; --r-card: 20px; --r-frame: 24px; --r-pill: 9999px;
-}
-
-/* Owner review switch for hue (?hue=1 | 2 | 3, default 1; <html data-hue> from __root.tsx). Burnt orange buttons and
-   the compass logo do not change. Scenes are re-hued with a filter, text colours come from the tokens below. */
+/* Corner radius by role (owner choice "Soft", 22 Dec 2026): --r-ctl buttons, --r-input inputs and selects,
+   --r-card cards and panels, --r-frame large frames and images, --r-pill badges and chips. */
 :root {
-  --soc-accent-base: #9FDCD8; --soc-accent-hero: #BCEAE6; --band-footer: #E4EEEF; --scene-hue: 0deg;
-}
-html[data-hue="2"] {
-  /* Bluer, lighter: deep blue-teal bands, a clearer blue-teal accent. */
-  --color-night: #0F3545; --color-night-2: #164357; --color-night-line: #26546A;
-  --color-on-night: #EEF4F6; --color-on-night-muted: #A9C3CC;
-  --color-brand: #0F6E80; --color-brand-hover: #0B5867; --color-brand-on-dark: #8FD3DD; --color-brand-tint: #E2F0F3;
-  --color-paper-2: #EEF4F7; --band-footer: #E3EEF2;
-  --soc-accent-base: #A6E0E8; --soc-accent-hero: #BDE9EE; --scene-hue: 12deg;
-}
-html[data-hue="3"] {
-  /* Deep ocean blue; teal stays in the logo only. */
-  --color-night: #0F2B45; --color-night-2: #173A58; --color-night-line: #284B6A;
-  --color-on-night: #EEF3F8; --color-on-night-muted: #A9BCD0;
-  --color-brand: #1B6FA3; --color-brand-hover: #155A86; --color-brand-on-dark: #8CC4EA; --color-brand-tint: #E6F0F8;
-  --color-paper-2: #EEF3F8; --band-footer: #E3EBF3;
-  --soc-accent-base: #A9D3F0; --soc-accent-hero: #C2E0F5; --scene-hue: 24deg;
-}
-html[data-hue="2"] [data-band]::before, html[data-hue="2"] [data-band]::after,
-html[data-hue="3"] [data-band]::before, html[data-hue="3"] [data-band]::after { filter: hue-rotate(var(--scene-hue)); }
-
-/* Owner review switch for type (?type=1 | 2 | 3, default 1). 1: Newsreader headings + Schibsted Grotesk text.
-   2: Instrument Sans for all text. 3: Geist for all text. 2 and 3 also use a larger sans scale. */
-html[data-type="2"] {
-  --font-display: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
-}
-html[data-type="3"] {
-  --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-}
-html:is([data-type="2"], [data-type="3"]) {
-  --text-h1-sm: 38px; --text-h1-sm--line-height: 42px;
-  --text-3xl: 28px; --text-3xl--line-height: 34px;
-  --text-4xl: 38px; --text-4xl--line-height: 44px;
-  --text-5xl: 44px; --text-5xl--line-height: 50px;
-  --text-6xl: 60px; --text-6xl--line-height: 64px;
-  --text-7xl: 60px; --text-7xl--line-height: 64px;
+  --r-ctl: 10px; --r-input: 10px; --r-card: 14px; --r-frame: 18px; --r-pill: 9999px;
+  --soc-accent-base: #A9D3F0; --soc-accent-hero: #C2E0F5; --band-footer: #E3EBF3;
 }
 @media (min-width: 1024px) {
-  html:is([data-type="2"], [data-type="3"]) {
-    --text-base: 17px; --text-base--line-height: 28px;
-    --text-lg: 19px; --text-lg--line-height: 30px;
-  }
+  :root { --text-base: 17px; --text-base--line-height: 28px; --text-lg: 19px; --text-lg--line-height: 30px; }
 }
-html:is([data-type="2"], [data-type="3"]) :is(h1, h2, .font-display) { font-weight: 600; letter-spacing: -0.022em; }
-html:is([data-type="2"], [data-type="3"]) :is(h3, h4) { letter-spacing: -0.01em; }
-html:is([data-type="2"], [data-type="3"]) .type-h1 { font-size: 38px; font-weight: 600; letter-spacing: -0.025em; }
-@media (min-width: 1024px) { html:is([data-type="2"], [data-type="3"]) .type-h1 { font-size: 60px; line-height: 1.05; } }
-html[data-type="3"] :is(h1, h2, .font-display) { letter-spacing: -0.03em; }
+/* Sans headings: semibold with tighter tracking. */
+:is(h1, h2, .font-display) { font-weight: 600; letter-spacing: -0.022em; }
+:is(h3, h4) { letter-spacing: -0.01em; }
 
 :root {
   --radius: var(--r-ctl);
@@ -350,8 +239,8 @@ html[data-type="3"] :is(h1, h2, .font-display) { letter-spacing: -0.03em; }
   }
   h1, h2 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.005em;
+    font-weight: 600;
+    letter-spacing: -0.022em;
     color: var(--color-ink);
     font-synthesis-weight: none;
   }
@@ -368,15 +257,15 @@ html[data-type="3"] :is(h1, h2, .font-display) { letter-spacing: -0.03em; }
    from 1024 px up, as set in the direction (section 3, scale). */
 @utility type-h1 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 34px;
+  font-weight: 600;
+  font-size: 38px;
   line-height: 1.1;
-  letter-spacing: -0.005em;
-  @media (min-width: 1024px) { font-size: var(--text-6xl); line-height: 1.07; }
+  letter-spacing: -0.025em;
+  @media (min-width: 1024px) { font-size: var(--text-6xl); line-height: 1.05; }
 }
 @utility type-h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-2xl);
   line-height: var(--text-2xl--line-height);
   @media (min-width: 1024px) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); }
@@ -446,7 +335,7 @@ html[data-type="3"] :is(h1, h2, .font-display) { letter-spacing: -0.03em; }
 @keyframes wyg-sort { 0% { opacity: 0; transform: translateY(var(--from)) translateX(-12px); } 35% { opacity: 1; transform: translateY(var(--from)); } 100% { opacity: 1; transform: none; } }
 .wyg-pop { animation-name: wyg-pop, wyg-lit; animation-timing-function: cubic-bezier(.3,1.4,.5,1), ease; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
 @keyframes wyg-pop { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes wyg-lit { 0%, 14% { background: #0B5C63; color: #FFFFFF; } 24%, 100% { background: #FFFFFF; color: #12191A; } }
+@keyframes wyg-lit { 0%, 14% { background: #1B6FA3; color: #FFFFFF; } 24%, 100% { background: #FFFFFF; color: #12191A; } }
 .wyg-ping { animation: wyg-ping 2.4s ease-out infinite; }
 @keyframes wyg-ping { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
 .wyg-ring { animation: wyg-ring 2.4s ease-out infinite; }

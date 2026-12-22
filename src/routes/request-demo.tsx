@@ -63,7 +63,7 @@ const COUNTRIES = [
 const expectations = [
   {
     icon: Users,
-    iconColor: "#084A50",
+    iconColor: "#155A86",
     title: "Talk to someone who knows the product you picked",
     body: "Not a sales script. The person on the call works with that product and the problem it solves.",
   },
@@ -81,7 +81,7 @@ const expectations = [
   },
   {
     icon: MessageSquare,
-    iconColor: "#084A50",
+    iconColor: "#155A86",
     title: "Zero pressure",
     body: "If Onam isn't a fit, we'll tell you honestly.",
   },
@@ -166,7 +166,7 @@ function RequestDemo() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="grid" icon={CalendarCheck} />
+        <Backdrop tone="light" color="#155A86" pattern="grid" icon={CalendarCheck} />
         {/* Three blocks so that on a phone the form comes straight after the heading (audit F5);
             at lg the intro and the details share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">

@@ -405,7 +405,7 @@ function ConsoleSidebar({ active }: { active: string }) {
       {/* Logo: the current mark and wordmark (Logo.tsx), not the retired four-colour ONAM */}
       <div className="flex items-center gap-1.5 px-4 pt-4 pb-3">
         <CompassMark size={14} />
-        <span className="font-display font-semibold text-[15px] tracking-tight leading-none" style={{ color: "#084A50" }}>
+        <span className="font-display font-semibold text-[15px] tracking-tight leading-none" style={{ color: "#155A86" }}>
           Onam
         </span>
         <span className="font-display font-semibold uppercase text-[7px] leading-none mt-[3px]" style={{ color: "#12191A", letterSpacing: "0.22em" }}>
@@ -557,7 +557,7 @@ const KPIS = [
   { label: "Risk Score", value: 68, suffix: "", color: "#8A5A00", sub: "▲ +4 this week", subColor: "#8A5A00" },
   { label: "Critical Findings", value: 12, suffix: "", color: "#B42318", sub: "▲ 3 new today", subColor: "#B42318" },
   { label: "Cloud Assets", value: 12481, suffix: "", color: "#12191A", sub: "▲ 231 discovered", subColor: "#17703A" },
-  { label: "Compliance Score", value: 74, suffix: "%", color: "#17703A", sub: "CIS · NIST · SOC 2", subColor: "#5A6769" },
+  { label: "Compliance Score", value: 74, suffix: "%", color: "#17703A", sub: "CIS · NIST · SOC 2", subColor: "#566473" },
 ];
 
 const ENGINES = ["IAM", "Network", "Compliance", "Threats", "Risk", "Encryption", "Container", "Data Sec", "Vuln"];
@@ -566,8 +566,8 @@ const SEVERITY_BARS = [
   { label: "Critical", n: "12", color: "#B42318", w: 4 },
   { label: "High", n: "89", color: "#8A5A00", w: 12 },
   { label: "Medium", n: "234", color: "#8A5A00", w: 24 },
-  { label: "Low", n: "512", color: "#084A50", w: 52 },
-  { label: "Info", n: "1,204", color: "#5A6769", w: 100 },
+  { label: "Low", n: "512", color: "#155A86", w: 52 },
+  { label: "Info", n: "1,204", color: "#566473", w: 100 },
 ];
 
 const TOP_FINDINGS = [
@@ -580,8 +580,8 @@ const TOP_FINDINGS = [
 
 const CLOUDS = [
   { name: "AWS", assets: "12,481 assets", letter: "A", color: "#8A5A00" },
-  { name: "GCP", assets: "2,340 assets", letter: "G", color: "#084A50" },
-  { name: "Azure", assets: "1,892 assets", letter: "A", color: "#084A50" },
+  { name: "GCP", assets: "2,340 assets", letter: "G", color: "#155A86" },
+  { name: "Azure", assets: "1,892 assets", letter: "A", color: "#155A86" },
 ];
 
 function DashboardAnimation({ duration }: { duration: number }) {
@@ -902,7 +902,7 @@ type PathNode = { x: number; label: string; name: string; sub: string; color: st
 
 const PATH_NODES: PathNode[] = [
   { x: 90, label: "EC2", name: "i-0abc1234", sub: "IMDSv1 enabled", color: "#8A5A00", mitre: "T1552.005 — Credential API" },
-  { x: 330, label: "IAM ROLE", name: "OpsAdminRole", sub: "iam:PassRole: *", color: "#084A50", mitre: "T1078.004 — Cloud Accounts" },
+  { x: 330, label: "IAM ROLE", name: "OpsAdminRole", sub: "iam:PassRole: *", color: "#155A86", mitre: "T1078.004 — Cloud Accounts" },
   { x: 570, label: "S3 · CROWN JEWEL", name: "acme-prod-data", sub: "PII label · PUBLIC READ", color: "#B42318", mitre: "T1530 — Data from Cloud Storage", crown: true },
 ];
 
@@ -957,7 +957,7 @@ function AttackPathAnimation({ duration }: { duration: number }) {
         <svg className="absolute inset-0 w-full h-full opacity-[.35]" aria-hidden>
           <defs>
             <pattern id="dpg2" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="1" fill="#D3DFE0" />
+              <circle cx="1" cy="1" r="1" fill="#D5DEE8" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#dpg2)" />
@@ -1016,7 +1016,7 @@ function AttackPathAnimation({ duration }: { duration: number }) {
               <text x={n.x + NODE_W / 2} y={CY + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#12191A" fontFamily="Inter, sans-serif">
                 {n.name}
               </text>
-              <text x={n.x + NODE_W / 2} y={CY + 17} textAnchor="middle" fontSize="7.5" fill={n.crown ? "#B42318" : "#5A6769"} fontWeight={n.crown ? 700 : 400} fontFamily="Inter, sans-serif">
+              <text x={n.x + NODE_W / 2} y={CY + 17} textAnchor="middle" fontSize="7.5" fill={n.crown ? "#B42318" : "#566473"} fontWeight={n.crown ? 700 : 400} fontFamily="Inter, sans-serif">
                 {n.sub}
               </text>
               {/* severity underline */}
@@ -1027,8 +1027,8 @@ function AttackPathAnimation({ duration }: { duration: number }) {
           {/* MITRE chips under nodes */}
           {PATH_NODES.slice(0, chipsVisible).map((n, idx) => (
             <g key={`m${idx}`} className="animate-[fade-in_.3s_ease-out_both]">
-              <rect x={n.x + NODE_W / 2 - 62} y={CY + 42} width="124" height="16" rx="8" fill={n.crown ? "#FBECE9" : "#E3EFEE"} stroke={n.crown ? "#F4978E" : "#7CC7C4"} />
-              <text x={n.x + NODE_W / 2} y={CY + 53} textAnchor="middle" fontSize="7.5" fontWeight="600" fill={n.crown ? "#B42318" : "#084A50"} fontFamily="Inter, sans-serif">
+              <rect x={n.x + NODE_W / 2 - 62} y={CY + 42} width="124" height="16" rx="8" fill={n.crown ? "#FBECE9" : "#E6F0F8"} stroke={n.crown ? "#F4978E" : "#8CC4EA"} />
+              <text x={n.x + NODE_W / 2} y={CY + 53} textAnchor="middle" fontSize="7.5" fontWeight="600" fill={n.crown ? "#B42318" : "#155A86"} fontFamily="Inter, sans-serif">
                 {n.mitre}
               </text>
             </g>
@@ -1251,7 +1251,7 @@ function KpiScreen({ config, duration }: { config: KpiScreenConfig; duration: nu
 /* ---- Assets — inventory across clouds ---- */
 const ASSETS_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "12,481", label: "Total Assets", color: "#084A50" },
+    { value: "12,481", label: "Total Assets", color: "#155A86" },
     { value: "3", label: "Clouds Connected", color: "#12191A" },
     { value: "231", label: "New (7 days)", color: "#17703A" },
     { value: "3", label: "Crown Jewels", color: "#B42318" },
@@ -1274,7 +1274,7 @@ const ASSETS_CONFIG: KpiScreenConfig = {
 /* ---- CIEM / IAM Security — identities ranked by risk ---- */
 const CIEM_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "189", label: "Total Identities", color: "#084A50" },
+    { value: "189", label: "Total Identities", color: "#155A86" },
     { value: "47", label: "Overprivileged", color: "#8A5A00" },
     { value: "3", label: "No MFA (Admin)", color: "#B42318" },
     { value: "8", label: "Wildcard Policies", color: "#8A5A00" },
@@ -1297,7 +1297,7 @@ const CIEM_CONFIG: KpiScreenConfig = {
 /* ---- CWPP / Container Security — CVEs ranked by CVSS × EPSS ---- */
 const CWPP_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "3", label: "EKS Clusters", color: "#084A50" },
+    { value: "3", label: "EKS Clusters", color: "#155A86" },
     { value: "24", label: "Nodes", color: "#12191A" },
     { value: "3", label: "Critical CVEs", color: "#B42318" },
     { value: "12", label: "RBAC Violations", color: "#8A5A00" },
@@ -1319,7 +1319,7 @@ const CWPP_CONFIG: KpiScreenConfig = {
 /* ---- Threats — detection stream (key stays "cdr" for page data) ---- */
 const CDR_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "2.3M", label: "Events / Hour", color: "#084A50" },
+    { value: "2.3M", label: "Events / Hour", color: "#155A86" },
     { value: "4", label: "Active Alerts", color: "#B42318" },
     { value: "847", label: "CloudTrail Events", color: "#12191A" },
     { value: "12", label: "Blocked IPs", color: "#8A5A00" },
@@ -1341,7 +1341,7 @@ const CDR_CONFIG: KpiScreenConfig = {
 /* ---- Network Security — internet exposure ---- */
 const NETWORK_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "5", label: "VPCs", color: "#084A50" },
+    { value: "5", label: "VPCs", color: "#155A86" },
     { value: "47", label: "Security Groups", color: "#12191A" },
     { value: "7", label: "Internet-Exposed", color: "#B42318" },
     { value: "23", label: "Open Ports", color: "#8A5A00" },
@@ -1363,7 +1363,7 @@ const NETWORK_CONFIG: KpiScreenConfig = {
 /* ---- Data Security / DSPM — classified data stores ---- */
 const DATASEC_CONFIG: KpiScreenConfig = {
   kpis: [
-    { value: "128", label: "Stores Monitored", color: "#084A50" },
+    { value: "128", label: "Stores Monitored", color: "#155A86" },
     { value: "23", label: "Sensitive Stores", color: "#B42318" },
     { value: "3", label: "Public Access", color: "#B42318" },
     { value: "2", label: "Sensitive Exposed", color: "#8A5A00" },
@@ -1412,8 +1412,8 @@ function RiskAnimation({ duration }: { duration: number }) {
   const kpis = [
     { value: `$${(5.1 * kpiT).toFixed(1)}M`, label: "Likely exposure", color: "#B42318" },
     { value: `${Math.round(68 * kpiT)}`, label: "Risk Score", color: "#8A5A00" },
-    { value: `${Math.round(3 * kpiT)}`, label: "Crown Jewels", color: "#084A50" },
-    { value: "$2.4M–$8.7M", label: "Likely–max range", color: "#084A50" },
+    { value: `${Math.round(3 * kpiT)}`, label: "Crown Jewels", color: "#155A86" },
+    { value: "$2.4M–$8.7M", label: "Likely–max range", color: "#155A86" },
   ];
 
   return (

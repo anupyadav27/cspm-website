@@ -17,10 +17,10 @@ import { ArrowLeft, ArrowRight } from "@/components/site/icons";
 export type Beat = { title: string; frame: string; caption: ReactNode; alt: string };
 
 const INK = "#12191A";
-const LINE = "#D3DFE0";
+const LINE = "#D5DEE8";
 const RED = "#B42318";
 const GREEN = "#17703A";
-const BLUE = "#084A50";
+const BLUE = "#155A86";
 
 /** Loophole: a crumpled policy note with a smug face. Drawn once, reused. */
 function Loophole({ x, y, s = 1, note }: { x: number; y: number; s?: number; note?: string }) {
@@ -70,7 +70,7 @@ const FRAMES: Record<string, ReactNode> = {
         <text x="60" y="22" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8A5A00">testing,</text>
         <text x="60" y="40" textAnchor="middle" fontSize="13" fontWeight="700" fill="#8A5A00">back Monday</text>
       </g>
-      <text x="240" y="276" textAnchor="middle" fontSize="13" fill="#3E4A4C">A spare GPU node in the ml namespace</text>
+      <text x="240" y="276" textAnchor="middle" fontSize="13" fill="#3B4754">A spare GPU node in the ml namespace</text>
     </>
   ),
   loophole: (
@@ -86,16 +86,16 @@ const FRAMES: Record<string, ReactNode> = {
   stamp: (
     <>
       <rect x="40" y="40" width="400" height="190" rx="14" fill="#fff" stroke={LINE} strokeWidth="2" />
-      <text x="62" y="70" fontSize="13" fontWeight="700" fill="#5A6769">AI INVENTORY</text>
+      <text x="62" y="70" fontSize="13" fontWeight="700" fill="#566473">AI INVENTORY</text>
       {[
         ["support-assistant", "Bedrock agent"],
         ["chat-prod", "Azure OpenAI"],
         ["llm-gpu", "Ollama · Kubernetes"],
       ].map(([n, t], i) => (
         <g key={n} transform={`translate(62 ${88 + i * 42})`}>
-          <rect width="356" height="34" rx="8" fill={i === 2 ? "#FBECE9" : "#E4EEEF"} stroke={i === 2 ? RED : "none"} strokeWidth="2" />
+          <rect width="356" height="34" rx="8" fill={i === 2 ? "#FBECE9" : "#E3EBF3"} stroke={i === 2 ? RED : "none"} strokeWidth="2" />
           <text x="12" y="22" fontSize="13" fontWeight="600" fill={INK} fontFamily="JetBrains Mono, monospace">{n}</text>
-          <text x="190" y="22" fontSize="13" fill="#3E4A4C">{t}</text>
+          <text x="190" y="22" fontSize="13" fill="#3B4754">{t}</text>
         </g>
       ))}
       <g transform="translate(270 196) rotate(-6)">
@@ -114,8 +114,8 @@ const FRAMES: Record<string, ReactNode> = {
       <g transform="translate(350 60) rotate(18)">
         <Loophole x={0} y={0} s={0.8} />
       </g>
-      <text x="395" y="150" textAnchor="middle" fontSize="13" fontWeight="700" fill="#5A6769">bounced</text>
-      <text x="240" y="262" textAnchor="middle" fontSize="13" fill="#3E4A4C">Still in the inventory. No longer open.</text>
+      <text x="395" y="150" textAnchor="middle" fontSize="13" fontWeight="700" fill="#566473">bounced</text>
+      <text x="240" y="262" textAnchor="middle" fontSize="13" fill="#3B4754">Still in the inventory. No longer open.</text>
     </>
   ),
 };
@@ -126,7 +126,7 @@ function Frame({ frame, alt }: { frame: string; alt: string }) {
   }
   return (
     <svg viewBox="0 0 480 300" role="img" aria-label={alt} className="h-full w-full">
-      <rect width="480" height="300" rx="16" fill="#E4EEEF" />
+      <rect width="480" height="300" rx="16" fill="#E3EBF3" />
       {FRAMES[frame] ?? null}
     </svg>
   );

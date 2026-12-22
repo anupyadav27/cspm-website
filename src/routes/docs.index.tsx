@@ -50,7 +50,7 @@ function DocsHome() {
   return (
     <div className="pb-16">
       <div className="relative overflow-hidden rounded-sm border border-line bg-white px-6 py-12 md:px-10 md:py-16">
-        <Backdrop tone="light" color="#084A50" pattern="flow" icon={BookOpen} />
+        <Backdrop tone="light" color="#155A86" pattern="flow" icon={BookOpen} />
         <div className="relative">
           <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-3">
             Documentation
@@ -130,7 +130,7 @@ function DocsHome() {
 
       <div className="mt-12 bg-white border border-line rounded-sm p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
         <div className="flex items-start gap-4 flex-1">
-          <IconTile icon={Cloud} color="#084A50" />
+          <IconTile icon={Cloud} color="#155A86" />
           <div>
             <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-1">
               Every product starts here

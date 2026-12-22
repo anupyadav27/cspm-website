@@ -32,7 +32,7 @@ const reasons = [
 ];
 
 const inboxes = [
-  { icon: Mail, iconColor: "#084A50", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
+  { icon: Mail, iconColor: "#155A86", label: "General", email: "hello@onamsecurity.com", note: "For everything else." },
   { icon: ShieldAlert, iconColor: "#B42318", label: "Security disclosure", email: "security@onamsecurity.com", note: "Report a vulnerability: see our disclosure policy." },
   { icon: Lock, iconColor: "#17703A", label: "Privacy", email: "hello@onamsecurity.com", note: "Data subject requests and privacy questions." },
 ];
@@ -79,7 +79,7 @@ function ContactPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-line bg-white">
-        <Backdrop tone="light" color="#084A50" pattern="dots" icon={MessageSquare} />
+        <Backdrop tone="light" color="#155A86" pattern="dots" icon={MessageSquare} />
         {/* Phase 2 B1: tighter on phones so the form's product toggles sit above the consent strip at 375 x 667. Layout only. */}
         <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-20">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Contact</div>

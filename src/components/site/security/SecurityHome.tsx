@@ -134,12 +134,24 @@ export function OutcomeStrip() {
         {items.map((i, idx) =>
           idx === 0 ? (
             <div key={i.label} className="col-span-2 rounded-sm bg-night p-6 lg:col-span-1 lg:mr-6">
-              <div className="font-display font-semibold text-3xl md:text-4xl text-white">{i.value}</div>
+              <div className="font-display font-semibold text-3xl md:text-4xl text-white">
+                {i.value}
+              </div>
               <div className="text-xs md:text-sm text-on-night-muted mt-1">{i.label}</div>
             </div>
           ) : (
-            <div key={i.label} className={cn("px-6 border-line", idx === 1 ? "pl-0 lg:pl-6" : "border-l", idx === items.length - 1 && "pr-0", "lg:border-l")}>
-              <div className="font-display font-semibold text-3xl md:text-4xl text-ink">{i.value}</div>
+            <div
+              key={i.label}
+              className={cn(
+                "px-6 border-line",
+                idx === 1 ? "pl-0 lg:pl-6" : "border-l",
+                idx === items.length - 1 && "pr-0",
+                "lg:border-l",
+              )}
+            >
+              <div className="font-display font-semibold text-3xl md:text-4xl text-ink">
+                {i.value}
+              </div>
               <div className="text-xs md:text-sm text-caption mt-1">{i.label}</div>
             </div>
           ),
@@ -157,7 +169,7 @@ export function CloudBar() {
     { name: "Google Cloud", color: "#4285F4" },
     { name: "Oracle Cloud", color: "#F80000" },
     { name: "Alibaba Cloud", color: "#FF6A00" },
-    { name: "IBM Cloud", color: "#084A50" },
+    { name: "IBM Cloud", color: "#155A86" },
     { name: "Kubernetes", color: "#326CE5" },
   ];
   return (
@@ -230,11 +242,11 @@ type Sev = "critical" | "high" | "medium" | "info" | "success";
  * If you add a severity, check the pair — `text` must clear 4.5:1 on `tint`.
  */
 const sevStyle: Record<Sev, { color: string; text: string; tint: string; label: string }> = {
-  critical: { color: "#B42318", text: "#B42318", tint: "#FBECE9", label: "CRITICAL" },  // 6.41:1
-  high:     { color: "#8A5A00", text: "#8A5A00", tint: "#F7EEDB", label: "HIGH" },      // 5.50:1
-  medium:   { color: "#084A50", text: "#084A50", tint: "#E3EFEE", label: "MEDIUM" },    // 6.08:1
-  info:     { color: "#12191A", text: "#12191A", tint: "#F7EEDB", label: "INFO" },      // 9.45:1
-  success:  { color: "#17703A", text: "#17703A", tint: "#E7F2EA", label: "OK" },        // 5.87:1
+  critical: { color: "#B42318", text: "#B42318", tint: "#FBECE9", label: "CRITICAL" }, // 6.41:1
+  high: { color: "#8A5A00", text: "#8A5A00", tint: "#F7EEDB", label: "HIGH" }, // 5.50:1
+  medium: { color: "#155A86", text: "#155A86", tint: "#E6F0F8", label: "MEDIUM" }, // 6.08:1
+  info: { color: "#12191A", text: "#12191A", tint: "#F7EEDB", label: "INFO" }, // 9.45:1
+  success: { color: "#17703A", text: "#17703A", tint: "#E7F2EA", label: "OK" }, // 5.87:1
 };
 
 function SevChip({ sev, children }: { sev: Sev; children?: ReactNode }) {
@@ -481,7 +493,11 @@ function ViewOverview() {
         <Panel title="Posture score: 30 days" right={<span className="text-xs text-pass font-semibold">+6.2</span>}>
           <div className="flex items-end gap-2 h-40">
             {[42, 48, 45, 52, 55, 58, 54, 62, 60, 65, 68, 72].map((h, i) => (
-              <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: "#084A50" }} />
+              <div
+                key={i}
+                className="flex-1 rounded-t"
+                style={{ height: `${h}%`, background: "#155A86" }}
+              />
             ))}
           </div>
           <div className="mt-3 flex items-baseline justify-between">
@@ -1143,12 +1159,42 @@ export function PlatformPillars() {
 export function StatsSection() {
   // Copy rule (owner, 13 Dec 2026): no counts. The tiles name what is covered instead.
   const stats = [
-    { v: "Every cloud", label: "AWS to IBM Cloud", sub: "AWS · Azure · GCP · OCI · Alibaba Cloud · IBM Cloud · Kubernetes", accent: "#084A50" },
-    { v: "Your services", label: "Discovered automatically", sub: "The cloud services your teams actually run, listed in every connected account", accent: "#B42318" },
-    { v: "Every scan", label: "Posture, identity and threat checks", sub: "A continuously updated library across posture, network, data, code and identity", accent: "#17703A" },
-    { v: "Per control", label: "Audit evidence", sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more", accent: "#8A5A00" },
-    { v: "One graph", label: "Findings linked", sub: "Posture, identity, data, workloads, threats, code and compliance together", accent: "#084A50" },
-    { v: "SaaS too", label: "The SaaS apps you run", sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more", accent: "#084A50" },
+    {
+      v: "Every cloud",
+      label: "AWS to IBM Cloud",
+      sub: "AWS · Azure · GCP · OCI · Alibaba Cloud · IBM Cloud · Kubernetes",
+      accent: "#155A86",
+    },
+    {
+      v: "Your services",
+      label: "Discovered automatically",
+      sub: "The cloud services your teams actually run, listed in every connected account",
+      accent: "#B42318",
+    },
+    {
+      v: "Every scan",
+      label: "Posture, identity and threat checks",
+      sub: "A continuously updated library across posture, network, data, code and identity",
+      accent: "#17703A",
+    },
+    {
+      v: "Per control",
+      label: "Audit evidence",
+      sub: "CIS · NIST · ISO 27001 · PCI-DSS · HIPAA · SOC 2 · more",
+      accent: "#8A5A00",
+    },
+    {
+      v: "One graph",
+      label: "Findings linked",
+      sub: "Posture, identity, data, workloads, threats, code and compliance together",
+      accent: "#155A86",
+    },
+    {
+      v: "SaaS too",
+      label: "The SaaS apps you run",
+      sub: "M365 · Workspace · GitHub · GitLab · Bitbucket · Snowflake · Okta · more",
+      accent: "#155A86",
+    },
   ];
 
   return (
@@ -1176,13 +1222,32 @@ export function StatsSection() {
             const dark = n === 0;
             return (
               <div key={s.label} className={cn("rounded-sm", look)}>
-                <div className={cn("font-display font-semibold text-3xl md:text-4xl leading-none", dark ? "text-white" : "text-ink")}>
+                <div
+                  className={cn(
+                    "font-display font-semibold text-3xl md:text-4xl leading-none",
+                    dark ? "text-white" : "text-ink",
+                  )}
+                >
                   {s.v}
-                  <div className="mt-1 h-1 w-10 rounded-full" style={{ backgroundColor: dark ? "#7CC7C4" : s.accent }} />
+                  <div
+                    className="mt-1 h-1 w-10 rounded-full"
+                    style={{ backgroundColor: dark ? "#8CC4EA" : s.accent }}
+                  />
                 </div>
                 <div>
-                  <div className={cn("mt-4 text-sm font-semibold", dark ? "text-white" : "text-ink")}>{s.label}</div>
-                  <div className={cn("mt-1", dark ? "text-sm text-on-night-muted" : "text-xs text-caption")}>{s.sub}</div>
+                  <div
+                    className={cn("mt-4 text-sm font-semibold", dark ? "text-white" : "text-ink")}
+                  >
+                    {s.label}
+                  </div>
+                  <div
+                    className={cn(
+                      "mt-1",
+                      dark ? "text-sm text-on-night-muted" : "text-xs text-caption",
+                    )}
+                  >
+                    {s.sub}
+                  </div>
                 </div>
               </div>
             );
