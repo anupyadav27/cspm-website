@@ -214,12 +214,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Corner-radius review switch: ?radius=1 ("Soft", default) or ?radius=2 ("Round"), kept for the browser
-            session. Sets <html data-radius>; styles.css maps it. */}
+        {/* Owner review switches, kept for the browser session and set on <html> (styles.css maps them):
+            ?radius=1|2 (corners, default 1), ?type=1|2|3 (fonts, default 1), ?hue=1|2|3 (dark and accent hue, default 1). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){var v="1";try{var q=new URLSearchParams(location.search).get("radius");if(q==="1"||q==="2")sessionStorage.setItem("onam-radius",q);v=sessionStorage.getItem("onam-radius")||"1"}catch(e){}document.documentElement.setAttribute("data-radius",v)})();',
+              '(function(){var d=document.documentElement,o={radius:["1","2"],type:["1","2","3"],hue:["1","2","3"]};for(var k in o){var v="1";try{var q=new URLSearchParams(location.search).get(k);if(o[k].indexOf(q)>-1)sessionStorage.setItem("onam-"+k,q);v=sessionStorage.getItem("onam-"+k)||"1"}catch(e){}d.setAttribute("data-"+k,v)}})();',
           }}
         />
         {/* NLB terminates TLS at L4, so the server can't distinguish http from https

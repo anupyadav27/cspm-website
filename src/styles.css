@@ -31,6 +31,23 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Review faces for the ?type= switch (owner review, 22 Dec 2026). Each loads only when a preset uses it. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("/fonts/ibm-plex-mono-400-latin1.woff2") format("woff2");
@@ -69,6 +86,23 @@
   size-adjust: 105.23%;
   ascent-override: 92.80%;
   descent-override: 24.50%;
+  line-gap-override: 0%;
+}
+/* Fallbacks for the review faces, computed 22 Dec 2026 with fontTools against Arial (same method as above). */
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 103.25%;
+  ascent-override: 93.95%;
+  descent-override: 24.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 105.85%;
+  ascent-override: 94.94%;
+  descent-override: 27.87%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -222,6 +256,62 @@
 html[data-radius="2"] {
   --r-ctl: 9999px; --r-input: 12px; --r-card: 20px; --r-frame: 24px; --r-pill: 9999px;
 }
+
+/* Owner review switch for hue (?hue=1 | 2 | 3, default 1; <html data-hue> from __root.tsx). Burnt orange buttons and
+   the compass logo do not change. Scenes are re-hued with a filter, text colours come from the tokens below. */
+:root {
+  --soc-accent-base: #9FDCD8; --soc-accent-hero: #BCEAE6; --band-footer: #E4EEEF; --scene-hue: 0deg;
+}
+html[data-hue="2"] {
+  /* Bluer, lighter: deep blue-teal bands, a clearer blue-teal accent. */
+  --color-night: #0F3545; --color-night-2: #164357; --color-night-line: #26546A;
+  --color-on-night: #EEF4F6; --color-on-night-muted: #A9C3CC;
+  --color-brand: #0F6E80; --color-brand-hover: #0B5867; --color-brand-on-dark: #8FD3DD; --color-brand-tint: #E2F0F3;
+  --color-paper-2: #EEF4F7; --band-footer: #E3EEF2;
+  --soc-accent-base: #A6E0E8; --soc-accent-hero: #BDE9EE; --scene-hue: 12deg;
+}
+html[data-hue="3"] {
+  /* Deep ocean blue; teal stays in the logo only. */
+  --color-night: #0F2B45; --color-night-2: #173A58; --color-night-line: #284B6A;
+  --color-on-night: #EEF3F8; --color-on-night-muted: #A9BCD0;
+  --color-brand: #1B6FA3; --color-brand-hover: #155A86; --color-brand-on-dark: #8CC4EA; --color-brand-tint: #E6F0F8;
+  --color-paper-2: #EEF3F8; --band-footer: #E3EBF3;
+  --soc-accent-base: #A9D3F0; --soc-accent-hero: #C2E0F5; --scene-hue: 24deg;
+}
+html[data-hue="2"] [data-band]::before, html[data-hue="2"] [data-band]::after,
+html[data-hue="3"] [data-band]::before, html[data-hue="3"] [data-band]::after { filter: hue-rotate(var(--scene-hue)); }
+
+/* Owner review switch for type (?type=1 | 2 | 3, default 1). 1: Newsreader headings + Schibsted Grotesk text.
+   2: Instrument Sans for all text. 3: Geist for all text. 2 and 3 also use a larger sans scale. */
+html[data-type="2"] {
+  --font-display: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+html[data-type="3"] {
+  --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+html:is([data-type="2"], [data-type="3"]) {
+  --text-h1-sm: 38px; --text-h1-sm--line-height: 42px;
+  --text-3xl: 28px; --text-3xl--line-height: 34px;
+  --text-4xl: 38px; --text-4xl--line-height: 44px;
+  --text-5xl: 44px; --text-5xl--line-height: 50px;
+  --text-6xl: 60px; --text-6xl--line-height: 64px;
+  --text-7xl: 60px; --text-7xl--line-height: 64px;
+}
+@media (min-width: 1024px) {
+  html:is([data-type="2"], [data-type="3"]) {
+    --text-base: 17px; --text-base--line-height: 28px;
+    --text-lg: 19px; --text-lg--line-height: 30px;
+  }
+}
+html:is([data-type="2"], [data-type="3"]) :is(h1, h2, .font-display) { font-weight: 600; letter-spacing: -0.022em; }
+html:is([data-type="2"], [data-type="3"]) :is(h3, h4) { letter-spacing: -0.01em; }
+html:is([data-type="2"], [data-type="3"]) .type-h1 { font-size: 38px; font-weight: 600; letter-spacing: -0.025em; }
+@media (min-width: 1024px) { html:is([data-type="2"], [data-type="3"]) .type-h1 { font-size: 60px; line-height: 1.05; } }
+html[data-type="3"] :is(h1, h2, .font-display) { letter-spacing: -0.03em; }
 
 :root {
   --radius: var(--r-ctl);
@@ -454,28 +544,26 @@ html [data-product-surface] > div {
 
 /* Colour fields: teal and ocean on the dark bands, tints on the light sections. */
 html :is([data-band="hero"], [data-band="dark"], [data-band="soc-hero"], [data-bg-follow]) {
-  --color-night: #0A2B30; --color-night-2: #12383E; --color-night-line: #234B51;
-  --color-on-night-muted: #C9D5D8; --color-brand-on-dark: #7CC7C4; --soc-accent: #9FDCD8;
+  --color-on-night-muted: #C9D5D8; --soc-accent: var(--soc-accent-base);
 }
 /* The s1 and s2 sections alternate the cool tint against the white page ground. */
-html [data-band="s1"], html [data-band="s2"] { background-color: #EFF5F5; }
-html [data-band="footer"] { --color-paper: #E4EEEF; border-top: 6px solid #0B5C63; }
+html [data-band="s1"], html [data-band="s2"] { background-color: var(--color-paper-2); }
+html [data-band="footer"] { --color-paper: var(--band-footer); border-top: 6px solid var(--color-brand); }
 
 /* Scenes. */
-html [data-band="hero"]::before { background: #0A2B30 url(/bg/e3-field.svg) center / cover no-repeat; }
+html [data-band="hero"]::before { background: url(/bg/e3-field.svg) center / cover no-repeat; }
 /* The two scenes flank the headline, anchored to the viewport edges they bleed off. */
 html [data-band="hero"]::after {
   background: url(/bg/e3-hero-l.svg) left min(-20px, calc(50vw - 830px)) top 24px / 560px auto no-repeat,
               url(/bg/e3-hero-r.svg) right min(-20px, calc(50vw - 830px)) top 2px / 560px auto no-repeat;
 }
-html [data-band="dark"][data-bg-in]::before { background: #0A2B30 url(/bg/e3-band.svg) center / cover no-repeat; }
-html [data-band="dark"]::before { background-color: #0A2B30; }
-html [data-band="soc-hero"] { padding-bottom: 280px; --soc-accent: #BCEAE6; }
+html [data-band="dark"][data-bg-in]::before { background: url(/bg/e3-band.svg) center / cover no-repeat; }
+html [data-band="soc-hero"] { padding-bottom: 280px; --soc-accent: var(--soc-accent-hero); }
 /* Chips and the "On this page" panel become solid night panels over the scene (90%), so their links keep AA. */
-html [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: rgb(10 43 48 / .9); }
+html [data-band="soc-hero"] :is([class*="bg-white/[0.05]"], [class*="bg-white/[0.04]"]) { background-color: color-mix(in srgb, var(--color-night) 90%, transparent); }
 html [data-band="soc-hero"]::before {
   background: url(/bg/e3-soc.svg) center bottom -40px / max(100%, 1600px) auto no-repeat,
-              #0A2B30 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+              url(/bg/e3-soc-field.svg) center / cover no-repeat;
 }
 html [data-band="s2"]::before { display: none; }
 html [data-band="s2"][data-bg-in]::before {
@@ -502,12 +590,12 @@ html [data-band="footer"][data-bg-in]::before {
     opacity: .6;
     background: url(/bg/e3-hero-m.svg) right -150px top 0 / 340px auto no-repeat;
   }
-  html [data-band="dark"][data-bg-in]::before { background: #0A2B30 url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
+  html [data-band="dark"][data-bg-in]::before { background: url(/bg/e3-band.svg) right -220px bottom 0 / 1200px auto no-repeat; }
   html [data-band="soc-hero"] { padding-bottom: 260px; }
   /* The agents, the approval gate and the person land in the open space under the panel. */
   html [data-band="soc-hero"]::before {
     background: url(/bg/e3-soc.svg) left -600px bottom -60px / 1150px auto no-repeat,
-                #0A2B30 url(/bg/e3-soc-field.svg) center / cover no-repeat;
+                url(/bg/e3-soc-field.svg) center / cover no-repeat;
   }
   html [data-band="s2"][data-bg-in]::before { width: 100%; height: 300px; right: 0; }
   html [data-band="footer"][data-bg-in]::before { width: 100%; right: 0; bottom: 96px; height: 280px; opacity: .45; }

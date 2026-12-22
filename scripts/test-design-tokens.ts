@@ -44,7 +44,9 @@ check("radius follows the control role", /--radius:\s*var\(--r-ctl\)\s*;/.test(c
 for (const r of ["r-ctl", "r-input", "r-card", "r-frame", "r-pill"]) check(`radius role --${r} declared for both presets`, (css.match(new RegExp(`--${r}:\\s*[0-9]+px`, "g")) ?? []).length >= 2);
 check("one overlay shadow token", /--shadow-overlay:\s*0 8px 24px rgba\(22,\s*25,\s*26,\s*\.12\)\s*;/.test(css));
 const scale = [12, 14, 16, 18, 22, 28, 40, 56];
-const sizes = [...css.matchAll(/--text-[a-z0-9]+:\s*([0-9.]+)px\s*;/g)].map((m) => Number(m[1]));
+// The scale is read from the @theme block; the owner review presets (?type=2|3) restate sizes outside it.
+const themeBlock = css.slice(css.indexOf("@theme {"), css.indexOf("}", css.indexOf("--drop-shadow-2xl")));
+const sizes = [...themeBlock.matchAll(/--text-[a-z0-9]+:\s*([0-9.]+)px\s*;/g)].map((m) => Number(m[1]));
 check("type scale uses only the 8 Field Ledger sizes", sizes.length > 0 && sizes.every((s) => scale.includes(s)), sizes.join(","));
 check("all 8 steps declared", scale.every((s) => sizes.includes(s)));
 check("display face is Newsreader", /--font-display:\s*"Newsreader"/.test(css));
@@ -111,8 +113,19 @@ report("no per-product rainbow tokens", hits(/product-(?:estate|security|finops|
 const fontDir = path.join(root, "public/fonts");
 const woff2 = fs.existsSync(fontDir) ? fs.readdirSync(fontDir).filter((f) => f.endsWith(".woff2")) : [];
 const bytes = woff2.reduce((s, f) => s + fs.statSync(path.join(fontDir, f)).size, 0);
-check("at most 3 font files", woff2.length > 0 && woff2.length <= 3, `${woff2.length} files`);
-check("fonts at most 120 KB", bytes > 0 && bytes <= 120 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+// The owner review switch (?type=1|2|3, 22 Dec 2026) ships the faces of all three presets; a page view loads one preset,
+// so the budget (at most 3 files and 120 KB on first view) is checked per preset.
+const presets: Record<string, string[]> = {
+  "type 1": ["newsreader-display-latin.woff2", "schibsted-grotesk-latin.woff2", "ibm-plex-mono-400-latin1.woff2"],
+  "type 2": ["instrument-sans-latin.woff2", "ibm-plex-mono-400-latin1.woff2"],
+  "type 3": ["geist-latin.woff2", "ibm-plex-mono-400-latin1.woff2"],
+};
+check("every font file belongs to a preset", woff2.length > 0 && woff2.every((f) => Object.values(presets).some((p) => p.includes(f))), woff2.join(","));
+for (const [k, files] of Object.entries(presets)) {
+  const b = files.reduce((s, f) => s + (fs.existsSync(path.join(fontDir, f)) ? fs.statSync(path.join(fontDir, f)).size : 1e9), 0);
+  check(`${k}: at most 3 font files and 120 KB`, files.length <= 3 && b <= 120 * 1024, `${files.length} files, ${(b / 1024).toFixed(1)} KB`);
+}
+void bytes;
 for (const m of css.matchAll(/url\("?\/fonts\/([^")]+)"?\)/g)) check(`@font-face file exists: ${m[1]}`, woff2.includes(m[1]));
 for (const f of woff2) check(`licence shipped next to ${f}`, fs.readdirSync(fontDir).some((x) => /OFL\.txt$/.test(x)));
 const rootRoute = fs.readFileSync(path.join(root, "src/routes/__root.tsx"), "utf8");
