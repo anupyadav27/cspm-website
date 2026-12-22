@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, BookOpen, Check } from "@/components/site/icons";
+import { AgentMark, ArrowRight, BookOpen, Check } from "@/components/site/icons";
 import { cn } from "@/lib/utils";
 import {
   SUITE,
@@ -336,7 +336,8 @@ export function OnamAiSpotlight() {
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-brand-on-dark">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-on-dark">
+                <AgentMark className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
@@ -395,7 +396,7 @@ export function OnamAiSpotlight() {
                 src={ai.image}
                 alt={ai.imageAlt}
                 width={640}
-                height={420}
+                height={330}
                 loading="lazy"
                 className="w-full"
               />
@@ -410,9 +411,18 @@ export function OnamAiSpotlight() {
             What teams ask it today
           </div>
           <div className="mt-4 grid md:grid-cols-3 gap-4">
-            {cases.map((u) => (
-              <div key={u.title} className="rounded-sm border border-night-line bg-night p-5">
-                <div className="text-base font-semibold text-white">{u.title}</div>
+            {cases.map((u, n) => (
+              <div
+                key={u.title}
+                className={cn(
+                  "rounded-sm p-5",
+                  n === 0 ? "bg-night-2" : "border border-night-line bg-night",
+                )}
+              >
+                <div className="flex items-start gap-2 text-base font-semibold text-white">
+                  <AgentMark className="mt-0.5 h-4 w-4 shrink-0 text-brand-on-dark" strokeWidth={1.75} aria-hidden />
+                  {u.title}
+                </div>
                 <p className="mt-2 text-sm text-on-night-muted italic">“{u.ask}”</p>
                 <p className="mt-3 text-sm text-on-night-muted leading-relaxed">{u.outcome}</p>
                 <div className="mt-4 pt-3 border-t border-night-line flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -459,14 +469,25 @@ export function OneFoundation() {
             What every part of Onam shares.
           </h2>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {items.map((i, n) => (
-            <div key={i.t} className="rounded-sm bg-white border border-line p-6">
-              <div className="font-mono text-xs text-brand">0{n + 1}</div>
-              <div className="mt-3 font-display font-semibold text-lg text-ink">{i.t}</div>
-              <p className="mt-2 text-sm text-body leading-relaxed">{i.b}</p>
-            </div>
-          ))}
+        {/* Varied scale and fill (Creative Director C11, 22 Dec 2026): a wide petrol lead card and a narrow one,
+            then an even pair, one tinted; fill separates, so filled cards carry no hairline. */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {items.map((i, n) => {
+            const look = [
+              "bg-night text-on-night lg:col-span-4 p-8",
+              "bg-white border border-line lg:col-span-2 p-6",
+              "bg-paper-2 lg:col-span-3 p-6",
+              "bg-white border border-line lg:col-span-3 p-6",
+            ][n] ?? "bg-white border border-line lg:col-span-3 p-6";
+            const dark = n === 0;
+            return (
+              <div key={i.t} className={cn("rounded-sm", look)}>
+                <div className={cn("font-mono text-xs", dark ? "text-brand-on-dark" : "text-brand")}>0{n + 1}</div>
+                <div className={cn("mt-3 font-display font-semibold", dark ? "text-2xl text-white" : "text-lg text-ink")}>{i.t}</div>
+                <p className={cn("mt-2 leading-relaxed", dark ? "max-w-xl text-base text-on-night-muted" : "text-sm text-body")}>{i.b}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -519,7 +540,10 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
                     width={640}
                     height={420}
                     loading="lazy"
-                    className="w-full aspect-[16/10] object-cover border-b border-line"
+                    className={cn(
+                      "w-full aspect-[16/10] border-b border-line",
+                      p.image.endsWith("onam-ai.svg") ? "object-contain bg-paper-2" : "object-cover",
+                    )}
                   />
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">

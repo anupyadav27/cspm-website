@@ -1,6 +1,7 @@
 import { HeroIllustration } from "@/components/site/HeroIllustration";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  AgentMark,
   ArrowRight,
   Check,
   Eye,
@@ -160,9 +161,10 @@ function Hero() {
           <div className="flex min-w-0 flex-col">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center rounded-sm border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold uppercase tracking-widest"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold uppercase tracking-widest"
                 style={{ color: ON_NIGHT }}
               >
+                <AgentMark className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 {AI_PRODUCT}
               </span>
               <StatusBadge status="early" />
@@ -190,7 +192,7 @@ function Hero() {
               image={{
                 src: "/images/products/onam-ai.svg",
                 width: 640,
-                height: 420,
+                height: 330,
                 alt: `Drawing of ${AI_PRODUCT}'s proposed fixes: each fix, the evidence behind it, and whether a person approved it.`,
                 caption:
                   "Drawing with sample data, not the product console. No change reaches your cloud without approval.",

@@ -810,8 +810,11 @@ function PricingPage() {
             What each price includes
           </h2>
           <div className="mt-8 grid md:grid-cols-3 gap-5">
-            {included.map((c) => (
-              <div key={c.title} className="rounded-lg border border-line p-6 flex flex-col">
+            {included.map((c, n) => (
+              <div
+                key={c.title}
+                className={cn("rounded-lg p-6 flex flex-col", n === 0 ? "bg-paper-2" : "border border-line")}
+              >
                 <div className="flex items-center gap-2.5 text-ink">
                   <c.icon className="w-5 h-5 text-brand" />
                   <h3 className="font-display font-semibold text-lg">{c.title}</h3>
