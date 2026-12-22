@@ -29,7 +29,7 @@ export function NextQuestions({ title, cards, renderInline }: { title?: string; 
             >
               <span>
                 <span className="block font-display text-lg font-semibold leading-[24px] text-white">{c.q}</span>
-                {c.preview && <span className={`mt-1 block text-sm leading-[22px] ${c.cta ? "text-white/85" : "text-on-night-muted"}`}>{renderInline(c.preview)}</span>}
+                {c.preview && <span className={`mt-1 block text-sm leading-[22px] ${c.cta ? "text-white" : "text-on-night-muted"}`}>{renderInline(c.preview)}</span>}
               </span>
               <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-white transition group-hover:translate-x-0.5" aria-hidden />
             </a>
