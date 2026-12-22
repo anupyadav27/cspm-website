@@ -418,7 +418,7 @@ function Scene({
             )}
           >
             <div className="hidden md:block">
-              <LaneHeader n={n} active={active[n]} done={done[n]} extra={n === 1 ? <span className="hidden items-center gap-1 text-xs text-on-night-muted xl:inline-flex"><AgentMark size={12} /> {C.agent}</span> : undefined} />
+              <LaneHeader n={n} active={active[n]} done={done[n]} extra={n === 1 ? <span className="hidden items-center gap-1 text-xs text-on-night-muted xl:inline-flex"><AgentMark size={14} className="text-brand-on-dark" aria-hidden /> {C.agent}</span> : undefined} />
             </div>
             <div className="md:hidden flex items-center gap-2 px-4 pt-3 text-[13px] text-on-night-muted">
               <span className="font-semibold text-on-night">{C.products[n]}</span>

@@ -220,22 +220,25 @@ export function Logo({
   size?: "sm" | "md" | "lg";
   tone?: Tone;
 }) {
-  const wordSize = size === "lg" ? "text-2xl" : size === "sm" ? "text-base" : "text-xl";
-  const mark = size === "lg" ? 28 : size === "sm" ? 20 : 24;
-
-  // Wordmark is "Onam" (owner decision 2026-10-07), set in the display face (Instrument Sans 600 since 22 Dec 2026).
-  // Since 17 Nov 2026 Onam sells Onam Security, with Onam AI; the company stays Onam Security, Inc.
+  // The logo pack's outlined lockup (compass and "Onam" wordmark, brand-rollout-2026-12/logo-pack), never live text.
+  // Light lockup on paper bands, dark lockup on night bands. Width and height are fixed, so nothing shifts on load.
+  const h = size === "lg" ? 28 : size === "sm" ? 20 : 24;
+  const w = Math.round((h * 122.4) / 32);
+  void stacked;
   return (
-    <Link to="/" aria-label="Onam home" className={cn("inline-flex items-center group", className)}>
-      <div className={cn("flex", stacked ? "flex-col items-start gap-1" : "items-center gap-2")}>
-        <CompassMark size={mark} tone={tone} />
-        <span
-          className={cn("font-display font-semibold leading-none tracking-[-0.005em]", wordSize)}
-          style={{ color: tone === "night" ? PAPER : INK }}
-        >
-          Onam
-        </span>
-      </div>
+    <Link
+      to="/"
+      aria-label="Onam Security home"
+      className={cn("inline-flex items-center group", className)}
+    >
+      <img
+        src={tone === "night" ? "/brand/onam-lockup-dark.svg" : "/brand/onam-lockup-light.svg"}
+        alt="Onam Security"
+        width={w}
+        height={h}
+        style={{ width: w, height: h }}
+        decoding="async"
+      />
     </Link>
   );
 }
