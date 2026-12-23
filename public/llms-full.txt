@@ -11084,7 +11084,7 @@ Wiz says "Built for cloud and AI, Wiz AI-APP is the platform to secure your AI a
 - **Best for, in our view:** the closest design to Orca on this list, for teams that want that shape from a different vendor.
 - **Trade-off to check:** what the sensor adds over API-based coverage, and where you would need it.
 - **Ask them:** how a finding on one cloud is ranked against a finding on another. For a direct comparison, use our [Wiz vs Orca POC questions](/resources/blog/wiz-vs-orca-poc-questions).
-- **Weighing Wiz against more than Orca?** Our guide to [Wiz alternatives](/resources/blog/wiz-alternatives) quotes each one from its own pages.
+- **Weighing Wiz against more than Orca?** Our guide to [Wiz alternatives](/resources/blog/wiz-alternatives) quotes each of the eight it covers in detail from that vendor's own pages.
 
 ### And Onam Security (that is us)
 

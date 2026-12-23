@@ -108,7 +108,7 @@ function Page() {
           >
             the best CSPM tools in 2026
           </Link>
-          , each vendor in its own words.
+          .
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
