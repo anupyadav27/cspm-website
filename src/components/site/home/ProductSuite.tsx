@@ -181,7 +181,7 @@ function SuitePanel({ p, hidden }: { p: SuiteProduct; hidden: boolean }) {
       hidden={hidden}
       className="mt-6 rounded-sm border border-line bg-surface overflow-hidden"
     >
-      <div className="grid gap-6 p-6 sm:p-10 sm:pb-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+      <div className="grid gap-6 p-6 sm:p-10 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
         <PanelIntro p={p} />
         <div className="min-w-0 lg:justify-self-end">
           <PanelActions p={p} className="lg:justify-end" />
@@ -210,23 +210,28 @@ function PanelIntro({ p }: { p: SuiteProduct }) {
       <h3 className="mt-3 font-display font-semibold text-ink text-2xl tracking-tight leading-tight text-balance">
         {p.question}
       </h3>
-      <p className="mt-4 max-w-[60ch] text-body leading-relaxed">{p.blurb}</p>
+      <p className="mt-4 max-w-[70ch] text-body leading-relaxed">{p.blurb}</p>
     </div>
   );
 }
 
 function PanelActions({ p, className }: { p: SuiteProduct; className?: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div
+      className={cn(
+        "flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap",
+        className,
+      )}
+    >
       <Link
         to={p.href}
-        className="inline-flex items-center gap-2 rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition hover:bg-action-hover"
+        className="inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition hover:bg-action-hover"
       >
         Explore {p.name} <ArrowRight className="h-4 w-4" />
       </Link>
       <Link
         to={p.docs}
-        className="inline-flex items-center gap-2 rounded-sm border border-line bg-white px-5 py-3 text-base font-semibold text-ink transition hover:border-line-strong"
+        className="inline-flex items-center gap-2 whitespace-nowrap rounded-sm border border-line bg-white px-5 py-3 text-base font-semibold text-ink transition hover:border-line-strong"
       >
         <BookOpen className="h-4 w-4" /> Documentation
       </Link>

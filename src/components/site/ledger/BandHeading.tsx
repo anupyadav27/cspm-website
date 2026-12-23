@@ -25,7 +25,7 @@ export function BandHeading({
 }) {
   const Tag = as;
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div className={cn("max-w-4xl", className)}>
       <Tag
         id={id}
         className={cn(
@@ -41,7 +41,7 @@ export function BandHeading({
       {lead && (
         <div
           className={cn(
-            "mt-4 max-w-[64ch] text-base md:text-lg",
+            "mt-4 max-w-[70ch] text-base md:text-lg",
             onNight ? "text-on-night-muted" : "text-body",
           )}
         >

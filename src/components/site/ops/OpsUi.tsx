@@ -536,15 +536,15 @@ export function OpsSection({
       className={`scroll-mt-24 border-b border-line py-16 md:py-20 ${tint ? "bg-surface" : "bg-white"}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-3xl">
-          <div className="text-xs font-semibold uppercase tracking-widest text-brand">
+        <div className="max-w-4xl">
+          <div className="type-eyebrow text-brand">
             {eyebrow}
           </div>
           <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-ink md:text-4xl">
             {title}
           </h2>
           {intro ? (
-            <div className="mt-4 text-base leading-relaxed text-body">{intro}</div>
+            <div className="mt-4 max-w-[70ch] text-base leading-relaxed text-body">{intro}</div>
           ) : null}
         </div>
         <div className="mt-10">{children}</div>

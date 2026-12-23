@@ -118,7 +118,7 @@ function useLinks(row: React.RefObject<HTMLDivElement | null>, spec: FlowSpec) {
 
 function StageLabel({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-body">
+    <div className="type-eyebrow mb-3 flex items-center gap-2 text-ink">
       <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-xs text-white">
         {n}
       </span>
