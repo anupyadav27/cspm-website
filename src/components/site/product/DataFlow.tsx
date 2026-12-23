@@ -352,7 +352,7 @@ export function WholePicture({ spec }: { spec: FlowSpec }) {
     <section id="architecture" className="border-b border-line bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">The whole picture</p>
+          <p className="type-eyebrow text-brand">The whole picture</p>
           <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink lg:text-4xl">
             {spec.heading}
           </h2>

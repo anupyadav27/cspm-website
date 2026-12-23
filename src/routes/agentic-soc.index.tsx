@@ -222,9 +222,7 @@ function Hero() {
           aria-label="On this page"
           className="mt-6 rounded-sm border border-white/10 bg-white/[0.04] p-5"
         >
-          <p className="text-xs font-semibold uppercase tracking-[1.5px] text-on-night-muted">
-            On this page
-          </p>
+          <p className="type-eyebrow text-brand-on-dark">On this page</p>
           <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {NAV.map((n) => (
               <li key={n.id}>
@@ -334,7 +332,9 @@ function HowSection() {
             key={t}
             className="grid gap-2 border-b border-line py-5 sm:grid-cols-[64px_220px_1fr] sm:gap-6"
           >
-            <span className="font-mono text-sm text-caption">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-sans tabular-nums text-sm text-caption">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <span className="font-display text-lg font-semibold text-ink">{t}</span>
             <span className="text-base leading-relaxed text-body">{b}</span>
           </li>
@@ -398,7 +398,9 @@ function AgentsSection() {
             key={a.id}
             className="grid gap-x-8 gap-y-2 border-b border-line py-6 md:grid-cols-[48px_minmax(0,4fr)_minmax(0,6fr)]"
           >
-            <span className="font-mono text-sm text-caption">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-sans tabular-nums text-sm text-caption">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <div>
               <h3 className="font-display text-xl font-semibold text-ink">{a.name}</h3>
               <p className="mt-1 text-base italic text-body">“{a.question}”</p>
@@ -432,7 +434,7 @@ function UseCasesSection() {
       tint
     >
       <div className="border-t border-ink">
-        <div className="hidden grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)] gap-8 border-b border-line py-3 font-mono text-xs uppercase tracking-[0.04em] text-caption md:grid">
+        <div className="type-eyebrow hidden grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)] gap-8 border-b border-line py-3 text-caption md:grid">
           <span>You ask</span>
           <span>You get</span>
           <span>Approval</span>
@@ -448,15 +450,11 @@ function UseCasesSection() {
                 <p className="mt-1 text-sm italic text-body">“{u.ask}”</p>
               </div>
               <p className="text-sm leading-relaxed text-body">
-                <span className="mr-2 font-mono text-xs uppercase text-caption md:hidden">
-                  You get
-                </span>
+                <span className="type-eyebrow mr-2 text-caption md:hidden">You get</span>
                 {u.outcome}
               </p>
               <p className="text-sm text-ink">
-                <span className="mr-2 font-mono text-xs uppercase text-caption md:hidden">
-                  Approval
-                </span>
+                <span className="type-eyebrow mr-2 text-caption md:hidden">Approval</span>
                 {u.approval}
               </p>
             </li>

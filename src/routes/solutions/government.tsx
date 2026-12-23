@@ -180,7 +180,7 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-line bg-white">
       <Backdrop tone="light" color="#155A86" pattern="rings" icon={Building2} />
       <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">{governmentData.breadcrumb}</div>
+        <div className="type-eyebrow text-brand">{governmentData.breadcrumb}</div>
         <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
           FedRAMP ConMon tools: continuous monitoring evidence, re-checked on every scan
         </h1>
@@ -229,7 +229,7 @@ function StatStrip() {
         {governmentData.stats.map((s, i) => (
           <div key={i} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
             <div className="text-2xl md:text-3xl font-display font-semibold text-ink">{s.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
+            <div className="type-eyebrow mt-1 text-brand">{s.label}</div>
           </div>
         ))}
       </div>

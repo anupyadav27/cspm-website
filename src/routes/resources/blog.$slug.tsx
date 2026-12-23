@@ -219,7 +219,7 @@ function Article() {
                 params={{ slug: p.slug }}
                 className="group grid gap-1 py-4 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
               >
-                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{p.category}</span>
+                <span className="type-eyebrow text-brand">{p.category}</span>
                 <span className="text-lg font-semibold text-ink group-hover:text-brand group-hover:underline">{p.title}</span>
                 <span className="text-sm text-caption">{p.date} • {p.readTime}</span>
               </Link>
@@ -240,7 +240,7 @@ function Article() {
 function AnswerBox({ source }: { source: string }) {
   return (
     <aside aria-label="Short answer" className="mb-10 border-y border-line border-l-2 border-l-brand bg-white px-5 pt-4 pb-1">
-      <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-2">The short answer</div>
+      <div className="type-eyebrow text-brand mb-2">The short answer</div>
       <Prose source={source} />
     </aside>
   );

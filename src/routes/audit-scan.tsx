@@ -125,7 +125,7 @@ function AuditScanPage() {
           {/* Below 640 px the "Under 25 units?" note follows the H1 so its Start free link is above the consent strip
               (QA-UI finding 2). CSS order only. */}
           <div className="flex flex-col lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Free audit scan, with a readout</div>
+            <div className="type-eyebrow text-brand">Free audit scan, with a readout</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-h1-sm sm:text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bigger estate or regulated? We'll run the scan with you.
             </h1>

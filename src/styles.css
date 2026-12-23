@@ -272,13 +272,23 @@
 }
 @utility type-h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
 @utility type-lead { font-family: var(--font-sans); font-weight: 400; font-size: var(--text-lg); line-height: var(--text-lg--line-height); }
+/* Section labels, rails and eyebrows (owner, 23 Dec 2026): Instrument Sans, small semibold, slight tracking, as
+   written (no caps), always above the heading. Colour comes from the markup (brand accent on white, accent on night). */
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
 @utility type-label {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* A ruled row: the ledger pattern that replaces the floating card. */

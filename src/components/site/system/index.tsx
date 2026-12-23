@@ -79,9 +79,9 @@ export function Eyebrow({
   return (
     <div
       className={cn(
-        // Field Ledger (phase 2 SPEC 1.1): the section label is mono 12 caps in caption colour, not a coloured eyebrow.
-        "font-mono text-xs uppercase tracking-[0.04em]",
-        onNight ? "text-on-night-muted" : "text-caption",
+        // Section label (owner, 23 Dec 2026): Instrument Sans, small semibold, brand accent, above the heading.
+        "type-eyebrow",
+        onNight ? "text-brand-on-dark" : "text-brand",
         className,
       )}
     >

@@ -126,7 +126,7 @@ export function OfferBand({
       className="border-y border-line bg-paper-2 py-12 text-center md:py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[45rem] px-4 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{label}</p>
+        <p className="type-eyebrow text-brand">{label}</p>
         <h2 id={headingId} className="mt-3 font-display text-2xl font-medium tracking-tight text-ink lg:text-4xl">
           {title}
         </h2>
@@ -145,7 +145,7 @@ export function OfferBand({
       {related && related.length > 0 && (
         <div className="mx-auto mt-10 max-w-[75rem] border-t border-line px-4 pt-6 md:px-8">
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
-            <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{relatedLabel}</span>
+            <span className="type-eyebrow text-brand">{relatedLabel}</span>
             {related.map((r) => (
               <OfferLinkEl
                 key={r.to + r.label}

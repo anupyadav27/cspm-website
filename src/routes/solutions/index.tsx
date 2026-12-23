@@ -51,7 +51,7 @@ function Card({ item, Icon }: { item: CardDef; Icon: typeof Cloud }) {
         >
           <Icon className="w-5 h-5" style={{ color: item.color }} />
         </div>
-        <div className="text-xs font-semibold uppercase tracking-widest text-caption">{item.abbr}</div>
+        <div className="type-eyebrow text-brand">{item.abbr}</div>
       </div>
       )}
       <h3 className="mt-5 font-display font-semibold text-ink text-lg">{item.name}</h3>
@@ -80,7 +80,7 @@ function SolutionsIndex() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#155A86" pattern="grid" icon={Globe} />
         <div className="relative max-w-5xl mx-auto px-6 pt-12 pb-12 md:pt-24 md:pb-20 text-center">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Solutions</div>
+          <div className="type-eyebrow text-brand">Solutions</div>
           <h1 className="mt-5 font-display font-medium text-ink text-h1-sm md:text-4xl xl:text-6xl tracking-tight leading-[1.08]">
             Onam on every cloud, for every industry.
           </h1>

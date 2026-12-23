@@ -52,9 +52,7 @@ function DocsHome() {
       <div className="relative overflow-hidden rounded-sm border border-line bg-white px-6 py-12 md:px-10 md:py-16">
         <Backdrop tone="light" color="#155A86" pattern="flow" icon={BookOpen} />
         <div className="relative">
-          <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-3">
-            Documentation
-          </div>
+          <div className="type-eyebrow text-brand mb-3">Documentation</div>
           <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Onam documentation
           </h1>
@@ -132,9 +130,7 @@ function DocsHome() {
         <div className="flex items-start gap-4 flex-1">
           <IconTile icon={Cloud} color="#155A86" />
           <div>
-            <div className="text-xs uppercase tracking-[0.12em] font-semibold text-brand-hover mb-1">
-              Every product starts here
-            </div>
+            <div className="type-eyebrow text-brand mb-1">Every product starts here</div>
             <h2 className="font-display font-semibold text-xl text-ink">
               Connect your first cloud
             </h2>

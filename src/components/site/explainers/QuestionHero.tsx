@@ -51,7 +51,7 @@ export function QuestionHero({
         <div className="flex max-w-[60ch] flex-col items-start">
           {pill && (
             <span
-              className={`inline-flex items-center rounded-sm px-3 py-1 font-mono text-xs font-normal uppercase tracking-[0.12em] ${
+              className={`inline-flex items-center rounded-sm px-3 py-1 type-eyebrow ${
                 night ? "bg-white/10 text-brand-on-dark ring-1 ring-white/15" : "bg-brand-tint text-brand-hover"
               }`}
             >

@@ -62,7 +62,10 @@ export function ScrollRegion({
         {children}
       </div>
       {overflows && axis === "x" && (
-        <p aria-hidden="true" className="mt-2 text-right font-mono text-xs text-caption">
+        <p
+          aria-hidden="true"
+          className="mt-2 text-right font-sans tabular-nums text-xs text-caption"
+        >
           Scroll for more -&gt;
         </p>
       )}

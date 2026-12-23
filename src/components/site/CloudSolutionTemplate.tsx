@@ -232,7 +232,7 @@ export function AcrossThePlatform({
           const p = getSuite(key);
           return (
             <div key={key} className="flex flex-col border-b border-line py-6">
-              <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{p.stage}</p>
+              <p className="type-eyebrow text-brand">{p.stage}</p>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <h3 className="font-display text-xl font-medium text-ink">
                   <Link to={p.href} className="hover:text-brand">

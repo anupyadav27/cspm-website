@@ -255,7 +255,7 @@ function PrivacyPage() {
           className="opacity-70"
         />
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-14 md:pt-24 md:pb-16">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Legal</div>
+          <div className="type-eyebrow text-brand">Legal</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Privacy Policy
           </h1>
@@ -267,9 +267,7 @@ function PrivacyPage() {
         <div className="max-w-4xl mx-auto px-6 grid lg:grid-cols-[220px_1fr] gap-10">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-3">
-                On this page
-              </div>
+              <div className="type-eyebrow text-brand mb-3">On this page</div>
               <nav aria-label="On this page" className="space-y-1.5">
                 {sections.map((s) => (
                   <a

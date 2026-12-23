@@ -63,7 +63,7 @@ function AboutPage() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#155A86" pattern="graph" icon={Compass} />
         <div className="relative max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">About Onam</div>
+          <div className="type-eyebrow text-brand">About Onam</div>
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
             One discovery of your cloud, answering the questions every team asks of it.
           </h1>
@@ -102,7 +102,7 @@ function AboutPage() {
               <Link key={p.key} to={p.href} className="group">
                 <Card interactive className="h-full p-5">
                   <IconTile icon={p.icon} color={p.color} />
-                  <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-caption">{p.stage}</div>
+                  <div className="type-eyebrow mt-4 text-brand">{p.stage}</div>
                   <div className="mt-1 font-display font-semibold text-ink group-hover:text-brand">{p.name}</div>
                   {p.key === "aiops" && <StatusChip status="early" className="mt-2" />}
                   <p className="mt-2 text-sm text-body leading-relaxed">{p.question}</p>
@@ -136,7 +136,7 @@ function AboutPage() {
           {stats.map((s) => (
             <div key={s.label} className="px-6 first:pl-0 last:pr-0 text-center md:text-left">
               <div className="text-3xl md:text-4xl font-display font-semibold text-ink">{s.value}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-caption font-semibold">{s.label}</div>
+              <div className="type-eyebrow mt-1 text-brand">{s.label}</div>
             </div>
           ))}
         </div>

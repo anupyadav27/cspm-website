@@ -67,7 +67,7 @@ function WhyOnam() {
       <section className="relative overflow-hidden bg-night">
         <Backdrop tone="night" color="#1B6FA3" pattern="graph" />
         <Container className="relative flex flex-col items-center pb-20 pt-10 md:py-28 text-center">
-          <div className="text-xs font-semibold uppercase tracking-[0.12em] text-on-night-muted">Why Onam</div>
+          <div className="type-eyebrow text-brand-on-dark">Why Onam</div>
           <h1 className="mx-auto mt-5 max-w-4xl font-display text-h1-sm font-semibold leading-[1.08] tracking-tight text-white text-balance md:text-6xl">
             Cloud, SaaS and code security on one graph,{" "}
             <span className="text-brand-on-dark">with an AI analyst you can audit.</span>
@@ -122,7 +122,7 @@ function WhyOnam() {
               lead={`Every ${AI_PRODUCT} answer links to the query and scan behind it and masks recognised sensitive values. Every fix shows its diff and how to undo it, waits in an approval centre, and runs only after a person approves it. Automatic fixes are off by default.`}
             />
             <Card className="p-6">
-              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-caption">Where each agent is today</div>
+              <div className="type-eyebrow text-brand">Where each agent is today</div>
               <ul className="mt-3 divide-y divide-line">
                 {agents.map((a) => (
                   <li key={a.id} className="flex items-center justify-between gap-3 py-3">

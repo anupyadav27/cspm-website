@@ -190,7 +190,7 @@ function WhyItMatters({ data }: { data: ProductPageData }) {
           </h3>
           <div className="text-body">
             <p>{risk.body}</p>
-            <p className="mt-3 font-mono text-xs text-caption">{risk.tagline}</p>
+            <p className="mt-3 font-sans tabular-nums text-xs text-caption">{risk.tagline}</p>
           </div>
         </div>
       )}
@@ -204,7 +204,9 @@ function HowItWorks({ data }: { data: ProductPageData }) {
       <ol className="divide-y divide-line border-y border-line">
         {data.mechanism.map((step, i) => (
           <li key={i} className="flex items-start gap-5 py-5">
-            <div className="w-6 shrink-0 font-mono text-xs text-caption">{String(i + 1).padStart(2, "0")}</div>
+            <div className="w-6 shrink-0 font-sans tabular-nums text-xs text-caption">
+              {String(i + 1).padStart(2, "0")}
+            </div>
             <p className="text-base text-ink">{step}</p>
           </li>
         ))}

@@ -378,7 +378,7 @@ function PriceCalculator() {
         className="lg:sticky lg:top-24 rounded-lg bg-night text-white p-6"
       >
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-on-night-muted">
+          <div className="type-eyebrow flex items-center gap-2 text-brand-on-dark">
             <CalculatorIcon className="w-3.5 h-3.5" /> Your estimate
           </div>
           {est.units > 0 && (
@@ -708,9 +708,7 @@ function PricingPage() {
         {/* Phase 2 (SPEC 5.2): below 640 the free-plan box and its Start free button come before the lead, so the
             button ends above the consent strip on a 375 x 667 first visit. Layout only. */}
         <div className="max-w-7xl mx-auto flex flex-col px-4 sm:px-6 pt-8 pb-12 sm:pt-16 md:pt-24 md:pb-16">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">
-            Pricing
-          </div>
+          <div className="type-eyebrow text-brand">Pricing</div>
           <h1 className="mt-4 max-w-3xl font-display font-semibold text-ink text-h1-sm sm:text-5xl tracking-tight leading-[1.08]">
             Prices you can work out before you call us
           </h1>
@@ -847,9 +845,7 @@ function PricingPage() {
       <section id="enterprise" className="bg-night text-white py-16 md:py-20 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-on-night-muted">
-              Enterprise
-            </div>
+            <div className="type-eyebrow text-brand-on-dark">Enterprise</div>
             <h2 className="mt-3 font-display font-semibold text-white text-3xl md:text-4xl tracking-tight">
               One contract for large and regulated estates
             </h2>

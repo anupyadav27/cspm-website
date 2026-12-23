@@ -14,9 +14,7 @@ export function OpsBand() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-brand-on-dark">
-              {AI_PRODUCT}
-            </span>
+            <span className="type-eyebrow text-brand-on-dark">{AI_PRODUCT}</span>
             <StatusBadge status="early" />
           </div>
           <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-white md:text-4xl">

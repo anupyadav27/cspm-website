@@ -82,7 +82,7 @@ function ContactPage() {
         <Backdrop tone="light" color="#155A86" pattern="dots" icon={MessageSquare} />
         {/* Phase 2 B1: tighter on phones so the form's product toggles sit above the consent strip at 375 x 667. Layout only. */}
         <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-10 sm:pt-20 sm:pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Contact</div>
+          <div className="type-eyebrow text-brand">Contact</div>
           <h1 className="mt-3 sm:mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Get in touch.
           </h1>
@@ -246,7 +246,7 @@ function ContactPage() {
                       <Icon className="w-5 h-5" style={{ color: i.iconColor }} />
                     </div>
                     <div>
-                      <div className="text-xs uppercase tracking-widest font-bold text-caption">{i.label}</div>
+                      <div className="type-eyebrow text-brand">{i.label}</div>
                       <div className="mt-1 font-display font-bold text-ink group-hover:text-brand transition">{i.email}</div>
                       <p className="mt-1.5 text-sm text-body leading-relaxed">{i.note}</p>
                     </div>

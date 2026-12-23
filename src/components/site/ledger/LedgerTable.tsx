@@ -34,12 +34,21 @@ export function LedgerTable({
     c === "" || c == null ? <span className="sr-only">{i === 0 ? "Item" : `Column ${i + 1}`}</span> : c;
 
   const table = (
-    <table className={cn("w-full border-collapse text-left text-base", blocks && "hidden md:table")}>
-      <caption className={cn("pb-3 text-left font-mono text-xs text-caption", captionHidden && "sr-only")}>{caption}</caption>
+    <table
+      className={cn("w-full border-collapse text-left text-base", blocks && "hidden md:table")}
+    >
+      <caption
+        className={cn(
+          "pb-3 text-left font-sans tabular-nums text-xs text-caption",
+          captionHidden && "sr-only",
+        )}
+      >
+        {caption}
+      </caption>
       <thead className="bg-white">
         <tr className="border-b border-line">
           {columns.map((c, i) => (
-            <th key={i} scope="col" className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-[0.04em] text-caption">
+            <th key={i} scope="col" className="type-eyebrow px-4 py-3 text-caption">
               {colLabel(c, i)}
             </th>
           ))}
@@ -71,14 +80,16 @@ export function LedgerTable({
         <>
           {table}
           <div className="md:hidden">
-            {!captionHidden && <p className="pb-3 font-mono text-xs text-caption">{caption}</p>}
+            {!captionHidden && (
+              <p className="pb-3 font-sans tabular-nums text-xs text-caption">{caption}</p>
+            )}
             <ul className="border-t border-line">
               {rows.map((r, i) => (
                 <li key={i} className="border-b border-line py-4">
                   <p className="font-semibold text-ink">{r[0]}</p>
                   {r.slice(1).map((cell, j) => (
                     <div key={j} className="mt-2">
-                      <p className="font-mono text-xs uppercase tracking-[0.04em] text-caption">{columns[j + 1]}</p>
+                      <p className="type-eyebrow text-caption">{columns[j + 1]}</p>
                       <div className="text-body">{cell}</div>
                     </div>
                   ))}

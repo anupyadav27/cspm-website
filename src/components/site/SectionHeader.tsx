@@ -25,7 +25,7 @@ export function SectionHeader({
   return (
     <div>
       {eyebrow && (
-        <p className={`mb-2 font-mono text-xs uppercase tracking-[0.04em] ${light ? "text-on-night-muted" : "text-caption"}`}>
+        <p className={`type-eyebrow mb-3 ${light ? "text-brand-on-dark" : "text-brand"}`}>
           {eyebrow}
         </p>
       )}

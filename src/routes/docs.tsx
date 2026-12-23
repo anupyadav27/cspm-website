@@ -76,9 +76,7 @@ function DocsLayout() {
                         <div key={sec.heading} className="mb-3">
                           {/* A single-section product repeats its name; show the heading only when it adds something. */}
                           {sec.heading !== g.label && (
-                            <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-1 px-2">
-                              {sec.heading}
-                            </div>
+                            <div className="type-eyebrow text-caption mb-1 px-2">{sec.heading}</div>
                           )}
                           <ul className="space-y-0.5">
                             {sec.items.map((it) => {

@@ -81,12 +81,7 @@ export function StatementCapture({
         className,
       )}
     >
-      <div
-        className={cn(
-          "mx-auto w-full max-w-[75rem] px-4 md:px-8 xl:px-0",
-          hasRail && "xl:grid xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-6",
-        )}
-      >
+      <div className={cn("mx-auto w-full max-w-[75rem] px-4 md:px-8 xl:px-0")}>
         {hasRail && <BandRail number={number} label={label} onNight={onNight} />}
         <div className="min-w-0">
           <div className={cn(capture ? "lg:grid lg:grid-cols-12 lg:items-start lg:gap-6" : "")}>
@@ -122,7 +117,7 @@ export function StatementCapture({
                 {capture}
                 {caption && (
                   <figcaption
-                    className={cn("mt-2 font-mono text-xs", onNight ? "text-on-night-muted" : "text-caption")}
+                    className={cn("mt-2 text-xs", onNight ? "text-on-night-muted" : "text-caption")}
                   >
                     {caption}
                   </figcaption>

@@ -143,7 +143,7 @@ const SUMMARY: { label: string; items: string }[] = [
 function StatusLedger() {
   return (
     <div className="border-t-2 border-ink bg-white">
-      <p className="border-b border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.04em] text-caption">
+      <p className="type-eyebrow border-b border-line px-5 py-3 text-caption">
         {AI_PRODUCT} · status at a glance
       </p>
       <dl>
@@ -217,15 +217,11 @@ function AvailabilityPage() {
       <Band type={2} id="today" label="Status" title="Live today, and the honest limits">
         <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
           <div>
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.04em] text-caption">
-              Live today
-            </h3>
+            <h3 className="type-eyebrow mb-3 text-caption">Live today</h3>
             <RowList rows={LIVE} />
           </div>
           <div>
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.04em] text-caption">
-              Limits and what is planned
-            </h3>
+            <h3 className="type-eyebrow mb-3 text-caption">Limits and what is planned</h3>
             <RowList rows={LIMITS} />
             <p className="mt-6 text-sm text-body">
               “Planned” means designed and not offered yet; no date is promised. Looking for answers

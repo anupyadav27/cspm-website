@@ -134,9 +134,7 @@ export function ProductSuite() {
               >
                 <IconTile p={p} size="sm" />
                 <span className="min-w-0">
-                  <span className="block text-xs uppercase tracking-wider font-semibold text-caption">
-                    {p.stage}
-                  </span>
+                  <span className="type-eyebrow block text-brand">{p.stage}</span>
                   <span
                     className={cn(
                       "block text-sm font-semibold truncate",
@@ -204,10 +202,7 @@ function PanelIntro({ p }: { p: SuiteProduct }) {
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-2">
-        <span
-          className="text-xs uppercase tracking-widest font-semibold"
-          style={{ color: p.color }}
-        >
+        <span className="type-eyebrow" style={{ color: p.color }}>
           {p.name}
         </span>
         {p.badge && <StatusBadge status="early" />}
@@ -269,9 +264,7 @@ function PanelGroups({ p, groups }: { p: SuiteProduct; groups: SuiteProduct["gro
     >
       {groups.map((g) => (
         <div key={g.heading} className="min-w-0">
-          <div className="text-xs uppercase tracking-widest font-semibold text-caption mb-2">
-            {g.heading}
-          </div>
+          <div className="type-eyebrow text-brand mb-2">{g.heading}</div>
           <ul className="grid gap-0.5">
             {g.items.map((m) => (
               <li key={m.title + m.href}>
@@ -336,7 +329,7 @@ export function OnamAiSpotlight() {
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-on-dark">
+              <span className="type-eyebrow inline-flex items-center gap-1.5 text-brand-on-dark">
                 <AgentMark className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 {AI_PRODUCT}
               </span>
@@ -407,9 +400,7 @@ export function OnamAiSpotlight() {
         </div>
 
         <div className="mt-14">
-          <div className="text-xs uppercase tracking-widest font-semibold text-on-night-muted">
-            What teams ask it today
-          </div>
+          <div className="type-eyebrow text-brand-on-dark">What teams ask it today</div>
           <div className="mt-4 grid md:grid-cols-3 gap-4">
             {cases.map((u, n) => (
               <div
@@ -430,7 +421,7 @@ export function OnamAiSpotlight() {
                 <p className="mt-2 text-sm text-on-night-muted italic">“{u.ask}”</p>
                 <p className="mt-3 text-sm text-on-night-muted leading-relaxed">{u.outcome}</p>
                 <div className="mt-4 pt-3 border-t border-night-line flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="text-brand-on-dark font-mono">{u.agents}</span>
+                  <span className="text-brand-on-dark font-sans tabular-nums">{u.agents}</span>
                   <span className="text-on-night-muted">{u.approval}</span>
                 </div>
               </div>
@@ -488,7 +479,10 @@ export function OneFoundation() {
             return (
               <div key={i.t} className={cn("rounded-sm", look)}>
                 <div
-                  className={cn("font-mono text-xs", dark ? "text-brand-on-dark" : "text-brand")}
+                  className={cn(
+                    "font-sans tabular-nums text-xs",
+                    dark ? "text-brand-on-dark" : "text-brand",
+                  )}
                 >
                   0{n + 1}
                 </div>
@@ -526,9 +520,7 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
     <section className="py-20 bg-surface border-y border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <div className="text-xs uppercase tracking-widest text-caption font-semibold">
-            Onam
-          </div>
+          <div className="type-eyebrow text-brand">Onam</div>
           <h2 className="mt-3 font-display font-semibold text-ink text-3xl tracking-tight">
             {suite(current).name} works with {suite(current === "aiops" ? "security" : "aiops").name}.
           </h2>
@@ -572,13 +564,9 @@ export function SuiteStrip({ current }: { current: SuiteKey }) {
                   />
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs uppercase tracking-wider font-semibold text-caption">
-                        {p.stage}
-                      </span>
+                      <span className="type-eyebrow text-brand">{p.stage}</span>
                       {here ? (
-                        <span className="text-xs uppercase tracking-widest font-semibold text-brand-hover">
-                          You are here
-                        </span>
+                        <span className="type-eyebrow text-brand">You are here</span>
                       ) : (
                         p.badge && <StatusBadge status="early" />
                       )}

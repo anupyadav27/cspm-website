@@ -139,7 +139,11 @@ export function FaqRows({
                   )}
                 >
                   <span className="group-hover:text-brand group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[3px]">
-                    {numbered && <span className="mr-3 font-mono text-xs text-caption">{String(i + 1).padStart(2, "0")}</span>}
+                    {numbered && (
+                      <span className="mr-3 font-sans tabular-nums text-xs text-caption">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    )}
                     {f.q}
                   </span>
                   {isOpen ? (

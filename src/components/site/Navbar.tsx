@@ -48,14 +48,14 @@ const MENUS: { key: MenuKey; label: string }[] = [
   { key: "company", label: "Company" },
 ];
 
-const GROUP_HEADING = "mb-2 font-mono text-xs uppercase tracking-[0.04em] text-caption";
+const GROUP_HEADING = "type-eyebrow mb-2 text-brand";
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 /** Square "Live" status tag: drawn check plus the word. */
 export function LiveTag({ label = "Live" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm border border-pass px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.04em] text-pass">
+    <span className="type-eyebrow inline-flex items-center gap-1 rounded-sm border border-pass px-1.5 py-0.5 text-pass">
       {/* A word break for text readers, so the product name and the tag are not read as one word. */}
       <span className="sr-only"> </span>
       <CheckGlyph aria-hidden className="h-3 w-3" />
@@ -533,7 +533,7 @@ export function Navbar() {
           )}
         >
           {m.label}
-          <span aria-hidden className="font-mono text-base text-caption">
+          <span aria-hidden className="font-sans tabular-nums text-base text-caption">
             {isOpen ? "-" : "+"}
           </span>
         </button>

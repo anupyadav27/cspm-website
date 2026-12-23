@@ -5,7 +5,8 @@
  *   and the last band before the footer is type 7.
  * - Grid: 1200 px content, 16 / 32 px side padding at 375 / 768; 48 / 64 / 96 px band padding; a 1 px `line` rule
  *   between bands; no shadow, no card.
- * - The rail (`number`, `label`, mono 12 caps) sits in a 180 px left column from 1280 px and above the heading below.
+ * - The rail (`number`, `label`) always sits above the heading, at every width (owner, 23 Dec 2026): Instrument Sans,
+ *   small semibold, brand accent. The content uses the full width.
  * - Renders `<section aria-labelledby>` pointing at the band's heading when it has one.
  */
 import { type ReactNode, useId } from "react";
@@ -25,13 +26,8 @@ export const GROUND: Record<Ground, string> = {
 export function BandRail({ number, label, onNight }: { number?: string; label?: string; onNight?: boolean }) {
   if (!number && !label) return null;
   return (
-    <p
-      className={cn(
-        "mb-2 font-mono text-xs uppercase tracking-[0.04em] xl:mb-0 xl:pt-2",
-        onNight ? "text-on-night-muted" : "text-caption",
-      )}
-    >
-      {number && <span className="mr-3 xl:mr-0 xl:block">{number}</span>}
+    <p className={cn("type-eyebrow mb-3", onNight ? "text-brand-on-dark" : "text-brand")}>
+      {number && <span className="mr-2 tabular-nums">{number}</span>}
       {label}
     </p>
   );
@@ -56,7 +52,7 @@ export function Band({
   ground?: Ground;
   /** Two-digit section number for the rail, e.g. "02". */
   number?: string;
-  /** Rail label, mono caps, e.g. "How it works". Replaces the old eyebrow over the H2. */
+  /** Rail label above the heading, e.g. "How it works". */
   label?: string;
   title?: ReactNode;
   lead?: ReactNode;
@@ -78,13 +74,7 @@ export function Band({
       aria-label={!title ? ariaLabel : undefined}
       className={cn("border-t border-line py-12 md:py-16 lg:py-24", GROUND[ground], className)}
     >
-      <div
-        className={cn(
-          "mx-auto w-full max-w-[75rem] px-4 md:px-8 xl:px-0",
-          hasRail && "xl:grid xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-6",
-          innerClassName,
-        )}
-      >
+      <div className={cn("mx-auto w-full max-w-[75rem] px-4 md:px-8 xl:px-0", innerClassName)}>
         {hasRail && <BandRail number={number} label={label} onNight={onNight} />}
         <div className="min-w-0">
           {title && <BandHeading id={headingId} as={headingAs} title={title} lead={lead} onNight={onNight} />}

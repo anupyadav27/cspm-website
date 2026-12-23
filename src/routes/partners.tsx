@@ -116,7 +116,7 @@ function PartnersPage() {
         <Backdrop tone="light" color="#155A86" pattern="grid" icon={Handshake} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-caption">Partners</div>
+            <div className="type-eyebrow text-brand">Partners</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               Bring cloud security to your clients, with Onam behind you.
             </h1>
