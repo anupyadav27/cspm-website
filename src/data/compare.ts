@@ -65,6 +65,11 @@ export type Competitor = {
   metaTitle?: string;
   /** <meta name="description">, max 155 chars. Domain pages set their own. */
   metaDescription?: string;
+  /**
+   * Optional short box pointing to a related buyer's guide (e.g. a vendor-vs-vendor post). The anchor is
+   * the link text, kept to the exact search phrase. Describes our guide, never the vendors.
+   */
+  seeAlso?: { title: string; before: string; anchor: string; blogSlug: string; after: string };
 };
 
 export type VendorQuotes = {
@@ -277,6 +282,13 @@ export const COMPETITORS: Competitor[] = [
     shortName: "Cyera",
     domain: "Data security (DSPM)",
     platformHref: "/platform/data-security",
+    seeAlso: {
+      title: "Cyera vs Prisma Cloud",
+      before: "Weighing Cyera against Palo Alto Networks rather than against Onam? Our guide ",
+      anchor: "Cyera vs Prisma Cloud",
+      blogSlug: "cyera-vs-prisma-cloud-dspm",
+      after: " sets the two side by side for DSPM, each quoted from the vendor's own pages.",
+    },
     metaDescription:
       "Onam vs Cyera for DSPM: Cyera in its own published words, six data security questions answered for Onam, and the honest gap on content classification.",
     intro:

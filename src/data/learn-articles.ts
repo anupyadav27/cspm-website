@@ -179,7 +179,7 @@ CSPM automates that review and runs it continuously.
 Every CSPM tool follows the same four steps:
 
 1. **Connect**: a read-only credential is granted in the cloud account: an IAM role on AWS, a service principal on Azure, a service account on GCP. No agent is installed.
-2. **Discover.** The tool enumerates every resource across every region and account through the provider's APIs, building an inventory.
+2. **Discover.** The tool enumerates every resource across every region and account through the provider's APIs, building a [cloud asset inventory](/learn/cloud-asset-inventory).
 3. **Evaluate.** Each resource is checked against a rule catalogue. Rules are deterministic and binary: a bucket either blocks public access or it does not.
 4. **Report and remediate.** Failures become findings, ranked by severity, mapped to the compliance frameworks they violate, and paired with remediation steps.
 
@@ -315,7 +315,7 @@ Many products marketed as CNAPP are several acquisitions behind one login page. 
 
 1. **One severity scale?** If the posture module says "high" and the vulnerability module says "7.5" and nothing reconciles them, the data models are separate.
 2. **Does a finding in module A change the ranking in module B?** In a real CNAPP, a bucket holding PII raises the priority of the IAM finding that grants access to it. In a bundle, they never speak.
-3. **Is there one asset inventory?** If each module discovers resources independently, you will find the same instance counted differently in two places.
+3. **Is there one asset inventory?** If each module discovers resources independently, you will find the same instance counted differently in two places. One [cloud asset inventory](/learn/cloud-asset-inventory) that every module reads from is the test.
 4. **Can it show a path instead of a list?** Chaining across domains is only possible on a shared graph.
 5. **One onboarding?** If enabling the data module requires a second set of credentials and a second scan, it is a separate product.
 

@@ -2723,6 +2723,7 @@ Wiz says "Built for cloud and AI, Wiz AI-APP is the platform to secure your AI a
 - **Best for, in our view:** the closest design to Orca on this list, for teams that want that shape from a different vendor.
 - **Trade-off to check:** what the sensor adds over API-based coverage, and where you would need it.
 - **Ask them:** how a finding on one cloud is ranked against a finding on another. For a direct comparison, use our [Wiz vs Orca POC questions](/resources/blog/wiz-vs-orca-poc-questions).
+- **Weighing Wiz against more than Orca?** Our guide to [Wiz alternatives](/resources/blog/wiz-alternatives) quotes each one from its own pages.
 
 ### And Onam Security (that is us)
 
@@ -2788,7 +2789,9 @@ Last updated 27 November 2026 (Onam's own figures and free plan). Every vendor p
   },
   {
     slug: "wiz-vs-orca-poc-questions",
-    title: "Wiz vs Orca POC: 30 questions to ask in any CNAPP trial",
+    title: "Wiz vs Orca Security POC: 30 questions to ask in any CNAPP trial",
+    seoTitle: "Wiz vs Orca Security POC: 30 Questions to Ask",
+    seoDescription: "In a Wiz vs Orca Security POC, ask what onboarding grants, what the sensor adds, whether each finds your planted issues, what it ranks first and why.",
     category: "Buyer's Guide",
     tags: ["cnapp","poc"],
     excerpt: "Running a Wiz vs Orca (or any CNAPP) POC? 30 vendor-neutral questions grouped by week: access, coverage, accuracy, prioritisation, remediation and cost.",

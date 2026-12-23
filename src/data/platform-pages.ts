@@ -1843,7 +1843,7 @@ export const platformPages: Record<string, ProductPageData> = {
       },
     ],
     related: [
-      { label: "What is a cloud asset inventory?", href: "/learn/cloud-asset-inventory" },
+      { label: "Cloud asset inventory", href: "/learn/cloud-asset-inventory" },
       { label: "CSPM: Misconfigurations", href: "/platform/cspm" },
       { label: "Attack Path Analysis", href: "/platform/attack-path" },
       { label: "Technology Engine", href: "/platform/technology" },

@@ -92,15 +92,15 @@ function Page() {
           where we are not the right choice.
         </p>
         <p className="mt-2 text-base text-caption">
-          Shortlisting rather than comparing two? Read{" "}
+          Shortlisting rather than comparing two? Start with the{" "}
           <Link
             to="/resources/blog/$slug"
             params={{ slug: "wiz-alternatives" }}
             className="text-brand underline"
           >
-            Wiz alternatives in 2026
+            Wiz competitors
           </Link>{" "}
-          and{" "}
+          by type, then{" "}
           <Link
             to="/resources/blog/$slug"
             params={{ slug: "best-cspm-tools" }}

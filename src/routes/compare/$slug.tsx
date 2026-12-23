@@ -133,6 +133,20 @@ function Page() {
               </figure>
             ))}
           </div>
+          {c.seeAlso && (
+            <aside aria-labelledby="compare-see-also" className="mt-8 border-l-2 border-brand bg-surface p-6">
+              <h3 id="compare-see-also" className="text-base font-semibold text-ink">
+                {c.seeAlso.title}
+              </h3>
+              <p className="mt-2 text-base text-body">
+                {c.seeAlso.before}
+                <Link to="/resources/blog/$slug" params={{ slug: c.seeAlso.blogSlug }} className="ledger-link">
+                  {c.seeAlso.anchor}
+                </Link>
+                {c.seeAlso.after}
+              </p>
+            </aside>
+          )}
         </Band>
       )}
 

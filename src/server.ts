@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { retiredRedirectLocation } from "./data/retired-pages";
+import { hostRedirect } from "./lib/host-redirect";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -106,6 +107,9 @@ export default {
     // variant reaches its target in one hop rather than a 307 to the bare path and then the 301.
     const url = new URL(request.url);
     const moved = retiredRedirectLocation(url.pathname, url.search);
+    // Host first, folding in a retired-page move, so app.<retired path> reaches its www target in one hop.
+    const offHost = hostRedirect(request, url, moved);
+    if (offHost) return withSecurityHeaders(offHost);
     if (moved) {
       return withSecurityHeaders(new Response(null, { status: 301, headers: { Location: moved } }));
     }
