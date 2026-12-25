@@ -44,6 +44,7 @@ const POSTS: BlogPost[] = [
   {
     slug: "secure-ollama-on-kubernetes",
     title: "How to secure Ollama on Kubernetes",
+    seoDescription: "Secure Ollama on Kubernetes: ClusterIP-only Service, NetworkPolicy limiting port 11434 to named pods, authenticating proxy in front. Its API has no login.",
     seoTitle: "How to Secure Ollama on Kubernetes (Port 11434 Guide)",
     category: "AI Security",
     tags: ["ai-security","kubernetes","ollama","self-hosted-ai","networkpolicy"],
@@ -243,6 +244,7 @@ One AI inventory across cloud AI services and self-hosted Kubernetes.
   {
     slug: "self-hosted-ai-kubernetes-exposure-checklist",
     title: "Self-hosted AI on Kubernetes: which model servers are exposed? A checklist",
+    seoDescription: "Eleven self-hosted AI servers on Kubernetes, most with authentication off or absent: ports, what each ships with, how to find exposure, the fix for each.",
     seoTitle: "Self-Hosted AI on Kubernetes: Exposure Checklist",
     category: "AI Security",
     tags: ["ai-security","kubernetes","self-hosted-ai","vllm","litellm","mlflow","qdrant"],
