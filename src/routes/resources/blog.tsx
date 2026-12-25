@@ -38,7 +38,7 @@ function BlogIndex() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#155A86" pattern="flow" icon={Newspaper} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-3">Blog</div>
+          <div className="type-eyebrow text-brand mb-3">Blog</div>
           <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">
             The Onam blog
           </h1>
@@ -95,7 +95,7 @@ function BlogIndex() {
                   <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-brand-tint text-brand-hover border border-line">
                     {featured.category}
                   </span>
-                  <span className="text-xs uppercase tracking-widest font-semibold text-caption">Featured</span>
+                  <span className="type-eyebrow text-brand">Featured</span>
                 </div>
                 <h2 className="mt-4 font-display font-semibold text-ink text-3xl md:text-4xl leading-tight tracking-tight group-hover:text-brand">
                   {featured.title}

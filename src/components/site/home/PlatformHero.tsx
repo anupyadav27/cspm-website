@@ -227,16 +227,16 @@ function HeroMock() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs uppercase tracking-wider text-on-night-muted">
-                          {h.kind}
-                        </span>
+                        <span className="type-eyebrow text-brand-on-dark">{h.kind}</span>
                         <span className="text-xs font-semibold" style={{ color: h.dot }}>
                           {h.role}
                         </span>
                       </div>
                       <div className="text-sm font-semibold text-white truncate">{h.id}</div>
                     </div>
-                    <span className="shrink-0 text-xs font-mono text-on-night-muted">{h.tag}</span>
+                    <span className="shrink-0 text-xs font-sans tabular-nums text-on-night-muted">
+                      {h.tag}
+                    </span>
                   </div>
                   <div className="mt-1 text-xs text-on-night-muted">{h.note}</div>
                 </div>
@@ -248,9 +248,7 @@ function HeroMock() {
         {/* The payoff: the cut, and the number. */}
         <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <div className="text-xs uppercase tracking-wider text-on-night-muted">
-              Estimated exposure
-            </div>
+            <div className="type-eyebrow text-brand-on-dark">Estimated exposure</div>
             <div className="font-display font-semibold text-3xl text-white tracking-tight">
               $2.1M–$6.4M
             </div>

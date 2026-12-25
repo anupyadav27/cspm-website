@@ -70,7 +70,7 @@ export function StatusMark({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-xs uppercase tracking-[.04em]",
+        "type-eyebrow inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5",
         tone === "night" ? DARK[status] : LIGHT[status],
         className,
       )}

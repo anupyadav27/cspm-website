@@ -36,7 +36,12 @@ export function ProductScreen({
       <figure className="min-w-0">
         {capture}
         {caption && (
-          <figcaption className={cn("mt-2 font-mono text-xs", onNight ? "text-on-night-muted" : "text-caption")}>
+          <figcaption
+            className={cn(
+              "mt-2 font-sans tabular-nums text-xs",
+              onNight ? "text-on-night-muted" : "text-caption",
+            )}
+          >
             {caption}
           </figcaption>
         )}
@@ -48,7 +53,7 @@ export function ProductScreen({
               <span
                 aria-hidden
                 className={cn(
-                  "flex h-6 w-6 shrink-0 items-center justify-center rounded-sm font-mono text-xs",
+                  "flex h-6 w-6 shrink-0 items-center justify-center rounded-sm font-sans tabular-nums text-xs",
                   onNight ? "bg-night-2 text-brand-on-dark" : "bg-white text-ink ring-1 ring-line",
                 )}
               >

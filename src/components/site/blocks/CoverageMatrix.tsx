@@ -91,9 +91,7 @@ export function CoverageMatrix({
   );
   return (
     <figure className="my-8">
-      {spec.title && (
-        <figcaption className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand-hover">{spec.title}</figcaption>
-      )}
+      {spec.title && <figcaption className="type-eyebrow mb-3 text-brand">{spec.title}</figcaption>}
       <ScrollRegion
         label={spec.title || "Coverage matrix"}
         className="rounded-xl border border-line bg-white"

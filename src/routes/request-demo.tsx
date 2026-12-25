@@ -171,7 +171,7 @@ function RequestDemo() {
             at lg the intro and the details share the left column and the form sits on the right. */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-24 md:pb-20 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-caption">Book a demo</div>
+            <div className="type-eyebrow text-brand">Book a demo</div>
             <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
               {heading}
             </h1>
@@ -213,7 +213,7 @@ function RequestDemo() {
                   {errorSummary(errCount)}
                 </div>
                 {/* Order (owner, 14 Nov 2026): who you are, then your cloud, then optional notes. */}
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">1 · About you</div>
+                <div className="type-eyebrow text-brand">1 · About you</div>
                 <div>
                   <label htmlFor="demo-email" className="block text-sm font-semibold text-ink">Work email</label>
                   <input
@@ -291,7 +291,7 @@ function RequestDemo() {
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-caption">2 · Your cloud {optional}</div>
+                <div className="type-eyebrow pt-2 text-brand">2 · Your cloud {optional}</div>
                 <fieldset>
                   <legend className="block text-sm font-semibold text-ink">Cloud provider(s)</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -362,7 +362,7 @@ function RequestDemo() {
                   </div>
                 </fieldset>
 
-                <div className="pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-caption">3 · Anything else {optional}</div>
+                <div className="type-eyebrow pt-2 text-brand">3 · Anything else {optional}</div>
                 <div>
                   <label htmlFor="demo-message" className="block text-sm font-semibold text-ink">
                     What would you like us to focus on?

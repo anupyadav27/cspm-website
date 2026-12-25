@@ -174,7 +174,7 @@ function TrustPage() {
           aria-label="On this page"
           className="mt-8 rounded-sm border border-line bg-surface p-5"
         >
-          <p className="text-xs font-semibold uppercase tracking-[1.5px] text-caption">
+          <p className="type-eyebrow text-brand">
             On this page
           </p>
           <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">

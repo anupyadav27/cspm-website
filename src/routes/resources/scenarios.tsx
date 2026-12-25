@@ -23,9 +23,7 @@ export const Route = createFileRoute("/resources/scenarios")({
 function AttackPath({ s }: { s: Scenario }) {
   return (
     <div className="rounded-sm border border-line bg-surface p-5">
-      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-caption">
-        The attack path Onam surfaces
-      </div>
+      <div className="type-eyebrow text-brand">The attack path Onam surfaces</div>
       <ScrollRegion label={`Attack path: ${s.title}`} className="mt-4">
         <div className="flex items-center gap-2 min-w-max pb-1">
           {s.path.map((n, i) => (
@@ -79,7 +77,7 @@ function Quadrant({
     >
       <div className="flex items-center gap-2">
         <Icon className="w-4 h-4" style={{ color }} />
-        <span className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color }}>
+        <span className="type-eyebrow" style={{ color }}>
           {label}
         </span>
       </div>

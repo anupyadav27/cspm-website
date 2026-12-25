@@ -198,9 +198,7 @@ function LearnPage() {
 
             {/* Snippet target: first content on the page, quotable standalone. */}
             <div className="mt-7 border-y border-line border-l-2 border-l-brand bg-white p-6">
-              <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-2">
-                In short
-              </div>
+              <div className="type-eyebrow text-brand mb-2">In short</div>
               <p className="text-lg text-ink font-medium">{article.answer}</p>
             </div>
 

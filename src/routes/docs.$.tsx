@@ -129,7 +129,7 @@ function DocArticle() {
                 params={{ _splat: prev.slug }}
                 className="group flex min-h-12 items-baseline justify-between gap-4 border-b border-line py-4"
               >
-                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">Previous</span>
+                <span className="type-eyebrow text-brand">Previous</span>
                 <span className="text-right font-semibold text-ink group-hover:text-brand group-hover:underline">{prev.title}</span>
               </Link>
             )}
@@ -139,7 +139,7 @@ function DocArticle() {
                 params={{ _splat: next.slug }}
                 className="group flex min-h-12 items-baseline justify-between gap-4 border-b border-line py-4"
               >
-                <span className="font-mono text-xs uppercase tracking-[0.04em] text-caption">Next</span>
+                <span className="type-eyebrow text-brand">Next</span>
                 <span className="text-right font-semibold text-ink group-hover:text-brand group-hover:underline">{next.title}</span>
               </Link>
             )}
@@ -152,19 +152,19 @@ function DocArticle() {
         <aside aria-label="On this page" className="hidden xl:block w-56 shrink-0">
           <div className="sticky top-24">
             <nav aria-label="In this article">
-            <div className="font-mono text-xs uppercase tracking-[0.04em] text-caption mb-3">On this page</div>
-            <ul className="space-y-1.5 border-l border-line pl-4">
-              {headings.map((h) => (
-                <li key={h.id}>
-                  <a
-                    href={`#${slugifyHeading(h.text)}`}
-                    className="text-sm text-body hover:text-brand leading-snug block"
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
+              <div className="type-eyebrow text-brand mb-3">On this page</div>
+              <ul className="space-y-1.5 border-l border-line pl-4">
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a
+                      href={`#${slugifyHeading(h.text)}`}
+                      className="text-sm text-body hover:text-brand leading-snug block"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </nav>
           </div>
         </aside>

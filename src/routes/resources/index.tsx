@@ -149,7 +149,7 @@ function Page() {
       <section className="relative overflow-hidden border-b border-line bg-white">
         <Backdrop tone="light" color="#155A86" pattern="flow" icon={Library} />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-3">Resources</div>
+          <div className="type-eyebrow text-brand mb-3">Resources</div>
           <h1 className="font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight max-w-3xl leading-[1.05]">Resources</h1>
           <p className="mt-4 text-lg text-body max-w-2xl">
             Guides, documentation and technical references for cloud and security teams, covering Onam Security
@@ -165,7 +165,7 @@ function Page() {
           rel="noopener"
           className="group block rounded-sm border border-line bg-night p-8 md:p-10 text-white transition"
         >
-          <div className="text-xs uppercase tracking-widest font-semibold text-brand-on-dark mb-3">Interactive · New</div>
+          <div className="type-eyebrow text-brand-on-dark mb-3">Interactive · New</div>
           <h2 className="text-white font-display font-semibold text-2xl md:text-2xl leading-[1.1] tracking-tight">
             Walk through one attack path, step by step.
           </h2>
@@ -180,7 +180,7 @@ function Page() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pt-14">
-        <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-2">Library</div>
+        <div className="type-eyebrow text-brand mb-2">Library</div>
         <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Whitepapers, brochures &amp; tools</h2>
         <p className="mt-2 text-body max-w-2xl">
           Technical whitepapers, the capabilities brochure, illustrative calculators, and short
@@ -258,7 +258,7 @@ function Page() {
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <div className="text-xs uppercase tracking-widest font-semibold text-brand-hover mb-2">From the blog</div>
+              <div className="type-eyebrow text-brand mb-2">From the blog</div>
               <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Latest posts</h2>
             </div>
             <Link to="/resources/blog" className="text-sm font-medium text-brand hover:underline">

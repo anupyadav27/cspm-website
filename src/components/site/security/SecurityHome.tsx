@@ -175,9 +175,7 @@ export function CloudBar() {
   return (
     <section className="py-16 border-b border-line bg-white">
       <div className="max-w-7xl mx-auto px-6 text-center">
-        <div className="text-xs uppercase tracking-widest text-caption font-semibold">
-          Supported clouds
-        </div>
+        <div className="type-eyebrow text-brand">Supported clouds</div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {clouds.map((c) => (
             <div key={c.name}
@@ -213,7 +211,7 @@ export function HowItWorks() {
         <ol className="mt-12 grid md:grid-cols-3 gap-x-10 gap-y-8 border-t border-line pt-8">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <div className="font-mono text-sm text-caption">Step {i + 1}</div>
+              <div className="font-sans tabular-nums text-sm text-caption">Step {i + 1}</div>
               <h3 className="mt-2 font-display font-semibold text-xl text-ink tracking-tight">{s.title}</h3>
               <p className="mt-3 text-body leading-relaxed">{s.body}</p>
             </li>
@@ -1133,7 +1131,7 @@ export function PlatformPillars() {
         <div className="mt-14 grid md:grid-cols-2 gap-x-10 gap-y-10">
           {groups.map((g) => (
             <div key={g.heading} className="min-w-0">
-              <h3 className="text-[12px] uppercase tracking-widest font-semibold text-caption">{g.heading}</h3>
+              <h3 className="type-eyebrow text-brand">{g.heading}</h3>
               <ul className="mt-3 divide-y divide-line border-y border-line">
                 {g.items.map((p) => (
                   <li key={p.title}>
@@ -1142,7 +1140,9 @@ export function PlatformPillars() {
                         <span className="block font-semibold text-ink group-hover:text-brand transition">{p.title}</span>
                         <span className="block text-sm text-body">{p.q}</span>
                       </span>
-                      <span className="shrink-0 text-right text-xs font-mono text-brand pt-0.5">{p.metric}</span>
+                      <span className="shrink-0 text-right text-xs font-sans tabular-nums text-brand pt-0.5">
+                        {p.metric}
+                      </span>
                     </Link>
                   </li>
                 ))}

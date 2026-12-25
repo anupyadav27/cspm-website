@@ -24,7 +24,7 @@ export function Walkthrough({ title, steps }: { title?: string; steps: { title: 
     <section aria-label={title || "Walkthrough"} className="my-8 overflow-hidden rounded-sm border border-line bg-white">
       <div className="border-b border-line bg-surface px-5 pt-4 pb-3">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-hover">{title || "Walkthrough"}</span>
+          <span className="type-eyebrow text-brand">{title || "Walkthrough"}</span>
           <span className="text-xs font-semibold text-caption" aria-live="polite">
             Step {active + 1} of {n}
           </span>

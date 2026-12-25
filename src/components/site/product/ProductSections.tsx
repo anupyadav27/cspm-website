@@ -121,19 +121,14 @@ export function WhatYouGetGrid({
               key={o.title}
               className="grid gap-1 border-b border-line py-5 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,2fr)] md:gap-6"
             >
-              <span
-                className="font-mono text-xs uppercase tracking-[0.04em] text-caption"
-                aria-hidden
-              >
+              <span className="type-eyebrow text-brand" aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-semibold text-ink">{o.title}</h3>
               <div>
                 <p className="text-base text-body">{o.body}</p>
                 {o.chips?.length ? (
-                  <p className="mt-2 font-mono text-xs uppercase tracking-[0.04em] text-caption">
-                    Includes: {o.chips.join(", ")}.
-                  </p>
+                  <p className="type-eyebrow mt-2 text-brand">Includes: {o.chips.join(", ")}.</p>
                 ) : null}
               </div>
             </li>

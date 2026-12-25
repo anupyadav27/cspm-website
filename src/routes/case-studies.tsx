@@ -141,9 +141,7 @@ function Page() {
             <p className="mt-1.5 text-sm text-caption">{s.sector}</p>
 
             <div className="mt-4 rounded-xl bg-surface px-4 py-3">
-              <div className="text-xs font-semibold uppercase tracking-[1.5px] text-caption">
-                The path
-              </div>
+              <div className="type-eyebrow text-brand">The path</div>
               <div className="mt-1 text-sm font-semibold text-ink">{s.path}</div>
             </div>
 

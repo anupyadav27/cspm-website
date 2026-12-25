@@ -196,9 +196,7 @@ export function SeverityRaise() {
     <div className="space-y-3 py-1" aria-hidden>
       <div className="rounded-xl bg-surface p-3 ring-1 ring-line">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-caption">
-            Example finding
-          </span>
+          <span className="type-eyebrow text-caption">Example finding</span>
           <span
             key={sev.label}
             className={`cf-pop rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ${sev.cls}`}

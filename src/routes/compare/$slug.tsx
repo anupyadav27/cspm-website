@@ -62,7 +62,7 @@ function Page() {
               <span className="text-ink">Onam vs {c.shortName}</span>
             </nav>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-[0.04em] text-brand">
+            <div className="type-eyebrow mt-5 inline-flex items-center gap-2 rounded-sm border border-line bg-white px-3 py-1.5 text-brand">
               <Scale className="h-3.5 w-3.5" aria-hidden />
               {c.domain ? `${c.domain} · ask both` : "Run these questions against both"}
             </div>
@@ -112,7 +112,7 @@ function Page() {
           <div className="border-t border-line">
             {quoted.map((v) => (
               <figure key={v.url} className="border-b border-line py-6">
-                <figcaption className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.04em] text-caption">
+                <figcaption className="type-eyebrow flex items-center gap-2 text-brand">
                   <Quote className="h-4 w-4 text-brand" aria-hidden />
                   {v.vendor}
                 </figcaption>

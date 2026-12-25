@@ -116,7 +116,7 @@ function PipelinePanel({
         <span className="ml-2 text-xs font-semibold text-on-night-muted">
           Onam · {label} pipeline
         </span>
-        <span className="ml-auto font-mono text-xs font-semibold text-brand-on-dark">
+        <span className="ml-auto font-sans tabular-nums text-xs font-semibold text-brand-on-dark">
           Stage {active + 1} of {n}
         </span>
       </div>
@@ -173,7 +173,7 @@ function PipelinePanel({
               <Icon className="h-7 w-7" />
             </span>
             <div className="min-w-0">
-              <div className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-on-dark">
+              <div className="type-eyebrow text-brand-on-dark">
                 Stage {String(active + 1).padStart(2, "0")}
               </div>
               <div className="mt-1 font-display text-xl font-semibold leading-snug text-white">

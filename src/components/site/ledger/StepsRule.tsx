@@ -30,7 +30,12 @@ export function StepsRule({
               <span className={cn("absolute left-0 top-0 h-2 w-2", onNight ? "bg-brand-on-dark" : "bg-brand")} />
             </span>
           )}
-          <p className={cn("font-mono text-xs", onNight ? "text-on-night-muted" : "text-caption")}>
+          <p
+            className={cn(
+              "font-sans tabular-nums text-xs",
+              onNight ? "text-on-night-muted" : "text-caption",
+            )}
+          >
             {String(i + 1).padStart(2, "0")}
           </p>
           <h3 className={cn("mt-1 text-lg font-semibold", onNight ? "text-white" : "text-ink")}>{s.title}</h3>

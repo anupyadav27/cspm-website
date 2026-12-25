@@ -149,9 +149,7 @@ function Page() {
               params={{ slug: c.slug }}
               className="group flex flex-col rounded-sm border border-line bg-white p-7 transition-shadow"
             >
-              <span className="text-xs font-semibold uppercase tracking-[1.5px] text-brand">
-                {c.domain}
-              </span>
+              <span className="type-eyebrow text-brand">{c.domain}</span>
               <h3 className="mt-2 text-xl font-semibold tracking-[-0.3px] text-ink">
                 Onam vs {c.shortName}
               </h3>

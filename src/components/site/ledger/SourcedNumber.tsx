@@ -33,7 +33,7 @@ export function SourcedNumber({
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <p className="font-display text-4xl font-medium tabular-nums text-ink lg:text-6xl">{value}</p>
-          {source && <p className="mt-3 font-mono text-xs text-caption">{source}</p>}
+          {source && <p className="mt-3 font-sans tabular-nums text-xs text-caption">{source}</p>}
         </div>
         <div className="text-lg text-body">{sentence}</div>
       </div>

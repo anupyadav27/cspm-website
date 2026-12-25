@@ -320,7 +320,7 @@ function ColHead({
     <div className={`flex items-end justify-between gap-3 ${className}`}>
       <div>
         <div className="flex items-baseline gap-2">
-          <span className="font-mono text-sm text-caption">{n}</span>
+          <span className="font-sans tabular-nums text-sm text-caption">{n}</span>
           <span className="font-display text-lg font-semibold text-ink">{title}</span>
         </div>
         <div className="text-sm text-caption">{sub}</div>
