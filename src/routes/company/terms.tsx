@@ -21,7 +21,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "1. Acceptance",
     body: (
       <p>
-        By accessing or using the Onam Security platform, website, or APIs (the "Service"), you agree to these Terms of Service on behalf of yourself and, if applicable, the organisation you represent ("Customer"). If you do not agree, do not use the Service.
+        By accessing or using the Onam Security platform, website, or APIs (the "Service"), you agree to these Terms of Service with Navdrik Technology Solutions Private Limited, an Indian company that operates under the brand Onam Security ("Onam"), on behalf of yourself and, if applicable, the organisation you represent ("Customer"). If you do not agree, do not use the Service.
       </p>
     ),
   },
@@ -132,7 +132,7 @@ function TermsPage() {
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Terms of Service
           </h1>
-          <p className="mt-4 text-sm text-caption">Last updated: November 2026</p>
+          <p className="mt-4 text-sm text-caption">Last updated: December 2026</p>
         </div>
       </section>
 
