@@ -10,6 +10,7 @@ import type { MatrixData } from "@/lib/capability-ratings";
 import { longDate } from "@/lib/capability-ratings";
 import {
   DATA_PATH,
+  DISCLOSURE,
   HUB_PATH,
   PAGE_PATH,
   areaById,
@@ -24,7 +25,7 @@ import { AreaTable, MarkLegend, RowTable, ScoreStrip } from "@/components/site/c
 
 const TITLE = "Cloud threat detection compared: Onam, Wiz, Cortex (2026)";
 const DESCRIPTION =
-  "Cloud detection and response capabilities rated for Onam, Wiz, Cortex Cloud, CrowdStrike, Defender for Cloud and Orca, with a source and date on every rating.";
+  "Onam finds cloud threats and fixes them, with your approval. Threat detection rated for Onam, Wiz, Cortex, CrowdStrike, Defender and Orca, with sources.";
 
 export const Route = createFileRoute("/compare/capabilities/threat-detection")({
   loader: async () => {
@@ -114,9 +115,11 @@ function Page() {
               >
                 Cloud threat detection and response: who covers what
               </h1>
-              <div className="mt-6 space-y-4 text-base text-body md:text-lg">
-                <p className="text-ink">{summary[0]}</p>
-                {summary.slice(1).map((p) => (
+              <p className="mt-6 text-lg font-semibold text-ink md:text-xl">{summary[0]}</p>
+              <div className="mt-4 space-y-4 text-base text-body md:text-lg">
+                <p className="text-ink">{summary[1]}</p>
+                <p className="border-l-2 border-brand pl-4 text-base font-semibold text-ink">{DISCLOSURE}</p>
+                {summary.slice(2).map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
@@ -144,7 +147,7 @@ function Page() {
         <AreaTable data={data} />
       </Band>
 
-      <Band type={4} id="rows" label="Every capability" title="Every capability, rated" lead="Competitor cells link the public page we read and show the date. Onam cells say what the capability does today.">
+      <Band type={4} id="rows" className="pb-24 md:pb-28" innerClassName="lg:pr-16 xl:pr-16" label="Every capability" title="Every capability, rated" lead="Competitor cells link the public page we read and show the date. Onam cells say what the capability does today.">
         <div className="mb-6">
           <MarkLegend />
         </div>
@@ -157,7 +160,7 @@ function Page() {
         ground="paper2"
         label="Honest gaps"
         title="Where others lead"
-        lead="A comparison that hides its own gaps is marketing, not evaluation. These are the places where a competitor rates higher."
+        lead="These are the areas and capabilities where a competitor rates higher than Onam."
       >
         <div className="space-y-10">
           {behind.map((a) => {

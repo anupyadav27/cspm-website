@@ -9,6 +9,8 @@ import type { MatrixData } from "@/lib/capability-ratings";
 import { longDate } from "@/lib/capability-ratings";
 import {
   DATA_PATH,
+  DISCLOSURE,
+  FIX_LEAD,
   HUB_PATH,
   PAGE_PATH,
   SOURCES_SENTENCE,
@@ -20,7 +22,7 @@ import {
 
 const TITLE = "Cloud security capability ratings, with sources | Onam";
 const DESCRIPTION =
-  "Capability-by-capability ratings of Onam and the leading cloud security platforms. Every competitor rating links its public source and read date.";
+  "Onam finds cloud threats and fixes them, with your approval. Onam and leading platforms rated by capability, each competitor rating with its source.";
 
 /** Matrices planned next (plan section 8.6). Names only: no dates, no counts. */
 const COMING_NEXT = [
@@ -83,10 +85,12 @@ function Page() {
             >
               Cloud security capabilities, rated row by row
             </h1>
-            <p className="mt-5 text-base text-body md:text-lg">
+            <p className="mt-5 text-lg font-semibold text-ink md:text-xl">{FIX_LEAD}</p>
+            <p className="mt-4 text-base text-body md:text-lg">
               Onam and the leading cloud security platforms, rated one capability at a time. Each competitor rating
               links the public page it came from and the date we read it, and the full data is free to download.
             </p>
+            <p className="mt-4 border-l-2 border-brand pl-4 text-base font-semibold text-ink">{DISCLOSURE}</p>
             <p className="mt-4 text-base text-body">{SOURCES_SENTENCE}</p>
           </div>
         </div>

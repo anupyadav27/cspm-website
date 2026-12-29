@@ -52,14 +52,21 @@ function Page() {
       <section className="mx-auto max-w-[1000px] px-5 pb-14">
         <div className="rounded-sm border border-line bg-surface p-7">
           <h2 className="text-lg font-semibold text-ink">
-            What you will not find on these pages
+            How we compare vendors
           </h2>
           <p className="mt-3 max-w-[760px] text-base leading-relaxed text-body">
-            Claims about what anyone else&rsquo;s product can or cannot do. Cloud security platforms
-            ship weekly, and a page asserting a competitor&rsquo;s gap is out of date within a
-            quarter — at which point it is simply wrong, and everyone who checks will know. So we
-            quote each vendor in its own published words, ask the questions and answer only for
-            Onam. Take the same seven to every vendor on your list, including us.
+            The head-to-head pages quote each vendor in its own published words, ask the seven
+            questions and answer them for Onam. Where we rate other vendors, in the capability
+            ratings, every rating links the vendor&rsquo;s own public page or the cloud
+            provider&rsquo;s official page and shows the date we read it. A capability we could
+            not find in public sources is shown as not found, never as unsupported. Cloud security
+            platforms ship weekly, so every rating carries its date and we re-read them. Take the
+            same seven questions to every vendor on your list, including us.
+          </p>
+          <p className="mt-3 text-base">
+            <Link to="/compare/capabilities/threat-detection" className="text-brand underline">
+              Cloud threat detection and response: capability ratings
+            </Link>
           </p>
         </div>
       </section>

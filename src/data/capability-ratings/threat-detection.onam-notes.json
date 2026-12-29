@@ -7,12 +7,12 @@
       "pt_key": null
     },
     "A2": {
-      "public_note": "S3 object and Lambda invoke data events are read from the trail. Bulk download, bulk delete and mass-invoke detections proven live.",
+      "public_note": "S3 object and Lambda invoke data events are read where your trail records them. Bulk download, bulk delete and mass-invoke detections proven live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
     "A3": {
-      "public_note": "VPC flow logs are read and checked for internet-exposed admin ports, tunnelling, lateral movement and unusual egress. Live.",
+      "public_note": "VPC flow logs are read where you enable them and checked for internet-exposed admin ports, tunnelling, lateral movement and unusual egress. Live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -22,7 +22,7 @@
       "pt_key": null
     },
     "A5": {
-      "public_note": "EKS audit and authenticator logs are read on every run and checked by Kubernetes threat rules, with platform automation filtered. Live.",
+      "public_note": "EKS audit and authenticator logs are read where control-plane logging is on, and checked by Kubernetes threat rules. Live.",
       "public_link": "/platform/cdr",
       "pt_key": "cdr_detection_kinds"
     },
@@ -112,12 +112,12 @@
       "pt_key": null
     },
     "D1": {
-      "public_note": "Onam's own runtime sensor watches process and file activity on Kubernetes nodes and raises detections. Newly live.",
+      "public_note": "Onam's own runtime sensor is being hardened and is not offered as live today.",
       "public_link": "/platform/cwpp",
       "pt_key": null
     },
     "D2": {
-      "public_note": "Container runtime detections come from Onam's sensor or from your existing Falco, imported with severity and MITRE mapping. Proven live.",
+      "public_note": "Container runtime detections come from your existing Falco, imported with severity and MITRE mapping. Onam's own sensor is being hardened.",
       "public_link": "/platform/cwpp",
       "pt_key": null
     },
@@ -137,7 +137,7 @@
       "pt_key": null
     },
     "E1": {
-      "public_note": "Out-of-the-box single-event rules across AWS, Azure, Google Cloud, Alibaba Cloud and Kubernetes. Live.",
+      "public_note": "Out-of-the-box single-event rules across AWS, Azure, Google Cloud and Kubernetes. Live.",
       "public_link": "/platform/cdr",
       "pt_key": "cdr_detection_kinds"
     },
@@ -152,7 +152,7 @@
       "pt_key": "cdr_detection_kinds"
     },
     "E4": {
-      "public_note": "Per-identity first-seen memory and risk, with impossible travel for cloud and Google sign-ins. Live; no travel alert observed yet.",
+      "public_note": "Per-identity first-seen activity and behaviour risk are flagged. Impossible travel is checked for SaaS sign-ins. Live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -162,7 +162,7 @@
       "pt_key": null
     },
     "E6": {
-      "public_note": "Sigma rules for AWS, Azure and Google Cloud can be imported and backtested; imported rules are switched on after review.",
+      "public_note": "Sigma rules for AWS, Azure and Google Cloud can be imported and backtested before you switch them on.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -172,7 +172,7 @@
       "pt_key": "cdr_mitre_mapping"
     },
     "E8": {
-      "public_note": "Tripwire flags abnormal access to sensitive data and control-plane actions without a signature, to catch unknown exploits. Live.",
+      "public_note": "Tripwire flags access an identity has never made before to crown-jewel data and control-plane actions, without a signature. Live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -187,14 +187,15 @@
       "pt_key": null
     },
     "F3": {
-      "public_note": "Add your own threat lists and allow lists, or connect a TAXII feed, in Settings. Proven live.",
+      "public_note": "Add your own threat lists and allow lists in Settings; matching on real traffic is proven live. You can connect a TAXII feed.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
     "F4": {
-      "public_note": "Detections carry named adversary and campaign context where it matches. Proven live.",
+      "public_note": "Live: detections note when activity resembles known adversary groups and campaigns; this is not a dedicated adversary-intelligence service.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": null,
+      "replaces_expert_note": true
     },
     "F5": {
       "public_note": "Vulnerability alerts carry CISA KEV, EPSS and public exploit evidence. Live.",
@@ -237,7 +238,7 @@
       "pt_key": "threats_area"
     },
     "H2": {
-      "public_note": "Incidents join cloud activity, posture, malware, SaaS identity and endpoint alerts. Proven live.",
+      "public_note": "Incidents join cloud activity, posture, malware and SaaS identity, and endpoint alerts when you connect an EDR. Proven live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -282,7 +283,7 @@
       "pt_key": null
     },
     "I3": {
-      "public_note": "Recent events stay hot; older events are archived and stay searchable for up to a year. Live.",
+      "public_note": "Recent events stay hot; older events are archived and stay searchable. Live.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -292,7 +293,7 @@
       "pt_key": null
     },
     "I5": {
-      "public_note": "No snapshot capture: taking a snapshot is a write in your account, and Onam Security is read-only by design.",
+      "public_note": "Forensic evidence capture (snapshots and artefacts kept for an investigation) is not offered today.",
       "public_link": "/platform/cdr",
       "pt_key": null
     },
@@ -302,9 +303,10 @@
       "pt_key": null
     },
     "J2": {
-      "public_note": "Ask about a threat in plain language; answers cite the evidence they used. Live in Onam Agentic SOC.",
+      "public_note": "Live: ask Onam Agentic SOC about an alert and get an answer that cites its evidence.",
       "public_link": "/agentic-soc",
-      "pt_key": null
+      "pt_key": null,
+      "replaces_expert_note": true
     },
     "J3": {
       "public_note": "AI incident summaries and next steps are written automatically. Live in Onam Agentic SOC.",
@@ -317,12 +319,12 @@
       "pt_key": "threats_area"
     },
     "K2": {
-      "public_note": "Guided response playbooks with investigate, contain and recover steps. Nothing runs automatically, by design.",
+      "public_note": "Guided response playbooks with investigate, contain and recover steps. They are guidance: nothing runs in your cloud.",
       "public_link": "/platform/remediation",
       "pt_key": null
     },
     "K3": {
-      "public_note": "No automated containment, by design: Onam Security is read-only in your cloud.",
+      "public_note": "Onam takes no automated containment action in your cloud: response is guidance, with fix steps and a guided playbook.",
       "public_link": "/platform/remediation",
       "pt_key": null
     },
@@ -367,9 +369,10 @@
       "pt_key": "threats_area"
     },
     "N1": {
-      "public_note": "Fast-tier accounts are checked every few minutes, others hourly. Live.",
+      "public_note": "Detection runs on a schedule, more often for accounts on the fast tier; there is no streamed event intake.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": null,
+      "replaces_expert_note": true
     },
     "N2": {
       "public_note": "A partner SOC workflow with assignment, status, notes and SLA timers is live. A managed detection service is not part of this rating.",

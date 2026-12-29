@@ -9,61 +9,52 @@
   "publisher": "Onam Security",
   "method": [
     "Full = 1 point, partial = 0.5, otherwise 0. Every scored row counts for every vendor.",
-    "Competitors are rated only from public documentation, product pages and public marketplace or partner pages, each with a link and a read date.",
+    "Competitors are rated only from each vendor's own public documentation, product and marketplace pages, or the cloud provider's official pages, each with a link and a read date.",
     "A competitor row with no verified public source scores 0 and is shown as \"Not found in public sources\". That means we could not find it, not that the product lacks it.",
     "A row where no competitor has a verified rating is marked \"Competitors not yet researched; not scored\" and is left out of every score and area count.",
     "The Onam column covers both Onam products, Onam Security and Onam Agentic SOC. A competitor capability that needs a separately licensed product of that vendor is rated partial, unless that product is the vendor's own AI or SOC offering (for example CrowdStrike Charlotte AI, rated full).",
-    "Competitor sources must be the vendor's own public pages or a cloud provider's pages. A third-party page alone is not accepted, and the cell shows \"Not found in public sources\".",
+    "A third-party page alone is not accepted as a source; such a cell shows \"Not found in public sources\".",
     "Onam is rated from the running product on Onam's own cloud environments. A row is full only when the capability works live, not when it is only built."
   ],
   "provenance": {
-    "source_files": [
+    "inputs": [
       {
-        "file": "features.yaml",
+        "name": "Capability list",
         "sha256": "ea6c4a1927d43cf36de97b810d49a43a65e561b4336df6873165967e5c9740e1"
       },
       {
-        "file": "r-onam.json",
+        "name": "Onam ratings",
         "sha256": "48cc59cbe9b237e4ed5175bdb6aec714d4581c19e0afc503874c3ac70f9d47d5"
       },
       {
-        "file": "r-wiz.json",
+        "name": "Wiz ratings",
         "sha256": "49b6a69c23f87e21deb58f722800ace02a1ba31d4d2ca9a7adc56a058341b918"
       },
       {
-        "file": "r-cortex.json",
+        "name": "Cortex Cloud ratings",
         "sha256": "a3230ea3383e23d819f82a4349f71d02a1a3627f8a2f6ce988c27925e0da42b8"
       },
       {
-        "file": "r-orca.json",
+        "name": "Orca Security ratings",
         "sha256": "79b9b3b095516c7b44a147f5da2fe8c5537dd7dd8a30bd857658ef37a05abae0"
       },
       {
-        "file": "r-crowdstrike.json",
+        "name": "CrowdStrike ratings",
         "sha256": "f2049a26ec49389399274d2204ff29e499adf453982785e8e327c523a43ba4cf"
       },
       {
-        "file": "r-defender.json",
+        "name": "Microsoft Defender for Cloud ratings",
         "sha256": "9ad809d002a258c6818d2166537f58d534a34ab6b777854cac0b6b91de4a732e"
-      }
-    ],
-    "overrides": [
-      {
-        "file": "sme-verdicts.json",
-        "sha256": "500043fe654c160078309ed9d43f04c9c985e4d5ec826e080c73c3d714605ce1",
-        "rows_applied": 21
       },
       {
-        "file": "vendor-rereads.json",
-        "sha256": "82f09d1b1494b509f702f034ffb2c17c91433013b49a947f422e9d614fe3c26c",
-        "rows_applied": 159
-      }
-    ],
-    "source_exclusions": [
+        "name": "Re-check of Onam rows",
+        "sha256": "78219b080e7a840b22bc824af89fb46a3469412322775af5a9d856f57945e422",
+        "rows": 24
+      },
       {
-        "vendor": "wiz",
-        "row": "L3",
-        "reason": "The only source in the data is a third-party integration page (elastic.co), not a Wiz-owned or cloud-provider page (lead, 29 Dec 2026). No Wiz-owned page was found in the data."
+        "name": "Competitor re-read",
+        "sha256": "5b0db79fbcf38056e6eb86b12ac4abbd5d61b635ca80572dbdf4ddc480b30c34",
+        "rows": 170
       }
     ]
   },
@@ -72,9 +63,9 @@
       "key": "onam",
       "name": "Onam",
       "product": "Onam Security with Onam Agentic SOC",
-      "points": 65.5,
+      "points": 63,
       "rows": 78,
-      "percent": 84,
+      "percent": 81,
       "rows_with_public_source": 78,
       "rated_on": "2026-12-25",
       "read_on_first": "2026-12-25",
@@ -84,10 +75,10 @@
       "key": "wiz",
       "name": "Wiz",
       "product": "Wiz Defend with the Wiz Runtime Sensor",
-      "points": 59,
+      "points": 58,
       "rows": 78,
-      "percent": 76,
-      "rows_with_public_source": 68,
+      "percent": 74,
+      "rows_with_public_source": 66,
       "rated_on": "2026-12-29",
       "read_on_first": "2026-12-06",
       "read_on_last": "2026-12-29"
@@ -148,7 +139,7 @@
       "rows": 7,
       "unscored_rows": 0,
       "points": {
-        "onam": 6.5,
+        "onam": 6,
         "wiz": 4.5,
         "cortex": 4.5,
         "orca": 1,
@@ -213,7 +204,7 @@
       "rows": 5,
       "unscored_rows": 0,
       "points": {
-        "onam": 3,
+        "onam": 2.5,
         "wiz": 5,
         "cortex": 4.5,
         "orca": 4.5,
@@ -297,7 +288,7 @@
       "rows": 8,
       "unscored_rows": 0,
       "points": {
-        "onam": 6.5,
+        "onam": 6,
         "wiz": 6,
         "cortex": 6,
         "orca": 5.5,
@@ -312,7 +303,7 @@
           "crowdstrike"
         ]
       },
-      "result": "lead"
+      "result": "tie"
     },
     {
       "id": "I",
@@ -321,7 +312,7 @@
       "unscored_rows": 0,
       "points": {
         "onam": 4,
-        "wiz": 3.5,
+        "wiz": 3,
         "cortex": 4,
         "orca": 3.5,
         "crowdstrike": 3.5,
@@ -364,7 +355,7 @@
       "rows": 5,
       "unscored_rows": 0,
       "points": {
-        "onam": 2.5,
+        "onam": 2,
         "wiz": 5,
         "cortex": 5,
         "orca": 4,
@@ -430,8 +421,8 @@
       "rows": 4,
       "unscored_rows": 0,
       "points": {
-        "onam": 2.5,
-        "wiz": 2.5,
+        "onam": 2,
+        "wiz": 2,
         "cortex": 2.5,
         "orca": 2,
         "crowdstrike": 3,
@@ -476,7 +467,7 @@
     ],
     "areas": 15,
     "top_or_tied": 10,
-    "leads": 5,
+    "leads": 4,
     "behind_areas": [
       "B",
       "D",
@@ -513,8 +504,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -522,6 +516,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3/ingest-audit-logs-from-aws-cloudtrail",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3/ingest-audit-logs-from-aws-cloudtrail"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -530,6 +527,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/glossary/audit-logs/",
+          "source_urls": [
+            "https://orca.security/glossary/audit-logs/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -538,6 +538,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/real-time-threat-detection-powered-by-crowdstrike-and-amazon-eventbridge/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/real-time-threat-detection-powered-by-crowdstrike-and-amazon-eventbridge/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -546,6 +549,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/integrate-cloud-trail",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/integrate-cloud-trail"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -560,7 +566,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "S3 object and Lambda invoke data events are read from the trail. Bulk download, bulk delete and mass-invoke detections proven live.",
+        "public_note": "S3 object and Lambda invoke data events are read where your trail records them. Bulk download, bulk delete and mass-invoke detections proven live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -570,6 +576,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -578,6 +587,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3/ingest-audit-logs-from-aws-cloudtrail",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3/ingest-audit-logs-from-aws-cloudtrail"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -586,6 +598,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -594,6 +607,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://crowdstrike.com/en-us/blog/transform-aws-security-operations-with-falcon-next-gen-siem",
+          "source_urls": [
+            "https://crowdstrike.com/en-us/blog/transform-aws-security-operations-with-falcon-next-gen-siem"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -602,6 +618,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/connect-aws",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/connect-aws"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -616,7 +635,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "VPC flow logs are read and checked for internet-exposed admin ports, tunnelling, lateral movement and unusual egress. Live.",
+        "public_note": "VPC flow logs are read where you enable them and checked for internet-exposed admin ports, tunnelling, lateral movement and unusual egress. Live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -626,6 +645,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/academy/virtual-private-cloud-vpc",
+          "source_urls": [
+            "https://www.wiz.io/academy/virtual-private-cloud-vpc"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -634,6 +656,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -642,6 +667,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -650,6 +676,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/amazon-virtual-private-cloud-data-connector/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/amazon-virtual-private-cloud-data-connector/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -658,6 +687,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/connect-aws",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/connect-aws"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -669,10 +701,10 @@
       "scored": true,
       "onam_defined": false,
       "onam": {
-        "rating": "partial",
-        "points": 0.5,
-        "shown": "Partial",
-        "public_note": "Route 53 Resolver DNS query logs are read and feed live detections; continuous collection is being re-confirmed.",
+        "rating": "none",
+        "points": 0,
+        "shown": "None",
+        "public_note": "DNS query logs are not yet offered as a general detection source.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -681,8 +713,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -690,6 +725,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/amazon-s3"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -698,6 +736,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -706,6 +745,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -714,6 +754,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -728,7 +771,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "EKS audit and authenticator logs are read on every run and checked by Kubernetes threat rules, with platform automation filtered. Live.",
+        "public_note": "EKS audit and authenticator logs are read where control-plane logging is on, and checked by Kubernetes threat rules. Live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -737,8 +780,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -746,6 +792,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/vendor-specific-data-sources-and-connectors/amazon/amazon-cloud-watch/ingest-logs-from-amazon-cloudwatch",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/configure-cortex-xsiam/cortex-xsiam-data-sources/vendor-specific-data-sources-and-connectors/amazon/amazon-cloud-watch/ingest-logs-from-amazon-cloudwatch"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -754,6 +803,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -762,6 +812,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/securing-kubernetes-falcon-runtime-protection/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/securing-kubernetes-falcon-runtime-protection/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -770,6 +823,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -794,6 +850,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -802,6 +859,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -810,6 +870,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -818,6 +879,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/aws-web-application-firewall-data-connector/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/aws-web-application-firewall-data-connector/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -826,6 +890,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -850,6 +917,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -858,6 +926,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -866,6 +935,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -874,6 +944,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -882,6 +953,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/enable-defender-for-databases-aws",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/enable-defender-for-databases-aws"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -905,8 +979,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -914,6 +991,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -922,6 +1002,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/glossary/audit-logs/",
+          "source_urls": [
+            "https://orca.security/glossary/audit-logs/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -930,6 +1013,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -938,6 +1024,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-resource-manager-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-resource-manager-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -961,8 +1050,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -970,6 +1062,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -978,6 +1073,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -986,6 +1082,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/identity-protection/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/identity-protection/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -994,6 +1093,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/microsoft-365-defender",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/microsoft-365-defender"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1018,6 +1120,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1026,6 +1131,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1034,6 +1142,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1042,6 +1151,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/data-connector-built-for-microsoft-azure-nsg-flow-logs/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/data-connector-built-for-microsoft-azure-nsg-flow-logs/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1050,6 +1162,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         }
       }
@@ -1073,8 +1186,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -1082,6 +1198,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1090,6 +1209,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/glossary/audit-logs/",
+          "source_urls": [
+            "https://orca.security/glossary/audit-logs/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1098,6 +1220,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1106,6 +1231,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/connect-google-cloud-platform",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/connect-google-cloud-platform"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1130,6 +1258,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1138,6 +1269,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1146,6 +1280,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1154,6 +1289,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1162,6 +1298,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -1185,8 +1324,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -1194,6 +1336,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/complete-data-source-catalog",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/complete-data-source-catalog"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1202,6 +1347,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1210,6 +1356,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/oracle-cloud-infrastructure-oci/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/oracle-cloud-infrastructure-oci/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1218,6 +1367,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1242,6 +1394,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/sailing-securely-across-the-sdlc-introducing-wiz-s-image-trust-and-kubernetes-aud",
+          "source_urls": [
+            "https://www.wiz.io/blog/sailing-securely-across-the-sdlc-introducing-wiz-s-image-trust-and-kubernetes-aud"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1250,6 +1405,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/google/google-cloud-platform",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/google/google-cloud-platform"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1258,6 +1416,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1266,6 +1425,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/new-in-falcon-cloud-security-helping-security-teams-move-faster/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/new-in-falcon-cloud-security-helping-security-teams-move-faster/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1274,6 +1436,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1297,8 +1462,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://www.okta.com/integrations/wiz-api-service/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -1306,6 +1474,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1314,6 +1485,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1322,6 +1494,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/platform/falcon-shield/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/falcon-shield/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1330,6 +1505,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-cloud-apps/what-is-defender-for-cloud-apps",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-cloud-apps/what-is-defender-for-cloud-apps"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1353,8 +1531,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://docs.cribl.io/stream/destinations-wiz-defend/",
-          "read_on": "2026-12-06"
+          "source_url": "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing",
+          "source_urls": [
+            "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing"
+          ],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "not_found",
@@ -1362,6 +1543,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1370,6 +1552,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1378,6 +1561,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/github-data-connector/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/github-data-connector/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1386,6 +1572,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1410,6 +1599,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/recapping-wiz-at-reinvent-2023",
+          "source_urls": [
+            "https://www.wiz.io/blog/recapping-wiz-at-reinvent-2023"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1418,6 +1610,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1426,6 +1621,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1434,6 +1632,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/amazon-guardduty-data-connector",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/amazon-guardduty-data-connector"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1442,6 +1643,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/connect-aws",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/connect-aws"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1466,6 +1670,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1474,6 +1679,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/vendor-specific-data-sources/amazon/aws-automation-and-collection"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1482,6 +1690,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1490,6 +1699,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/aws-security-hub-data-connector/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/aws-security-hub-data-connector/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1498,6 +1710,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1522,6 +1737,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1530,6 +1746,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex.marketplace.pan.dev/marketplace/details/AzureSecurityCenter",
+          "source_urls": [
+            "https://cortex.marketplace.pan.dev/marketplace/details/AzureSecurityCenter"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1538,6 +1757,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1546,6 +1768,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://marketplace.crowdstrike.com/listings/data-connector-built-for-microsoft-defender-for-cloud/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/data-connector-built-for-microsoft-defender-for-cloud/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1554,6 +1779,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1578,6 +1806,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-and-google-cloud-security-command-center-modern-threat-detection-and-response",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-and-google-cloud-security-command-center-modern-threat-detection-and-response"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1586,6 +1817,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex.marketplace.pan.dev/marketplace/details/GoogleCloudSCC",
+          "source_urls": [
+            "https://cortex.marketplace.pan.dev/marketplace/details/GoogleCloudSCC"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1594,6 +1828,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1602,6 +1839,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1610,6 +1848,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/connect-google-cloud-platform",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/connect-google-cloud-platform"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1634,6 +1875,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1642,6 +1884,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1650,6 +1893,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -1658,6 +1902,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -1666,6 +1911,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         }
       }
@@ -1690,6 +1936,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -1698,6 +1945,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex.marketplace.pan.dev/marketplace/details/AWSGuardDuty",
+          "source_urls": [
+            "https://cortex.marketplace.pan.dev/marketplace/details/AWSGuardDuty"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -1706,6 +1956,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/",
+          "source_urls": [
+            "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1714,6 +1967,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/next-gen-siem/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/next-gen-siem/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1722,6 +1978,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/normalization",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/normalization"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1733,10 +1992,10 @@
       "scored": true,
       "onam_defined": false,
       "onam": {
-        "rating": "partial",
-        "points": 0.5,
-        "shown": "Partial",
-        "public_note": "Onam's own runtime sensor is newly live on Kubernetes nodes, detecting shells and credential-file reads; network detections and wider host rollout are not yet proven.",
+        "rating": "none",
+        "points": 0,
+        "shown": "None",
+        "public_note": "Onam's own runtime sensor is being hardened and is not offered as live today.",
         "public_link": "/platform/cwpp"
       },
       "vendors": {
@@ -1746,6 +2005,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1754,6 +2016,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1762,6 +2027,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1770,6 +2038,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/platform/cloud-security/cwpp/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/cloud-security/cwpp/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1778,6 +2049,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1802,6 +2076,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1810,6 +2087,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1818,6 +2098,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/runtime-sensor/",
+          "source_urls": [
+            "https://orca.security/platform/runtime-sensor/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1826,6 +2109,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/platform/cloud-security/cwpp/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/cloud-security/cwpp/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1834,6 +2120,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1858,6 +2147,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/solutions/cwpp",
+          "source_urls": [
+            "https://www.wiz.io/solutions/cwpp"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1866,6 +2158,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1874,6 +2169,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1882,6 +2180,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/cloud-security-one-click-xdr-innovation/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/cloud-security-one-click-xdr-innovation/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1890,6 +2191,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/agentless-malware-scanning",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/agentless-malware-scanning"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1914,6 +2218,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1922,6 +2229,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1930,6 +2240,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/wp-content/uploads/2026/10/Orca-Data-Sheet-KSPM-202610.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2026/10/Orca-Data-Sheet-KSPM-202610.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1938,6 +2251,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-pre-deployment-malware-detection",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-pre-deployment-malware-detection"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -1946,6 +2262,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-app-service-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-app-service-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -1970,6 +2289,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/solutions/runtime-sensor",
+          "source_urls": [
+            "https://www.wiz.io/solutions/runtime-sensor"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -1978,6 +2300,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/endpoint-protection/file-integrity-monitoring-fim",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/endpoint-protection/file-integrity-monitoring-fim"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -1986,6 +2311,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -1994,6 +2322,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/platform/exposure-management/falcon-filevantage/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/exposure-management/falcon-filevantage/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2002,6 +2333,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/file-integrity-monitoring-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/file-integrity-monitoring-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2016,7 +2350,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Out-of-the-box single-event rules across AWS, Azure, Google Cloud, Alibaba Cloud and Kubernetes. Live.",
+        "public_note": "Out-of-the-box single-event rules across AWS, Azure, Google Cloud and Kubernetes. Live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -2026,6 +2360,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2034,6 +2371,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2042,6 +2382,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/",
+          "source_urls": [
+            "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2050,6 +2393,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2058,6 +2404,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2082,6 +2431,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2090,6 +2442,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/build-xql-queries/how-to-build-xql-queries/create-xql-query",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/build-xql-queries/how-to-build-xql-queries/create-xql-query"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2098,6 +2453,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/",
+          "source_urls": [
+            "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2106,6 +2464,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2114,6 +2475,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/incidents",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/incidents"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2138,6 +2502,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2146,6 +2513,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2154,6 +2524,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions",
+          "source_urls": [
+            "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2162,6 +2535,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://crowdstrike.com/en-us/blog/falcon-cloud-security-innovations-secure-cloud-ai-runs-on",
+          "source_urls": [
+            "https://crowdstrike.com/en-us/blog/falcon-cloud-security-innovations-secure-cloud-ai-runs-on"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2170,6 +2546,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2184,7 +2563,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Per-identity first-seen memory and risk, with impossible travel for cloud and Google sign-ins. Live; no travel alert observed yet.",
+        "public_note": "Per-identity first-seen activity and behaviour risk are flagged. Impossible travel is checked for SaaS sign-ins. Live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -2194,6 +2573,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2202,6 +2584,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2210,6 +2595,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions",
+          "source_urls": [
+            "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2218,6 +2606,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/identity-protection/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/identity-protection/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2226,6 +2617,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/identify-threats-with-entity-behavior-analytics",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/identify-threats-with-entity-behavior-analytics"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2250,6 +2644,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/custom-runtime-rules-and-response-policies",
+          "source_urls": [
+            "https://www.wiz.io/blog/custom-runtime-rules-and-response-policies"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2258,6 +2655,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/build-xql-queries/how-to-build-xql-queries/create-xql-query",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/build-xql-queries/how-to-build-xql-queries/create-xql-query"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2266,6 +2666,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2026/06/Orca-Sensor-Sheet-Digital_06232026.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2274,6 +2677,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://crowdstrike.com/en-us/blog/transform-aws-security-operations-with-falcon-next-gen-siem",
+          "source_urls": [
+            "https://crowdstrike.com/en-us/blog/transform-aws-security-operations-with-falcon-next-gen-siem"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2282,6 +2688,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/custom-detection-rules",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/custom-detection-rules"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2296,7 +2705,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Sigma rules for AWS, Azure and Google Cloud can be imported and backtested; imported rules are switched on after review.",
+        "public_note": "Sigma rules for AWS, Azure and Google Cloud can be imported and backtested before you switch them on.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -2306,6 +2715,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/how-prodsec-uses-wiz",
+          "source_urls": [
+            "https://www.wiz.io/blog/how-prodsec-uses-wiz"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2314,6 +2726,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/detection-engineering-and-threat-intelligence/custom-detection-rules",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/detection-engineering-and-threat-intelligence/custom-detection-rules"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -2322,6 +2737,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/blog/tracking-events-and-behaviors-with-custom-cdr-alerts/",
+          "source_urls": [
+            "https://orca.security/resources/blog/tracking-events-and-behaviors-with-custom-cdr-alerts/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2330,6 +2748,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://developer.crowdstrike.com/cac/terraform/provider/next-gen-siem/resources/correlation-rule/",
+          "source_urls": [
+            "https://developer.crowdstrike.com/cac/terraform/provider/next-gen-siem/resources/correlation-rule/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -2338,6 +2759,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/ci-cd",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/ci-cd"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2362,6 +2786,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2370,6 +2797,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2378,6 +2808,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/",
+          "source_urls": [
+            "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2386,6 +2819,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2394,6 +2830,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2418,6 +2857,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/imds-anomaly-hunting-zero-day",
+          "source_urls": [
+            "https://www.wiz.io/blog/imds-anomaly-hunting-zero-day"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -2426,6 +2868,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-cloud-identity-performed-multiple-unusual-activities",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/analytics-alerts/alerts-by-name/a-cloud-identity-performed-multiple-unusual-activities"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -2434,6 +2879,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/",
+          "source_urls": [
+            "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2442,6 +2890,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -2450,6 +2901,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-overview"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -2474,6 +2928,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2482,6 +2939,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2490,6 +2950,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2498,6 +2961,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://crowdstrike.com/platform/cloud-security/threat-hunting-intelligence",
+          "source_urls": [
+            "https://crowdstrike.com/platform/cloud-security/threat-hunting-intelligence"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2506,6 +2972,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2530,6 +2999,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2538,6 +3010,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2546,6 +3021,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2554,6 +3032,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2562,6 +3043,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/agentless-malware-scanning",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/agentless-malware-scanning"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2576,7 +3060,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Add your own threat lists and allow lists, or connect a TAXII feed, in Settings. Proven live.",
+        "public_note": "Add your own threat lists and allow lists in Settings; matching on real traffic is proven live. You can connect a TAXII feed.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -2586,6 +3070,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -2594,6 +3079,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/detection-rules/what-are-detection-rules/whats-an-ioc",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/detection-rules/what-are-detection-rules/whats-an-ioc"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2602,6 +3090,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2610,6 +3099,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/threat-intelligence/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/threat-intelligence/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2618,6 +3110,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/understand-threat-intelligence",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/understand-threat-intelligence"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2632,7 +3127,7 @@
         "rating": "partial",
         "points": 0.5,
         "shown": "Partial",
-        "public_note": "Live: detections link to known adversary groups and campaigns; this is not a dedicated adversary-intelligence service.",
+        "public_note": "Live: detections note when activity resembles known adversary groups and campaigns; this is not a dedicated adversary-intelligence service.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -2642,6 +3137,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-sensor-forensics-ga",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-sensor-forensics-ga"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2650,6 +3148,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2658,6 +3159,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2666,6 +3168,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2674,6 +3179,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/threat-analytics",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/threat-analytics"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2698,6 +3206,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/solutions/vulnerability-management",
+          "source_urls": [
+            "https://www.wiz.io/solutions/vulnerability-management"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2706,6 +3217,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2714,6 +3228,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/wp-content/uploads/2026/10/Orca-Data-Sheet-KSPM-202610.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2026/10/Orca-Data-Sheet-KSPM-202610.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2722,6 +3239,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/exposure-management/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/exposure-management/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2730,6 +3250,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-vulnerability-management/defender-vulnerability-management",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-vulnerability-management/defender-vulnerability-management"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2754,6 +3277,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://wiz.io/blog/wiz-blue-agent-generally-available",
+          "source_urls": [
+            "https://wiz.io/blog/wiz-blue-agent-generally-available"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -2762,6 +3288,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/analytics-engine",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/analytics-engine"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -2770,6 +3299,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2778,6 +3308,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -2786,6 +3319,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         }
       }
@@ -2810,6 +3344,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2818,6 +3355,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/overview-of-cases/what-are-cases",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/overview-of-cases/what-are-cases"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2826,6 +3366,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/",
+          "source_urls": [
+            "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -2834,6 +3377,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -2842,6 +3388,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/incidents",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/incidents"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2866,6 +3415,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/customers/zs-blue-agent",
+          "source_urls": [
+            "https://www.wiz.io/customers/zs-blue-agent"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -2874,6 +3426,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/kubernetes-security/cloud-workload-policies-and-rules",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/kubernetes-security/cloud-workload-policies-and-rules"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -2882,6 +3437,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2890,6 +3446,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -2898,6 +3455,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         }
       }
@@ -2922,6 +3480,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -2930,6 +3489,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exception-profiles-and-rules/exception-configuration",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exception-profiles-and-rules/exception-configuration"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2938,6 +3500,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://docs.cloud.google.com/chronicle/docs/soar/marketplace-integrations/orca-security",
+          "source_urls": [
+            "https://docs.cloud.google.com/chronicle/docs/soar/marketplace-integrations/orca-security"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -2946,6 +3511,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://developer.crowdstrike.com/cac/terraform/provider/falcon-cloud-security/resources/cloud-security-suppression-rule/",
+          "source_urls": [
+            "https://developer.crowdstrike.com/cac/terraform/provider/falcon-cloud-security/resources/cloud-security-suppression-rule/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -2954,6 +3522,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alerts-suppression-rules",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alerts-suppression-rules"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -2978,6 +3549,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -2986,6 +3560,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -2994,6 +3571,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3002,6 +3582,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3010,6 +3593,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/risk-prioritization",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/risk-prioritization"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3034,6 +3620,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://wiz.io/blog/custom-runtime-rules-and-response-policies",
+          "source_urls": [
+            "https://wiz.io/blog/custom-runtime-rules-and-response-policies"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3042,6 +3631,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/detection-engineering-and-threat-intelligence/custom-detection-rules",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/detection-engineering-and-threat-intelligence/custom-detection-rules"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3050,6 +3642,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3058,6 +3651,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/build-smarter-threat-detection-with-next-gen-siem/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/build-smarter-threat-detection-with-next-gen-siem/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3066,6 +3662,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/alert-validation",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/alert-validation"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3090,6 +3689,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3098,6 +3700,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3106,6 +3711,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/",
+          "source_urls": [
+            "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3114,6 +3722,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3122,6 +3733,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-xdr/incidents-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/incidents-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3136,7 +3750,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Incidents join cloud activity, posture, malware, SaaS identity and endpoint alerts. Proven live.",
+        "public_note": "Incidents join cloud activity, posture, malware and SaaS identity, and endpoint alerts when you connect an EDR. Proven live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -3146,6 +3760,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3154,6 +3771,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3161,7 +3781,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://orca.security/platform/detect-and-respond/ ; https://orca.security/integrations/",
+          "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/",
+            "https://orca.security/integrations/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3170,6 +3794,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-unveils-real-time-cloud-detection-and-response/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3178,6 +3805,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/concept-integration-365",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/concept-integration-365"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3202,6 +3832,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3210,6 +3843,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3218,6 +3854,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/",
+          "source_urls": [
+            "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3226,6 +3865,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3234,6 +3876,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-xdr/incidents-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/incidents-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3258,6 +3903,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3266,6 +3914,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security-rn/cortex-cloud-runtime-security-release-information/features-introduced-in-2026-cloud/july-2026/release-highlights"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3274,6 +3925,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/",
+          "source_urls": [
+            "https://orca.security/resources/blog/what-is-cloud-detection-and-response-cdr/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3282,6 +3936,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3290,6 +3947,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/concept-attack-path",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/concept-attack-path"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3314,6 +3974,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3322,6 +3985,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3330,6 +3996,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3338,6 +4007,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3346,6 +4018,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3370,6 +4045,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/break-the-identity-chain",
+          "source_urls": [
+            "https://www.wiz.io/blog/break-the-identity-chain"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3378,6 +4056,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/case-concepts/case-grouping",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/case-concepts/case-grouping"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3386,6 +4067,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/wp-content/uploads/2025/05/Orca-Attack-Path-Analysis-Digital.pdf",
+          "source_urls": [
+            "https://orca.security/wp-content/uploads/2025/05/Orca-Attack-Path-Analysis-Digital.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3394,6 +4078,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3402,6 +4089,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats",
+          "source_urls": [
+            "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3413,10 +4103,10 @@
       "scored": true,
       "onam_defined": true,
       "onam": {
-        "rating": "partial",
-        "points": 0.5,
-        "shown": "Partial",
-        "public_note": "Built and switched on: matches newly disclosed cloud flaws to your environment; proven before go-live, with no live customer-facing result yet.",
+        "rating": "none",
+        "points": 0,
+        "shown": "None",
+        "public_note": "Matching newly disclosed cloud flaws to your environment is built but not yet shown to customers.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -3426,6 +4116,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication",
+          "source_urls": [
+            "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3434,6 +4127,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/vulnerability-management/emerging-vulnerabilities",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/vulnerability-management/emerging-vulnerabilities"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3441,7 +4137,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/ ; https://orca.security/resources/blog/what-orca-is-bringing-to-aws-reinvent-2026/",
+          "source_url": "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/",
+          "source_urls": [
+            "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/",
+            "https://orca.security/resources/blog/what-orca-is-bringing-to-aws-reinvent-2026/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3450,6 +4150,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/built-for-scale-powered-by-ai-innovation-driving-falcon-exposure-management",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/built-for-scale-powered-by-ai-innovation-driving-falcon-exposure-management"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3458,6 +4161,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/threat-analytics",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/threat-analytics"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -3482,6 +4188,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3490,6 +4199,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/rules-and-policies/cloud-security-rules-and-policies/create-and-manage-cloud-security-rules/create-an-attack-path-rule",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/rules-and-policies/cloud-security-rules-and-policies/create-and-manage-cloud-security-rules/create-an-attack-path-rule"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3497,7 +4209,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://orca.security/resources/blog/cloud-attack-path-analysis/ ; https://orca.security/platform/cnapp/",
+          "source_url": "https://orca.security/resources/blog/cloud-attack-path-analysis/",
+          "source_urls": [
+            "https://orca.security/resources/blog/cloud-attack-path-analysis/",
+            "https://orca.security/platform/cnapp/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3506,6 +4222,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-traces-attack-paths-sensitive-data-cloud",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-traces-attack-paths-sensitive-data-cloud"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3514,6 +4233,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/concept-attack-path",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/concept-attack-path"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -3538,6 +4260,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3546,6 +4271,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3554,6 +4282,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3562,6 +4293,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3570,6 +4304,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3589,12 +4326,13 @@
       },
       "vendors": {
         "wiz": {
-          "status": "rated",
-          "rating": "partial",
-          "points": 0.5,
-          "shown": "Partial",
-          "source_url": "https://pulse.latio.tech/p/wiz-defend-ing-their-flank",
-          "read_on": "2026-12-06"
+          "status": "not_found",
+          "rating": null,
+          "points": 0,
+          "shown": "Not found in public sources",
+          "source_url": null,
+          "source_urls": [],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -3602,6 +4340,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3610,6 +4351,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/",
+          "source_urls": [
+            "https://orca.security/resources/blog/orca-enhances-cdr-capabilities/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3618,6 +4362,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://library.humio.com/logscale-terminology/terminology-cql.html",
+          "source_urls": [
+            "https://library.humio.com/logscale-terminology/terminology-cql.html"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3626,6 +4373,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -3640,7 +4390,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Recent events stay hot; older events are archived and stay searchable for up to a year. Live.",
+        "public_note": "Recent events stay hot; older events are archived and stay searchable. Live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -3650,6 +4400,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3658,6 +4409,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3666,6 +4420,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://github.com/orcasecurity/orca-skills/blob/main/skills/orca-investigate/SKILL.md",
+          "source_urls": [
+            "https://github.com/orcasecurity/orca-skills/blob/main/skills/orca-investigate/SKILL.md"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3674,6 +4431,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/next-gen-siem/falcon-search-retention",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/next-gen-siem/falcon-search-retention"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3682,6 +4442,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3706,6 +4469,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3714,6 +4480,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/causality-view/cloud-causality-view-for-audit-log-issues",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/causality-view/cloud-causality-view-for-audit-log-issues"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -3722,6 +4491,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://github.com/orcasecurity/orca-skills/blob/main/skills/orca-investigate/SKILL.md",
+          "source_urls": [
+            "https://github.com/orcasecurity/orca-skills/blob/main/skills/orca-investigate/SKILL.md"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -3730,6 +4502,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/cloud-security-unified-cnapp-innovations-fal-con-2024/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3738,6 +4513,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-xdr/entity-page-device",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/entity-page-device"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -3752,7 +4530,7 @@
         "rating": "none",
         "points": 0,
         "shown": "None",
-        "public_note": "No snapshot capture: taking a snapshot is a write in your account, and Onam Security is read-only by design.",
+        "public_note": "Forensic evidence capture (snapshots and artefacts kept for an investigation) is not offered today.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -3762,6 +4540,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-sensor-forensics-ga",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-sensor-forensics-ga"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3770,6 +4551,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3778,6 +4562,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3786,6 +4573,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/cloud-security/cwpp/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/cloud-security/cwpp/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -3794,6 +4584,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-endpoint/respond-machine-alerts",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-endpoint/respond-machine-alerts"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3818,6 +4611,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://wiz.io/blog/wiz-blue-agent",
+          "source_urls": [
+            "https://wiz.io/blog/wiz-blue-agent"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3826,6 +4622,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3834,6 +4633,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3842,6 +4644,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/platform/charlotte-ai/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/charlotte-ai/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3850,6 +4655,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/en-us/defender-xdr/security-alert-triage-agent",
+          "source_urls": [
+            "https://learn.microsoft.com/en-us/defender-xdr/security-alert-triage-agent"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -3864,7 +4672,7 @@
         "rating": "full",
         "points": 1,
         "shown": "Full",
-        "public_note": "Live: ask Onam AI about an alert and get an answer that cites its evidence.",
+        "public_note": "Live: ask Onam Agentic SOC about an alert and get an answer that cites its evidence.",
         "public_link": "/agentic-soc"
       },
       "vendors": {
@@ -3874,6 +4682,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3882,6 +4693,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/blog/security-operations/whats-new-in-cortex-july-2026/",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/blog/security-operations/whats-new-in-cortex-july-2026/"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3890,6 +4704,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/",
+          "source_urls": [
+            "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3898,6 +4715,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/platform/charlotte-ai/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/charlotte-ai/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3906,6 +4726,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/copilot-security-in-defender-for-cloud",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/copilot-security-in-defender-for-cloud"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3930,6 +4753,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -3938,6 +4764,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -3946,6 +4775,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/",
+          "source_urls": [
+            "https://orca.security/resources/press-releases/orca-advances-ai-first-cloud-defense/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -3954,6 +4786,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/platform/charlotte-ai/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/charlotte-ai/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -3962,6 +4797,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/copilot-security-in-defender-for-cloud",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/copilot-security-in-defender-for-cloud"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -3986,6 +4824,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -3994,6 +4835,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/resolution-actions",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/resolution-actions"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4002,6 +4846,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4010,6 +4857,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/adversary-focused-platform-approach-to-cloud-security/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4018,6 +4868,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/manage-respond-alerts",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/manage-respond-alerts"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4032,7 +4885,7 @@
         "rating": "partial",
         "points": 0.5,
         "shown": "Partial",
-        "public_note": "Guided response playbooks with investigate, contain and recover steps. Nothing runs automatically, by design.",
+        "public_note": "Guided response playbooks with investigate, contain and recover steps. They are guidance: nothing runs in your cloud.",
         "public_link": "/platform/remediation"
       },
       "vendors": {
@@ -4042,6 +4895,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4050,6 +4906,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/resolution-actions",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/resolution-actions"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4058,6 +4917,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -4066,6 +4928,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://marketplace.crowdstrike.com/listings/atlassian-jira-soar-actions/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/atlassian-jira-soar-actions/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4074,6 +4939,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/workflow-automation",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/workflow-automation"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4088,7 +4956,7 @@
         "rating": "none",
         "points": 0,
         "shown": "None",
-        "public_note": "No automated containment, by design: Onam Security is read-only in your cloud.",
+        "public_note": "Onam takes no automated containment action in your cloud: response is guidance, with fix steps and a guided playbook.",
         "public_link": "/platform/remediation"
       },
       "vendors": {
@@ -4098,6 +4966,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4106,6 +4977,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4114,6 +4988,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/platform/detect-and-respond/",
+          "source_urls": [
+            "https://orca.security/platform/detect-and-respond/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -4122,6 +4999,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/platform/cloud-security/cdr/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4130,6 +5010,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/defender-xdr/automatic-attack-disruption",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/automatic-attack-disruption"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4141,10 +5024,10 @@
       "scored": true,
       "onam_defined": false,
       "onam": {
-        "rating": "partial",
-        "points": 0.5,
-        "shown": "Partial",
-        "public_note": "Jira and ServiceNow tickets are proven on posture findings, not yet from threats.",
+        "rating": "none",
+        "points": 0,
+        "shown": "None",
+        "public_note": "Jira and ServiceNow ticket creation is built; tickets raised from threats are not yet proven live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -4154,6 +5037,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://wiz.io/de-de/integrations/jira",
+          "source_urls": [
+            "https://wiz.io/de-de/integrations/jira"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4162,6 +5048,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/issue-syncing",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/issue-syncing"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4170,6 +5059,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/integrations/",
+          "source_urls": [
+            "https://orca.security/integrations/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4178,6 +5070,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://marketplace.crowdstrike.com/listings/atlassian-jira-soar-actions/",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/atlassian-jira-soar-actions/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4186,6 +5081,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/integration-servicenow",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/integration-servicenow"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4200,7 +5098,7 @@
         "rating": "partial",
         "points": 0.5,
         "shown": "Partial",
-        "public_note": "In-app notifications from threats are live. Slack, PagerDuty, webhook and email channels are built, not yet proven from threats; no Teams channel yet.",
+        "public_note": "In-app alert notifications are live; email, Slack, Teams and PagerDuty delivery is built and not yet proven live.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -4210,6 +5108,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://wiz.io/integrations/pagerduty",
+          "source_urls": [
+            "https://wiz.io/integrations/pagerduty"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4218,6 +5119,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4226,6 +5130,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/integrations/",
+          "source_urls": [
+            "https://orca.security/integrations/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4234,6 +5141,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://marketplace.crowdstrike.com/listings/Slack-SOAR-Actions",
+          "source_urls": [
+            "https://marketplace.crowdstrike.com/listings/Slack-SOAR-Actions"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4242,6 +5152,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/configure-email-notifications",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/configure-email-notifications"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4266,6 +5179,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/wiz-io",
+          "source_urls": [
+            "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/wiz-io"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4274,6 +5190,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4282,6 +5201,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/platform/cloud-detection-and-response-cdr",
+          "source_urls": [
+            "https://orca.security/platform/cloud-detection-and-response-cdr"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4290,6 +5212,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://developer.crowdstrike.com/accomplish/stream-and-analyze-data/",
+          "source_urls": [
+            "https://developer.crowdstrike.com/accomplish/stream-and-analyze-data/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4298,6 +5223,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/export-to-siem",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/export-to-siem"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4322,6 +5250,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4330,6 +5259,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-xql/get-started-with-xql/datasets-and-presets"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4337,7 +5269,11 @@
           "rating": "full",
           "points": 1,
           "shown": "Full",
-          "source_url": "https://orca.security/integrations/ ; https://orca.security/partners/technology/microsoft-azure/",
+          "source_url": "https://orca.security/integrations/",
+          "source_urls": [
+            "https://orca.security/integrations/",
+            "https://orca.security/partners/technology/microsoft-azure/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4346,6 +5282,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/platform/next-gen-siem/",
+          "source_urls": [
+            "https://www.crowdstrike.com/platform/next-gen-siem/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -4354,6 +5293,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/data-connectors-reference",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/data-connectors-reference"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4378,6 +5320,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4386,6 +5329,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-api/issues-apis/issues",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-api/issues-apis/issues"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4394,6 +5340,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/integrations/",
+          "source_urls": [
+            "https://orca.security/integrations/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4402,6 +5351,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://developer.crowdstrike.com/accomplish/stream-and-analyze-data/",
+          "source_urls": [
+            "https://developer.crowdstrike.com/accomplish/stream-and-analyze-data/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4410,6 +5362,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/continuous-export",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/continuous-export"
+          ],
           "read_on": "2026-12-29"
         }
       }
@@ -4434,6 +5389,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4442,6 +5400,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/administration-and-troubleshooting/overview-of-data-ingestion-metrics/creating-correlation-rules-to-monitor-data-ingestion-health",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-cloud-data-sources-and-connectors/administration-and-troubleshooting/overview-of-data-ingestion-metrics/creating-correlation-rules-to-monitor-data-ingestion-health"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4450,6 +5411,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4458,6 +5420,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/boost-soc-detection-content-correlation-rule-template-discovery-dashboard",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/boost-soc-detection-content-correlation-rule-template-discovery-dashboard"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4466,6 +5431,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/monitor-data-connector-health",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/monitor-data-connector-health"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4490,6 +5458,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4498,6 +5469,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/review-mitre-att-and-ck-framework-coverage",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/review-mitre-att-and-ck-framework-coverage"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4506,6 +5480,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/blog/leveraging-mitre-attack-framework-with-orca/",
+          "source_urls": [
+            "https://orca.security/resources/blog/leveraging-mitre-attack-framework-with-orca/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4514,6 +5491,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/build-smarter-threat-detection-with-next-gen-siem/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/build-smarter-threat-detection-with-next-gen-siem/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4522,6 +5502,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/sentinel/mitre-coverage",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/sentinel/mitre-coverage"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4546,6 +5529,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4554,6 +5540,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/review-mitre-att-and-ck-framework-coverage",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/review-mitre-att-and-ck-framework-coverage"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4562,6 +5551,7 @@
           "points": 0,
           "shown": "Not found in public sources",
           "source_url": null,
+          "source_urls": [],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4570,6 +5560,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/boost-soc-detection-content-correlation-rule-template-discovery-dashboard",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/boost-soc-detection-content-correlation-rule-template-discovery-dashboard"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4578,6 +5571,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-servers-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4592,7 +5588,7 @@
         "rating": "partial",
         "points": 0.5,
         "shown": "Partial",
-        "public_note": "Detection runs every few minutes for accounts on the fast tier and hourly for others; there is no streamed event intake.",
+        "public_note": "Detection runs on a schedule, more often for accounts on the fast tier; there is no streamed event intake.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -4602,6 +5598,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/blog/wiz-defend-general-availability",
+          "source_urls": [
+            "https://www.wiz.io/blog/wiz-defend-general-availability"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4610,6 +5609,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4618,6 +5620,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions",
+          "source_urls": [
+            "https://orca.security/resources/cloud-risk-encyclopedia/anomaly-detection-user-activity-in-new-regions"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -4626,6 +5631,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -4634,6 +5642,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4645,10 +5656,10 @@
       "scored": true,
       "onam_defined": false,
       "onam": {
-        "rating": "partial",
-        "points": 0.5,
-        "shown": "Partial",
-        "public_note": "A partner SOC workflow with assignment, status, notes and SLA timers is live. A managed detection service is not part of this rating.",
+        "rating": "none",
+        "points": 0,
+        "shown": "None",
+        "public_note": "A partner workflow for running many customers' SOC work is built but not yet proven with a partner.",
         "public_link": "/platform/cdr"
       },
       "vendors": {
@@ -4658,6 +5669,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/introducing-wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/blog/introducing-wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4666,6 +5680,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response",
+          "source_urls": [
+            "https://www.paloaltonetworks.com/cortex/cloud-detection-and-response"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4674,6 +5691,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/resources/press-releases/orca-security-launches-cloud-digital-forensics-and-incident-response-service-to-empower-rapid-investigation-of-cloud-incidents",
+          "source_urls": [
+            "https://orca.security/resources/press-releases/orca-security-launches-cloud-digital-forensics-and-incident-response-service-to-empower-rapid-investigation-of-cloud-incidents"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4682,6 +5702,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf",
+          "source_urls": [
+            "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-cloud-security-cdr-data-sheet.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -4690,6 +5713,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/dex-xdr-overview",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/dex-xdr-overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4709,12 +5735,13 @@
       },
       "vendors": {
         "wiz": {
-          "status": "rated",
-          "rating": "partial",
-          "points": 0.5,
-          "shown": "Partial",
-          "source_url": "https://www.channelinsider.com/security/news-wiz-msp-program-managed-cloud-ai-security/",
-          "read_on": "2026-12-06"
+          "status": "not_found",
+          "rating": null,
+          "points": 0,
+          "shown": "Not found in public sources",
+          "source_url": null,
+          "source_urls": [],
+          "read_on": "2026-12-29"
         },
         "cortex": {
           "status": "rated",
@@ -4722,6 +5749,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/data-and-platform-administration/access-control-and-authentication",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/data-and-platform-administration/access-control-and-authentication"
+          ],
           "read_on": "2026-12-29"
         },
         "orca": {
@@ -4729,7 +5759,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://orca.security/partners/managed-service-providers/ ; https://orca.security/resources/blog/agentless-managed-cloud-security-mssp/",
+          "source_url": "https://orca.security/partners/managed-service-providers/",
+          "source_urls": [
+            "https://orca.security/partners/managed-service-providers/",
+            "https://orca.security/resources/blog/agentless-managed-cloud-security-mssp/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4738,6 +5772,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/security-at-scale-with-falcon-flight-control/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/security-at-scale-with-falcon-flight-control/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -4746,6 +5783,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/lighthouse/overview",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/lighthouse/overview"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4770,6 +5810,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf",
+          "source_urls": [
+            "https://services.google.com/fh/files/misc/wiz_defend_solution_brief_integrations_update.pdf"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4778,6 +5821,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/overview-of-cases",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/overview-of-cases"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4785,7 +5831,11 @@
           "rating": "partial",
           "points": 0.5,
           "shown": "Partial",
-          "source_url": "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/ ; https://orca.security/solutions/sensitive-data-detection/",
+          "source_url": "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/",
+          "source_urls": [
+            "https://orca.security/resources/blog/weathering-the-zero-day-storm-with-orcas-risk-radar/",
+            "https://orca.security/solutions/sensitive-data-detection/"
+          ],
           "read_on": "2026-12-29"
         },
         "crowdstrike": {
@@ -4794,6 +5844,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://library.humio.com/logscale-terminology/terminology-rbac.html",
+          "source_urls": [
+            "https://library.humio.com/logscale-terminology/terminology-rbac.html"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4802,6 +5855,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/defender-xdr/manage-rbac",
+          "source_urls": [
+            "https://learn.microsoft.com/defender-xdr/manage-rbac"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4826,6 +5882,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://www.wiz.io/platform/wiz-defend",
+          "source_urls": [
+            "https://www.wiz.io/platform/wiz-defend"
+          ],
           "read_on": "2026-12-06"
         },
         "cortex": {
@@ -4834,6 +5893,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/ai-detection-and-response-in-cortex-cloud/data-sources-and-supported-services",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/threat-management/analytics/ai-detection-and-response-in-cortex-cloud/data-sources-and-supported-services"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4842,6 +5904,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://orca.security/platform/runtime-sensor/",
+          "source_urls": [
+            "https://orca.security/platform/runtime-sensor/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -4850,6 +5915,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
+          ],
           "read_on": "2026-12-06"
         },
         "defender": {
@@ -4858,6 +5926,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection"
+          ],
           "read_on": "2026-12-06"
         }
       }
@@ -4882,6 +5953,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.wiz.io/blog/monitor-detect-and-respond-to-cloud-data-risks-faster-with-built-in-security-controls",
+          "source_urls": [
+            "https://www.wiz.io/blog/monitor-detect-and-respond-to-cloud-data-risks-faster-with-built-in-security-controls"
+          ],
           "read_on": "2026-12-29"
         },
         "cortex": {
@@ -4890,6 +5964,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-data-security/what-is-cortex-cloud-data-security",
+          "source_urls": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cortex-data-security/what-is-cortex-cloud-data-security"
+          ],
           "read_on": "2026-12-06"
         },
         "orca": {
@@ -4898,6 +5975,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://orca.security/resources/blog/securing-sensitive-data-across-clouds-with-data-security-posture-management-dspm/",
+          "source_urls": [
+            "https://orca.security/resources/blog/securing-sensitive-data-across-clouds-with-data-security-posture-management-dspm/"
+          ],
           "read_on": "2026-12-06"
         },
         "crowdstrike": {
@@ -4906,6 +5986,9 @@
           "points": 0.5,
           "shown": "Partial",
           "source_url": "https://www.crowdstrike.com/en-us/blog/falcon-data-protection-for-cloud-extends-dspm-into-runtime/",
+          "source_urls": [
+            "https://www.crowdstrike.com/en-us/blog/falcon-data-protection-for-cloud-extends-dspm-into-runtime/"
+          ],
           "read_on": "2026-12-29"
         },
         "defender": {
@@ -4914,6 +5997,9 @@
           "points": 1,
           "shown": "Full",
           "source_url": "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction",
+          "source_urls": [
+            "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction"
+          ],
           "read_on": "2026-12-06"
         }
       }

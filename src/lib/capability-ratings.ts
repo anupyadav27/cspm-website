@@ -67,7 +67,10 @@ export type VendorCell = {
   rating: Rating | null;
   points: number;
   shown: string;
+  /** First source URL (kept for simple consumers). */
   source_url: string | null;
+  /** Every source URL for the cell. */
+  source_urls: string[];
   read_on: string;
 };
 
@@ -135,10 +138,8 @@ export type MatrixData = {
   publisher: string;
   method: string[];
   provenance: {
-    source_files: { file: string; sha256: string }[];
-    overrides: { file: string; sha256: string; rows_applied: number }[];
-    /** Competitor sources not accepted as public vendor documentation, and why. */
-    source_exclusions: { vendor: CompetitorKey; row: string; reason: string }[];
+    /** What the data was built from, by description and SHA-256 (no internal file names). */
+    inputs: { name: string; sha256: string; rows?: number }[];
   };
   vendors: VendorScore[];
   areas: AreaScore[];
@@ -177,14 +178,16 @@ export function vendorCell(input: {
   const r = normaliseRating(input.rating);
   const verified = input.verified === true && r !== "unknown";
   if (!verified) {
-    return { status: "not_found", rating: null, points: 0, shown: NOT_FOUND, source_url: null, read_on: input.read_on };
+    return { status: "not_found", rating: null, points: 0, shown: NOT_FOUND, source_url: null, source_urls: [], read_on: input.read_on };
   }
+  const urls = (input.source ?? "").split(/\s*;\s*/).map((u) => u.trim()).filter(Boolean);
   return {
     status: "rated",
     rating: r,
     points: POINTS[r],
     shown: r === "none" ? NOT_FOUND : ratingWord(r),
-    source_url: r === "none" ? null : (input.source ?? null),
+    source_url: r === "none" ? null : (urls[0] ?? null),
+    source_urls: r === "none" ? [] : urls,
     read_on: input.read_on,
   };
 }
@@ -276,6 +279,9 @@ export const FORBIDDEN_PATTERNS: { why: string; re: RegExp }[] = [
   },
   { why: "SIEM not proven as a push destination", re: /\b(Splunk|QRadar)\b/i },
   { why: "owner decision note", re: /\bowner\b/i },
+  { why: "retired whole-product read-only claim", re: /\bread-only (by design|in your cloud)|\bwrite access\b/i },
+  { why: "old product name (now Onam Agentic SOC)", re: /\bOnam AI\b/ },
+  { why: "retention period (changeable fact)", re: /\bfor (up to )?(a|one|\d+) (year|days?|months?)\b/i },
 ];
 
 /** Problems in one public text: an empty list means it is clean. */

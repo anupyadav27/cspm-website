@@ -45,9 +45,11 @@ const ROUTE_ALLOW = [
   // Privacy notice and terms are legal text ("We collect three categories of data").
   { route: /^\/company\/(privacy|terms)$/, text: /./ },
   // Capability comparison pages: owner exception 28 Dec: dated scores on comparison pages only
-  // (approved with the plan on 29 Dec 2026). Row and area counts are part of each dated score
-  // there ("rated across N capabilities"). The llms files and every other route stay covered.
-  { route: /^\/compare\/capabilities(\/|$)/, text: /./ },
+  // (approved with the plan on 29 Dec 2026). Narrowed after the claims audit (29 Dec): only the
+  // dated score's denominator is allowed ("across N rated threat detection and response
+  // capabilities", "N scored capabilities"). Any other count on these routes still fails, and
+  // the llms files and every other route stay covered.
+  { route: /^\/compare\/capabilities(\/|$)/, text: /\b\d+ (?:scored|rated threat detection and response) capabilities\b/ },
 ];
 
 const decode = (s) =>
@@ -262,6 +264,7 @@ async function renderer(entry) {
     await new Promise((r) => setTimeout(r, 200));
   }
   const render = (route) => fetch(`${base}${route}`, { redirect: "manual" });
+  render.stderr = () => stderr;
   render.close = async () => {
     child.kill();
   };
@@ -286,6 +289,8 @@ async function main() {
   const hits = [];
   const skipped = [];
   let rendered = 0;
+  let expected = 0;
+  let firstFailureBody = "";
   const failures = [];
   const origLog = console.log,
     origErr = console.error;
@@ -296,6 +301,7 @@ async function main() {
       continue;
     }
     if (/\.(html|pdf|txt|xml)$/.test(route)) continue; // static files, checked below
+    expected++;
     console.log = console.error = () => {};
     let res;
     try {
@@ -306,6 +312,7 @@ async function main() {
     }
     if (res.status !== 200) {
       failures.push(`${route} -> HTTP ${res.status}`);
+      if (!firstFailureBody) firstFailureBody = (await res.text().catch(() => "")).slice(0, 300);
       continue;
     }
     rendered++;
@@ -371,6 +378,17 @@ async function main() {
       `${blocking.length} count statement(s) on ${routesHit.size} route(s)` +
       (checkAll ? ` (+${hits.length - blocking.length} on pending routes)` : ""),
   );
+  // A route that does not render is a route the check did not read. Before 29 Dec 2026 this
+  // only printed a line, so a run where the child server answered HTTP 500 to everything
+  // reported "0 routes rendered ... PASS". Now an incomplete render is a failure to run.
+  if (rendered < expected || failures.length) {
+    console.error(
+      `FAIL copy rule check could not read every route: ${rendered} of ${expected} rendered. ` +
+        `First failure body: ${JSON.stringify(firstFailureBody)}` +
+        (render.stderr ? ` Server stderr: ${JSON.stringify(render.stderr().slice(0, 500))}` : ""),
+    );
+    process.exit(2);
+  }
   if (blocking.length) {
     console.error(
       'FAIL copy rule: the site must not state counts (owner rule 13 Dec 2026). Rewrite as capability or value, or mark mockup sample data with data-copy-rule="sample".',

@@ -58,7 +58,7 @@ export function datesSentence(d: MatrixData): string {
   const o = onamScore(d);
   const onam =
     o.read_on_last !== o.rated_on
-      ? `Onam rated on ${longDate(o.rated_on)} and reviewed by a threat detection expert on ${longDate(o.read_on_last)}.`
+      ? `Onam rated on ${longDate(o.rated_on)} and re-checked on ${longDate(o.read_on_last)}.`
       : `Onam rated on ${longDate(o.rated_on)}.`;
   const { first, last } = competitorReadDates(d);
   const comp =
@@ -111,11 +111,29 @@ export function unscoredSentence(d: MatrixData): string | null {
     : `${word(u.length).replace(/^./, (c) => c.toUpperCase())} more capabilities (${names}) are shown in the table but not scored, because no competitor has a verified rating on them yet.`;
 }
 
+/** Product Truth: approved read-only wording (product.yaml, settled 27 Sep 2026) and limits.yaml cdr_no_automated_containment. */
+export const RESPONSE_SENTENCE =
+  "Onam takes no automated containment action in your cloud: it does not quarantine roles, revoke sessions or block IP addresses. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. Threats come with fix steps and a guided playbook, and Onam Agentic SOC carries out the fix itself, only after you approve that exact change; blocking goes through your own tools.";
+
+/**
+ * Lead line (owner, 29 Dec 2026). Product Truth: Onam Security gives the fix to run with your own
+ * tools or AI; Onam Agentic SOC "carries out the fix itself, only after the customer approves that
+ * exact change" (product.yaml, cleared 12 Dec 2026; wording "live, runs only with your approval").
+ * No automated or emergency containment and no auto-run are claimed.
+ */
+export const FIX_LEAD =
+  "Onam finds cloud threats and fixes them: Onam Security gives you the exact fix to run with your own tools or AI, and Onam Agentic SOC carries out the fix itself, only after you approve that exact change.";
+
+/** Plain disclosure, shown near the top of every ratings page. */
+export const DISCLOSURE =
+  "Onam Security publishes these ratings and is one of the vendors rated.";
+
 export const SOURCES_SENTENCE =
-  "Competitor ratings come only from each vendor's public documentation, with the link and the date we read it. A capability we could not find in public sources scores zero and is shown as \"not found in public sources\". It is never shown as \"not supported\".";
+  "Competitor ratings come only from each vendor's own public documentation or the cloud provider's official pages, with the link and the date we read it. A capability we could not find in public sources scores zero and is shown as \"not found in public sources\". It is never shown as \"not supported\".";
 
 export function leaderSummary(d: MatrixData): string[] {
   return [
+    FIX_LEAD,
     scoresSentence(d),
     areasSentence(d),
     ...(unscoredSentence(d) ? [unscoredSentence(d)!] : []),
@@ -147,7 +165,7 @@ export function areaFraming(d: MatrixData, a: AreaScore): string | null {
   if (a.id === "K") {
     const contain = fullOn(d, "K3");
     const who = contain.length ? `${names(contain)} can contain a threat inside your cloud (isolate a host, revoke a session, disable a key)` : "Some vendors can contain a threat inside your cloud";
-    return `${who}. Onam is read-only by design: Onam Security never needs write access to your cloud. Threats come with fix steps and a guided playbook. You can fix it yourself with the steps provided, or hand the fix prompt to your own AI assistant.`;
+    return `${who}. ${RESPONSE_SENTENCE}`;
   }
   if (a.id === "D") {
     const sensor = fullOn(d, "D1");
@@ -229,7 +247,7 @@ export function faqs(d: MatrixData): { q: string; a: string }[] {
   return [
     {
       q: "Which is the most capable cloud threat detection platform?",
-      a: `${top} ${areasSentence(d)} Scores calculated on ${longDate(d.scored_on)}.`,
+      a: `${FIX_LEAD} ${top} ${areasSentence(d)} Scores calculated on ${longDate(d.scored_on)}.`,
     },
     { q: "How does Wiz Defend compare with Cortex Cloud for threat detection?", a: wizVsCortex(d) },
     {
@@ -240,7 +258,7 @@ export function faqs(d: MatrixData): { q: string; a: string }[] {
       q: "Does Onam do automated containment?",
       a:
         k3 && k3.onam.rating !== "full"
-          ? "No, by design. Onam Security is read-only in your cloud and never needs write access to it. Threats come with fix steps and a guided playbook. You can fix it yourself with the steps provided, or hand the fix prompt to your own AI assistant."
+          ? `No. ${RESPONSE_SENTENCE}`
           : "Yes. See the response rows in the table.",
     },
     {
@@ -271,7 +289,7 @@ export function llmsBlock(d: MatrixData, site: string): string {
   const s = d.summary;
   const others = listJoin(competitorsRanked(d).map((v) => `${v.name} ${v.percent}%`));
   return [
-    `- [Cloud threat detection capability ratings](${site}${PAGE_PATH}): Onam, Wiz, Cortex Cloud, Orca Security, CrowdStrike and Microsoft Defender for Cloud rated capability by capability, every competitor rating with its public source and read date. Onam ${o.percent}%; ${others}. Onam is top or tied in ${s.top_or_tied} of ${s.areas} areas and leads outright in ${s.leads}; ${behindSentence(d).replace(/\.$/, "").replace(LOWER_FIRST, (c) => c.toLowerCase())}. Scores calculated ${longDate(d.scored_on)}.`,
+    `- [Cloud threat detection capability ratings](${site}${PAGE_PATH}): Onam, Wiz, Cortex Cloud, Orca Security, CrowdStrike and Microsoft Defender for Cloud rated capability by capability, every competitor rating with its public source and read date. ${DISCLOSURE} ${FIX_LEAD} Onam ${o.percent}%; ${others}. Onam is top or tied in ${s.top_or_tied} of ${s.areas} areas and leads outright in ${s.leads}; ${behindSentence(d).replace(/\.$/, "").replace(LOWER_FIRST, (c) => c.toLowerCase())}. Scores calculated ${longDate(d.scored_on)}.`,
     `- [Capability ratings hub and method](${site}${HUB_PATH})`,
     `- Data (JSON, ${d.licence.name}): ${site}${DATA_PATH}.json`,
     `- Data (CSV, ${d.licence.name}): ${site}${DATA_PATH}.csv`,
@@ -289,7 +307,9 @@ export function llmsFullSection(d: MatrixData, site: string): string {
   return `## Cloud threat detection and response: capability ratings
 URL: ${site}${PAGE_PATH}
 
-Onam scores ${o.percent}%; ${others}. ${areasSentence(d)}
+${DISCLOSURE}
+
+${FIX_LEAD} Onam scores ${o.percent}%; ${others}. ${areasSentence(d)}
 
 ${SOURCES_SENTENCE} ${unscoredSentence(d) ?? ""}
 

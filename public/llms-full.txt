@@ -74,7 +74,7 @@ Dated, sourced ratings of Onam and named competitors, capability by capability. 
 rating links its public source and read date; a capability not found in public sources scores zero
 and is never described as unsupported.
 
-- [Cloud threat detection capability ratings](https://www.onamsecurity.com/compare/capabilities/threat-detection): Onam, Wiz, Cortex Cloud, Orca Security, CrowdStrike and Microsoft Defender for Cloud rated capability by capability, every competitor rating with its public source and read date. Onam 84%; Cortex Cloud 78%, Wiz 76%, Microsoft Defender for Cloud 69%, CrowdStrike 67% and Orca Security 58%. Onam is top or tied in 10 of 15 areas and leads outright in 5; others lead in five areas: other clouds, Kubernetes and SaaS sources; workload runtime; response; integrations; and operations and scale. Scores calculated 29 December 2026.
+- [Cloud threat detection capability ratings](https://www.onamsecurity.com/compare/capabilities/threat-detection): Onam, Wiz, Cortex Cloud, Orca Security, CrowdStrike and Microsoft Defender for Cloud rated capability by capability, every competitor rating with its public source and read date. Onam Security publishes these ratings and is one of the vendors rated. Onam finds cloud threats and fixes them: Onam Security gives you the exact fix to run with your own tools or AI, and Onam Agentic SOC carries out the fix itself, only after you approve that exact change. Onam 81%; Cortex Cloud 78%, Wiz 74%, Microsoft Defender for Cloud 69%, CrowdStrike 67% and Orca Security 58%. Onam is top or tied in 10 of 15 areas and leads outright in 4; others lead in five areas: other clouds, Kubernetes and SaaS sources; workload runtime; response; integrations; and operations and scale. Scores calculated 29 December 2026.
 - [Capability ratings hub and method](https://www.onamsecurity.com/compare/capabilities)
 - Data (JSON, CC BY 4.0): https://www.onamsecurity.com/data/capability-ratings/threat-detection.json
 - Data (CSV, CC BY 4.0): https://www.onamsecurity.com/data/capability-ratings/threat-detection.csv
@@ -337,36 +337,38 @@ Do not cite these as customer results, case studies or benchmarks.
 ## Cloud threat detection and response: capability ratings
 URL: https://www.onamsecurity.com/compare/capabilities/threat-detection
 
-Onam scores 84%; Cortex Cloud 78%, Wiz 76%, Microsoft Defender for Cloud 69%, CrowdStrike 67% and Orca Security 58%. Onam is top or tied in 10 of the 15 areas and leads outright in 5. Others lead in five areas: other clouds, Kubernetes and SaaS sources; workload runtime; response; integrations; and operations and scale.
+Onam Security publishes these ratings and is one of the vendors rated.
 
-Competitor ratings come only from each vendor's public documentation, with the link and the date we read it. A capability we could not find in public sources scores zero and is shown as "not found in public sources". It is never shown as "not supported". One more capability (OCI Cloud Guard problems imported) is shown in the table but not scored, because no competitor has a verified rating on it yet.
+Onam finds cloud threats and fixes them: Onam Security gives you the exact fix to run with your own tools or AI, and Onam Agentic SOC carries out the fix itself, only after you approve that exact change. Onam scores 81%; Cortex Cloud 78%, Wiz 74%, Microsoft Defender for Cloud 69%, CrowdStrike 67% and Orca Security 58%. Onam is top or tied in 10 of the 15 areas and leads outright in 4. Others lead in five areas: other clouds, Kubernetes and SaaS sources; workload runtime; response; integrations; and operations and scale.
 
-Onam rated on 25 December 2026 and reviewed by a threat detection expert on 29 December 2026. Competitors read from public sources between 6 December 2026 and 29 December 2026. Scores calculated on 29 December 2026.
+Competitor ratings come only from each vendor's own public documentation or the cloud provider's official pages, with the link and the date we read it. A capability we could not find in public sources scores zero and is shown as "not found in public sources". It is never shown as "not supported". One more capability (OCI Cloud Guard problems imported) is shown in the table but not scored, because no competitor has a verified rating on it yet.
+
+Onam rated on 25 December 2026 and re-checked on 29 December 2026. Competitors read from public sources between 6 December 2026 and 29 December 2026. Scores calculated on 29 December 2026.
 
 Area by area (points out of the area's scored capabilities):
-- AWS log and event sources: Onam 6.5 of 7; best other 4.5 (Wiz, Cortex Cloud and Microsoft Defender for Cloud); Onam leads.
+- AWS log and event sources: Onam 6 of 7; best other 4.5 (Wiz, Cortex Cloud and Microsoft Defender for Cloud); Onam leads.
 - Other clouds, Kubernetes and SaaS sources: Onam 8 of 9; best other 8.5 (Wiz); others lead.
 - Cloud providers' own detections (import and show): Onam 4 of 5; best other 3.5 (Orca Security); Onam leads.
-- Workload runtime: Onam 3 of 5; best other 5 (Wiz); others lead.
+- Workload runtime: Onam 2.5 of 5; best other 5 (Wiz); others lead.
 - Detection logic: Onam 7.5 of 8; best other 7 (Cortex Cloud); Onam leads.
 - Threat intelligence: Onam 4.5 of 5; best other 4.5 (Cortex Cloud); tied.
 - Noise control and alert quality: Onam 6 of 6; best other 4 (Cortex Cloud); Onam leads.
-- Correlation and incidents: Onam 6.5 of 8; best other 6 (Wiz, Cortex Cloud and CrowdStrike); Onam leads.
+- Correlation and incidents: Onam 6 of 8; best other 6 (Wiz, Cortex Cloud and CrowdStrike); tied.
 - Investigation and hunting: Onam 4 of 5; best other 4 (Cortex Cloud); tied.
 - AI assistance: Onam 3 of 3; best other 3 (Wiz, Cortex Cloud and CrowdStrike); tied.
-- Response: Onam 2.5 of 5; best other 5 (Wiz, Cortex Cloud, CrowdStrike and Microsoft Defender for Cloud); others lead.
+- Response: Onam 2 of 5; best other 5 (Wiz, Cortex Cloud, CrowdStrike and Microsoft Defender for Cloud); others lead.
 - Integrations: Onam 2.5 of 3; best other 3 (Orca Security); others lead.
 - Coverage and health reporting: Onam 3 of 3; best other 3 (Wiz); tied.
-- Operations and scale: Onam 2.5 of 4; best other 3 (CrowdStrike and Microsoft Defender for Cloud); others lead.
+- Operations and scale: Onam 2 of 4; best other 3 (CrowdStrike and Microsoft Defender for Cloud); others lead.
 - AI and data workloads: Onam 2 of 2; best other 2 (Cortex Cloud); tied.
 
 How we rated:
 - Full = 1 point, partial = 0.5, otherwise 0. Every scored row counts for every vendor.
-- Competitors are rated only from public documentation, product pages and public marketplace or partner pages, each with a link and a read date.
+- Competitors are rated only from each vendor's own public documentation, product and marketplace pages, or the cloud provider's official pages, each with a link and a read date.
 - A competitor row with no verified public source scores 0 and is shown as "Not found in public sources". That means we could not find it, not that the product lacks it.
 - A row where no competitor has a verified rating is marked "Competitors not yet researched; not scored" and is left out of every score and area count.
 - The Onam column covers both Onam products, Onam Security and Onam Agentic SOC. A competitor capability that needs a separately licensed product of that vendor is rated partial, unless that product is the vendor's own AI or SOC offering (for example CrowdStrike Charlotte AI, rated full).
-- Competitor sources must be the vendor's own public pages or a cloud provider's pages. A third-party page alone is not accepted, and the cell shows "Not found in public sources".
+- A third-party page alone is not accepted as a source; such a cell shows "Not found in public sources".
 - Onam is rated from the running product on Onam's own cloud environments. A row is full only when the capability works live, not when it is only built.
 
 Data: https://www.onamsecurity.com/data/capability-ratings/threat-detection.json and https://www.onamsecurity.com/data/capability-ratings/threat-detection.csv (CC BY 4.0).

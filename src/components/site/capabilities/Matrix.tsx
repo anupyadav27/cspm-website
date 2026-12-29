@@ -50,7 +50,17 @@ const hostOf = (url: string) => {
   }
 };
 
-function VendorCellView({ cell, vendor, compact }: { cell: VendorCell; vendor: string; compact?: boolean }) {
+function VendorCellView({
+  cell,
+  vendor,
+  capability,
+  compact,
+}: {
+  cell: VendorCell;
+  vendor: string;
+  capability: string;
+  compact?: boolean;
+}) {
   if (cell.shown === NOT_FOUND) {
     return (
       <span className="inline-flex items-start gap-1.5 text-sm text-caption">
@@ -62,26 +72,30 @@ function VendorCellView({ cell, vendor, compact }: { cell: VendorCell; vendor: s
       </span>
     );
   }
+  const urls = cell.source_urls?.length ? cell.source_urls : cell.source_url ? [cell.source_url] : [];
   return (
     <span className={cn("inline-flex items-start gap-1.5 text-sm", compact && "flex-wrap")}>
       <RatingMark rating={cell.rating!} className="mt-1.5 text-ink" />
       <span>
         <span className="font-semibold text-ink">{cell.shown}</span>
         <span className="block text-xs text-caption">
-          {cell.source_url && (
-            <>
+          {urls.map((u, i) => (
+            <span key={u}>
               <a
-                href={cell.source_url}
+                href={u}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="ledger-link"
-                title={`${vendor}: public source on ${hostOf(cell.source_url)}, read ${shortDate(cell.read_on)}`}
+                className="ledger-link inline-flex min-h-6 items-center"
+                title={`${vendor}: public source on ${hostOf(u)}, read ${shortDate(cell.read_on)}`}
               >
-                source<span className="sr-only">, {vendor}, opens {hostOf(cell.source_url)}</span>
+                {urls.length > 1 ? `source (${i + 1})` : "source"}
+                <span className="sr-only">
+                  {" "}for {capability}, {vendor}, opens {hostOf(u)}
+                </span>
               </a>
               {" · "}
-            </>
-          )}
+            </span>
+          ))}
           {shortDate(cell.read_on)}
         </span>
       </span>
@@ -166,7 +180,7 @@ export function AreaTable({ data }: { data: MatrixData }) {
         </thead>
         <tbody>
           {areas.map((a) => (
-            <tr key={a.id} className={cn("border-b border-line align-top", a.result === "behind" && "bg-paper-2")}>
+            <tr key={a.id} className={cn("border-b border-line align-top", a.result === "behind" && "bg-medium-tint")}>
               <th scope="row" className="py-3 pr-4 text-base font-normal text-ink">{a.name}</th>
               <td className="py-3 pr-4 text-right tabular-nums text-body">{a.rows}</td>
               <td className="py-3 pr-4 text-right font-semibold tabular-nums text-ink">{pts(a.points.onam)}</td>
@@ -184,7 +198,7 @@ export function AreaTable({ data }: { data: MatrixData }) {
 
       <ul className="border-t border-line md:hidden">
         {areas.map((a) => (
-          <li key={a.id} className={cn("border-b border-line px-1 py-3", a.result === "behind" && "bg-paper-2")}>
+          <li key={a.id} className={cn("border-b border-line px-1 py-3", a.result === "behind" && "bg-medium-tint")}>
             <p className="flex items-baseline justify-between gap-3">
               <span className="text-base text-ink">{a.name}</span>
               <span className={cn("shrink-0 text-sm", a.result === "lead" ? "font-semibold text-ink" : "text-body")}>
@@ -226,7 +240,7 @@ export function RowTable({ data }: { data: MatrixData }) {
             <col key={c.key} className="w-[12%]" />
           ))}
         </colgroup>
-        <thead className="sticky top-0 z-10 bg-white">
+        <thead className="sticky top-[65px] z-10 bg-white">
           <tr className="border-y border-line-strong text-sm text-caption">
             <th scope="col" className="py-3 pr-3 font-semibold">Capability</th>
             <th scope="col" className="py-3 pr-3 font-semibold text-brand">Onam</th>
@@ -256,7 +270,7 @@ export function RowTable({ data }: { data: MatrixData }) {
                   {r.scored ? (
                     COMPETITORS.map((c) => (
                       <td key={c.key} className="py-3 pr-3">
-                        <VendorCellView cell={r.vendors[c.key]} vendor={c.name} />
+                        <VendorCellView cell={r.vendors[c.key]} vendor={c.name} capability={r.capability} />
                       </td>
                     ))
                   ) : (
@@ -297,7 +311,7 @@ export function RowTable({ data }: { data: MatrixData }) {
                           <div key={c.key} className="contents">
                             <dt className="text-sm text-caption">{c.name}</dt>
                             <dd>
-                              <VendorCellView cell={r.vendors[c.key]} vendor={c.name} compact />
+                              <VendorCellView cell={r.vendors[c.key]} vendor={c.name} capability={r.capability} compact />
                             </dd>
                           </div>
                         ))

@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildMatrix, parseFeatures, toCsv, type Area } from "./build-capability-data";
+import { buildMatrix, parseFeatures, sourceAllowed, toCsv, type Area } from "./build-capability-data";
 import {
   NOT_FOUND,
   VENDORS,
@@ -66,7 +66,7 @@ const vendor = (rows: Record<string, R>, extra: Record<string, unknown> = {}) =>
   ratings: rows,
   ...extra,
 });
-const src = "https://example.com/doc";
+const src = "https://cloud.google.com/doc";
 function fixture() {
   return {
     onam: { vendor: "Onam", rated_on: "2026-12-25", ratings: {
@@ -160,6 +160,33 @@ const notes = Object.fromEntries(
   ok(vendorCell({ rating: "unknown", verified: true, read_on: "2026-12-06" }).status === "not_found", "verified unknown is not found");
 }
 
+/* ------------------------------------ source allow-list ------------------------------------ */
+for (const [v, u, want] of [
+  ["wiz", "https://www.wiz.io/academy/x", true],
+  ["wiz", "https://cloud.google.com/products/security-operations/wiz-supported-logs/pricing", true],
+  ["wiz", "https://docs.cribl.io/stream/destinations-wiz-defend/", false],
+  ["wiz", "https://www.elastic.co/docs/reference/integrations/wiz", false],
+  ["wiz", "https://pulse.latio.tech/p/x", false],
+  ["wiz", "https://evilwiz.io/x", false],
+  ["orca", "https://github.com/orcasecurity/orca-skills/blob/main/x.md", true],
+  ["orca", "https://github.com/someone/x", false],
+  ["crowdstrike", "https://library.humio.com/x", true],
+  ["defender", "https://learn.microsoft.com/x", true],
+  ["cortex", "https://cortex.marketplace.pan.dev/x", true],
+] as const)
+  eq(sourceAllowed(v, u), want, `sourceAllowed ${v} ${u}`);
+{
+  let threw = "";
+  try {
+    buildMatrix({ areas, raw: fixture() as never, notes, scoredOn: "2026-12-29", rereads: { wiz: { A1: { rating: "full", verified: true, source: "https://docs.cribl.io/x", read_on: "2026-12-29" } } } });
+  } catch (e) {
+    threw = (e as Error).message;
+  }
+  ok(/source host is not the vendor's own/.test(threw), "generator refuses a verified third-party source");
+  const { data: dm } = buildMatrix({ areas, raw: fixture() as never, notes, scoredOn: "2026-12-29", rereads: { orca: { A1: { rating: "partial", verified: true, source: "https://orca.security/a ; https://orca.security/b", read_on: "2026-12-29" } } } });
+  eq(dm.rows[0].vendors.orca.source_urls, ["https://orca.security/a", "https://orca.security/b"], "joined URLs become one link each");
+}
+
 /* ------------------------------------ public-text rule ------------------------------------ */
 const internal = [
   "17 Dec: proven on Onam's account (#2180)",
@@ -181,6 +208,9 @@ const internal = [
   "Pushes to Splunk and QRadar",
   "Nova Pro eval",
   "Estate and FinOps",
+  "No automated containment, by design: Onam Security is read-only in your cloud.",
+  "Ask Onam AI about an alert",
+  "older events stay searchable for up to a year",
 ];
 for (const t of internal) ok(publicTextProblems(t).length > 0, `public-text rule catches: ${t}`);
 for (const t of [
@@ -215,7 +245,16 @@ eq(data.rows.find((r) => r.id === "E7")?.capability, "MITRE ATT&CK mapping on de
 eq(data.rows.filter((r) => r.onam_defined).map((r) => r.id), ["E8", "H7", "H8"], "Onam-defined rows labelled");
 const wizL3 = data.rows.find((r) => r.id === "L3")!.vendors.wiz;
 eq([wizL3.shown, wizL3.points, wizL3.source_url], [NOT_FOUND, 0, null], "Wiz L3 third-party source excluded: not found");
-ok(data.provenance.source_exclusions.some((x) => x.vendor === "wiz" && x.row === "L3"), "exclusion recorded in provenance");
+const prov = JSON.stringify(data.provenance);
+ok(!/\.(json|ya?ml)\b|\blead\b|scratchpad|\/tmp\//i.test(prov), `provenance carries no internal file names or notes: ${prov.slice(0, 120)}`);
+for (const r of data.rows)
+  for (const [k, c] of Object.entries(data.rows.length ? r.vendors : {}))
+    for (const u of c.source_urls) ok(sourceAllowed(k as never, u), `${r.id} ${k}: allowed source host ${u}`);
+ok(data.rows.every((r) => Object.values(r.vendors).every((c) => c.source_urls.every((u) => !u.includes(";")))), "no joined URLs in a source");
+const allCopy = JSON.stringify(faqs(data)) + leaderSummary(data).join(" ") + llmsFullSection(data, "x") + pub;
+ok(!/read-only by design|read-only in your cloud|write access/i.test(allCopy), "no whole-product read-only claim");
+ok(!/\bOnam AI\b/.test(allCopy), "no old product name");
+ok(!/threat detection expert/i.test(allCopy), "dates say re-checked, not expert review");
 for (const r of data.rows.filter((x) => !x.scored)) ok(Object.values(r.vendors).every((c) => c.status === "not_found"), `${r.id}: unscored only when no competitor is rated`);
 ok(!/leads in most areas/i.test(leaderSummary(data).join(" ")), "no 'leads in most areas' language");
 ok(!/every detection/i.test(pub), "no 'every detection' wording");
@@ -227,7 +266,9 @@ ok(summary.includes(`Onam has the highest overall score: ${onam.percent}%`) || s
 ok(summary.includes(`top or tied in ${data.summary.top_or_tied} of the ${data.summary.areas} areas`), "leader summary carries computed area counts");
 ok(summary.includes(`leads outright in ${data.summary.leads}`), "leader summary carries computed lead count");
 const faqText = JSON.stringify(faqs(data));
-ok(!/carry out the exact change/i.test(faqText + summary), "no 'carry out the exact change' wording");
+ok(leaderSummary(data)[0].startsWith("Onam finds cloud threats and fixes them"), "fix lead comes first");
+ok(/only after you approve that exact change/.test(faqText), "first FAQ answer carries the approved Agentic SOC wording");
+ok(!/automatic(ally)? (fix|contain)|auto-run|emergency containment/i.test(faqText + summary), "no automated containment or auto-run claim");
 ok(!/one area where others lead is response/i.test(summary) || data.summary.behind_areas.length === 1, "behind sentence follows the data");
 eq(behindSentence({ ...data, summary: { ...data.summary, behind_areas: [] } }), "No other vendor leads Onam in any area.", "behind sentence, none");
 const facts: number[] = factNumbers(readFileSync(join(here, "../src/lib/product-facts.ts"), "utf8"));

@@ -33,7 +33,7 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   COMPETITORS,
@@ -60,26 +60,47 @@ const repo = resolve(here, "..");
 const MATRIX = "threat-detection";
 const NOTES_FILE = join(repo, "src/data/capability-ratings/threat-detection.onam-notes.json");
 
-/** Public capability labels that differ from the source matrix wording (lead, 29 Dec 2026). */
+/** Public capability labels that differ from the source matrix wording (29 Dec 2026). */
 export const LABEL_OVERRIDES: Record<string, string> = {
   E7: "MITRE ATT&CK mapping on detections",
 };
 
-/** Rows Onam added to the matrix on 19 Dec 2026, after the first competitor read (lead, 29 Dec 2026). */
+/** Rows Onam added to the matrix on 19 Dec 2026, after the first competitor read. */
 export const ONAM_DEFINED_ROWS = ["E8", "H7", "H8"];
 
 /**
- * Competitor sources not accepted as the vendor's own public documentation. The cell renders
- * as "Not found in public sources" until a vendor-owned (or cloud-provider) page is recorded.
+ * Where a verified competitor source may live: the vendor's own domains, or a cloud provider's
+ * official domains (claims audit, 29 Dec 2026). Any other host is refused, so a third-party
+ * page can never back a rating. Entries are a host suffix, optionally with a path prefix.
  */
-export const SOURCE_EXCLUSIONS: { vendor: CompetitorKey; row: string; reason: string }[] = [
-  {
-    vendor: "wiz",
-    row: "L3",
-    reason:
-      "The only source in the data is a third-party integration page (elastic.co), not a Wiz-owned or cloud-provider page (lead, 29 Dec 2026). No Wiz-owned page was found in the data.",
-  },
-];
+export const VENDOR_SOURCE_HOSTS: Record<CompetitorKey, string[]> = {
+  wiz: ["wiz.io"],
+  cortex: ["paloaltonetworks.com", "pan.dev"],
+  orca: ["orca.security", "github.com/orcasecurity"],
+  crowdstrike: ["crowdstrike.com", "humio.com"],
+  defender: ["microsoft.com"],
+};
+export const CLOUD_PROVIDER_HOSTS = ["amazon.com", "aws.amazon.com", "google.com", "microsoft.com", "oracle.com"];
+
+/** Split a source field that holds several URLs joined with ";". */
+export const splitSources = (source: string | undefined) =>
+  (source ?? "").split(/\s*;\s*/).map((u) => u.trim()).filter(Boolean);
+
+export function sourceAllowed(vendor: CompetitorKey, url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+  const host = u.hostname.replace(/^www\./, "");
+  return [...VENDOR_SOURCE_HOSTS[vendor], ...CLOUD_PROVIDER_HOSTS].some((entry) => {
+    const [h, ...path] = entry.split("/");
+    const hostOk = host === h || host.endsWith(`.${h}`);
+    return hostOk && (!path.length || u.pathname.toLowerCase().startsWith(`/${path.join("/").toLowerCase()}`));
+  });
+}
 
 /* ------------------------------------ inputs ------------------------------------ */
 
@@ -118,7 +139,10 @@ type RawRow = { rating: string; evidence?: string; source?: string; verified?: b
 type RawVendor = { vendor: string; rated_on: string; ratings: Record<string, RawRow> };
 export type SmeVerdicts = Record<string, { rating: string; public_note?: string }>;
 export type Rereads = Partial<Record<CompetitorKey, Record<string, RawRow>>>;
-export type OnamNotes = Record<string, { public_note: string; public_link: string | null; pt_key: string | null }>;
+export type OnamNotes = Record<
+  string,
+  { public_note: string; public_link: string | null; pt_key: string | null; replaces_expert_note?: boolean }
+>;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -132,7 +156,7 @@ export type BuildInput = {
   rereads?: Rereads;
   scoredOn: string;
   smeReviewedOn?: string;
-  provenance?: Omit<MatrixData["provenance"], "source_exclusions">;
+  provenance?: MatrixData["provenance"];
 };
 
 export function buildMatrix(input: BuildInput): { data: MatrixData; warnings: string[] } {
@@ -172,7 +196,11 @@ export function buildMatrix(input: BuildInput): { data: MatrixData; warnings: st
       const rating = normaliseRating(verdict?.rating ?? o.rating);
       if (verdict && normaliseRating(verdict.rating) !== normaliseRating(o.rating) && !verdict.public_note)
         warnings.push(`${f.id}: expert changed the rating without a public note; the committed note is used`);
-      const note = verdict?.public_note ?? notes[f.id]?.public_note ?? "";
+      // An editorial fix to an expert note (Product Truth cautions) is committed with
+      // replaces_expert_note; the expert's rating still stands.
+      const note = notes[f.id]?.replaces_expert_note
+        ? notes[f.id].public_note
+        : (verdict?.public_note ?? notes[f.id]?.public_note ?? "");
       for (const p of publicTextProblems(note)) problems.push(`${f.id} Onam public note: ${p}`);
       if (rating === "unknown") problems.push(`${f.id}: Onam rows must be rated`);
 
@@ -181,11 +209,17 @@ export function buildMatrix(input: BuildInput): { data: MatrixData; warnings: st
         const re = rereads[c.key]?.[f.id];
         const base = raw[c.key].ratings[f.id];
         const src = re ?? base;
-        const excluded = SOURCE_EXCLUSIONS.some((x) => x.vendor === c.key && x.row === f.id);
+        if (src && src.verified === true && normaliseRating(src.rating) !== "unknown") {
+          const urls = splitSources(src.source);
+          if (!urls.length) problems.push(`${c.key} ${f.id}: verified without a source`);
+          for (const u of urls)
+            if (!sourceAllowed(c.key, u))
+              problems.push(`${c.key} ${f.id}: source host is not the vendor's own or a cloud provider's official domain: ${u}`);
+        }
         vendors[c.key] = src
           ? vendorCell({
               rating: src.rating,
-              verified: excluded ? false : src.verified,
+              verified: src.verified,
               source: src.source,
               read_on: re?.read_on ?? raw[c.key].rated_on,
             })
@@ -255,14 +289,14 @@ export function buildMatrix(input: BuildInput): { data: MatrixData; warnings: st
     publisher: "Onam Security",
     method: [
       "Full = 1 point, partial = 0.5, otherwise 0. Every scored row counts for every vendor.",
-      "Competitors are rated only from public documentation, product pages and public marketplace or partner pages, each with a link and a read date.",
+      "Competitors are rated only from each vendor's own public documentation, product and marketplace pages, or the cloud provider's official pages, each with a link and a read date.",
       `A competitor row with no verified public source scores 0 and is shown as "Not found in public sources". That means we could not find it, not that the product lacks it.`,
       `A row where no competitor has a verified rating is marked "${NOT_RESEARCHED}" and is left out of every score and area count.`,
       "The Onam column covers both Onam products, Onam Security and Onam Agentic SOC. A competitor capability that needs a separately licensed product of that vendor is rated partial, unless that product is the vendor's own AI or SOC offering (for example CrowdStrike Charlotte AI, rated full).",
-      "Competitor sources must be the vendor's own public pages or a cloud provider's pages. A third-party page alone is not accepted, and the cell shows \"Not found in public sources\".",
+      "A third-party page alone is not accepted as a source; such a cell shows \"Not found in public sources\".",
       "Onam is rated from the running product on Onam's own cloud environments. A row is full only when the capability works live, not when it is only built.",
     ],
-    provenance: { ...(input.provenance ?? { source_files: [], overrides: [] }), source_exclusions: SOURCE_EXCLUSIONS },
+    provenance: input.provenance ?? { inputs: [] },
     vendors,
     areas: areaScores,
     summary,
@@ -282,7 +316,7 @@ export function toCsv(d: MatrixData): string {
   const areaName = new Map(d.areas.map((a) => [a.id, a.name]));
   const head = [
     "matrix", "row_id", "area_id", "area", "capability", "scored", "onam_defined", "vendor",
-    "rating_shown", "points", "source_url", "read_on", "public_note",
+    "rating_shown", "points", "source_urls", "read_on", "public_note",
   ];
   const lines = [head.join(",")];
   for (const r of d.rows) {
@@ -295,7 +329,7 @@ export function toCsv(d: MatrixData): string {
       const cell = r.vendors[c.key];
       lines.push(
         [d.matrix, r.id, r.area, areaName.get(r.area), r.capability, r.scored, r.onam_defined, c.name, cell.shown,
-          cell.points, cell.source_url, cell.read_on, ""].map(csvCell).join(","),
+          cell.points, cell.source_urls.join(" ; "), cell.read_on, ""].map(csvCell).join(","),
       );
     }
   }
@@ -331,31 +365,30 @@ function main() {
   const featuresPath = join(dir, "features.yaml");
   const areas = parseFeatures(readFileSync(featuresPath, "utf8"));
   const raw = {} as Record<VendorKey, RawVendor>;
-  const sourceFiles = [{ file: "features.yaml", sha256: sha256(featuresPath) }];
+  const inputs: MatrixData["provenance"]["inputs"] = [{ name: "Capability list", sha256: sha256(featuresPath) }];
   for (const v of VENDORS) {
     const p = join(dir, `r-${v.key}.json`);
     raw[v.key] = readJson<RawVendor>(p);
-    sourceFiles.push({ file: basename(p), sha256: sha256(p) });
+    inputs.push({ name: `${v.name} ratings`, sha256: sha256(p) });
   }
   const notes = readJson<{ rows: OnamNotes }>(NOTES_FILE).rows;
-  const overrides: MatrixData["provenance"]["overrides"] = [];
   let sme: SmeVerdicts | undefined;
   let smeReviewedOn: string | undefined;
   if (smePath) {
     sme = readJson<SmeVerdicts>(smePath);
     smeReviewedOn = statSync(smePath).mtime.toISOString().slice(0, 10);
-    overrides.push({ file: "sme-verdicts.json", sha256: sha256(smePath), rows_applied: Object.keys(sme).length });
+    inputs.push({ name: "Re-check of Onam rows", sha256: sha256(smePath), rows: Object.keys(sme).length });
   }
   let rereads: Rereads | undefined;
   if (rereadsPath) {
     rereads = readJson<Rereads>(rereadsPath);
     const n = Object.values(rereads).reduce((s, r) => s + Object.keys(r ?? {}).length, 0);
-    overrides.push({ file: "vendor-rereads.json", sha256: sha256(rereadsPath), rows_applied: n });
+    inputs.push({ name: "Competitor re-read", sha256: sha256(rereadsPath), rows: n });
   }
 
   const { data, warnings } = buildMatrix({
     areas, raw, notes, sme, rereads, scoredOn, smeReviewedOn,
-    provenance: { source_files: sourceFiles, overrides },
+    provenance: { inputs },
   });
   for (const w of warnings) console.warn(`warning: ${w}`);
 
@@ -376,7 +409,7 @@ function main() {
   );
   for (const v of data.vendors)
     console.log(`  ${v.name}: ${v.points} of ${v.rows} = ${v.percent}% (public source rows ${v.rows_with_public_source}; read ${v.read_on_first}..${v.read_on_last})`);
-  console.log(`  overrides: ${overrides.map((o) => `${o.file} (${o.rows_applied} rows)`).join(", ") || "none"}`);
+  console.log(`  inputs: ${inputs.map((o) => (o.rows ? `${o.name} (${o.rows} rows)` : o.name)).join(", ")}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
