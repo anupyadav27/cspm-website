@@ -22,8 +22,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          This Privacy Policy explains how Onam Security ("Onam", "we", "us") collects, uses, and
-          protects data when you visit our website, sign up for an account, or connect a cloud
+          This Privacy Policy explains how Navdrik Technology Solutions Private Limited, operating
+          under the brand Onam Security ("Onam", "we", "us"), collects, uses, and protects data when
+          you visit our website, sign up for an account, or connect a cloud
           environment to the Onam platform. This page is maintained by Onam Security and is not an
           independent certification.
         </p>
@@ -259,7 +260,7 @@ function PrivacyPage() {
           <h1 className="mt-5 font-display font-semibold text-ink text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Privacy Policy
           </h1>
-          <p className="mt-4 text-sm text-caption">Last updated: November 2026</p>
+          <p className="mt-4 text-sm text-caption">Last updated: December 2026</p>
         </div>
       </section>
 

@@ -26,8 +26,9 @@ export type Marketplace = {
 };
 
 /**
- * 2026-10-17: Microsoft listing live (published 13 Oct). Google Cloud: partner profile
- * published 17 Oct; Marketplace listing not started. AWS: seller registration blocked.
+ * 2026-10-17: Microsoft listing live (published 13 Oct). Google Cloud: Marketplace
+ * listing not started; partner profile not shown until Google moves it to the current
+ * company name. AWS: seller registration blocked.
  */
 export const MARKETPLACES: Marketplace[] = [
   {
@@ -41,10 +42,6 @@ export const MARKETPLACES: Marketplace[] = [
     name: "Google Cloud Marketplace",
     short: "Google Cloud",
     url: null,
-    partner: {
-      label: "Google Cloud Partner",
-      url: "https://cloud.google.com/find-a-partner/partner/candc-technology-solutions-private-limited",
-    },
   },
   { key: "aws", name: "AWS Marketplace", short: "AWS", url: null },
 ];

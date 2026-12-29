@@ -92,7 +92,10 @@ export function Footer() {
         <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Logo className="min-h-11 -my-[7px]" />
-            <span className="text-sm text-caption">© 2026 Onam Security</span>
+            <span className="text-sm text-caption">
+              © 2026 Navdrik Technology Solutions Pvt Ltd. Onam Security is a brand of Navdrik
+              Technology Solutions Pvt Ltd.
+            </span>
             {FOOTER_LEGAL.map((l) => (
               <FooterLink key={l.href} l={l} />
             ))}
