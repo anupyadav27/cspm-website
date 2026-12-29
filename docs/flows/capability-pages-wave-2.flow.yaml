@@ -1,0 +1,235 @@
+# AEOS flow: the approved plan as a graph that runs (see aeos/FLOW.md).
+# Plan: marketing/onam-assets/seo/CAPABILITY-PAGES-WAVE-2-PLAN-2026-12-29.md (checkpoint A pending).
+# Method and binding rules: marketing/onam-assets/seo/CAPABILITY-COMPARISON-PLAN-2026-12-28.md.
+# Approve each wave once: aeos flow approve <this file> --wave W1 --checkpoint plan
+# After approval this file is frozen for that wave: an edit stops the wave until re-approved.
+# DRAFT 29 Dec 2026: not approved, not run.
+flow: capability-pages-wave-2
+goal: "Publish sourced, dated, computed capability ratings for identity and entitlements, AI security posture and (if the owner wants a tie page) Kubernetes posture, each true under the threat-detection method, and decide on code security from research."
+plan_doc: ../marketing/onam-assets/seo/CAPABILITY-PAGES-WAVE-2-PLAN-2026-12-29.md
+waves:
+  - id: W1
+    phase: Capability pages
+    title: Pipeline for many matrices, and the identity and entitlements (CIEM) page
+    items:
+      - id: P0
+        title: Capability-ratings pipeline takes many matrices, threat detection unchanged
+        branch: seo/cap-w1-pipeline
+        risk: T2
+        maker: mkt-seo
+        checker: qa-test
+        sme: []
+        auditor: aud-process
+        depends_on: []
+        estimate_days: 1
+        acceptance:
+          - One config per matrix holds its slug, title, vendor list and product names, allowed source hosts with optional path prefixes, label overrides and Onam-defined rows; no vendor list or matrix slug is hard-coded in scripts/build-capability-data.ts or src/lib/capability-ratings.ts
+          - Rebuilding threat detection from the same inputs gives byte-identical src/data and public/data JSON and CSV, page text and llms lines (diff recorded as evidence)
+          - The allow-list no longer accepts any google.com or microsoft.com subdomain or the bare github.com/orcasecurity prefix beyond what the v118 claims audit allowed; each entry is a named host or host plus path
+          - scripts/test-capability-data.ts runs every check per matrix (recompute equals published, forbidden-pattern scan, unverified shown as not found, every Onam full row has a pt_key); npm run build, copy-rule check and facts gate pass
+      - id: C1
+        title: Identity and entitlements competitor cells re-read with a source and date each
+        risk: T2
+        maker: rnd-coverage
+        checker: qa-test
+        sme: [sme-identity]
+        auditor: aud-claims
+        depends_on: []
+        estimate_days: 1
+        acceptance:
+          - All 80 competitor cells of the 16 rows in gap repo ciem/ciem-grid-2026-12-17.json (Wiz, Cortex Cloud, Orca, CrowdStrike, Defender for Cloud) carry rating full, partial or unknown, a source URL and a read_on date from this re-read
+          - Every full or partial cell's source is on the vendor's own domain or a cloud provider's official domain; the three failing cells (Cortex just-in-time, CrowdStrike machine identities, Defender access reviews) are re-sourced or set to unknown
+          - No cell says no or not supported; former no cells become unknown
+          - Output is features.yaml plus vendor-rereads.json in the shape scripts/build-capability-data.ts reads, with the gap repo commit SHA recorded; nothing in the gap repo is changed
+      - id: C2
+        title: Product Truth proposal for the identity Onam rows
+        risk: T2
+        maker: prd-cpo
+        checker: mkt-editor
+        sme: [sme-identity]
+        auditor: aud-claims
+        depends_on: []
+        estimate_days: 1
+        acceptance:
+          - Each Onam full or partial row maps to a cleared product.yaml or limits.yaml key, or to a proposed entry with live evidence and date, in onam-live/marketing/facts/product-truth-proposal-identity-2026-12.md
+          - The just-in-time access row states plainly that it writes a time-limited grant in the customer cloud and offers the owner the choices in plan section 5 item 2
+          - Rows without live evidence are proposed as not live, and the Onam rating they imply is shown
+      - id: C3
+        title: Owner clears the identity Product Truth proposal
+        owner_only: true
+        depends_on: [C2]
+      - id: C4
+        title: Identity ratings data file and Onam public notes
+        branch: seo/cap-w1-identity
+        risk: T2
+        maker: mkt-seo
+        checker: qa-test
+        sme: [sme-identity]
+        auditor: aud-claims
+        depends_on: [P0, C1, C3]
+        estimate_days: 1
+        acceptance:
+          - src/data/capability-ratings/identity-entitlements.json and the public JSON and CSV are written only by the build script from C1 output and the cleared Product Truth; scores and leader lines are computed
+          - Every Onam public note is new text that passes publicTextProblems() (no internal counts, ids, flags or names) and carries a pt_key to a cleared entry for each full row
+          - Data tests pass for both matrices
+      - id: C5
+        title: Identity and entitlements page, hub card, llms lines and JSON-LD
+        branch: seo/cap-w1-identity
+        risk: T2
+        maker: app-frontend
+        checker: qa-ui
+        sme: [sme-identity]
+        auditor: aud-claims
+        depends_on: [C4]
+        tools: [browser]
+        golive: true
+        estimate_days: 1
+        acceptance:
+          - /compare/capabilities/identity-entitlements renders summary, score strip, row table (desktop and phone cards), method, where others lead, FAQ and call to action from the data file, with no hand-typed number
+          - The hub lists the new card; llms.txt and llms-full.txt carry generated lines; WebPage, BreadcrumbList, Dataset and FAQPage JSON-LD only, no rating markup
+          - No layout fault at 1366 and 390 px; the chat button covers no table text; contrast and keyboard checks pass
+          - Copy says Onam Agentic SOC, never Onam AI; never calls the whole product read-only; names none of Estate, FinOps, DRM or CANDC
+  - id: W2
+    phase: Capability pages
+    title: AI security posture (AI-SPM) page
+    items:
+      - id: A1
+        title: AI-SPM competitor cells researched per cell with a source and date
+        risk: T2
+        maker: rnd-coverage
+        checker: qa-test
+        sme: [sme-ai-sec]
+        auditor: aud-claims
+        depends_on: [P0]
+        estimate_days: 3
+        acceptance:
+          - The 48 rows of gap repo ai-spm/MARKET-CAPABILITIES.md are kept as written (no rows added or dropped) and rated for the vendor set the owner approved in the wave plan, each cell with rating, vendor-domain source and read_on
+          - Third-party press is never a source; cells without a vendor-domain source are unknown
+          - Output is features.yaml plus vendor-rereads.json for the build script
+      - id: A2
+        title: Product Truth proposal for the AI-SPM Onam rows
+        risk: T2
+        maker: prd-cpo
+        checker: mkt-editor
+        sme: [sme-ai-sec]
+        auditor: aud-claims
+        depends_on: []
+        estimate_days: 2
+        acceptance:
+          - Each of the 38 in-scope Onam rows in ai-spm/CAPABILITY-STATUS.md maps to a cleared key or a proposed entry with live evidence and date; the 10 out-of-scope rows are stated as by design and score 0
+          - ai_compliance_frameworks (proposed since 30 Nov) is put to the owner with current evidence
+      - id: A3
+        title: Owner clears the AI-SPM Product Truth proposal
+        owner_only: true
+        depends_on: [A2]
+      - id: A4
+        title: AI-SPM ratings data file and Onam public notes
+        branch: seo/cap-w2-ai-spm
+        risk: T2
+        maker: mkt-seo
+        checker: qa-test
+        sme: [sme-ai-sec]
+        auditor: aud-claims
+        depends_on: [A1, A3]
+        estimate_days: 1
+        acceptance:
+          - Data written by the build script only; scores computed; every Onam full row has a pt_key to a cleared entry; public notes pass publicTextProblems()
+          - Data tests pass for every matrix
+      - id: A5
+        title: AI-SPM page, hub card, llms lines and JSON-LD
+        branch: seo/cap-w2-ai-spm
+        risk: T2
+        maker: app-frontend
+        checker: qa-ui
+        sme: [sme-ai-sec]
+        auditor: aud-claims
+        depends_on: [A4]
+        tools: [browser]
+        golive: true
+        estimate_days: 1
+        acceptance:
+          - Page built from data like C5; where others lead names runtime blocking, red teaming and tickets plainly
+          - No layout fault at 1366 and 390 px; contrast and keyboard checks pass
+  - id: W3
+    phase: Capability pages
+    title: Kubernetes posture (KSPM) page, only if the owner wants a tie page
+    items:
+      - id: K0
+        title: Owner decides whether a three-way tie for first is published
+        owner_only: true
+        depends_on: []
+      - id: K1
+        title: Kubernetes competitor cells refreshed with a source and date each
+        risk: T2
+        maker: rnd-coverage
+        checker: qa-test
+        sme: [sme-k8s]
+        auditor: aud-claims
+        depends_on: [K0, P0]
+        estimate_days: 1
+        acceptance:
+          - The 17 rows of threat-engine .claude/planning/kspm/08-capability-matrix.json at a pinned commit are re-read for Wiz, Cortex Cloud, Sysdig, Aqua and Defender for Cloud, each cell with rating, vendor-domain source and read_on
+          - None ratings become unknown; output in the build script's input shape
+      - id: K2
+        title: Product Truth proposal for the Kubernetes Onam rows
+        risk: T2
+        maker: prd-cpo
+        checker: mkt-editor
+        sme: [sme-k8s]
+        auditor: aud-claims
+        depends_on: [K0]
+        estimate_days: 1
+        acceptance:
+          - Each Onam rated row maps to a cleared key with live evidence or a proposed entry; kspm_full_posture (cleared 3 Dec as plan counted done) is re-checked against live proofs, and admission control follows the matrix (partial)
+      - id: K3
+        title: Owner clears the Kubernetes Product Truth proposal
+        owner_only: true
+        depends_on: [K2]
+      - id: K4
+        title: Kubernetes ratings data file, page, hub card and llms lines
+        branch: seo/cap-w3-kspm
+        risk: T2
+        maker: mkt-seo
+        checker: qa-test
+        sme: [sme-k8s]
+        auditor: aud-claims
+        depends_on: [K1, K3]
+        estimate_days: 1
+        acceptance:
+          - Data written by the build script only; the leader line is computed and says tied when tied
+          - Data tests pass for every matrix
+      - id: K5
+        title: Kubernetes page visual and accessibility pass, ready for go-live
+        branch: seo/cap-w3-kspm
+        risk: T2
+        maker: app-frontend
+        checker: qa-ui
+        sme: [sme-k8s]
+        auditor: aud-claims
+        depends_on: [K4]
+        tools: [browser]
+        golive: true
+        estimate_days: 1
+        acceptance:
+          - No layout fault at 1366 and 390 px; contrast and keyboard checks pass; page copy built from data
+  - id: W4
+    phase: Research
+    title: Code security research, then a go or no-go
+    items:
+      - id: X1
+        title: Code security capability matrix researched against a vendor set the SME sets first
+        risk: T2
+        maker: rnd-coverage
+        checker: qa-test
+        sme: [sme-appsec]
+        auditor: aud-claims
+        depends_on: []
+        estimate_days: 3
+        acceptance:
+          - sme-appsec names the vendor set and row list before any rating; rows come from the 41 customer features in gap repo code-security/FEATURE-MATRIX.md without selection for Onam strength
+          - Every competitor cell has rating, vendor-domain source and read_on; Onam rated only from live UAT results; scores computed
+          - The result says plainly whether Onam leads, ties or is behind
+      - id: X2
+        title: Owner decides whether a code security page is planned
+        owner_only: true
+        depends_on: [X1]
