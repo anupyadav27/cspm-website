@@ -4,17 +4,17 @@
     "A1": {
       "public_note": "Management events from CloudTrail are read continuously and checked by out-of-the-box threat rules. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_aws_activity_and_data_events"
     },
     "A2": {
       "public_note": "S3 object and Lambda invoke data events are read where your trail records them. Bulk download, bulk delete and mass-invoke detections proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_aws_activity_and_data_events"
     },
     "A3": {
       "public_note": "VPC flow logs are read where you enable them and checked for internet-exposed admin ports, tunnelling, lateral movement and unusual egress. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_network_flow_logs"
     },
     "A4": {
       "public_note": "Route 53 Resolver query logs are read and checked against Tor and known-bad domains. Live.",
@@ -29,7 +29,7 @@
     "A6": {
       "public_note": "Load balancer, WAF and CloudFront logs are read and checked by web attack rules. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_web_traffic_logs"
     },
     "A7": {
       "public_note": "RDS and Aurora database activity logs are collected continuously and checked for suspicious database activity. Proven live.",
@@ -39,7 +39,7 @@
     "B1": {
       "public_note": "Azure activity log is read live, with detections for role assignments and for storage, Key Vault and network security changes.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_other_cloud_audit_logs"
     },
     "B2": {
       "public_note": "Entra ID sign-in and audit logs are read live, with detections for service principal and role changes.",
@@ -49,22 +49,22 @@
     "B3": {
       "public_note": "Azure VNet and NSG flow logs are read where you enable them, with detections for known-bad addresses, admin ports and large egress. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_network_flow_logs"
     },
     "B4": {
       "public_note": "Google Cloud admin and data access audit logs are read through Cloud Logging, with compute, SQL and firewall detections. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_other_cloud_audit_logs"
     },
     "B5": {
       "public_note": "Google Cloud VPC flow logs are read where you enable them and checked by network threat rules. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_network_flow_logs"
     },
     "B6": {
       "public_note": "OCI audit logs are read directly or through Object Storage, with OCI threat detections. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_other_cloud_audit_logs"
     },
     "B7": {
       "public_note": "Kubernetes audit logs from AKS and GKE are read and checked for exec, privileged pods and similar threats. Proven live.",
@@ -74,7 +74,7 @@
     "B8": {
       "public_note": "Okta, Microsoft 365 and Google Workspace activity feeds SaaS threat detections. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "saas_identity_threats"
     },
     "B9": {
       "public_note": "GitHub audit events raise threat detections, proven live. GitLab audit log detection is built and not yet proven live.",
@@ -89,12 +89,12 @@
     "C2": {
       "public_note": "Security Hub threat findings are imported as threats. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_provider_detection_import"
     },
     "C3": {
       "public_note": "Defender for Cloud alerts are imported with their own names and MITRE techniques. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_provider_detection_import"
     },
     "C4": {
       "public_note": "Security Command Center import is built and tested, and not yet live.",
@@ -104,12 +104,12 @@
     "C5": {
       "public_note": "OCI Cloud Guard problems are imported with their source, provider severity and MITRE mapping. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_provider_detection_import"
     },
     "C6": {
       "public_note": "Imported detections share one schema, carry MITRE mapping and are labelled with the provider that raised them. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cdr_provider_detection_import"
     },
     "D1": {
       "public_note": "Onam's own runtime sensor is being hardened and is not offered as live today.",
@@ -124,7 +124,7 @@
     "D3": {
       "public_note": "Agentless malware scanning of disks with signature and hash matching, run inside your own account. Proven on AWS, Azure and Google Cloud.",
       "public_link": "/platform/cwpp",
-      "pt_key": null
+      "pt_key": "agentless_malware_scan"
     },
     "D4": {
       "public_note": "Detections for risky changes to serverless functions. Proven live on AWS and Google Cloud.",
@@ -154,17 +154,17 @@
     "E4": {
       "public_note": "Per-identity first-seen activity and behaviour risk are flagged. Impossible travel is checked for SaaS sign-ins. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "identity_behaviour_analytics"
     },
     "E5": {
       "public_note": "You write your own detection rules, test them on a draft and import Sigma. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "custom_detection_rules"
     },
     "E6": {
       "public_note": "Sigma rules for AWS, Azure and Google Cloud can be imported and backtested before you switch them on.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "custom_detection_rules"
     },
     "E7": {
       "public_note": "Active detection rules carry a MITRE ATT&CK technique, shown on the alert. Live.",
@@ -184,12 +184,12 @@
     "F2": {
       "public_note": "File hashes from malware scans are matched against open malware hash feeds. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "agentless_malware_scan"
     },
     "F3": {
       "public_note": "Add your own threat lists and allow lists in Settings; matching on real traffic is proven live. You can connect a TAXII feed.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "customer_threat_lists"
     },
     "F4": {
       "public_note": "Live: detections note when activity resembles known adversary groups and campaigns; this is not a dedicated adversary-intelligence service.",
@@ -205,17 +205,17 @@
     "G1": {
       "public_note": "Known automation is recognised per profile and labelled expected; activity outside its profile is still raised. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "trusted_automation"
     },
     "G2": {
       "public_note": "Repeated detections are grouped with occurrence counts, and GuardDuty findings are merged with Onam's own. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "alert_grouping_and_stale_close"
     },
     "G3": {
       "public_note": "Alerts no longer seen are closed automatically, and only after the source was confirmed read. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "alert_grouping_and_stale_close"
     },
     "G4": {
       "public_note": "Suppressions carry a reason, category and expiry, with second-person approval and revoke. Proven live.",
@@ -230,7 +230,7 @@
     "G6": {
       "public_note": "Analyst verdicts feed per-rule false-positive tracking and tuning suggestions. Proven with real verdicts.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "detection_quality_feedback"
     },
     "H1": {
       "public_note": "Alerts are correlated into incidents on a schedule. Live.",
@@ -240,17 +240,17 @@
     "H2": {
       "public_note": "Incidents join cloud activity, posture, malware and SaaS identity, and endpoint alerts when you connect an EDR. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cross_domain_incidents_and_timelines"
     },
     "H3": {
       "public_note": "Incident and alert timelines with storyline links in the threat panels. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "cross_domain_incidents_and_timelines"
     },
     "H4": {
       "public_note": "Attack paths show live threat signals and open incidents on their steps. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threats_on_attack_paths"
     },
     "H5": {
       "public_note": "Threats carry posture, crown-jewel, data sensitivity and exposure context, with related posture findings attached. Live.",
@@ -275,22 +275,22 @@
     "I1": {
       "public_note": "An events screen searches raw cloud events per workspace. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threat_hunting_and_retention"
     },
     "I2": {
       "public_note": "A hunting query language over raw events, with fast answers on common hunts. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threat_hunting_and_retention"
     },
     "I3": {
       "public_note": "Recent events stay hot; older events are archived and stay searchable. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threat_hunting_and_retention"
     },
     "I4": {
       "public_note": "Identity and resource pages show related activity, alerts and blast radius. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threat_hunting_and_retention"
     },
     "I5": {
       "public_note": "Forensic evidence capture (snapshots and artefacts kept for an investigation) is not offered today.",
@@ -300,18 +300,18 @@
     "J1": {
       "public_note": "Onam Agentic SOC gives an AI verdict on new alerts, highest severity first. Live.",
       "public_link": "/agentic-soc",
-      "pt_key": null
+      "pt_key": "agentic_soc_threat_triage"
     },
     "J2": {
       "public_note": "Live: ask Onam Agentic SOC about an alert and get an answer that cites its evidence.",
       "public_link": "/agentic-soc",
-      "pt_key": null,
+      "pt_key": "agentic_soc_threat_triage",
       "replaces_expert_note": true
     },
     "J3": {
       "public_note": "AI incident summaries and next steps are written automatically. Live in Onam Agentic SOC.",
       "public_link": "/agentic-soc",
-      "pt_key": null
+      "pt_key": "ai_incident_summaries"
     },
     "K1": {
       "public_note": "Threats come with remediation steps and suggested commands. Live.",
@@ -341,7 +341,7 @@
     "L1": {
       "public_note": "Detections are pushed to Microsoft Sentinel, proven live; other SIEMs can pull them through the read API.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "siem_export"
     },
     "L2": {
       "public_note": "Connectors for Defender for Endpoint and CrowdStrike Falcon are built; live EDR import is not yet proven across them.",
@@ -351,7 +351,7 @@
     "L3": {
       "public_note": "A public read API with scoped tokens for threats; every call is audited. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "public_threat_api"
     },
     "M1": {
       "public_note": "A coverage view shows which logs are read for each account, and why any are not. Live.",
@@ -387,17 +387,17 @@
     "N4": {
       "public_note": "Permission-based access; identities in threats are masked unless the viewer may see personal data. Live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "threat_access_control_and_masking"
     },
     "O1": {
       "public_note": "Threat detection on Amazon Bedrock, Azure OpenAI and Vertex AI activity. Proven live on all three clouds.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "ai_service_threat_detection"
     },
     "O2": {
       "public_note": "Mass download and delete on sensitive data stores raise data-access anomaly alerts. Proven live.",
       "public_link": "/platform/cdr",
-      "pt_key": null
+      "pt_key": "data_access_anomaly_detection"
     }
   }
 }

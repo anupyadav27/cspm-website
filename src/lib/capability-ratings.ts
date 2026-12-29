@@ -24,8 +24,10 @@ export const NOT_FOUND = "Not found in public sources";
 export const NOT_RESEARCHED = "Competitors not yet researched; not scored";
 export const ONAM_DEFINED = "Onam-defined capability";
 
-export type VendorKey = "onam" | "wiz" | "cortex" | "orca" | "crowdstrike" | "defender";
-export type CompetitorKey = Exclude<VendorKey, "onam">;
+/** Vendor keys come from each matrix's config; "onam" is always the first column. */
+export type VendorKey = string;
+export type CompetitorKey = string;
+export const ONAM_KEY = "onam";
 
 export type VendorInfo = {
   key: VendorKey;
@@ -35,21 +37,49 @@ export type VendorInfo = {
   product: string;
 };
 
-/** Column order on the pages (plan section 3.4). */
-export const VENDORS: VendorInfo[] = [
-  { key: "onam", name: "Onam", product: "Onam Security with Onam Agentic SOC" },
-  { key: "wiz", name: "Wiz", product: "Wiz Defend with the Wiz Runtime Sensor" },
-  { key: "cortex", name: "Cortex Cloud", product: "Cortex Cloud (Palo Alto Networks)" },
-  { key: "orca", name: "Orca Security", product: "Orca Security (CDR and Orca Sensor)" },
-  { key: "crowdstrike", name: "CrowdStrike", product: "CrowdStrike Falcon Cloud Security" },
-  {
-    key: "defender",
-    name: "Microsoft Defender for Cloud",
-    product: "Microsoft Defender for Cloud, with Defender XDR where that is how it delivers the feature",
-  },
+/**
+ * One config per matrix: src/data/capability-ratings/<slug>.config.json. It holds everything that
+ * differs between matrices, so neither the generator nor this library knows a vendor list or a slug.
+ */
+export type MatrixConfig = {
+  /** URL and file slug (the page is /compare/capabilities/<slug>). */
+  slug: string;
+  /** Dataset title. */
+  title: string;
+  /** Column order on the pages; Onam first, then the competitors (plan section 3.4). */
+  vendors: VendorInfo[];
+  /**
+   * Where a verified competitor source may live, per competitor: the vendor's own named hosts.
+   * Each entry is an exact host ("www." is ignored) or a host plus path prefix
+   * ("github.com/orcasecurity/orca-skills"); never a bare domain suffix or wildcard.
+   */
+  source_hosts: Record<CompetitorKey, string[]>;
+  /** Cloud providers' official named hosts, allowed for every competitor (claims audit, 29 Dec 2026). */
+  cloud_provider_hosts: string[];
+  /** Public capability labels that differ from the source matrix wording. */
+  label_overrides: Record<string, string>;
+  /** Rows Onam added to the matrix after the first competitor read. */
+  onam_defined_rows: string[];
+  /** Method lines published with the data, in order; every line of METHOD_CORE must be among them. */
+  method: string[];
+};
+
+/** Method lines every matrix publishes (owner, 28 Dec 2026; plan sections 3.5 and 4.4). */
+export const METHOD_CORE = [
+  "Full = 1 point, partial = 0.5, otherwise 0. Every scored row counts for every vendor.",
+  "Competitors are rated only from each vendor's own public documentation, product and marketplace pages, or the cloud provider's official pages, each with a link and a read date.",
+  `A competitor row with no verified public source scores 0 and is shown as "${NOT_FOUND}". That means we could not find it, not that the product lacks it.`,
+  `A row where no competitor has a verified rating is marked "${NOT_RESEARCHED}" and is left out of every score and area count.`,
+  "A third-party page alone is not accepted as a source; such a cell shows \"Not found in public sources\".",
+  "Onam is rated from the running product on Onam's own cloud environments. A row is full only when the capability works live, not when it is only built.",
 ];
 
-export const COMPETITORS = VENDORS.filter((v) => v.key !== "onam") as (VendorInfo & { key: CompetitorKey })[];
+/** Competitor columns of a config or of published data, in column order. */
+export const competitorsOf = (x: { vendors: VendorInfo[] }) => x.vendors.filter((v) => v.key !== ONAM_KEY);
+
+/** Display name of a vendor in a config or in published data. */
+export const vendorNameIn = (x: { vendors: { key: string; name: string }[] }, k: VendorKey) =>
+  x.vendors.find((v) => v.key === k)!.name;
 
 /* ------------------------------- published data shape ------------------------------- */
 
@@ -194,14 +224,17 @@ export function vendorCell(input: {
 
 /** A row is scored only when at least one competitor has a verified rating on it. */
 export const isResearched = (vendors: Record<CompetitorKey, VendorCell>) =>
-  COMPETITORS.some((c) => vendors[c.key].status === "rated");
+  Object.values(vendors).some((c) => c.status === "rated");
 
 /** Area sums, results and per-vendor totals from the scored rows. */
 export function scoreRows(
   rows: MatrixRow[],
   areaNames: { id: string; name: string }[],
+  vendors: { key: VendorKey }[],
 ): { areas: AreaScore[]; totals: Record<VendorKey, number>; summary: MatrixSummary } {
-  const keys = VENDORS.map((v) => v.key);
+  const keys = vendors.map((v) => v.key);
+  if (keys[0] !== ONAM_KEY) throw new Error(`scoreRows: the first vendor must be "${ONAM_KEY}"`);
+  const competitors = vendors.filter((v) => v.key !== ONAM_KEY);
   const zero = () => Object.fromEntries(keys.map((k) => [k, 0])) as Record<VendorKey, number>;
   const totals = zero();
   const areas: AreaScore[] = [];
@@ -211,14 +244,14 @@ export function scoreRows(
     const points = zero();
     for (const r of scored) {
       points.onam += r.onam.points;
-      for (const c of COMPETITORS) points[c.key] += r.vendors[c.key].points;
+      for (const c of competitors) points[c.key] += r.vendors[c.key].points;
     }
     for (const k of keys) {
       points[k] = round1(points[k]);
       totals[k] += points[k];
     }
-    const best = Math.max(...COMPETITORS.map((c) => points[c.key]));
-    const bestVendors = COMPETITORS.filter((c) => points[c.key] === best).map((c) => c.key);
+    const best = Math.max(...competitors.map((c) => points[c.key]));
+    const bestVendors = competitors.filter((c) => points[c.key] === best).map((c) => c.key);
     const result: AreaResult = points.onam > best ? "lead" : points.onam === best ? "tie" : "behind";
     areas.push({
       id: a.id,
@@ -324,5 +357,3 @@ export function listJoin(items: string[]): string {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
-
-export const vendorName = (k: VendorKey) => VENDORS.find((v) => v.key === k)!.name;

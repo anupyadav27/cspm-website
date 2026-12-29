@@ -8,7 +8,6 @@
  */
 import { Link } from "@tanstack/react-router";
 import {
-  COMPETITORS,
   NOT_FOUND,
   NOT_RESEARCHED,
   ONAM_DEFINED,
@@ -18,8 +17,9 @@ import {
   type VendorCell,
   listJoin,
   pts,
+  competitorsOf,
   shortDate,
-  vendorName,
+  vendorNameIn,
 } from "@/lib/capability-ratings";
 import { cn } from "@/lib/utils";
 
@@ -186,7 +186,7 @@ export function AreaTable({ data }: { data: MatrixData }) {
               <td className="py-3 pr-4 text-right font-semibold tabular-nums text-ink">{pts(a.points.onam)}</td>
               <td className="py-3 pr-4 text-body">
                 <span className="tabular-nums">{pts(a.best_other.points)}</span>{" "}
-                <span className="text-sm text-caption">{listJoin(a.best_other.vendors.map(vendorName))}</span>
+                <span className="text-sm text-caption">{listJoin(a.best_other.vendors.map((k) => vendorNameIn(data, k)))}</span>
               </td>
               <td className={cn("py-3 text-base", a.result === "lead" ? "font-semibold text-ink" : "text-body")}>
                 {RESULT_WORD[a.result]}
@@ -207,7 +207,7 @@ export function AreaTable({ data }: { data: MatrixData }) {
             </p>
             <p className="mt-1 text-sm text-caption">
               Onam <span className="font-semibold tabular-nums text-ink">{pts(a.points.onam)}</span> of {a.rows}; best other{" "}
-              <span className="tabular-nums">{pts(a.best_other.points)}</span> ({listJoin(a.best_other.vendors.map(vendorName))})
+              <span className="tabular-nums">{pts(a.best_other.points)}</span> ({listJoin(a.best_other.vendors.map((k) => vendorNameIn(data, k)))})
             </p>
           </li>
         ))}
@@ -228,6 +228,7 @@ function RowLabels({ row }: { row: MatrixRow }) {
 }
 
 export function RowTable({ data }: { data: MatrixData }) {
+  const COMPETITORS = competitorsOf(data);
   return (
     <>
       {/* Desktop and tablet landscape */}

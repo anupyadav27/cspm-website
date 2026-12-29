@@ -1,0 +1,86 @@
+{
+  "_about": "Capability matrix config (one per matrix). Read by scripts/build-capability-data.ts --matrix <slug> and by scripts/test-capability-data.ts. source_hosts and cloud_provider_hosts are exact named hosts ('www.' ignored) or host plus path prefix; no suffix or wildcard matching. Hosts narrowed 29 Dec 2026 to those the v118 claims audit allowed and the published data uses.",
+  "slug": "threat-detection",
+  "title": "Cloud threat detection and response capability ratings",
+  "vendors": [
+    {
+      "key": "onam",
+      "name": "Onam",
+      "product": "Onam Security with Onam Agentic SOC"
+    },
+    {
+      "key": "wiz",
+      "name": "Wiz",
+      "product": "Wiz Defend with the Wiz Runtime Sensor"
+    },
+    {
+      "key": "cortex",
+      "name": "Cortex Cloud",
+      "product": "Cortex Cloud (Palo Alto Networks)"
+    },
+    {
+      "key": "orca",
+      "name": "Orca Security",
+      "product": "Orca Security (CDR and Orca Sensor)"
+    },
+    {
+      "key": "crowdstrike",
+      "name": "CrowdStrike",
+      "product": "CrowdStrike Falcon Cloud Security"
+    },
+    {
+      "key": "defender",
+      "name": "Microsoft Defender for Cloud",
+      "product": "Microsoft Defender for Cloud, with Defender XDR where that is how it delivers the feature"
+    }
+  ],
+  "source_hosts": {
+    "wiz": [
+      "wiz.io"
+    ],
+    "cortex": [
+      "paloaltonetworks.com",
+      "cortex-docs.paloaltonetworks.com",
+      "cortex.marketplace.pan.dev"
+    ],
+    "orca": [
+      "orca.security",
+      "github.com/orcasecurity/orca-skills"
+    ],
+    "crowdstrike": [
+      "crowdstrike.com",
+      "developer.crowdstrike.com",
+      "marketplace.crowdstrike.com",
+      "library.humio.com"
+    ],
+    "defender": [
+      "learn.microsoft.com"
+    ]
+  },
+  "cloud_provider_hosts": [
+    "aws.amazon.com",
+    "docs.aws.amazon.com",
+    "cloud.google.com",
+    "docs.cloud.google.com",
+    "services.google.com",
+    "learn.microsoft.com",
+    "docs.oracle.com"
+  ],
+  "label_overrides": {
+    "E7": "MITRE ATT&CK mapping on detections"
+  },
+  "onam_defined_rows": [
+    "E8",
+    "H7",
+    "H8"
+  ],
+  "method": [
+    "Full = 1 point, partial = 0.5, otherwise 0. Every scored row counts for every vendor.",
+    "Competitors are rated only from each vendor's own public documentation, product and marketplace pages, or the cloud provider's official pages, each with a link and a read date.",
+    "A competitor row with no verified public source scores 0 and is shown as \"Not found in public sources\". That means we could not find it, not that the product lacks it.",
+    "A row where no competitor has a verified rating is marked \"Competitors not yet researched; not scored\" and is left out of every score and area count.",
+    "The Onam column covers both Onam products, Onam Security and Onam Agentic SOC. A competitor capability that needs a separately licensed product of that vendor is rated partial, unless that product is the vendor's own AI or SOC offering (for example CrowdStrike Charlotte AI, rated full).",
+    "A third-party page alone is not accepted as a source; such a cell shows \"Not found in public sources\".",
+    "Onam is rated from the running product on Onam's own cloud environments. A row is full only when the capability works live, not when it is only built."
+  ]
+}

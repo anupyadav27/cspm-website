@@ -5,7 +5,6 @@
  * scripts/build-capability-data.ts updates all of them together. No number is typed by hand.
  */
 import {
-  COMPETITORS,
   type AreaScore,
   type CompetitorKey,
   type MatrixData,
@@ -14,8 +13,9 @@ import {
   type VendorScore,
   listJoin,
   longDate,
+  competitorsOf,
   pts,
-  vendorName,
+  vendorNameIn,
 } from "./capability-ratings";
 
 export const DATA_PATH = "/data/capability-ratings/threat-detection";
@@ -148,28 +148,28 @@ export function leaderSummary(d: MatrixData): string[] {
 export function fullOn(d: MatrixData, rowId: string): CompetitorKey[] {
   const r = d.rows.find((x) => x.id === rowId);
   if (!r) return [];
-  return COMPETITORS.filter((c) => r.vendors[c.key].status === "rated" && r.vendors[c.key].rating === "full").map(
+  return competitorsOf(d).filter((c) => r.vendors[c.key].status === "rated" && r.vendors[c.key].rating === "full").map(
     (c) => c.key,
   );
 }
 
-const names = (ks: VendorKey[]) => listJoin(ks.map(vendorName));
+const names = (d: MatrixData, ks: VendorKey[]) => listJoin(ks.map((k) => vendorNameIn(d, k)));
 
 /** Competitors scoring higher than Onam on one row. */
-export function aheadOn(r: MatrixRow): CompetitorKey[] {
-  return COMPETITORS.filter((c) => r.vendors[c.key].points > r.onam.points).map((c) => c.key);
+export function aheadOn(d: MatrixData, r: MatrixRow): CompetitorKey[] {
+  return competitorsOf(d).filter((c) => r.vendors[c.key].points > r.onam.points).map((c) => c.key);
 }
 
 /** Area-level framing for areas where others lead. Only vendor names are filled from data. */
 export function areaFraming(d: MatrixData, a: AreaScore): string | null {
   if (a.id === "K") {
     const contain = fullOn(d, "K3");
-    const who = contain.length ? `${names(contain)} can contain a threat inside your cloud (isolate a host, revoke a session, disable a key)` : "Some vendors can contain a threat inside your cloud";
+    const who = contain.length ? `${names(d, contain)} can contain a threat inside your cloud (isolate a host, revoke a session, disable a key)` : "Some vendors can contain a threat inside your cloud";
     return `${who}. ${RESPONSE_SENTENCE}`;
   }
   if (a.id === "D") {
     const sensor = fullOn(d, "D1");
-    return `${sensor.length ? `${names(sensor)} document runtime sensors on hosts and containers.` : ""} Onam's own runtime sensor is new; the rows below say what is proven today.`.trim();
+    return `${sensor.length ? `${names(d, sensor)} document runtime sensors on hosts and containers.` : ""} Onam's own runtime sensor is new; the rows below say what is proven today.`.trim();
   }
   return null;
 }
@@ -179,20 +179,20 @@ export type LeadItem = { id: string; area: string; capability: string; ahead: st
 export function rowsWhereOthersAhead(d: MatrixData, areaId?: string): LeadItem[] {
   return d.rows
     .filter((r) => r.scored && (areaId ? r.area === areaId : true))
-    .map((r) => ({ r, ahead: aheadOn(r) }))
+    .map((r) => ({ r, ahead: aheadOn(d, r) }))
     .filter((x) => x.ahead.length > 0)
     .map(({ r, ahead }) => ({
       id: r.id,
       area: r.area,
       capability: r.capability,
-      ahead: ahead.length === COMPETITORS.length ? "All five competitors" : names(ahead),
+      ahead: ahead.length === competitorsOf(d).length ? `All ${word(ahead.length)} competitors` : names(d, ahead),
       onam: r.onam.shown,
       onamNote: r.onam.public_note,
     }));
 }
 
-export function bestLine(a: AreaScore): string {
-  return `${names(a.best_other.vendors)} ${a.best_other.vendors.length > 1 ? "each score" : "scores"} ${pts(a.best_other.points)} of ${a.rows}; Onam scores ${pts(a.points.onam)}.`;
+export function bestLine(d: MatrixData, a: AreaScore): string {
+  return `${names(d, a.best_other.vendors)} ${a.best_other.vendors.length > 1 ? "each score" : "scores"} ${pts(a.best_other.points)} of ${a.rows}; Onam scores ${pts(a.points.onam)}.`;
 }
 
 /* ---------------------------------------- FAQ ---------------------------------------- */
@@ -224,7 +224,7 @@ export function importsAnswer(d: MatrixData): string {
     if (!r) return "";
     const who: string[] = [];
     if (r.onam.rating === "full") who.push("Onam");
-    const comp = fullOn(d, id).map(vendorName);
+    const comp = fullOn(d, id).map((k) => vendorNameIn(d, k));
     who.push(...comp);
     const partial = r.onam.rating === "partial" ? " Onam rates partial." : "";
     return who.length
@@ -300,7 +300,7 @@ export function llmsBlock(d: MatrixData, site: string): string {
 export function llmsFullSection(d: MatrixData, site: string): string {
   const areaLines = scoredAreas(d).map((a) => {
     const result = a.result === "lead" ? "Onam leads" : a.result === "tie" ? "tied" : "others lead";
-    return `- ${a.name}: Onam ${pts(a.points.onam)} of ${a.rows}; best other ${pts(a.best_other.points)} (${names(a.best_other.vendors)}); ${result}.`;
+    return `- ${a.name}: Onam ${pts(a.points.onam)} of ${a.rows}; best other ${pts(a.best_other.points)} (${names(d, a.best_other.vendors)}); ${result}.`;
   });
   const o = onamScore(d);
   const others = listJoin(competitorsRanked(d).map((v) => `${v.name} ${v.percent}%`));

@@ -169,7 +169,7 @@ function Page() {
             return (
               <section key={a.id} aria-labelledby={`lead-${a.id}`} className="border-l-2 border-medium pl-5">
                 <h3 id={`lead-${a.id}`} className="text-xl font-semibold text-ink">{a.name}</h3>
-                <p className="mt-1 text-sm text-caption">{bestLine(a)}</p>
+                <p className="mt-1 text-sm text-caption">{bestLine(data, a)}</p>
                 {framing && <p className="mt-3 max-w-[68ch] text-base text-body">{framing}</p>}
                 {rows.length > 0 && (
                   <ul className="mt-4 max-w-[68ch] space-y-3">
