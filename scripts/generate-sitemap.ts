@@ -13,6 +13,9 @@ import { allDocSlugs, DOC_SECTIONS, getDocArticle } from "../src/data/docs";
 import { BLOG_POSTS } from "../src/data/blog-posts";
 import { LEARN_ARTICLES } from "../src/data/learn-articles";
 import { COMPETITORS } from "../src/data/compare";
+import capabilityData from "../src/data/capability-ratings/threat-detection.json";
+import type { MatrixData } from "../src/lib/capability-ratings";
+import { llmsBlock, llmsFullSection } from "../src/lib/capability-copy";
 import { AUTHORS } from "../src/data/authors";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, readdirSync as readDir } from "node:fs";
@@ -259,6 +262,14 @@ const entries: Entry[] = [
   })),
 ];
 
+// The capability pages render their ratings from a JSON data file the route-date logic above
+// does not see: a re-run of scripts/build-capability-data.ts re-dates them too.
+for (const e of entries) {
+  if (e.loc === "/compare/capabilities" || e.loc.startsWith("/compare/capabilities/")) {
+    e.lastmod = newest(e.lastmod, blameDate("src/data/capability-ratings/threat-detection.json"));
+  }
+}
+
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -366,6 +377,14 @@ the right choice. Onam has no public reference customers.
 ${COMPETITORS.map((c) => `- [Onam vs ${c.shortName}](${SITE_URL}/compare/${c.slug}): ${c.domain ? `${c.domain} — ` : ""}${c.shortName} in its own published words, questions answered for Onam, and the honest gap.`).join("\n")}
 - All comparisons: ${SITE_URL}/compare
 
+## Capability ratings
+
+Dated, sourced ratings of Onam and named competitors, capability by capability. Every competitor
+rating links its public source and read date; a capability not found in public sources scores zero
+and is never described as unsupported.
+
+${llmsBlock(capabilityData as unknown as MatrixData, SITE_URL)}
+
 ## Onam Security engines
 
 ${Object.entries(platformPages)
@@ -452,6 +471,10 @@ const blogFull = BLOG_POSTS.filter((p) => p.body)
   .join("\n\n---\n\n");
 
 const llmsFull = `${llms}
+# Capability ratings (full text)
+
+${llmsFullSection(capabilityData as unknown as MatrixData, SITE_URL)}
+
 # Documentation (full text)
 
 ${docsFull}

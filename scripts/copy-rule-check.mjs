@@ -44,6 +44,10 @@ const ROUTE_ALLOW = [
   { route: /^\/trust$/, text: /sub-?processor/i },
   // Privacy notice and terms are legal text ("We collect three categories of data").
   { route: /^\/company\/(privacy|terms)$/, text: /./ },
+  // Capability comparison pages: owner exception 28 Dec: dated scores on comparison pages only
+  // (approved with the plan on 29 Dec 2026). Row and area counts are part of each dated score
+  // there ("rated across N capabilities"). The llms files and every other route stay covered.
+  { route: /^\/compare\/capabilities(\/|$)/, text: /./ },
 ];
 
 const decode = (s) =>

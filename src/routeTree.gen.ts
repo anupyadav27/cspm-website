@@ -95,6 +95,8 @@ import { Route as SolutionsKubernetesRouteImport } from './routes/solutions/kube
 import { Route as SolutionsOciRouteImport } from './routes/solutions/oci'
 import { Route as StartFreeThanksRouteImport } from './routes/start-free.thanks'
 import { Route as CompanyTeamSlugRouteImport } from './routes/company/team.$slug'
+import { Route as CompareCapabilitiesIndexRouteImport } from './routes/compare/capabilities/index'
+import { Route as CompareCapabilitiesThreatDetectionRouteImport } from './routes/compare/capabilities/threat-detection'
 import { Route as PlatformAiOperationsIndexRouteImport } from './routes/platform/ai-operations.index'
 import { Route as PlatformAiOperationsArchitectureRouteImport } from './routes/platform/ai-operations.architecture'
 import { Route as PlatformAiSpmIndexRouteImport } from './routes/platform/ai-spm/index'
@@ -543,6 +545,18 @@ const CompanyTeamSlugRoute = CompanyTeamSlugRouteImport.update({
   path: '/company/team/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareCapabilitiesIndexRoute =
+  CompareCapabilitiesIndexRouteImport.update({
+    id: '/compare/capabilities/',
+    path: '/compare/capabilities/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CompareCapabilitiesThreatDetectionRoute =
+  CompareCapabilitiesThreatDetectionRouteImport.update({
+    id: '/compare/capabilities/threat-detection',
+    path: '/compare/capabilities/threat-detection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlatformAiOperationsIndexRoute =
   PlatformAiOperationsIndexRouteImport.update({
     id: '/platform/ai-operations/',
@@ -697,6 +711,7 @@ export interface FileRoutesByFullPath {
   '/resources/': typeof ResourcesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/company/team/$slug': typeof CompanyTeamSlugRoute
+  '/compare/capabilities/threat-detection': typeof CompareCapabilitiesThreatDetectionRoute
   '/platform/ai-operations/architecture': typeof PlatformAiOperationsArchitectureRoute
   '/platform/ai-spm/agents': typeof PlatformAiSpmAgentsRoute
   '/platform/ai-spm/ai-in-saas': typeof PlatformAiSpmAiInSaasRoute
@@ -706,6 +721,7 @@ export interface FileRoutesByFullPath {
   '/platform/code-security/sast': typeof PlatformCodeSecuritySastRoute
   '/platform/code-security/sca-sbom': typeof PlatformCodeSecurityScaSbomRoute
   '/resources/blog/$slug': typeof ResourcesBlogSlugRoute
+  '/compare/capabilities/': typeof CompareCapabilitiesIndexRoute
   '/platform/ai-operations/': typeof PlatformAiOperationsIndexRoute
   '/platform/ai-spm/': typeof PlatformAiSpmIndexRoute
   '/platform/code-security/': typeof PlatformCodeSecurityIndexRoute
@@ -796,6 +812,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
   '/company/team/$slug': typeof CompanyTeamSlugRoute
+  '/compare/capabilities/threat-detection': typeof CompareCapabilitiesThreatDetectionRoute
   '/platform/ai-operations/architecture': typeof PlatformAiOperationsArchitectureRoute
   '/platform/ai-spm/agents': typeof PlatformAiSpmAgentsRoute
   '/platform/ai-spm/ai-in-saas': typeof PlatformAiSpmAiInSaasRoute
@@ -805,6 +822,7 @@ export interface FileRoutesByTo {
   '/platform/code-security/sast': typeof PlatformCodeSecuritySastRoute
   '/platform/code-security/sca-sbom': typeof PlatformCodeSecurityScaSbomRoute
   '/resources/blog/$slug': typeof ResourcesBlogSlugRoute
+  '/compare/capabilities': typeof CompareCapabilitiesIndexRoute
   '/platform/ai-operations': typeof PlatformAiOperationsIndexRoute
   '/platform/ai-spm': typeof PlatformAiSpmIndexRoute
   '/platform/code-security': typeof PlatformCodeSecurityIndexRoute
@@ -897,6 +915,7 @@ export interface FileRoutesById {
   '/resources/': typeof ResourcesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/company/team/$slug': typeof CompanyTeamSlugRoute
+  '/compare/capabilities/threat-detection': typeof CompareCapabilitiesThreatDetectionRoute
   '/platform/ai-operations/architecture': typeof PlatformAiOperationsArchitectureRoute
   '/platform/ai-spm/agents': typeof PlatformAiSpmAgentsRoute
   '/platform/ai-spm/ai-in-saas': typeof PlatformAiSpmAiInSaasRoute
@@ -906,6 +925,7 @@ export interface FileRoutesById {
   '/platform/code-security/sast': typeof PlatformCodeSecuritySastRoute
   '/platform/code-security/sca-sbom': typeof PlatformCodeSecurityScaSbomRoute
   '/resources/blog/$slug': typeof ResourcesBlogSlugRoute
+  '/compare/capabilities/': typeof CompareCapabilitiesIndexRoute
   '/platform/ai-operations/': typeof PlatformAiOperationsIndexRoute
   '/platform/ai-spm/': typeof PlatformAiSpmIndexRoute
   '/platform/code-security/': typeof PlatformCodeSecurityIndexRoute
@@ -999,6 +1019,7 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/solutions/'
     | '/company/team/$slug'
+    | '/compare/capabilities/threat-detection'
     | '/platform/ai-operations/architecture'
     | '/platform/ai-spm/agents'
     | '/platform/ai-spm/ai-in-saas'
@@ -1008,6 +1029,7 @@ export interface FileRouteTypes {
     | '/platform/code-security/sast'
     | '/platform/code-security/sca-sbom'
     | '/resources/blog/$slug'
+    | '/compare/capabilities/'
     | '/platform/ai-operations/'
     | '/platform/ai-spm/'
     | '/platform/code-security/'
@@ -1098,6 +1120,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/company/team/$slug'
+    | '/compare/capabilities/threat-detection'
     | '/platform/ai-operations/architecture'
     | '/platform/ai-spm/agents'
     | '/platform/ai-spm/ai-in-saas'
@@ -1107,6 +1130,7 @@ export interface FileRouteTypes {
     | '/platform/code-security/sast'
     | '/platform/code-security/sca-sbom'
     | '/resources/blog/$slug'
+    | '/compare/capabilities'
     | '/platform/ai-operations'
     | '/platform/ai-spm'
     | '/platform/code-security'
@@ -1198,6 +1222,7 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/solutions/'
     | '/company/team/$slug'
+    | '/compare/capabilities/threat-detection'
     | '/platform/ai-operations/architecture'
     | '/platform/ai-spm/agents'
     | '/platform/ai-spm/ai-in-saas'
@@ -1207,6 +1232,7 @@ export interface FileRouteTypes {
     | '/platform/code-security/sast'
     | '/platform/code-security/sca-sbom'
     | '/resources/blog/$slug'
+    | '/compare/capabilities/'
     | '/platform/ai-operations/'
     | '/platform/ai-spm/'
     | '/platform/code-security/'
@@ -1296,6 +1322,7 @@ export interface RootRouteChildren {
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
   CompanyTeamSlugRoute: typeof CompanyTeamSlugRoute
+  CompareCapabilitiesThreatDetectionRoute: typeof CompareCapabilitiesThreatDetectionRoute
   PlatformAiOperationsArchitectureRoute: typeof PlatformAiOperationsArchitectureRoute
   PlatformAiSpmAgentsRoute: typeof PlatformAiSpmAgentsRoute
   PlatformAiSpmAiInSaasRoute: typeof PlatformAiSpmAiInSaasRoute
@@ -1304,6 +1331,7 @@ export interface RootRouteChildren {
   PlatformCodeSecurityDastRoute: typeof PlatformCodeSecurityDastRoute
   PlatformCodeSecuritySastRoute: typeof PlatformCodeSecuritySastRoute
   PlatformCodeSecurityScaSbomRoute: typeof PlatformCodeSecurityScaSbomRoute
+  CompareCapabilitiesIndexRoute: typeof CompareCapabilitiesIndexRoute
   PlatformAiOperationsIndexRoute: typeof PlatformAiOperationsIndexRoute
   PlatformAiSpmIndexRoute: typeof PlatformAiSpmIndexRoute
   PlatformCodeSecurityIndexRoute: typeof PlatformCodeSecurityIndexRoute
@@ -1913,6 +1941,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyTeamSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare/capabilities/': {
+      id: '/compare/capabilities/'
+      path: '/compare/capabilities'
+      fullPath: '/compare/capabilities/'
+      preLoaderRoute: typeof CompareCapabilitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/capabilities/threat-detection': {
+      id: '/compare/capabilities/threat-detection'
+      path: '/compare/capabilities/threat-detection'
+      fullPath: '/compare/capabilities/threat-detection'
+      preLoaderRoute: typeof CompareCapabilitiesThreatDetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform/ai-operations/': {
       id: '/platform/ai-operations/'
       path: '/platform/ai-operations'
@@ -2121,6 +2163,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesIndexRoute: ResourcesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
   CompanyTeamSlugRoute: CompanyTeamSlugRoute,
+  CompareCapabilitiesThreatDetectionRoute:
+    CompareCapabilitiesThreatDetectionRoute,
   PlatformAiOperationsArchitectureRoute: PlatformAiOperationsArchitectureRoute,
   PlatformAiSpmAgentsRoute: PlatformAiSpmAgentsRoute,
   PlatformAiSpmAiInSaasRoute: PlatformAiSpmAiInSaasRoute,
@@ -2129,6 +2173,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformCodeSecurityDastRoute: PlatformCodeSecurityDastRoute,
   PlatformCodeSecuritySastRoute: PlatformCodeSecuritySastRoute,
   PlatformCodeSecurityScaSbomRoute: PlatformCodeSecurityScaSbomRoute,
+  CompareCapabilitiesIndexRoute: CompareCapabilitiesIndexRoute,
   PlatformAiOperationsIndexRoute: PlatformAiOperationsIndexRoute,
   PlatformAiSpmIndexRoute: PlatformAiSpmIndexRoute,
   PlatformCodeSecurityIndexRoute: PlatformCodeSecurityIndexRoute,

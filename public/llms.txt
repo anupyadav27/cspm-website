@@ -68,6 +68,17 @@ the right choice. Onam has no public reference customers.
 - [Onam vs CIEM tools](https://www.onamsecurity.com/compare/onam-vs-ciem-tools): Identity and entitlements (CIEM) — CIEM tools in its own published words, questions answered for Onam, and the honest gap.
 - All comparisons: https://www.onamsecurity.com/compare
 
+## Capability ratings
+
+Dated, sourced ratings of Onam and named competitors, capability by capability. Every competitor
+rating links its public source and read date; a capability not found in public sources scores zero
+and is never described as unsupported.
+
+- [Cloud threat detection capability ratings](https://www.onamsecurity.com/compare/capabilities/threat-detection): Onam, Wiz, Cortex Cloud, Orca Security, CrowdStrike and Microsoft Defender for Cloud rated capability by capability, every competitor rating with its public source and read date. Onam 84%; Cortex Cloud 78%, Wiz 76%, Microsoft Defender for Cloud 69%, CrowdStrike 67% and Orca Security 58%. Onam is top or tied in 10 of 15 areas and leads outright in 5; others lead in five areas: other clouds, Kubernetes and SaaS sources; workload runtime; response; integrations; and operations and scale. Scores calculated 29 December 2026.
+- [Capability ratings hub and method](https://www.onamsecurity.com/compare/capabilities)
+- Data (JSON, CC BY 4.0): https://www.onamsecurity.com/data/capability-ratings/threat-detection.json
+- Data (CSV, CC BY 4.0): https://www.onamsecurity.com/data/capability-ratings/threat-detection.csv
+
 ## Onam Security engines
 
 - [Code Security](https://www.onamsecurity.com/platform/code-security): Onam Code Security runs static analysis, dependency and SBOM analysis, IaC checks, secret detection and dynamic testing against your repositories and web apps. Findings it can…
