@@ -1665,7 +1665,7 @@ Every SQL statement, parameter and default above comes from Snowflake's document
     readTime: "9 min",
     body: `
 :::answer
-Most major cloud security platforms now cover AWS, Azure, Google Cloud and Oracle Cloud (OCI) in one console. On their own pages, Wiz, Orca, Cortex Cloud, CrowdStrike, FortiCNAPP, Tenable, Sysdig, Check Point, Aqua, Trend Vision One and Prowler all name OCI. **Onam Security**, our own product, covers all four too, plus Alibaba Cloud and IBM Cloud. Microsoft Defender for Cloud, Google Security Command Center and AWS Security Hub cover the big three but do not name OCI. Cortex Cloud also names Alibaba Cloud and IBM Cloud.
+Most major cloud security platforms now cover AWS, Azure, Google Cloud and Oracle Cloud (OCI) in one console. On their own pages, Wiz, Orca, Cortex Cloud, CrowdStrike, FortiCNAPP, Tenable, Sysdig, Check Point, Aqua, Trend Vision One and Prowler all name OCI. **Onam Security**, our own product, runs posture checks on all four, plus Alibaba Cloud and IBM Cloud; depth and other features vary by cloud. Microsoft Defender for Cloud, Google Security Command Center and AWS Security Hub cover the big three but do not name OCI. Among the others, several also name Alibaba Cloud, and Cortex Cloud names IBM Cloud, with limits.
 :::
 
 *Updated 30 December 2026: Onam added to the short answer, labelled as ours. We read each vendor's own product pages and documentation on 28 November 2026. Onam sells a multi-cloud security platform and is in the table; its row is labelled. "Not named" means we did not find the cloud on the vendor's pages, not proof it is unsupported.*
@@ -2436,7 +2436,7 @@ Last updated 27 November 2026 (Onam's free plan; the Security Hub multicloud lin
 
 ## The short answer
 
-Prisma Cloud alternatives worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option for estates that also run Oracle Cloud, Alibaba Cloud or IBM Cloud. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
+Prisma Cloud alternatives worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
 
 ## Prisma Cloud alternatives at a glance
 
@@ -2631,7 +2631,7 @@ Last updated 30 December 2026 (Onam added to the short answer; no vendor page re
 
 ## The short answer
 
-Orca Security alternatives worth comparing in 2026 include **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. **Onam Security**, our own product, is a newer option for estates that also run Oracle Cloud, Alibaba Cloud or IBM Cloud. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
+Orca Security alternatives worth comparing in 2026 include **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
 
 ## Orca Security alternatives at a glance
 
@@ -3893,7 +3893,7 @@ For the background on CIEM itself, see [CIEM vs IAM security](/resources/blog/ci
 
 ## The short answer
 
-Wiz.io alternatives worth comparing in 2026 include **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option for estates that also run Oracle Cloud, Alibaba Cloud or IBM Cloud. Orca, like Wiz, is agentless first with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026). Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026). Choose by your clouds, your current security vendor and whether you need runtime blocking.
+Wiz.io alternatives worth comparing in 2026 include **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Orca, like Wiz, is agentless first with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026). Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026). Choose by your clouds, your current security vendor and whether you need runtime blocking.
 
 ## Wiz.io alternatives and competitors at a glance
 
