@@ -1,0 +1,204 @@
+{
+  "file": "vendor-quotes",
+  "purpose": "Each competitor in its own published words, for /compare/onam-vs-cortex-cloud and /compare/wiz-alternatives. Pages read quotes from this file; never retype them.",
+  "read_on": "2026-12-30",
+  "read_by": "Coverage Researcher seat (rnd-coverage), flow competitor-pages, item R1",
+  "source_policy": "Only pages on the vendor's own domains (and, for Wiz ownership, wiz.io or a Google-owned domain). No press, analyst or review-site sources. Quotes are copied exactly as published, without quotation marks; whitespace from line breaks in the page markup is collapsed to single spaces.",
+  "rules": [
+    "Show a quote only with its url and read_on date.",
+    "Never paraphrase into a quote and never shorten a quote without marking it.",
+    "Re-date an entry only after re-reading the page; if the text has changed, replace the quote."
+  ],
+  "vendors": [
+    {
+      "key": "wiz",
+      "name": "Wiz",
+      "product": "Wiz (Wiz Defend with the Wiz Sensor for threat detection)",
+      "quotes": [
+        {
+          "text": "Wiz connects in minutes via API and achieves full coverage across cloud and AI resources across PaaS, virtual machines, containers, serverless functions, agents, models, repositories, and pipelines without disrupting your business operations or requiring ongoing maintenance.",
+          "url": "https://www.wiz.io/platform",
+          "source": "wiz.io/platform",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Runtime protection from the Wiz Sensor stops threats and provides deep, real-time threat detection with context for better prioritization.",
+          "url": "https://www.wiz.io/platform",
+          "source": "wiz.io/platform",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Wiz Defend unifies runtime signals from the Wiz Sensor, cloud and SaaS telemetry, and Security Graph context to help your team detect and understand threats faster.",
+          "url": "https://www.wiz.io/platform/wiz-defend",
+          "source": "wiz.io/platform/wiz-defend",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Real-time threat monitoring, file integrity inspection, and runtime blocking across VMs, containers, and serverless workloads using the lightweight eBPF Wiz Sensor.",
+          "url": "https://www.wiz.io/platform/wiz-defend",
+          "source": "wiz.io/platform/wiz-defend",
+          "read_on": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "key": "cortex",
+      "name": "Cortex Cloud",
+      "product": "Cortex Cloud (Palo Alto Networks)",
+      "quotes": [
+        {
+          "text": "Cortex Cloud goes beyond traditional CNAPP solutions by unifying application security, cloud posture management and runtime defense in one platform.",
+          "url": "https://www.paloaltonetworks.com/cortex/cloud",
+          "source": "paloaltonetworks.com/cortex/cloud",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Cortex Cloud combines AI-powered runtime protection, advanced threat detection and agentic response to stop attacks as they happen.",
+          "url": "https://www.paloaltonetworks.com/cortex/cloud",
+          "source": "paloaltonetworks.com/cortex/cloud",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Cortex Cloud combines agentless scanning for cloud asset discovery, posture management and risk assessment with lightweight runtime agents for continuous threat monitoring and active protection.",
+          "url": "https://www.paloaltonetworks.com/cortex/cloud",
+          "source": "paloaltonetworks.com/cortex/cloud",
+          "read_on": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "key": "orca",
+      "name": "Orca Security",
+      "product": "Orca Security (CDR and Orca Sensor)",
+      "quotes": [
+        {
+          "text": "Orca provides 24×7 monitoring of cloud provider logs and threat intelligence feeds.",
+          "url": "https://orca.security/platform/cloud-detection-and-response-cdr/",
+          "source": "orca.security/platform/cloud-detection-and-response-cdr",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "With Orca’s CDR capabilities, organizations can detect, investigate, and respond to cloud attacks in progress.",
+          "url": "https://orca.security/platform/cloud-detection-and-response-cdr/",
+          "source": "orca.security/platform/cloud-detection-and-response-cdr",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Agentless scanning across every workload.",
+          "url": "https://orca.security/platform/",
+          "source": "orca.security/platform",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Leverage eBPF-based, non-intrusive technology that delivers runtime visibility and protection with minimal performance impact and low-latency.",
+          "url": "https://orca.security/platform/runtime-sensor/",
+          "source": "orca.security/platform/runtime-sensor",
+          "read_on": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "key": "crowdstrike",
+      "name": "CrowdStrike",
+      "product": "CrowdStrike Falcon Cloud Security",
+      "quotes": [
+        {
+          "text": "Falcon Cloud Security unifies proactive security with real-time CDR to stop breaches.",
+          "url": "https://www.crowdstrike.com/en-us/platform/cloud-security/",
+          "source": "crowdstrike.com/en-us/platform/cloud-security",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Agentless posture management continuously surfaces risk across multicloud environments.",
+          "url": "https://www.crowdstrike.com/en-us/platform/cloud-security/",
+          "source": "crowdstrike.com/en-us/platform/cloud-security",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Correlated detections connect control plane and workload telemetry to reveal attacks, enriched with native cross-domain context.",
+          "url": "https://www.crowdstrike.com/en-us/platform/cloud-security/",
+          "source": "crowdstrike.com/en-us/platform/cloud-security",
+          "read_on": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "key": "defender",
+      "name": "Microsoft Defender for Cloud",
+      "product": "Microsoft Defender for Cloud",
+      "quotes": [
+        {
+          "text": "Get multicloud protection across your infrastructure, apps, and sensitive business data with intelligent, cloud-native cyberthreat detection and response integrated into the Microsoft Defender portal.",
+          "url": "https://www.microsoft.com/en-us/security/business/cloud-security/microsoft-defender-cloud",
+          "source": "microsoft.com, Microsoft Defender for Cloud product page",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Cloud Workload Protection Platform (CWPP) defends workloads such as virtual machines (VMs), containers, storage, databases, and serverless functions from threats.",
+          "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
+          "source": "learn.microsoft.com, Defender for Cloud overview",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Detects unusual and potentially harmful activity by automatically monitoring the resource management operations.",
+          "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
+          "source": "learn.microsoft.com, Defender for Cloud overview",
+          "context": "Listed against the Defender for Resource Manager plan in the overview's plan table.",
+          "read_on": "2026-12-30"
+        }
+      ]
+    }
+  ],
+  "naming": {
+    "palo_alto": {
+      "summary": "Palo Alto Networks describes Cortex Cloud as the next version of Prisma Cloud, and documents an upgrade path from Prisma Cloud tenants to Cortex Cloud tenants, with both running in parallel during the upgrade period. The Prisma Cloud product page is still published and carries a 'Meet Cortex Cloud' banner. Page copy should name the product Cortex Cloud and mention Prisma Cloud only as its earlier name.",
+      "statements": [
+        {
+          "text": "Cortex Cloud is the next version of Prisma Cloud merged with best-in-class Cortex CDR to deliver real-time cloud security.",
+          "url": "https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud/",
+          "source": "paloaltonetworks.com/blog, Introducing Cortex Cloud (February 2025)",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Use this guide to move from Prisma Cloud to Cortex Cloud at your own pace.",
+          "url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud",
+          "source": "cortex-docs.paloaltonetworks.com, Upgrade from Prisma Cloud to Cortex Cloud",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "The Upgrade Helper provides a gradual and flexible upgrade experience, while Prisma Cloud and Cortex Cloud run in parallel during the transition period.",
+          "url": "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud/about-the-upgrade-helper",
+          "source": "cortex-docs.paloaltonetworks.com, About the Upgrade Helper",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Prisma Cloud is a comprehensive Cloud Native Application Protection Platform (CNAPP) that secures applications from code to cloud.",
+          "url": "https://www.paloaltonetworks.com/prisma/cloud",
+          "source": "paloaltonetworks.com/prisma/cloud (page still published; FAQ answer)",
+          "read_on": "2026-12-30"
+        }
+      ]
+    }
+  },
+  "ownership": {
+    "wiz": {
+      "found": true,
+      "summary": "Wiz's own About page says Wiz is now part of Google Cloud. Google's own blog published the agreement to acquire Wiz on 18 March 2025. Neither page read states a completion date, so page copy should say only 'now part of Google Cloud (per wiz.io)' and give no date or price for the deal.",
+      "statements": [
+        {
+          "text": "Now part of Google Cloud",
+          "url": "https://www.wiz.io/about",
+          "source": "wiz.io/about",
+          "read_on": "2026-12-30"
+        },
+        {
+          "text": "Google LLC today announced it has signed a definitive agreement to acquire Wiz, Inc., a leading cloud security platform headquartered in New York, for $32 billion, subject to closing adjustments, in an all-cash transaction. Once closed, Wiz will join Google Cloud.",
+          "url": "https://blog.google/company-news/inside-google/company-announcements/google-agreement-acquire-wiz/",
+          "source": "blog.google, Google announces agreement to acquire Wiz (18 March 2025)",
+          "context": "Announcement of the agreement, not of completion. Background only.",
+          "read_on": "2026-12-30"
+        }
+      ]
+    }
+  }
+}
