@@ -131,7 +131,14 @@ export function ScoreBlock({ score: s }: { score: HeadToHead }) {
   );
 }
 
-export function OtherLeads({ score: s }: { score: HeadToHead }) {
+export function OtherLeads({
+  score: s,
+  summary,
+}: {
+  score: HeadToHead;
+  /** Sentence shown before the standard lead, built from the same data. */
+  summary?: string;
+}) {
   return (
     <Band
       type={4}
@@ -140,6 +147,7 @@ export function OtherLeads({ score: s }: { score: HeadToHead }) {
       title={<>Where {s.vendor} leads</>}
       lead={
         <>
+          {summary && <>{summary} </>}
           Every threat detection capability on which {s.vendor} is rated higher than Onam, with the
           public page we read and what Onam does today.
         </>

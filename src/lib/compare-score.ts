@@ -7,10 +7,12 @@ import {
   type CompetitorKey,
   type MatrixData,
   type Rating,
+  type VendorKey,
+  listJoin,
   longDate,
   shortDate,
 } from "./capability-ratings";
-import { listAreas, onamScore, scoredAreas, vendorScore } from "./capability-copy";
+import { DISCLOSURE, listAreas, onamScore, scoredAreas, vendorScore } from "./capability-copy";
 
 export type HeadToHead = {
   vendor: string;
@@ -108,3 +110,95 @@ export const threatDetectionFaq = (h: HeadToHead) => ({
   q: `How do Onam and ${h.vendor} compare on cloud threat detection?`,
   a: `On our published ratings, Onam scores ${h.onam.percent}% and ${h.vendor} ${h.other.percent}%. ${areasInWords(h)} Onam Security publishes these ratings and is one of the vendors rated. Scores calculated on ${h.scoredOn}.`,
 });
+
+/* ------------------------------- alternatives page ------------------------------- */
+
+export type AlternativeScore = {
+  key: VendorKey;
+  name: string;
+  product: string;
+  percent: number;
+  points: number;
+  /** When the ratings were made ("rated ..." for Onam, "read ..." for the others). */
+  dates: string;
+  /** Area names, this vendor against the base vendor. */
+  ahead: string[];
+  level: string[];
+  behind: string[];
+};
+
+export type Alternatives = {
+  /** The vendor the page offers alternatives to. */
+  base: Omit<AlternativeScore, "ahead" | "level" | "behind"> & {
+    /** Areas where the base vendor has more points than every other vendor rated. */
+    leadsAll: string[];
+    /** Areas where the base vendor shares the highest score. */
+    sharesTop: string[];
+  };
+  /** Highest published score first (ties keep column order). */
+  items: AlternativeScore[];
+  total: number;
+  scoredOn: string;
+};
+
+/** Every other vendor in one published matrix, scored against `base`. */
+export function alternativesTo(d: MatrixData, base: CompetitorKey): Alternatives {
+  const areas = scoredAreas(d);
+  const card = (key: VendorKey) => {
+    const v = vendorScore(d, key);
+    if (!v) throw new Error(`no published rating for vendor "${key}"`);
+    return {
+      key,
+      name: v.name,
+      product: v.product,
+      percent: v.percent,
+      points: v.points,
+      dates: `${key === "onam" ? "rated" : "read"} ${span(v.read_on_first, v.read_on_last)}`,
+    };
+  };
+  const others = d.summary.ranking.filter((k) => k !== base);
+  const bestOther = (a: (typeof areas)[number]) => Math.max(...others.map((k) => a.points[k]));
+  const named = (list: typeof areas) => list.map((a) => a.name);
+  return {
+    base: {
+      ...card(base),
+      leadsAll: named(areas.filter((a) => a.points[base] > bestOther(a))),
+      sharesTop: named(areas.filter((a) => a.points[base] === bestOther(a))),
+    },
+    items: others.map((k) => ({
+      ...card(k),
+      ahead: named(areas.filter((a) => a.points[k] > a.points[base])),
+      level: named(areas.filter((a) => a.points[k] === a.points[base])),
+      behind: named(areas.filter((a) => a.points[k] < a.points[base])),
+    })),
+    total: onamScore(d).rows,
+    scoredOn: longDate(d.scored_on),
+  };
+}
+
+/** Where the base vendor leads everyone rated, then where it shares the top score. */
+export function baseLeads({ base: b }: Alternatives): string {
+  return [
+    b.leadsAll.length
+      ? `${b.name} has the highest score of every vendor rated on ${mid(b.leadsAll)}.`
+      : "",
+    b.sharesTop.length ? `It shares the highest score on ${mid(b.sharesTop)}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** FAQ entries built from the ratings. `h` is Onam against the base vendor. */
+export function alternativesFaqs(a: Alternatives, h: HeadToHead): { q: string; a: string }[] {
+  const b = a.base;
+  return [
+    {
+      q: `What are the alternatives to ${b.name}?`,
+      a: `The alternatives rated on this page are ${listJoin(a.items.map((v) => `${v.name} (${v.percent}%)`))}, against ${b.name} at ${b.percent}%. The percentages are our published scores for cloud threat detection and response only, not for any whole platform. ${DISCLOSURE} Scores calculated on ${a.scoredOn}.`,
+    },
+    {
+      q: `Where does ${b.name} lead?`,
+      a: `${baseLeads(a)} Against Onam alone: ${areasInWords(h)}`,
+    },
+  ];
+}

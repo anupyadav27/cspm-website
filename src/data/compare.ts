@@ -103,7 +103,7 @@ export type VendorQuotes = {
 };
 
 /** One vendor's quotes from vendor-quotes.json, grouped by the page they were read on. */
-function publishedQuotes(key: string, label: string): VendorQuotes[] {
+export function publishedQuotes(key: string, label: string): VendorQuotes[] {
   const v = vendors.find((x) => x.key === key);
   if (!v) throw new Error(`vendor-quotes.json has no vendor "${key}"`);
   const byUrl = new Map<string, VendorQuotes>();
