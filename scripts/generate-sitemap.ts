@@ -171,6 +171,7 @@ const REDIRECT_ONLY_ROUTES = new Set([
   "platform/secops.tsx",
   "company/security.tsx",
   "security.tsx",
+  "compare/onam-vs-prisma-cloud.tsx",
 ]);
 
 /** A route file with a redirect and no component is redirect-only (e.g. the retired

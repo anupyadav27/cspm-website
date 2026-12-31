@@ -41,6 +41,7 @@ import { Route as CompareSlugRouteImport } from './routes/compare/$slug'
 import { Route as CompareOnamVsCortexCloudDothtmlRouteImport } from './routes/compare/onam-vs-cortex-cloud[.]html'
 import { Route as CompareOnamVsDefenderForCloudDothtmlRouteImport } from './routes/compare/onam-vs-defender-for-cloud[.]html'
 import { Route as CompareOnamVsOrcaDothtmlRouteImport } from './routes/compare/onam-vs-orca[.]html'
+import { Route as CompareOnamVsPrismaCloudRouteImport } from './routes/compare/onam-vs-prisma-cloud'
 import { Route as CompareOnamVsWizDothtmlRouteImport } from './routes/compare/onam-vs-wiz[.]html'
 import { Route as DisasterRecoveryModuleRouteImport } from './routes/disaster-recovery_.$module'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
@@ -271,6 +272,12 @@ const CompareOnamVsOrcaDothtmlRoute =
   CompareOnamVsOrcaDothtmlRouteImport.update({
     id: '/compare/onam-vs-orca.html',
     path: '/compare/onam-vs-orca.html',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CompareOnamVsPrismaCloudRoute =
+  CompareOnamVsPrismaCloudRouteImport.update({
+    id: '/compare/onam-vs-prisma-cloud',
+    path: '/compare/onam-vs-prisma-cloud',
     getParentRoute: () => rootRouteImport,
   } as any)
 const CompareOnamVsWizDothtmlRoute = CompareOnamVsWizDothtmlRouteImport.update({
@@ -654,6 +661,7 @@ export interface FileRoutesByFullPath {
   '/compare/onam-vs-cortex-cloud.html': typeof CompareOnamVsCortexCloudDothtmlRoute
   '/compare/onam-vs-defender-for-cloud.html': typeof CompareOnamVsDefenderForCloudDothtmlRoute
   '/compare/onam-vs-orca.html': typeof CompareOnamVsOrcaDothtmlRoute
+  '/compare/onam-vs-prisma-cloud': typeof CompareOnamVsPrismaCloudRoute
   '/compare/onam-vs-wiz.html': typeof CompareOnamVsWizDothtmlRoute
   '/disaster-recovery/$module': typeof DisasterRecoveryModuleRoute
   '/docs/$': typeof DocsSplatRoute
@@ -755,6 +763,7 @@ export interface FileRoutesByTo {
   '/compare/onam-vs-cortex-cloud.html': typeof CompareOnamVsCortexCloudDothtmlRoute
   '/compare/onam-vs-defender-for-cloud.html': typeof CompareOnamVsDefenderForCloudDothtmlRoute
   '/compare/onam-vs-orca.html': typeof CompareOnamVsOrcaDothtmlRoute
+  '/compare/onam-vs-prisma-cloud': typeof CompareOnamVsPrismaCloudRoute
   '/compare/onam-vs-wiz.html': typeof CompareOnamVsWizDothtmlRoute
   '/disaster-recovery/$module': typeof DisasterRecoveryModuleRoute
   '/docs/$': typeof DocsSplatRoute
@@ -858,6 +867,7 @@ export interface FileRoutesById {
   '/compare/onam-vs-cortex-cloud.html': typeof CompareOnamVsCortexCloudDothtmlRoute
   '/compare/onam-vs-defender-for-cloud.html': typeof CompareOnamVsDefenderForCloudDothtmlRoute
   '/compare/onam-vs-orca.html': typeof CompareOnamVsOrcaDothtmlRoute
+  '/compare/onam-vs-prisma-cloud': typeof CompareOnamVsPrismaCloudRoute
   '/compare/onam-vs-wiz.html': typeof CompareOnamVsWizDothtmlRoute
   '/disaster-recovery_/$module': typeof DisasterRecoveryModuleRoute
   '/docs/$': typeof DocsSplatRoute
@@ -962,6 +972,7 @@ export interface FileRouteTypes {
     | '/compare/onam-vs-cortex-cloud.html'
     | '/compare/onam-vs-defender-for-cloud.html'
     | '/compare/onam-vs-orca.html'
+    | '/compare/onam-vs-prisma-cloud'
     | '/compare/onam-vs-wiz.html'
     | '/disaster-recovery/$module'
     | '/docs/$'
@@ -1063,6 +1074,7 @@ export interface FileRouteTypes {
     | '/compare/onam-vs-cortex-cloud.html'
     | '/compare/onam-vs-defender-for-cloud.html'
     | '/compare/onam-vs-orca.html'
+    | '/compare/onam-vs-prisma-cloud'
     | '/compare/onam-vs-wiz.html'
     | '/disaster-recovery/$module'
     | '/docs/$'
@@ -1165,6 +1177,7 @@ export interface FileRouteTypes {
     | '/compare/onam-vs-cortex-cloud.html'
     | '/compare/onam-vs-defender-for-cloud.html'
     | '/compare/onam-vs-orca.html'
+    | '/compare/onam-vs-prisma-cloud'
     | '/compare/onam-vs-wiz.html'
     | '/disaster-recovery_/$module'
     | '/docs/$'
@@ -1268,6 +1281,7 @@ export interface RootRouteChildren {
   CompareOnamVsCortexCloudDothtmlRoute: typeof CompareOnamVsCortexCloudDothtmlRoute
   CompareOnamVsDefenderForCloudDothtmlRoute: typeof CompareOnamVsDefenderForCloudDothtmlRoute
   CompareOnamVsOrcaDothtmlRoute: typeof CompareOnamVsOrcaDothtmlRoute
+  CompareOnamVsPrismaCloudRoute: typeof CompareOnamVsPrismaCloudRoute
   CompareOnamVsWizDothtmlRoute: typeof CompareOnamVsWizDothtmlRoute
   DisasterRecoveryModuleRoute: typeof DisasterRecoveryModuleRoute
   EstateModuleRoute: typeof EstateModuleRoute
@@ -1561,6 +1575,13 @@ declare module '@tanstack/react-router' {
       path: '/compare/onam-vs-orca.html'
       fullPath: '/compare/onam-vs-orca.html'
       preLoaderRoute: typeof CompareOnamVsOrcaDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/onam-vs-prisma-cloud': {
+      id: '/compare/onam-vs-prisma-cloud'
+      path: '/compare/onam-vs-prisma-cloud'
+      fullPath: '/compare/onam-vs-prisma-cloud'
+      preLoaderRoute: typeof CompareOnamVsPrismaCloudRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare/onam-vs-wiz.html': {
@@ -2109,6 +2130,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompareOnamVsDefenderForCloudDothtmlRoute:
     CompareOnamVsDefenderForCloudDothtmlRoute,
   CompareOnamVsOrcaDothtmlRoute: CompareOnamVsOrcaDothtmlRoute,
+  CompareOnamVsPrismaCloudRoute: CompareOnamVsPrismaCloudRoute,
   CompareOnamVsWizDothtmlRoute: CompareOnamVsWizDothtmlRoute,
   DisasterRecoveryModuleRoute: DisasterRecoveryModuleRoute,
   EstateModuleRoute: EstateModuleRoute,

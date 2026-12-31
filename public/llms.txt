@@ -61,7 +61,7 @@ the right choice. Onam has no public reference customers.
 
 - [Onam vs Wiz](https://www.onamsecurity.com/compare/onam-vs-wiz): Wiz in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Orca](https://www.onamsecurity.com/compare/onam-vs-orca): Orca in its own published words, questions answered for Onam, and the honest gap.
-- [Onam vs Prisma Cloud](https://www.onamsecurity.com/compare/onam-vs-prisma-cloud): Prisma Cloud in its own published words, questions answered for Onam, and the honest gap.
+- [Onam vs Cortex Cloud](https://www.onamsecurity.com/compare/onam-vs-cortex-cloud): Cortex Cloud in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Defender for Cloud](https://www.onamsecurity.com/compare/onam-vs-defender): Defender for Cloud in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Snyk](https://www.onamsecurity.com/compare/onam-vs-snyk): Code security — Snyk in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Cyera](https://www.onamsecurity.com/compare/onam-vs-cyera): Data security (DSPM) — Cyera in its own published words, questions answered for Onam, and the honest gap.

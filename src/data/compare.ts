@@ -30,12 +30,21 @@
  * claim, attributed to them, not ours. Never paraphrase into a quote, never
  * quote a page you did not open, and re-date the entry when you re-read it.
  *
+ * A second exception, `ratedAs` (competitor pages plan, 30 Dec 2026): a page may
+ * show our published capability ratings for that vendor. The block is computed from
+ * src/data/capability-ratings/ (src/lib/compare-score.ts), every competitor rating
+ * keeps its public source and read date, and no score is typed here. The quotes and
+ * the naming statements of such a page come from src/data/vendor-quotes.json.
+ *
  * Domain pages (code, data, identity) carry their own `questions`, because
  * the seven platform questions do not separate a SAST tool or a DSPM tool.
  *
- * Every number below carries its scope and comes from marketing/facts/product.yaml
- * (cleared 2026-08-07).
+ * The shared QUESTIONS were cleared claim by claim against Product Truth on
+ * 30 and 31 December 2026 (competitor pages claims map, T1). Do not widen an answer
+ * without a new clearance. Coverage counts stay out of the copy (owner rule, 13 Dec 2026).
  */
+import { naming, vendors } from "./vendor-quotes.json";
+import { longDate } from "@/lib/capability-ratings";
 
 export type Competitor = {
   slug: string;
@@ -44,6 +53,8 @@ export type Competitor = {
   shortName: string;
   /** Search-facing framing, no factual claim about them. */
   intro: string;
+  /** Source of an attributed statement inside `intro`, linked right after it. */
+  introSource?: { label: string; url: string };
   /** The one honest limit, guardrail 6. Different per page, all true. */
   honestLimit: string;
   /**
@@ -70,6 +81,12 @@ export type Competitor = {
    * the link text, kept to the exact search phrase. Describes our guide, never the vendors.
    */
   seeAlso?: { title: string; before: string; anchor: string; blogSlug: string; after: string };
+  /** Vendor key in the published capability ratings. Adds the score block and "where they lead". */
+  ratedAs?: string;
+  /** The company behind the product, when it is not the product name. */
+  publisher?: string;
+  /** Page FAQ. An answer about the vendor quotes the vendor and lists its sources. */
+  faqs?: { q: string; a: string; sources?: { label: string; url: string; readOn: string }[] }[];
 };
 
 export type VendorQuotes = {
@@ -85,35 +102,65 @@ export type VendorQuotes = {
   note?: string;
 };
 
+/** One vendor's quotes from vendor-quotes.json, grouped by the page they were read on. */
+function publishedQuotes(key: string, label: string): VendorQuotes[] {
+  const v = vendors.find((x) => x.key === key);
+  if (!v) throw new Error(`vendor-quotes.json has no vendor "${key}"`);
+  const byUrl = new Map<string, VendorQuotes>();
+  for (const q of v.quotes) {
+    const entry = byUrl.get(q.url) ?? {
+      vendor: label,
+      quotes: [],
+      url: q.url,
+      source: q.source,
+      accessed: longDate(q.read_on),
+    };
+    entry.quotes.push(q.text);
+    byUrl.set(q.url, entry);
+  }
+  return [...byUrl.values()];
+}
+
+/** Palo Alto Networks' own statements on the Prisma Cloud and Cortex Cloud names. */
+const paloAlto = (urlPart: string) => {
+  const s = naming.palo_alto.statements.find((x) => x.url.endsWith(urlPart));
+  if (!s) throw new Error(`vendor-quotes.json has no Palo Alto Networks statement for ${urlPart}`);
+  return { text: s.text, label: s.source, url: s.url, readOn: longDate(s.read_on) };
+};
+const NEXT_VERSION = paloAlto("/announcing-innovations-cortex-cloud/");
+const UPGRADE_GUIDE = paloAlto("/upgrade-from-prisma-cloud-to-cortex-cloud");
+const UPGRADE_HELPER = paloAlto("/about-the-upgrade-helper");
+const PRISMA_PAGE = paloAlto("/prisma/cloud");
+
 /** The seven questions. Identical on every page — they are criteria, not claims. */
 export const QUESTIONS: { q: string; onam: string }[] = [
   {
     q: "Which clouds get first-class treatment?",
-    onam: "Posture checks cover every major cloud through one rule engine: AWS, Azure, GCP, OCI, Alibaba Cloud, IBM Cloud and Kubernetes, across the cloud services your teams actually run. Depth is not identical everywhere: unused-permission analysis runs on AWS, Azure and Google Cloud, and the deepest identity analysis is on AWS. Ask any vendor how deep each cloud goes rather than for a headline number.",
+    onam: "Posture checks cover AWS, Azure, Google Cloud, OCI, Alibaba Cloud, IBM Cloud and Kubernetes. Depth is not the same everywhere: unused-access analysis runs on AWS and Azure and needs your cloud audit logs flowing into Onam. Only on AWS is an escalation path raised to critical when the logs show the escalation calls being used. Ask any vendor how deep each cloud goes rather than for a headline number.",
   },
   {
     q: "Is the analysis cross-cloud, or per-cloud silos side by side?",
-    onam: "One security graph. Engines write their findings and relationships into it, attack-path entry points include other clouds, and federation between clouds is modelled as an edge, so a path can start in one cloud and end in another.",
+    onam: "Every Onam Security engine works from one asset inventory and writes to one findings model, so related findings are seen and ranked together. Identity escalation paths are found on AWS, Azure, Google Cloud and Kubernetes, within each cloud; multi-hop chains are followed on AWS and Google Cloud. A chain that crosses from one cloud into another is not followed. Trust analysis covers foreign accounts and SAML or OIDC federation.",
   },
   {
     q: "Is it agentless, and what does onboarding grant?",
-    onam: "Agentless. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account, using resources deployed there at onboarding. No agent runs on your workloads, and every permission is in a template you can read before you run it. The trade-off is stated in the trust whitepaper: snapshot scanning cannot see inside a running process.",
+    onam: "Mostly, and it depends on the feature. Posture scanning connects through read-only cloud roles; agentless workload scanning runs inside your account. It copies a disk snapshot and scans it there, on AWS, Azure, Google Cloud and IBM Cloud, on paid plans. On AWS, onboarding deploys the scanning resources, with write permissions, into your account. You grant access with a template Onam provides and run it in your own account, so you can read the permissions before you deploy it. Some features need something you deploy, such as the in-cluster connector for private Kubernetes clusters, and the scanner or collector that classifies data contents. The trade-off: our own runtime sensor is not live.",
   },
   {
     q: "How does it prioritise: severity labels or business impact?",
-    onam: "By business impact as well as severity. Each finding gets a FAIR-style loss estimate: a minimum, likely and maximum figure from exploit likelihood, exposure, records at risk, data sensitivity, asset value and applicable regulations: raised for findings that sit on attack paths. Ask to see the inputs, not just the ranking.",
+    onam: "By both. Severity is raised by context (exploit likelihood, an exposed attack path, a crown jewel, an active threat actor) and never lowered. Each critical and high finding also gets a FAIR-style low, likely and high loss estimate, for ranking. The loss estimate uses exploit likelihood, exposure, records at risk, data sensitivity and applicable regulations, and is raised for findings on an attack path. It is an estimate per finding, not a price for a whole route and not a prediction. Ask to see the inputs, not just the ranking.",
   },
   {
     q: "Does it connect findings across engines?",
-    onam: "Yes, on one graph. Attack-path edges come from posture, identity, network, data and threat-detection evidence, and only edges confirmed by that evidence are walked. The chain that reaches your data is usually several ordinary findings in a row, none of which a single rule would rank first.",
+    onam: "Yes. Every Onam Security engine works from one asset inventory and writes to one findings model. Attack paths walk only relationships confirmed by evidence; a path that rests on a wildcard permission or an inferred entry point is labelled inferred. Low-risk facts are kept and combined with later findings, so a role today and an exposed instance next week become one higher-severity finding that cites both. Attack paths light up when a live threat or incident touches them.",
   },
   {
     q: "Is compliance evidence continuous or point-in-time?",
-    onam: "Findings are mapped to the compliance frameworks your auditors ask for (CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS, HIPAA), with automated checks where a cloud API can prove a control and attestation where it cannot, and the scores are recomputed from the latest findings on every scan, with evidence per control, a trend per framework and PDF, CSV or Excel export for your auditor.",
+    onam: "Scores are kept as a trend, not a single snapshot. CIS, NIST 800-53, ISO 27001, SOC 2, PCI DSS and HIPAA are among the frameworks with automated checks; others are attestation-only. Each framework has a 0-100% score with a trend, and you can drill down from framework to control to resource to finding. Controls with no automated check are marked for manual review. Exports are PDF, CSV, Excel and JSON.",
   },
   {
     q: "Does coverage span code to runtime?",
-    onam: "Code Security (SAST, secrets, IaC, dependencies and DAST), posture, attack paths, identity (CIEM), data, containers and Kubernetes, SaaS posture for Microsoft 365, Google Workspace, GitHub, Snowflake, Okta and the other SaaS apps your business runs on, and cloud detection and response, all on one platform. Code findings link to the cloud workload or container image built from them.",
+    onam: "From code to cloud, yes; at runtime, only in part. Onam Security covers code (static analysis, secrets, infrastructure files, dependencies and DAST), cloud posture, identity, data, attack paths, Kubernetes posture, SaaS posture checks for Microsoft 365, Google Workspace, GitHub, Snowflake and Okta, and cloud threat detection. Code findings link to the cloud workload or image built from them, with the method and confidence shown. Our own runtime sensor is not live; runtime detections from your own Falco can be imported as threats.",
   },
 ];
 
@@ -165,27 +212,32 @@ export const COMPETITORS: Competitor[] = [
       "The honest gap: we are newer, and our integration surface is small — Jira and ServiceNow for tickets; Slack, PagerDuty, email and webhooks for alerts. Judge us on the graph and the paths, not on breadth of integrations.",
   },
   {
-    slug: "onam-vs-prisma-cloud",
-    name: "Palo Alto Prisma Cloud",
-    shortName: "Prisma Cloud",
-    intro:
-      "Prisma Cloud often comes up as part of a wider Palo Alto Networks conversation, which changes the evaluation. Here is Palo Alto Networks' cloud platform in its own published words, and the seven questions that apply to both.",
-    inTheirWords: [
+    // Was /compare/onam-vs-prisma-cloud, which 301s here (competitor pages plan, 30 Dec 2026).
+    slug: "onam-vs-cortex-cloud",
+    name: "Cortex Cloud",
+    shortName: "Cortex Cloud",
+    publisher: "Palo Alto Networks",
+    metaTitle: "Onam vs Cortex Cloud (Prisma Cloud): seven questions | Onam",
+    metaDescription:
+      "Onam vs Cortex Cloud (Prisma Cloud): Palo Alto Networks in its own words, threat detection scores with sources, and seven questions answered for Onam.",
+    intro: `Palo Alto Networks describes Cortex Cloud as the next version of Prisma Cloud (its own blog, read ${NEXT_VERSION.readOn}). Here is Cortex Cloud in its own published words, and the seven questions that apply to both.`,
+    introSource: { label: "Read the Palo Alto Networks post", url: NEXT_VERSION.url },
+    inTheirWords: publishedQuotes("cortex", "Palo Alto Networks: Cortex Cloud"),
+    ratedAs: "cortex",
+    faqs: [
       {
-        vendor: "Palo Alto Networks — Cortex Cloud",
-        quotes: [
-          "Cortex Cloud goes beyond traditional CNAPP solutions by unifying application security, cloud posture management and runtime defense in one platform.",
-          "By connecting vulnerabilities, misconfigurations, identities and exposure risks, the platform identifies the issues that matter most",
-          "Cortex Cloud combines agentless scanning for cloud asset discovery, posture management and risk assessment with lightweight runtime agents for continuous threat monitoring and active protection.",
-        ],
-        url: "https://www.paloaltonetworks.com/cortex/cloud",
-        source: "paloaltonetworks.com/cortex/cloud",
-        accessed: "23 November 2026",
-        note: "The page we read describes Cortex Cloud. If your quote says Prisma Cloud, ask which product name applies.",
+        q: "Is Cortex Cloud the same as Prisma Cloud?",
+        a: `Palo Alto Networks describes Cortex Cloud as the next version of Prisma Cloud. In its own words: \u201c${NEXT_VERSION.text}\u201d The Prisma Cloud product page was still published when we read it on ${PRISMA_PAGE.readOn}.`,
+        sources: [NEXT_VERSION, PRISMA_PAGE],
+      },
+      {
+        q: "I use Prisma Cloud today. Which comparison should I read?",
+        a: `This one. The seven questions apply whichever product name is on your contract, but the quotes and the ratings on this page were read for Cortex Cloud. Palo Alto Networks publishes an upgrade guide: \u201c${UPGRADE_GUIDE.text}\u201d On the upgrade period it says: \u201c${UPGRADE_HELPER.text}\u201d Ask which product a new quote covers.`,
+        sources: [UPGRADE_GUIDE, UPGRADE_HELPER],
       },
     ],
     honestLimit:
-      "The honest gap: if you already run Palo Alto across the estate, the consolidation argument runs in their favour, not ours. We are one platform for cloud security, not a portfolio, and we do not pretend that is the same thing.",
+      "The honest gap: if you already run Palo Alto Networks products across your company, the consolidation argument runs in their favour, not ours. Onam Security is one platform for cloud security, not a portfolio, and we do not pretend that is the same thing.",
   },
   {
     slug: "onam-vs-defender",
@@ -430,4 +482,4 @@ export const countWord = (n: number) =>
  * Provenance line shown on the index page. Update the date whenever the shared
  * questions are revisited — a comparison page with no date silently rots.
  */
-export const VERIFIED_ON = "5 October 2026";
+export const VERIFIED_ON = "31 December 2026";

@@ -6,6 +6,9 @@ import { FaqRows } from "@/components/site/ledger/RuledFaq";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { StatementCapture } from "@/components/site/ledger/StatementCapture";
 import { seo } from "@/lib/seo";
+import { type HeadToHead } from "@/lib/compare-score";
+import type { MatrixData } from "@/lib/capability-ratings";
+import { OtherLeads, ScoreBlock } from "@/components/site/compare/HeadToHead";
 import { COMPETITORS, VERIFIED_ON, countWord, questionsFor } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
 
@@ -15,8 +18,24 @@ export const Route = createFileRoute("/compare/$slug")({
     const data = await import("@/data/compare");
     const competitor = data.getCompetitor(params.slug);
     if (!competitor) throw notFound();
+    // Rated pages: only the computed block leaves the loader, never the whole matrix.
+    let score: HeadToHead | null = null;
+    let scoreFaq: { q: string; a: string } | null = null;
+    if (competitor.ratedAs) {
+      const [{ headToHead, threatDetectionFaq }, matrix] = await Promise.all([
+        import("@/lib/compare-score"),
+        import("@/data/capability-ratings/threat-detection.json"),
+      ]);
+      score = headToHead(matrix.default as unknown as MatrixData, competitor.ratedAs);
+      scoreFaq = threatDetectionFaq(score);
+    }
     // The head reads the question count from here so it does not import the data module.
-    return { competitor, questionCountWord: data.countWord(data.questionsFor(competitor).length) };
+    return {
+      competitor,
+      score,
+      scoreFaq,
+      questionCountWord: data.countWord(data.questionsFor(competitor).length),
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -38,16 +57,20 @@ export const Route = createFileRoute("/compare/$slug")({
 });
 
 function Page() {
-  const { competitor: c } = Route.useLoaderData();
+  const { competitor: c, score, scoreFaq } = Route.useLoaderData();
   const others = COMPETITORS.filter((o) => o.slug !== c.slug);
   const questions = questionsFor(c);
   const n = countWord(questions.length);
   const quoted = c.inTheirWords ?? [];
   const who = c.referAs ?? c.shortName;
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
+  const owner = c.publisher ?? c.name;
+  const ownerPossessive = `${owner}${owner.endsWith("s") ? "\u2019" : "\u2019s"}`;
+  const pageFaqs = [...(c.faqs ?? []), ...(scoreFaq ? [scoreFaq] : [])] as NonNullable<typeof c.faqs>;
 
   // Band sequence (SPEC 1.4): 1 hero, 2 in their own words, 6 the questions (all open, numbered, FAQPage
-  // stays off until phase 8B), 1 statement "where we are not the right choice", 2 other comparisons, 7 offer.
+  // stays off until phase 8B), on rated pages 3 scores and 4 where they lead, 1 statement "where we are not the right choice", on pages with their own FAQ 6 FAQ,
+  // 2 other comparisons, 7 offer.
   return (
     <SiteLayout>
       <section data-band={1} aria-labelledby="compare-h1" className="relative overflow-hidden bg-white">
@@ -70,15 +93,38 @@ function Page() {
             <h1 id="compare-h1" className="mt-4 font-display text-h1-sm font-medium leading-[1.08] tracking-tight text-ink md:text-4xl xl:text-6xl">
               Onam vs {c.shortName}
             </h1>
-            <p className="mt-4 text-base text-body md:text-lg">{c.intro}</p>
+            <p className="mt-4 text-base text-body md:text-lg">
+              {c.intro}
+              {c.introSource && (
+                <>
+                  {" "}
+                  <a href={c.introSource.url} target="_blank" rel="noopener noreferrer nofollow" className="ledger-link">
+                    {c.introSource.label}
+                    <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden />
+                  </a>
+                  .
+                </>
+              )}
+            </p>
 
             <div className="mt-6 border-y border-line border-l-2 border-l-brand bg-white p-6">
               <p className="text-base text-body">
                 <strong className="font-semibold text-ink">How to read this page.</strong>{" "}
                 {quoted.length > 0 ? (
                   <>
-                    Everything said about {who} here is a quotation from their own public pages, with
-                    the address and the date we read it. We do not say what anyone else&rsquo;s product
+                    {score ? (
+                      <>
+                        Everything said about {who} here is either a quotation from{" "}
+                        {ownerPossessive} own public pages or one of our published ratings
+                        with its public source, each with the date we read it.
+                      </>
+                    ) : (
+                      <>
+                        Everything said about {who} here is a quotation from their own public pages, with
+                        the address and the date we read it.
+                      </>
+                    )}{" "}
+                    We do not say what anyone else&rsquo;s product
                     cannot do: products change monthly, and second-hand assertions age into lies. Then{" "}
                     {n} questions, answered for <strong className="font-semibold text-ink">Onam only</strong>,
                     and plainly where we are not the right choice. Ask {who} the same {n}.
@@ -160,6 +206,9 @@ function Page() {
         <FaqRows faqs={questions.map((item) => ({ q: item.q, a: item.onam }))} numbered allOpen />
       </Band>
 
+      {score && <ScoreBlock score={score} />}
+      {score && score.rowsOtherAhead.length > 0 && <OtherLeads score={score} />}
+
       <StatementCapture
         title="Where we are not the right choice"
         lead="A comparison page that hides its own limits is marketing, not evaluation. Weigh this one."
@@ -170,6 +219,33 @@ function Page() {
           </div>
         }
       />
+
+      {pageFaqs.length > 0 && (
+        <Band type={6} id="faq" label="FAQ" title={<>{Who} and Onam: common questions</>}>
+          {/* No FAQPage JSON-LD here: schema for the compare pages ships as its own item. */}
+          <FaqRows
+            allOpen
+            faqs={pageFaqs.map((f) => ({
+              q: f.q,
+              a: (
+                <>
+                  <p>{f.a}</p>
+                  {f.sources?.map((s) => (
+                    <p key={s.url} className="text-sm text-caption">
+                      Source:{" "}
+                      <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="ledger-link">
+                        {s.label}
+                        <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden />
+                      </a>
+                      , read {s.readOn}.
+                    </p>
+                  ))}
+                </>
+              ),
+            }))}
+          />
+        </Band>
+      )}
 
       <Band type={2} title="Other comparisons">
         <ul className="border-t border-line">
@@ -200,9 +276,10 @@ function Page() {
 
         <p className="mt-10 border-t border-line pt-5 text-xs italic text-caption">
           Last reviewed {quoted.length > 0 ? quoted[0].accessed : VERIFIED_ON}. Onam&rsquo;s figures
-          come from our published fact set.{" "}
+          come from our published fact set
+          {score ? " and its scores from our published capability ratings" : ""}.{" "}
           {quoted.length > 0
-            ? `Quotations are from ${c.plural ? "each vendor" : c.name}'s own pages on the dates shown.`
+            ? `Quotations are from ${c.plural ? "each vendor\u2019s" : ownerPossessive} own pages on the dates shown.`
             : `Nothing on this page is a claim about ${c.shortName}'s current capabilities.`}{" "}
           If anything here is wrong or out of date, including anything about {who}, tell us at{" "}
           <a className="ledger-link" href="mailto:hello@onamsecurity.com">
@@ -214,7 +291,7 @@ function Page() {
 
       <OfferBand
         title="Do not take our word for any of it"
-        line="Run a scan against one account and tell us whether the attack paths we surface are real. If they are noise, we want to hear that; it is more useful to us than a signature. That is the same offer we make to everyone, and it is the only claim on this page you can check yourself today."
+        line={`Run a scan against one account and tell us whether the attack paths we surface are real. If they are noise, we want to hear that; it is more useful to us than a signature. That is the same offer we make to everyone${score ? "." : ", and it is the only claim on this page you can check yourself today."}`}
         tertiary={
           c.platformHref
             ? { label: "How Onam does it", to: c.platformHref }

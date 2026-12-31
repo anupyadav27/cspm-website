@@ -119,7 +119,7 @@ const LIBRARY: { title: string; items: { label: string; href: string; internal?:
       { label: "All comparisons: the seven questions", href: "/compare", internal: true },
       { label: "Onam vs Wiz", href: "/compare/onam-vs-wiz", internal: true },
       { label: "Onam vs Orca Security", href: "/compare/onam-vs-orca", internal: true },
-      { label: "Onam vs Prisma Cloud (Palo Alto)", href: "/compare/onam-vs-prisma-cloud", internal: true },
+      { label: "Onam vs Cortex Cloud (Prisma Cloud)", href: "/compare/onam-vs-cortex-cloud", internal: true },
       { label: "Onam vs Microsoft Defender for Cloud", href: "/compare/onam-vs-defender", internal: true },
       { label: "Wiz alternatives in 2026 (shortlist)", href: "/resources/blog/wiz-alternatives", internal: true },
       { label: "The best CSPM tools in 2026 (shortlist)", href: "/resources/blog/best-cspm-tools", internal: true },

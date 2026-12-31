@@ -61,7 +61,7 @@ the right choice. Onam has no public reference customers.
 
 - [Onam vs Wiz](https://www.onamsecurity.com/compare/onam-vs-wiz): Wiz in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Orca](https://www.onamsecurity.com/compare/onam-vs-orca): Orca in its own published words, questions answered for Onam, and the honest gap.
-- [Onam vs Prisma Cloud](https://www.onamsecurity.com/compare/onam-vs-prisma-cloud): Prisma Cloud in its own published words, questions answered for Onam, and the honest gap.
+- [Onam vs Cortex Cloud](https://www.onamsecurity.com/compare/onam-vs-cortex-cloud): Cortex Cloud in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Defender for Cloud](https://www.onamsecurity.com/compare/onam-vs-defender): Defender for Cloud in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Snyk](https://www.onamsecurity.com/compare/onam-vs-snyk): Code security — Snyk in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Cyera](https://www.onamsecurity.com/compare/onam-vs-cyera): Data security (DSPM) — Cyera in its own published words, questions answered for Onam, and the honest gap.
@@ -10967,7 +10967,7 @@ Our prices are public: $20 per unit a month for Complete, which includes data se
 
 - **Best for, in our view:** estates that run OCI, Alibaba Cloud or IBM Cloud alongside AWS, Azure or GCP, and teams that need to rank risk in money for a board.
 - **The honest gap:** we have no public reference customers yet, and no live runtime enforcement. API-based posture scanning cannot see inside a running process. If inline blocking is what you are buying, buy it from one of the vendors above who sells it.
-- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-prisma-cloud) page.
+- **Ask us:** the same questions as everyone else. Our answers are on the [Onam vs Cortex Cloud](/compare/onam-vs-cortex-cloud) page.
 
 ## How to choose a Prisma Cloud alternative
 

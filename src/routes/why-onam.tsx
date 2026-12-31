@@ -56,7 +56,7 @@ const PROBLEMS = [
 const COMPARE = [
   { name: "Wiz", href: "/compare/onam-vs-wiz" },
   { name: "Orca", href: "/compare/onam-vs-orca" },
-  { name: "Cortex Cloud", href: "/compare/onam-vs-prisma-cloud" },
+  { name: "Cortex Cloud", href: "/compare/onam-vs-cortex-cloud" },
   { name: "Microsoft Defender for Cloud", href: "/compare/onam-vs-defender" },
 ];
 
