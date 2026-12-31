@@ -118,11 +118,12 @@ No. It removes the research and the paperwork, so analysts spend their time on d
 - Does it route each finding to the owner and raise tickets in the tools you use?
 - Is there a tamper-evident record of every step, decision and approval?
 - Is your data used to train models?
+- What data leaves your environment, which model processes it, and can it stay in your region?
 - What works today, and what is still planned? Ask to see it on your own data.
 
 ## Agentic SOC with Onam
 
-[Onam Agentic SOC](/agentic-soc) works through the findings Onam Security already holds. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after a person approves that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. See [how approvals work](/agentic-soc/approvals) and [what works today](/agentic-soc/availability).
+[Onam Agentic SOC](/agentic-soc) works through the findings Onam Security already holds. It routes each finding to its owner, raises Jira or ServiceNow tickets, and carries out a fix only after a person approves that exact change; it can undo a fix it has applied. Auto-run of safe fixes is off by default. One limit today: ticket delivery from threat alerts is not yet proven live. See [how approvals work](/agentic-soc/approvals) and [what works today](/agentic-soc/availability).
 `,
     faqs: [
       {
@@ -134,12 +135,20 @@ No. It removes the research and the paperwork, so analysts spend their time on d
         a: "SOAR runs playbooks that someone wrote in advance, so it handles repeatable cases well and sends anything outside the playbook back to an analyst. An AI SOC uses agents that decide which steps a finding needs, gather the evidence, and hand consequential changes to a person for approval.",
       },
       {
+        q: "Does an agentic SOC replace SOAR, or sit on top of it?",
+        a: "It usually sits on top. SOAR is good at running fixed, repeatable steps once someone has decided what to do. An agentic SOC does the deciding: it investigates the finding, works out the owner and drafts the fix, and it can hand repeatable steps to the SOAR playbooks you already run. Teams with mature playbooks keep them; the agents cover the cases no playbook was written for.",
+      },
+      {
         q: "Will an agentic SOC replace SOC analysts?",
         a: "No. It takes on investigation, routing and drafting fixes, so analysts spend their time on decisions and edge cases. People keep the accountability, including approving changes.",
       },
       {
         q: "Can an AI agent safely change my cloud?",
         a: "It can when it proposes and a person decides: the exact change is shown first, a named person approves it, every step is recorded and the change can be undone. Automatic fixes should be a setting you switch on, not the default.",
+      },
+      {
+        q: "What data does an agentic SOC send to the cloud, and can it stay in region?",
+        a: "It depends on the vendor, so ask before you connect anything. Find out which data the agents read, whether it leaves your environment, which model processes it and where that model runs, whether sensitive values are masked in answers, and whether your data is used for training.",
       },
       {
         q: "What should I ask an agentic SOC vendor?",
@@ -1100,6 +1109,7 @@ Onam keeps the signals attack path analysis joins in one platform across AWS, Az
       { label: "Onam Attack Path", href: "/platform/attack-path" },
       { label: "Attack paths vs. misconfigurations: chained findings", href: "/resources/blog/attack-path-4000-to-3" },
       { label: "MITRE ATT&CK for Cloud, mapped to your posture score", href: "/resources/blog/mitre-attack-cloud-mapping" },
+      { label: "What is an agentic SOC?", href: "/learn/agentic-soc" },
     ],
   },
 
@@ -1271,6 +1281,7 @@ Quantification produces a defensible estimate. It is not a prophecy. Its value i
       { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "The FAIR model for cloud security", href: "/resources/blog/fair-model-cloud-risk" },
+      { label: "What is an agentic SOC?", href: "/learn/agentic-soc" },
     ],
   },
   {
@@ -1340,6 +1351,7 @@ Choke-point remediation follows the same discipline as any high-severity work, t
       { label: "Onam on AWS, Azure, Google Cloud, OCI and more", href: "/solutions" },
       { label: "How Onam compares to Wiz, Orca and Prisma Cloud", href: "/compare" },
       { label: "AI SAST remediation: what an AI code fix should and should not do", href: "/resources/blog/ai-sast-remediation-fix-branch" },
+      { label: "What is an agentic SOC?", href: "/learn/agentic-soc" },
     ],
   },
   {

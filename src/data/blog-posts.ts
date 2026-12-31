@@ -1661,13 +1661,14 @@ Every SQL statement, parameter and default above comes from Snowflake's document
     excerpt: "Cloud security platforms checked against their own pages: which cover AWS, Azure, Google Cloud and Oracle Cloud (OCI), and which add Alibaba Cloud and IBM Cloud.",
     author: "anup-yadav",
     date: "November 28, 2026",
+    updated: "December 30, 2026",
     readTime: "9 min",
     body: `
 :::answer
-Most major cloud security platforms now cover AWS, Azure, Google Cloud and Oracle Cloud (OCI) in one console. On their own pages, Wiz, Orca, Cortex Cloud, CrowdStrike, FortiCNAPP, Tenable, Sysdig, Check Point, Aqua, Trend Vision One and Prowler all name OCI. Microsoft Defender for Cloud, Google Security Command Center and AWS Security Hub cover the big three but do not name OCI. Cortex Cloud also names Alibaba Cloud and IBM Cloud.
+Most major cloud security platforms now cover AWS, Azure, Google Cloud and Oracle Cloud (OCI) in one console. On their own pages, Wiz, Orca, Cortex Cloud, CrowdStrike, FortiCNAPP, Tenable, Sysdig, Check Point, Aqua, Trend Vision One and Prowler all name OCI. **Onam Security**, our own product, runs posture checks on all four, plus Alibaba Cloud and IBM Cloud; depth and other features vary by cloud. Microsoft Defender for Cloud, Google Security Command Center and AWS Security Hub cover the big three but do not name OCI. Among the others, several also name Alibaba Cloud, and Cortex Cloud names IBM Cloud, with limits.
 :::
 
-*We read each vendor's own product pages and documentation on 28 November 2026. Onam sells a multi-cloud security platform and is in the table; its row is labelled. "Not named" means we did not find the cloud on the vendor's pages, not proof it is unsupported.*
+*Updated 30 December 2026: Onam added to the short answer, labelled as ours. We read each vendor's own product pages and documentation on 28 November 2026. Onam sells a multi-cloud security platform and is in the table; its row is labelled. "Not named" means we did not find the cloud on the vendor's pages, not proof it is unsupported.*
 
 ## Coverage by cloud, from each vendor's own pages
 
@@ -2428,14 +2429,14 @@ Last updated 27 November 2026 (Onam's free plan; the Security Hub multicloud lin
     excerpt: "Prisma Cloud alternatives for 2026, now that Palo Alto sells it as Cortex Cloud: Wiz, Orca, Defender, CrowdStrike, Sysdig and more, in their own words.",
     author: "anup-yadav",
     date: "November 23, 2026",
-    updated: "November 27, 2026",
+    updated: "December 30, 2026",
     readTime: "11 min",
     body: `
-*Vendor pages read 23 November 2026. Updated 27 November 2026: Onam's own figures and free plan. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
+*Vendor pages read 23 November 2026. Updated 30 December 2026: Onam added to the short answer, labelled as ours. 27 November 2026: Onam's own figures and free plan. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
 
 ## The short answer
 
-Prisma Cloud alternatives worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
+Prisma Cloud alternatives worth comparing in 2026 include **Wiz**, **Orca Security**, **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure** (formerly Tenable Cloud Security), **Aqua Security**, **Check Point** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Prisma Cloud itself is now sold by Palo Alto Networks as **Cortex Cloud**, which Palo Alto calls "the next version of Prisma Cloud". Wiz and Orca are agentless first. Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 23 November 2026). Sysdig and Aqua lead with runtime. Choose by your clouds, the security vendor you already run and how much you want installed on workloads.
 
 ## Prisma Cloud alternatives at a glance
 
@@ -2610,7 +2611,7 @@ Wiz, Orca, Microsoft Defender for Cloud and Sysdig all describe agentless scanni
 
 ## Corrections
 
-Last updated 27 November 2026 (Onam's own figures and free plan). Every vendor page quoted here was read on 23 November 2026, and every statement about another vendor is a quotation from that vendor's own public page. If any of it is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
+Last updated 30 December 2026 (Onam added to the short answer; no vendor page re-read). Every vendor page quoted here was read on 23 November 2026, and every statement about another vendor is a quotation from that vendor's own public page. If any of it is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
 
 *Read next: [Wiz alternatives and competitors](/resources/blog/wiz-alternatives), [Best CSPM tools in 2026](/resources/blog/best-cspm-tools), [Wiz vs Orca POC: 30 questions to ask](/resources/blog/wiz-vs-orca-poc-questions), and [what a CNAPP is](/learn/cnapp).*
 `,
@@ -2623,14 +2624,14 @@ Last updated 27 November 2026 (Onam's own figures and free plan). Every vendor p
     excerpt: "Orca Security alternatives for 2026, each quoted from its own site with a date: Wiz, Cortex Cloud, Defender, CrowdStrike, Sysdig, Upwind, Aqua, Tenable.",
     author: "anup-yadav",
     date: "November 23, 2026",
-    updated: "November 27, 2026",
+    updated: "December 30, 2026",
     readTime: "11 min",
     body: `
-*Vendor pages read 23 November 2026. Updated 27 November 2026: Onam's own figures and free plan. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
+*Vendor pages read 23 November 2026. Updated 30 December 2026: Onam added to the short answer, labelled as ours. 27 November 2026: Onam's own figures and free plan. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
 
 ## The short answer
 
-Orca Security alternatives worth comparing in 2026 include **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
+Orca Security alternatives worth comparing in 2026 include **Wiz**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Sysdig Secure**, **Tenable One Cloud Exposure**, **Upwind** and **Aqua Security**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Wiz is closest to Orca in design: both describe agentless scanning with an optional runtime sensor. Defender for Cloud has a free foundational tier. Choose by your clouds, the security vendor you already run, and how much runtime protection you need.
 
 ## Orca Security alternatives at a glance
 
@@ -2784,7 +2785,7 @@ We did not find Orca list prices on the pages we read, so a comparison starts wi
 
 ## Corrections
 
-Last updated 27 November 2026 (Onam's own figures and free plan). Every vendor page quoted here was read on 23 November 2026, and every statement about another vendor is a quotation from its own public page. If anything is wrong or out of date, including anything about us, email hello@onamsecurity.com and we will correct it.
+Last updated 30 December 2026 (Onam added to the short answer; no vendor page re-read). Every vendor page quoted here was read on 23 November 2026, and every statement about another vendor is a quotation from its own public page. If anything is wrong or out of date, including anything about us, email hello@onamsecurity.com and we will correct it.
 
 *Read next: [Wiz.io alternatives & competitors 2026](/resources/blog/wiz-alternatives), [Wiz vs Orca: what to ask in a POC](/resources/blog/wiz-vs-orca-poc-questions), and [Onam vs Orca](/compare/onam-vs-orca).*
 `,
@@ -3885,14 +3886,14 @@ For the background on CIEM itself, see [CIEM vs IAM security](/resources/blog/ci
     excerpt: "Wiz alternatives and competitors in 2026: Orca, Cortex Cloud, Defender for Cloud, CrowdStrike, Tenable, SentinelOne, Sysdig, FortiCNAPP. Own-site quotes, prices.",
     author: "anup-yadav",
     date: "September 15, 2026",
-    updated: "November 28, 2026",
+    updated: "December 30, 2026",
     readTime: "12 min",
     body: `
-*Updated 28 November 2026: Wiz competitors grouped by type. 27 November 2026: Onam's own figures and free plan. Vendor read dates are in the Corrections note. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
+*Updated 30 December 2026: Onam added to the short answer, labelled as ours. 28 November 2026: Wiz competitors grouped by type. 27 November 2026: Onam's own figures and free plan. Vendor read dates are in the Corrections note. Onam sells a cloud security platform and is on this list; where we mention it, it is labelled. How the list was built is at the end.*
 
 ## The short answer
 
-Wiz.io alternatives worth comparing in 2026 include **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. Orca, like Wiz, is agentless first with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026). Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026). Choose by your clouds, your current security vendor and whether you need runtime blocking.
+Wiz.io alternatives worth comparing in 2026 include **Orca Security**, **Palo Alto Networks Cortex Cloud** (formerly Prisma Cloud), **Microsoft Defender for Cloud**, **CrowdStrike Falcon Cloud Security**, **Tenable Cloud Security**, **SentinelOne Singularity Cloud Security**, **Sysdig Secure** and **Fortinet's Lacework FortiCNAPP**. **Onam Security**, our own product, is a newer option with posture checks that also cover Oracle Cloud, Alibaba Cloud and IBM Cloud; other features vary by cloud. Orca, like Wiz, is agentless first with an optional runtime sensor (source: orca.security/platform, re-checked 7 October 2026). Defender for Cloud has a free foundational tier (source: learn.microsoft.com, Defender for Cloud overview, accessed 14 September 2026). Choose by your clouds, your current security vendor and whether you need runtime blocking.
 
 ## Wiz.io alternatives and competitors at a glance
 
@@ -4079,7 +4080,7 @@ Yes. Google completed its acquisition of Wiz in March 2026. Google has said Wiz 
 
 ## Corrections
 
-Last updated 27 November 2026 (Onam's own figures and free plan). Cortex Cloud and CrowdStrike were re-read on 23 November 2026; Wiz, Orca, SentinelOne and Sysdig on 7 October 2026; the others on the dates shown. Every statement about another vendor is a quotation from that vendor's own public page. If any of it is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
+Last updated 30 December 2026 (Onam added to the short answer; no vendor page re-read). Cortex Cloud and CrowdStrike were re-read on 23 November 2026; Wiz, Orca, SentinelOne and Sysdig on 7 October 2026; the others on the dates shown. Every statement about another vendor is a quotation from that vendor's own public page. If any of it is wrong or out of date, including anything about us, email hello@onamsecurity.com and it will be corrected.
 
 *Read next: [Best CSPM tools in 2026](/resources/blog/best-cspm-tools), [Prisma Cloud alternatives](/resources/blog/prisma-cloud-alternatives), [Orca Security alternatives](/resources/blog/orca-security-alternatives), [Which CSPM tools have public pricing](/resources/blog/cspm-tools-public-pricing), and [what a CNAPP is](/learn/cnapp).*
 `,
