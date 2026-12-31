@@ -96,7 +96,10 @@ export function ScoreBlock({ score: s }: { score: HeadToHead }) {
           {s.areas.map((a) => (
             <tr
               key={a.id}
-              className={cn("border-b border-line align-baseline", a.other > a.onam && "bg-medium-tint")}
+              className={cn(
+                "border-b border-line align-baseline",
+                a.other > a.onam && "bg-medium-tint",
+              )}
             >
               <th scope="row" className="py-3 pr-3 text-base font-normal text-ink">
                 {a.name}
