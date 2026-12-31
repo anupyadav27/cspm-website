@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { JsonLd } from "@/components/site/JsonLd";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ChevronRight, ExternalLink, Scale } from "@/components/site/icons";
 import { Band } from "@/components/site/ledger/Band";
@@ -13,6 +14,7 @@ import { pts, type MatrixData } from "@/lib/capability-ratings";
 import type { AlternativeScore } from "@/lib/compare-score";
 import type { SourcedFaq } from "@/data/wiz-alternatives";
 import type { VendorQuotes } from "@/data/compare";
+import { compareJsonLd } from "@/lib/compare-schema";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -98,14 +100,28 @@ function AgainstWiz({ score: s }: { score: AlternativeScore }) {
 }
 
 function Page() {
-  const { scores, wiz, wizLeads, alternatives, wizQuotes, honestLimit, faqs } =
+  const { meta, scores, wiz, wizLeads, alternatives, wizQuotes, honestLimit, faqs } =
     Route.useLoaderData();
   const bars = [...scores.items, scores.base].sort((a, b) => b.points - a.points);
+
+  const jsonLd = compareJsonLd({
+    ...meta,
+    crumb: "Wiz alternatives",
+    list: {
+      name: "Wiz alternatives",
+      items: alternatives.map((a) => ({
+        name: a.heading,
+        path: a.compareSlug ? `/compare/${a.compareSlug}` : undefined,
+      })),
+    },
+    faqs,
+  });
 
   // Band sequence: 1 hero, 3 scores, 2 the alternatives, 4 where Wiz leads, 2 Wiz in its own words,
   // 1 where we are not the right choice, 6 FAQ, 2 read next, 7 offer.
   return (
-    <SiteLayout>
+    <SiteLayout floatAvoidText>
+      <JsonLd data={jsonLd} />
       <section data-band={1} aria-labelledby="alt-h1" className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#1B6FA3" pattern="grid" icon={Scale} />
         <div className="relative mx-auto max-w-[75rem] px-4 pt-8 pb-12 md:px-8 md:pt-16 md:pb-16">
@@ -293,7 +309,6 @@ function Page() {
       />
 
       <Band type={6} id="faq" label="FAQ" title="Wiz alternatives: common questions">
-        {/* No FAQPage JSON-LD here: schema for the compare pages ships as its own item (B3). */}
         <FaqRows
           allOpen
           faqs={faqs.map((f) => ({

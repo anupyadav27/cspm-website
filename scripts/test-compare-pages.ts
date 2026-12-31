@@ -20,6 +20,8 @@ import {
   threatDetectionFaq,
 } from "../src/lib/compare-score";
 import * as alt from "../src/data/wiz-alternatives";
+import { compareJsonLd } from "../src/lib/compare-schema";
+import { SITE_URL } from "../src/lib/seo";
 import type { MatrixData } from "../src/lib/capability-ratings";
 
 const root = join(import.meta.dirname, "..");
@@ -278,6 +280,40 @@ check(
     [...computed.matchAll(/\d+(?:\.\d+)?%/g)].every((m) => published.has(m[0])),
   );
   check("alternatives: in sitemap", sitemap.includes("/compare/wiz-alternatives</loc>"));
+}
+
+// Discovery (item B3): hub cards, internal links, llms files and JSON-LD types.
+{
+  const hub = read("src/routes/compare/index.tsx");
+  check("hub: links the alternatives page", hub.includes('to="/compare/wiz-alternatives"'));
+  check("hub: lists every platform page from the data", /PLATFORMS\.map\(/.test(hub) && !c.domain);
+  check(
+    "Wiz page: links the alternatives page",
+    getCompetitor("onam-vs-wiz")?.seeAlso?.to === "/compare/wiz-alternatives",
+  );
+  check(
+    "Wiz pages: one shared honest limit",
+    getCompetitor("onam-vs-wiz")?.honestLimit === alt.HONEST_LIMIT,
+  );
+  const sitemap = read("public/sitemap.xml");
+  for (const path of ["/compare/wiz-alternatives", `/compare/${SLUG}`]) {
+    check(`sitemap: ${path}`, sitemap.includes(`${SITE_URL}${path}</loc>`));
+    for (const f of ["llms.txt", "llms-full.txt"])
+      check(`${f}: ${path}`, read(`public/${f}`).includes(`](${SITE_URL}${path})`));
+  }
+  const nodes = compareJsonLd({
+    path: "/compare/x",
+    title: "t",
+    description: "d",
+    crumb: "x",
+    list: { name: "l", items: [{ name: "a", path: "/compare/a" }, { name: "b" }] },
+    faqs: [{ q: "q", a: "a" }],
+  }) as { "@type": string }[];
+  check(
+    "JSON-LD: the four allowed types only",
+    nodes.map((n) => n["@type"]).join() === "WebPage,BreadcrumbList,ItemList,FAQPage",
+  );
+  check("JSON-LD: no rating markup", !/rating|review/i.test(JSON.stringify(nodes)));
 }
 
 if (failed) {

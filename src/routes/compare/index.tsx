@@ -1,27 +1,48 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { JsonLd } from "@/components/site/JsonLd";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BrandButton } from "@/components/site/BrandButton";
 import { ArrowRight, Scale } from "@/components/site/icons";
+import { compareJsonLd } from "@/lib/compare-schema";
 import { seo } from "@/lib/seo";
 import { COMPETITORS, QUESTIONS, VERIFIED_ON } from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
 import { AI_PRODUCT } from "@/data/ai-product";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
 
+const META = {
+  title: "Compare cloud security platforms | Onam",
+  description:
+    "Compare cloud security platforms: Wiz, Orca, Cortex Cloud and Defender, plus Snyk, Cyera and CIEM tools, each in its own words, and Wiz alternatives.",
+  path: "/compare",
+};
+
+const PLATFORMS = COMPETITORS.filter((c) => !c.domain);
+const SPECIALISTS = COMPETITORS.filter((c) => c.domain);
+
+const JSON_LD = compareJsonLd({
+  ...META,
+  list: {
+    name: "Comparison pages",
+    items: [
+      { name: "Wiz alternatives", path: "/compare/wiz-alternatives" },
+      ...[...PLATFORMS, ...SPECIALISTS].map((c) => ({
+        name: `Onam vs ${c.shortName}`,
+        path: `/compare/${c.slug}`,
+      })),
+    ],
+  },
+});
+
 export const Route = createFileRoute("/compare/")({
-  head: () =>
-    seo({
-      title: "Compare cloud security platforms | Onam",
-      description:
-        "Compare cloud security platforms: Wiz, Orca, Prisma Cloud and Defender, plus Snyk, Cyera and CIEM tools, each in its own published words, with seven questions.",
-      path: "/compare",
-    }),
+  head: () => seo(META),
   component: Page,
 });
 
 function Page() {
   return (
-    <SiteLayout>
+    <SiteLayout floatAvoidText>
+      <JsonLd data={JSON_LD} />
       <section className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#155A86" pattern="grid" icon={Scale} />
         <div className="relative mx-auto max-w-[1000px] px-5 pt-20 pb-12 md:pt-24 md:pb-16">
@@ -56,8 +77,8 @@ function Page() {
           </h2>
           <p className="mt-3 max-w-[760px] text-base leading-relaxed text-body">
             The head-to-head pages quote each vendor in its own published words, ask the seven
-            questions and answer them for Onam. Where we rate other vendors, in the capability
-            ratings, every rating links the vendor&rsquo;s own public page or the cloud
+            questions and answer them for Onam. Where we rate other vendors, the score comes from
+            our published capability ratings, and every rating links the vendor&rsquo;s own public page or the cloud
             provider&rsquo;s official page and shows the date we read it. A capability we could
             not find in public sources is shown as not found, never as unsupported. Cloud security
             platforms ship weekly, so every rating carries its date and we re-read them. Take the
@@ -99,15 +120,16 @@ function Page() {
           where we are not the right choice.
         </p>
         <p className="mt-2 text-base text-caption">
-          Shortlisting rather than comparing two? Start with the{" "}
+          Shortlisting rather than comparing two? Start with the Wiz alternatives below, then
+          read our guides to{" "}
           <Link
             to="/resources/blog/$slug"
             params={{ slug: "wiz-alternatives" }}
             className="text-brand underline"
           >
-            Wiz competitors
+            Wiz competitors by type
           </Link>{" "}
-          by type, then{" "}
+          and{" "}
           <Link
             to="/resources/blog/$slug"
             params={{ slug: "best-cspm-tools" }}
@@ -118,8 +140,24 @@ function Page() {
           .
         </p>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {COMPETITORS.filter((c) => !c.domain).map((c) => (
+        <Link
+          to="/compare/wiz-alternatives"
+          className="group mt-6 flex flex-col rounded-sm border border-line border-l-2 border-l-brand bg-white p-7"
+        >
+          <h3 className="text-xl font-semibold tracking-[-0.3px] text-ink">Wiz alternatives</h3>
+          <p className="mt-3 max-w-[760px] text-base leading-relaxed text-body">
+            Onam, Cortex Cloud, Orca, CrowdStrike Falcon Cloud Security and Microsoft Defender for
+            Cloud: each in its own published words, when it fits, its threat detection score, and
+            where Wiz leads.
+          </p>
+          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+            See the alternatives
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {PLATFORMS.map((c) => (
             <Link
               key={c.slug}
               to="/compare/$slug"
@@ -149,7 +187,7 @@ function Page() {
           for Onam, and says where we are not the right choice.
         </p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {COMPETITORS.filter((c) => c.domain).map((c) => (
+          {SPECIALISTS.map((c) => (
             <Link
               key={c.slug}
               to="/compare/$slug"
@@ -171,11 +209,10 @@ function Page() {
 
       {/* Phase 2 round 2 (G2 ruling): the closing offer band on hub and index pages. */}
       <OfferBand
-        title="The only claim you can check today"
+        title="Check it on your own account"
         line={
           <>
-            We have no public reference customers. Rather than ask you to believe a comparison
-            table, run a scan against a single account and tell us whether the attack paths are
+            Rather than ask you to believe a comparison table, run a scan against a single account and tell us whether the attack paths are
             real. If they are noise, say so. That is worth more to us than a signature.
             <span className="mt-6 block text-xs italic text-caption">
               Last reviewed {VERIFIED_ON}.

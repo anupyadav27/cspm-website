@@ -26,6 +26,8 @@
  *  - its closed button, grown by 8 px, is compared with every visible target (TARGETS) on scroll, resize,
  *    body resize and route change; on a hit it yields (120 ms fade, then `visibility: hidden` and `inert`)
  *    and comes back once no hit has been seen for 150 ms. It never yields while it has focus or is open.
+ *  - on pages that ask for it (`data-float-avoid-text`, set by SiteLayout `floatAvoidText`), it also yields over
+ *    plain text (competitor pages, 31 Dec 2026).
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -77,6 +79,25 @@ function isContactFormPage(pathname: string): boolean {
 
 /** The closed button's box is grown by this much on every side before the hit test. */
 const GAP = 8;
+type Box = { left: number; right: number; top: number; bottom: number };
+const overlaps = (r: Box, box: Box) =>
+  r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top;
+
+/** True when a rendered line of text inside a `data-float-avoid-text` page falls in `box`. */
+function coversText(box: Box): boolean {
+  const range = document.createRange();
+  for (const root of document.querySelectorAll("[data-float-avoid-text]")) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.nodeValue?.trim()) continue;
+      // The line boxes, not the block: a short last line leaves room beside it. Hidden text has none.
+      range.selectNodeContents(n);
+      if (!overlaps(range.getBoundingClientRect(), box)) continue;
+      for (const r of range.getClientRects()) if (r.width > 1 && overlaps(r, box)) return true;
+    }
+  }
+  return false;
+}
 /** How long the launcher stays away after the last hit, so it does not flicker over a run of links. */
 const RETURN_AFTER_MS = 150;
 
@@ -169,13 +190,7 @@ export function TalkToUs() {
         if (wrap.contains(t)) continue;
         const r = t.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
-        if (
-          r.left >= box.right ||
-          r.right <= box.left ||
-          r.top >= box.bottom ||
-          r.bottom <= box.top
-        )
-          continue;
+        if (!overlaps(r, box)) continue;
         if (
           t.checkVisibility &&
           !t.checkVisibility({ opacityProperty: true, visibilityProperty: true })
@@ -184,6 +199,7 @@ export function TalkToUs() {
         hit = true;
         break;
       }
+      if (!hit) hit = coversText(box);
       const now = performance.now();
       if (hit) {
         lastHit = now;

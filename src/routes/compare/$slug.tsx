@@ -1,15 +1,23 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { JsonLd } from "@/components/site/JsonLd";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ChevronRight, ExternalLink, Quote, Scale } from "@/components/site/icons";
 import { Band } from "@/components/site/ledger/Band";
 import { FaqRows } from "@/components/site/ledger/RuledFaq";
 import { OfferBand } from "@/components/site/ledger/OfferBand";
 import { StatementCapture } from "@/components/site/ledger/StatementCapture";
+import { compareJsonLd } from "@/lib/compare-schema";
 import { seo } from "@/lib/seo";
 import { type HeadToHead } from "@/lib/compare-score";
 import type { MatrixData } from "@/lib/capability-ratings";
 import { OtherLeads, ScoreBlock } from "@/components/site/compare/HeadToHead";
-import { COMPETITORS, VERIFIED_ON, countWord, questionsFor } from "@/data/compare";
+import {
+  COMPETITORS,
+  VERIFIED_ON,
+  countWord,
+  questionsFor,
+  type Competitor,
+} from "@/data/compare";
 import { Backdrop } from "@/components/site/system";
 
 export const Route = createFileRoute("/compare/$slug")({
@@ -43,17 +51,18 @@ export const Route = createFileRoute("/compare/$slug")({
         meta: [{ title: "Not found | Onam Security" }, { name: "robots", content: "noindex" }],
       };
     }
-    const c = loaderData.competitor;
-    const n = loaderData.questionCountWord;
-    return seo({
-      title: c.metaTitle ?? `Onam vs ${c.shortName}: ${n} questions to ask both | Onam Security`,
-      description:
-        c.metaDescription ??
-        `Onam vs ${c.shortName}: ${c.shortName} in its own published words, and seven questions to ask both cloud security platforms, answered for Onam.`,
-      path: `/compare/${c.slug}`,
-    });
+    return seo(metaOf(loaderData.competitor, loaderData.questionCountWord));
   },
   component: Page,
+});
+
+/** Title, description and path: the head and the WebPage JSON-LD read the same values. */
+const metaOf = (c: Competitor, n: string) => ({
+  title: c.metaTitle ?? `Onam vs ${c.shortName}: ${n} questions to ask both | Onam Security`,
+  description:
+    c.metaDescription ??
+    `Onam vs ${c.shortName}: ${c.shortName} in its own published words, and seven questions to ask both cloud security platforms, answered for Onam.`,
+  path: `/compare/${c.slug}`,
 });
 
 function Page() {
@@ -68,11 +77,21 @@ function Page() {
   const ownerPossessive = `${owner}${owner.endsWith("s") ? "\u2019" : "\u2019s"}`;
   const pageFaqs = [...(c.faqs ?? []), ...(scoreFaq ? [scoreFaq] : [])] as NonNullable<typeof c.faqs>;
 
-  // Band sequence (SPEC 1.4): 1 hero, 2 in their own words, 6 the questions (all open, numbered, FAQPage
-  // stays off until phase 8B), on rated pages 3 scores and 4 where they lead, 1 statement "where we are not the right choice", on pages with their own FAQ 6 FAQ,
+  // FAQPage only where the page answers the shared questions, which were cleared against Product Truth
+  // on 31 Dec 2026. The domain pages (code, data, identity) wait for the same review.
+  const jsonLd = compareJsonLd({
+    ...metaOf(c, n),
+    crumb: `Onam vs ${c.shortName}`,
+    faqs: c.questions
+      ? undefined
+      : [...questions.map((item) => ({ q: item.q, a: item.onam })), ...pageFaqs],
+  });
+
+  // Band sequence (SPEC 1.4): 1 hero, 2 in their own words, 6 the questions (all open, numbered), on rated pages 3 scores and 4 where they lead, 1 statement "where we are not the right choice", on pages with their own FAQ 6 FAQ,
   // 2 other comparisons, 7 offer.
   return (
-    <SiteLayout>
+    <SiteLayout floatAvoidText>
+      <JsonLd data={jsonLd} />
       <section data-band={1} aria-labelledby="compare-h1" className="relative overflow-hidden bg-white">
         <Backdrop tone="light" color="#1B6FA3" pattern="grid" icon={Scale} />
         <div className="relative mx-auto max-w-[75rem] px-4 pt-8 pb-12 md:px-8 md:pt-16 md:pb-16">
@@ -186,9 +205,15 @@ function Page() {
               </h3>
               <p className="mt-2 text-base text-body">
                 {c.seeAlso.before}
-                <Link to="/resources/blog/$slug" params={{ slug: c.seeAlso.blogSlug }} className="ledger-link">
-                  {c.seeAlso.anchor}
-                </Link>
+                {c.seeAlso.to ? (
+                  <Link to={c.seeAlso.to} className="ledger-link">
+                    {c.seeAlso.anchor}
+                  </Link>
+                ) : (
+                  <Link to="/resources/blog/$slug" params={{ slug: c.seeAlso.blogSlug }} className="ledger-link">
+                    {c.seeAlso.anchor}
+                  </Link>
+                )}
                 {c.seeAlso.after}
               </p>
             </aside>
@@ -222,7 +247,6 @@ function Page() {
 
       {pageFaqs.length > 0 && (
         <Band type={6} id="faq" label="FAQ" title={<>{Who} and Onam: common questions</>}>
-          {/* No FAQPage JSON-LD here: schema for the compare pages ships as its own item. */}
           <FaqRows
             allOpen
             faqs={pageFaqs.map((f) => ({
@@ -263,9 +287,13 @@ function Page() {
         </ul>
 
         <p className="mt-6 text-sm text-caption">
-          Building a shortlist instead?{" "}
+          Building a shortlist instead? See{" "}
+          <Link to="/compare/wiz-alternatives" className="ledger-link">
+            Wiz alternatives
+          </Link>
+          , the{" "}
           <Link to="/resources/blog/$slug" params={{ slug: "wiz-alternatives" }} className="ledger-link">
-            Wiz alternatives in 2026
+            buyer&rsquo;s guide to Wiz competitors
           </Link>{" "}
           and{" "}
           <Link to="/resources/blog/$slug" params={{ slug: "best-cspm-tools" }} className="ledger-link">

@@ -44,6 +44,7 @@
  * without a new clearance. Coverage counts stay out of the copy (owner rule, 13 Dec 2026).
  */
 import { naming, vendors } from "./vendor-quotes.json";
+import { RESPONSE_SENTENCE } from "@/lib/capability-copy";
 import { longDate } from "@/lib/capability-ratings";
 
 export type Competitor = {
@@ -77,10 +78,12 @@ export type Competitor = {
   /** <meta name="description">, max 155 chars. Domain pages set their own. */
   metaDescription?: string;
   /**
-   * Optional short box pointing to a related buyer's guide (e.g. a vendor-vs-vendor post). The anchor is
-   * the link text, kept to the exact search phrase. Describes our guide, never the vendors.
+   * Optional short box pointing to a related buyer's guide (e.g. a vendor-vs-vendor post) or comparison
+   * page. The anchor is the link text, kept to the exact search phrase. Describes our page, never the vendors.
    */
-  seeAlso?: { title: string; before: string; anchor: string; blogSlug: string; after: string };
+  seeAlso?: { title: string; before: string; anchor: string; after: string } & (
+    { blogSlug: string; to?: never } | { to: "/compare/wiz-alternatives"; blogSlug?: never }
+  );
   /** Vendor key in the published capability ratings. Adds the score block and "where they lead". */
   ratedAs?: string;
   /** The company behind the product, when it is not the product name. */
@@ -131,6 +134,9 @@ const NEXT_VERSION = paloAlto("/announcing-innovations-cortex-cloud/");
 const UPGRADE_GUIDE = paloAlto("/upgrade-from-prisma-cloud-to-cortex-cloud");
 const UPGRADE_HELPER = paloAlto("/about-the-upgrade-helper");
 const PRISMA_PAGE = paloAlto("/prisma/cloud");
+
+/** Product Truth: runtime_sensor (not live) and limits cdr_no_automated_containment. */
+export const RUNTIME_LIMIT = `The honest gap: our own runtime sensor is not live. ${RESPONSE_SENTENCE} If inline runtime blocking or automated containment is your first filter, that filter does not select Onam today.`;
 
 /** The seven questions. Identical on every page — they are criteria, not claims. */
 export const QUESTIONS: { q: string; onam: string }[] = [
@@ -185,8 +191,15 @@ export const COMPETITORS: Competitor[] = [
         accessed: "15 September 2026",
       },
     ],
-    honestLimit:
-      "The honest gap: we are a young company with no public reference customers yet, and no runtime sensor. If proven scale at enterprise size or inline runtime blocking is your first filter, that filter does not select us today.",
+    seeAlso: {
+      title: "Looking beyond the two of us?",
+      before: "Our page of ",
+      anchor: "Wiz alternatives",
+      to: "/compare/wiz-alternatives",
+      after:
+        " sets Onam next to Cortex Cloud, Orca, CrowdStrike and Defender for Cloud: each in its own words, when it fits, and its threat detection score against Wiz.",
+    },
+    honestLimit: RUNTIME_LIMIT,
   },
   {
     slug: "onam-vs-orca",
@@ -244,7 +257,7 @@ export const COMPETITORS: Competitor[] = [
     name: "Microsoft Defender for Cloud",
     shortName: "Defender for Cloud",
     intro:
-      "Defender for Cloud is a common consideration for Azure-centred estates. Here it is in Microsoft's own documentation, and the seven questions worth asking of both of us.",
+      "Defender for Cloud is a common consideration for Azure-centred environments. Here it is in Microsoft's own documentation, and the seven questions worth asking of both of us.",
     inTheirWords: [
       {
         vendor: "Microsoft Defender for Cloud",

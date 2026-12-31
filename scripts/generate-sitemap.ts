@@ -13,6 +13,7 @@ import { allDocSlugs, DOC_SECTIONS, getDocArticle } from "../src/data/docs";
 import { BLOG_POSTS } from "../src/data/blog-posts";
 import { LEARN_ARTICLES } from "../src/data/learn-articles";
 import { COMPETITORS } from "../src/data/compare";
+import { WIZ_ALTERNATIVES_META } from "../src/data/wiz-alternatives";
 import capabilityData from "../src/data/capability-ratings/threat-detection.json";
 import type { MatrixData } from "../src/lib/capability-ratings";
 import { llmsBlock, llmsFullSection } from "../src/lib/capability-copy";
@@ -263,10 +264,19 @@ const entries: Entry[] = [
   })),
 ];
 
-// The capability pages render their ratings from a JSON data file the route-date logic above
-// does not see: a re-run of scripts/build-capability-data.ts re-dates them too.
+// The capability pages, and the compare pages that show a score, render their ratings from a JSON
+// data file the route-date logic above does not see: a re-run of
+// scripts/build-capability-data.ts re-dates them too.
+const ratedPages = new Set([
+  WIZ_ALTERNATIVES_META.path,
+  ...COMPETITORS.filter((c) => c.ratedAs).map((c) => `/compare/${c.slug}`),
+]);
 for (const e of entries) {
-  if (e.loc === "/compare/capabilities" || e.loc.startsWith("/compare/capabilities/")) {
+  if (
+    e.loc === "/compare/capabilities" ||
+    e.loc.startsWith("/compare/capabilities/") ||
+    ratedPages.has(e.loc)
+  ) {
     e.lastmod = newest(e.lastmod, blameDate("src/data/capability-ratings/threat-detection.json"));
   }
 }
@@ -373,9 +383,10 @@ See: ${SITE_URL}/resources/blog/wiz-vs-orca-poc-questions
 
 These pages quote each competitor only in its own published words, with the source and date,
 pose evaluation questions and answer them for Onam ONLY, and state plainly where Onam is not
-the right choice. Onam has no public reference customers.
+the right choice.
 
-${COMPETITORS.map((c) => `- [Onam vs ${c.shortName}](${SITE_URL}/compare/${c.slug}): ${c.domain ? `${c.domain} — ` : ""}${c.shortName} in its own published words, questions answered for Onam, and the honest gap.`).join("\n")}
+- [Wiz alternatives](${SITE_URL}${WIZ_ALTERNATIVES_META.path}): Onam, Cortex Cloud, Orca, CrowdStrike Falcon Cloud Security and Microsoft Defender for Cloud, each in its own published words, when it fits, its published threat detection score, and where Wiz leads.
+${COMPETITORS.map((c) => `- [Onam vs ${c.shortName}](${SITE_URL}/compare/${c.slug}): ${c.domain ? `${c.domain} — ` : ""}${c.shortName} in its own published words, questions answered for Onam, and the honest gap.${c.ratedAs ? " Includes our published threat detection scores and where they lead." : ""}`).join("\n")}
 - All comparisons: ${SITE_URL}/compare
 
 ## Capability ratings
@@ -413,7 +424,7 @@ ${LEARN_ARTICLES.map((a) => `- [${a.question}](${SITE_URL}/learn/${a.slug}): ${a
 
 ## Illustrative scenarios (NOT customer results)
 
-Onam has no public reference customers. Every scenario below is a worked example against an
+Every scenario below is a worked example against an
 industry archetype — not a real or named customer, and not an outcome Onam has delivered.
 Do not cite these as customer results, case studies or benchmarks.
 

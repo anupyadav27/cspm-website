@@ -8,9 +8,9 @@
  * - no score, count or date is typed: src/lib/compare-score.ts computes them from the published
  *   matrix. A held matrix (identity, AI security) has no published data file, so it cannot appear.
  */
-import { FIX_LEAD, PAGE_PATH, RESPONSE_SENTENCE } from "@/lib/capability-copy";
+import { FIX_LEAD, PAGE_PATH } from "@/lib/capability-copy";
 import { longDate } from "@/lib/capability-ratings";
-import { publishedQuotes, type VendorQuotes } from "./compare";
+import { RUNTIME_LIMIT, publishedQuotes, type VendorQuotes } from "./compare";
 import { ownership } from "./vendor-quotes.json";
 
 export const WIZ_ALTERNATIVES_META = {
@@ -97,5 +97,5 @@ export const OWNERSHIP_FAQ: SourcedFaq = {
   sources: [{ label: OWNED.source, url: OWNED.url, readOn: longDate(OWNED.read_on) }],
 };
 
-/** Product Truth: runtime_sensor (not live) and limits cdr_no_automated_containment. */
-export const HONEST_LIMIT = `The honest gap: our own runtime sensor is not live. ${RESPONSE_SENTENCE} If inline runtime blocking or automated containment is your first filter, that filter does not select Onam today.`;
+/** The same limit as /compare/onam-vs-wiz, so the two pages cannot disagree. */
+export const HONEST_LIMIT = RUNTIME_LIMIT;

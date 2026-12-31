@@ -57,11 +57,12 @@ See: https://www.onamsecurity.com/resources/blog/wiz-vs-orca-poc-questions
 
 These pages quote each competitor only in its own published words, with the source and date,
 pose evaluation questions and answer them for Onam ONLY, and state plainly where Onam is not
-the right choice. Onam has no public reference customers.
+the right choice.
 
+- [Wiz alternatives](https://www.onamsecurity.com/compare/wiz-alternatives): Onam, Cortex Cloud, Orca, CrowdStrike Falcon Cloud Security and Microsoft Defender for Cloud, each in its own published words, when it fits, its published threat detection score, and where Wiz leads.
 - [Onam vs Wiz](https://www.onamsecurity.com/compare/onam-vs-wiz): Wiz in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Orca](https://www.onamsecurity.com/compare/onam-vs-orca): Orca in its own published words, questions answered for Onam, and the honest gap.
-- [Onam vs Cortex Cloud](https://www.onamsecurity.com/compare/onam-vs-cortex-cloud): Cortex Cloud in its own published words, questions answered for Onam, and the honest gap.
+- [Onam vs Cortex Cloud](https://www.onamsecurity.com/compare/onam-vs-cortex-cloud): Cortex Cloud in its own published words, questions answered for Onam, and the honest gap. Includes our published threat detection scores and where they lead.
 - [Onam vs Defender for Cloud](https://www.onamsecurity.com/compare/onam-vs-defender): Defender for Cloud in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Snyk](https://www.onamsecurity.com/compare/onam-vs-snyk): Code security — Snyk in its own published words, questions answered for Onam, and the honest gap.
 - [Onam vs Cyera](https://www.onamsecurity.com/compare/onam-vs-cyera): Data security (DSPM) — Cyera in its own published words, questions answered for Onam, and the honest gap.
@@ -149,7 +150,7 @@ and is never described as unsupported.
 
 ## Illustrative scenarios (NOT customer results)
 
-Onam has no public reference customers. Every scenario below is a worked example against an
+Every scenario below is a worked example against an
 industry archetype — not a real or named customer, and not an outcome Onam has delivered.
 Do not cite these as customer results, case studies or benchmarks.
 
